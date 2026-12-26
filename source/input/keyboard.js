@@ -43,7 +43,7 @@ export class Keyboard {
         e.preventDefault();
         return;
       }
-      if (e.metaKey || /^F(5|11|12)$/.test(e.code)) return;
+      if (e.metaKey || /^F(5|11|12)$/.test(e.code) || (e.altKey && e.code === 'F4')) return; // the system's own keys
       const scan = scanCode(e, handlers.isDriving());
       const typing = handlers.isTyping();
       if (typing && e.key && [...e.key].length === 1 && !e.ctrlKey) {

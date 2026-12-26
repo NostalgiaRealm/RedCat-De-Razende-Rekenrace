@@ -2,6 +2,8 @@
 // the sign that is chosen now and drives to it. Ground, signs, letters, RedCat and the sounds are the game's own
 // (tools/make-chooser-art.py). Added by the port: the originals were two discs.
 // Mouse, touch, keyboard (arrows, Enter) and controller all work.
+import { loadImage } from '../fetch-retry.js';
+
 const ART = 'assets/chooser/';
 const CELL = { w: 100, h: 70, x: 50, y: 41 };           // one of RedCat's 32 pictures, and its middle
 const DUST = { w: 70, h: 36, x: 33, y: 23, n: 4 };
@@ -11,8 +13,7 @@ const SPEED = 230;                                      // pixels of the game in
 const picture = (name) => new Promise((resolve) => {
   const im = new Image();
   im.onload = () => resolve(im);
-  im.onerror = () => resolve(null);                     // without it there is still a button with the words
-  im.src = `${ART}${name}.webp`;
+  loadImage(im, `${ART}${name}.webp`, () => resolve(null)); // without it there is still a button with the words
 });
 // The pictures go round against the clock: 0 up, 8 left, 16 down, 24 right.
 const heading = (dx, dy) => (Math.round((Math.atan2(-dx, -dy) / Math.PI) * 16) + 32) % 32;

@@ -40,12 +40,13 @@ for start in $(seq "$starts"); do
     shot "start$start-$at"
   done
   if [ "$start" = 1 ]; then
-    xdotool mousemove 240 450 click 1; sleep 5; shot "in1-film"
-    xdotool key e; sleep 3; shot "in2-text"
-    xdotool key Return; sleep 2; shot "in3-menu"
-    # Quick race, first championship, track and boat.
-    xdotool key Down; sleep 1; for k in 1 2 3 4 5; do xdotool key Return; sleep 3; shot "in4-$k"; done
-    xdotool key Return; sleep 6; xdotool keydown Up; sleep 5; shot "in5-race"; xdotool keyup Up
+    # the Dutch sign; skip the film; the name; the menu; Start; past the speech into the first race
+    xdotool mousemove 320 330 click 1; sleep 8; shot "in1-film"
+    xdotool key e; sleep 6; shot "in2-name"
+    xdotool type --delay 200 pip; sleep 1; xdotool key Return; sleep 3; shot "in3-menu"
+    xdotool key e; sleep 1; xdotool key s; sleep 7; shot "in4-start"; xdotool key e; sleep 3; xdotool key 1; sleep 1; shot "in5-race"
+  else # the player of the first start is in the list
+    xdotool mousemove 320 330 click 1; sleep 8; xdotool key e; sleep 6; shot "in$((start + 4))-again"
   fi
   note "start $start: $(processes '[A-Z]:.*redcatrekenrace.exe') processes; close"
   xdotool key alt+F4; sleep 4

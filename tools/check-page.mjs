@@ -81,6 +81,8 @@ const covers = (page) => page.evaluate(() => {
   const ratio = devicePixelRatio;
   const boxes = [...document.querySelectorAll('#corner button, #skip')].filter((e) => e.offsetParent).map((e) => [e.id, e.getBoundingClientRect()]);
   const out = [];
+  const tall = innerHeight > innerWidth * 1.15; // upright there is room above the picture for all of them
+  for (const [id, q] of boxes) if (tall && q.bottom > menu.y / ratio + 1 && q.top < (menu.y + menu.h) / ratio - 1) out.push(`${id} over the picture`);
   for (const a of redcat.engine.areas()) {
     const r = { left: (menu.x + (a.x1 * menu.w) / 640) / ratio, right: (menu.x + (a.x2 * menu.w) / 640) / ratio, top: (menu.y + (a.y1 * menu.h) / 480) / ratio, bottom: (menu.y + (a.y2 * menu.h) / 480) / ratio };
     for (const [id, q] of boxes) if (r.left < q.right - 1 && q.left < r.right - 1 && r.top < q.bottom - 1 && q.top < r.bottom - 1) out.push(`${id} over key ${a.key}`);
@@ -105,6 +107,7 @@ const parts = {
     await until(page, () => redcat.engine.state & 2);
     await page.waitForTimeout(400);
     check(await page.locator('#skip').isVisible(), 'the film has a skip button');
+    check(await page.evaluate(() => { const free = (o) => dispatchEvent(new KeyboardEvent('keydown', { bubbles: true, cancelable: true, ...o })); return free({ code: 'F4', key: 'F4', altKey: true }) && !free({ code: 'F4', key: 'F4' }); }), 'Alt+F4 stays with the system');
     await page.evaluate(() => redcat.settings.set('skipButton', false));
     await page.waitForTimeout(200);
     check(!(await page.locator('#skip').isVisible()), 'the skip button can be off');

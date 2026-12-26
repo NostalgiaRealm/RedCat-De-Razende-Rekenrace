@@ -351,7 +351,7 @@ index 26d96c3..0650699 100644
              eraseallmultiboxen();
              x1 = m2button1xpos;
 diff --git a/reken/module3.c b/reken/module3.c
-index 9fc0f33..73c87ff 100644
+index 9fc0f33..bee835e 100644
 --- a/reken/module3.c
 +++ b/reken/module3.c
 @@ -7,8 +7,8 @@
@@ -442,11 +442,15 @@ index 9fc0f33..73c87ff 100644
                  ;
              handlebuttondown(17, 564, 3);
              SET_MOUSE_OFF();
-@@ -574,7 +581,7 @@ void handlemodule3(void)
+@@ -572,9 +579,11 @@ void handlemodule3(void)
+             while (KEYISPRESSED(0x39))
+                 ;
          }
++#ifndef EDITION_DE /* the German program has no Enter here */
          if (KEYISPRESSED(0x1c))
              break;
 -        if (KEYISPRESSED(0x1f)) {
++#endif
 +        if (KEYISPRESSED(KEY_STOP)) {
              klaar = 2;
              break;

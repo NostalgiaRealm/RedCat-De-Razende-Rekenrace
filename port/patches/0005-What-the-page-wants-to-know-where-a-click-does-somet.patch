@@ -172,10 +172,10 @@ index 0933c72..3b0d14c 100644
                      stopped = 1;
                      break;
 diff --git a/reken/module3.c b/reken/module3.c
-index 73c87ff..982124a 100644
+index bee835e..77bf936 100644
 --- a/reken/module3.c
 +++ b/reken/module3.c
-@@ -662,3 +662,21 @@ void initmodule3(void)
+@@ -664,3 +664,21 @@ void initmodule3(void)
      SET_MOUSE_ON();
      ACTIVATE_BUTTONS(m3_buttons);
  }

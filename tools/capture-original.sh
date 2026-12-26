@@ -78,4 +78,4 @@ for s in "$@"; do case $s in
  save:*) sv=${s#*:}; sv="$w/${sv%%:*}"; mkdir "$sv"; for f in "$g"/*.{INF,RRR,SVE,SMD,DAT,inf,rrr,sve,smd,dat}; do [ -f "$f" ] && ! cmp -s "$f" "$disc/$(basename "$f")" && cp "$f" "$sv/"; done; python3 "$here/read-save.py" "$sv" > "$sv.json";;
  now:*) grab "$w/${s#*:}.png";;
 esac; done
-kill $qp 2>/dev/null; distrobox-host-exec pkill -f -- "-conf $w/dosbox.conf"; sleep 1; kill $xp 2>/dev/null; rm -rf "$w/c"; true
+kill $qp 2>/dev/null; distrobox-host-exec pkill -f -- "-conf $(printf %s "$w" | sed "s/[][()*.+?]/./g")/dosbox.conf"; sleep 1; kill $xp 2>/dev/null; rm -rf "$w/c"; true

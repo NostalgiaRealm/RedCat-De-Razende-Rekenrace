@@ -49,7 +49,7 @@ export function build(box, app) {
     <button type="button" data-go="race">${t('startRace')}</button></div>
     <div class="row"><label><span>${t('exercise')}</span><select data-dev="exercise">${options(EXERCISES[ed].map((n, i) => [i + 1, n]))}</select></label>
     <button type="button" data-go="exercise">${t('startExercise')}</button></div>
-    <div class="row" data-of-race><span>${t('follow')}</span>${[0x3b, 0x3c, 0x3d].map((key, i) => `<button type="button" data-go="follow" data-key="${key}">${['RedCat', 'Brutus', 'Max'][i]}</button>`).join('')}</div>
+    <div class="row" data-of-race><span>${t('follow')}</span>${[0x3b, 0x3c, 0x3d].map((key, i) => `<button type="button" data-go="follow" data-key="${key}">${['RedCat', 'Brutus', ed === 'de' ? 'Max' : 'Snitch'][i]}</button>`).join('')}</div>
     <div class="row"><label><span>${t('unusedSounds')}</span><select data-dev="sound">${options(UNUSED.map((n) => [n, n.toLowerCase()]))}</select></label>
     <button type="button" data-go="sound">${t('listen')}</button></div>
     <button type="button" data-go="back">${t('backToGame')}</button>`;

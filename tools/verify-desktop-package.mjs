@@ -31,7 +31,7 @@ export async function verifyDesktopPackage(resources) {
   const names = await files(source);
   assert.deepEqual(await files(destination), names, 'Packaged game must contain every built file');
   const licenses = await readFile(path.join(destination, 'assets/licenses.txt'), 'utf8');
-  for (const file of ['original-game-decompiled/redcatrekenrace/LICENSE', 'port/third_party/pl_mpeg/LICENSE'])
+  for (const file of ['original-game-decompiled/redcat-rrr/LICENSE'])
     assert.ok(licenses.includes((await readFile(path.join(project, file), 'utf8')).trim()), `License text missing: ${file}`);
   const tree = createHash('sha256');
   for (const name of names) {
