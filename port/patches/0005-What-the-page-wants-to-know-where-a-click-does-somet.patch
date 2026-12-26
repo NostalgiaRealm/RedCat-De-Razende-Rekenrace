@@ -66,6 +66,30 @@ index e644077..b84d305 100644
  void __pascal ACTIVATE_BUTTONS(button_s *b);
  int  show_active_buttons(void);
  #ifdef STREDIT
+diff --git a/lib/int9v2.c b/lib/int9v2.c
+index 3c95ca8..919971d 100644
+--- a/lib/int9v2.c
++++ b/lib/int9v2.c
+@@ -82,11 +82,19 @@ void __pascal UNINSTALLINT9(void)
+     }
+ }
+ 
++#ifdef PORT
++void pc_key_seen(int key);
++#endif
++
+ /* 0x26a9e. src/ calls it KEYISPRESSED (src/rrr.h). */
+ int __pascal KEYISPRESSED(short key)
+ {
+     if (key < 0 || key >= 256)
+         return 0;
++#ifdef PORT
++    if (read_keys_int9 && keys[key])
++        pc_key_seen(key);
++#endif
+     if (read_keys_int9 && keys[key])
+         return 1;
+     if (mouse_keys[key]) {
 diff --git a/lib/rcbutton.c b/lib/rcbutton.c
 index 64a963e..8e1877d 100644
 --- a/lib/rcbutton.c

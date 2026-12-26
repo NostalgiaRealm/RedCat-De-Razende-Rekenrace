@@ -1,0 +1,1214 @@
+{
+  "reference": "The Dutch CD (version of 1996) and the German CD (1997), each program started in DOSBox Staging as MOTOR.EXE starts it, 640 by 480, 26 December 2026 (tools/capture-original.sh)",
+  "port": "The port’s own page in Chromium at 640 by 480 with its added buttons hidden with F9, the same saves and the same keys (tools/capture-screens.mjs port)",
+  "gamma": 1,
+  "screens": [
+    {
+      "id": "nl-name",
+      "source": "RRRMENU.EXE, src/rrrmenu/naam.c who_plays, forms.c handle_fm",
+      "how": "Start RRRMENU.EXE /1 with no saved files.",
+      "reference": "evidence/original/nl-name.png",
+      "port": "evidence/port/nl-name.png",
+      "ignore": [],
+      "difference": "Deliberate: the port shows the mouse pointer here, as a player without a keyboard needs it. The original gives it its picture only after this question."
+    },
+    {
+      "id": "nl-name-typed",
+      "source": "RRRMENU.EXE, src/rrrmenu/naam.c who_plays, forms.c handle_fm",
+      "how": "Start RRRMENU.EXE /1 with no saved files; type Pip.",
+      "reference": "evidence/original/nl-name-typed.png",
+      "port": "evidence/port/nl-name-typed.png",
+      "ignore": [],
+      "difference": "Deliberate: the port shows the mouse pointer here, as a player without a keyboard needs it. The original gives it its picture only after this question."
+    },
+    {
+      "id": "nl-menu-new",
+      "source": "RRRMENU.EXE, src/rrrmenu/menu.c menu_init, draw_race_panel",
+      "how": "Start RRRMENU.EXE /1 with no saved files; type Pip, Enter, Esc.",
+      "reference": "evidence/original/nl-menu-new.png",
+      "port": "evidence/port/nl-menu-new.png",
+      "ignore": []
+    },
+    {
+      "id": "nl-controls",
+      "source": "RRRMENU.EXE, src/rrrmenu/menu.c bediening_screen",
+      "how": "Start RRRMENU.EXE /1 with no saved files; type Pip, Enter, Esc, b.",
+      "reference": "evidence/original/nl-controls.png",
+      "port": "evidence/port/nl-controls.png",
+      "ignore": []
+    },
+    {
+      "id": "nl-menu-sound-1",
+      "source": "RRRMENU.EXE, src/rrrmenu/menu.c menu_init, draw_race_panel",
+      "how": "Start RRRMENU.EXE /1 with no saved files; type Pip, Enter, Esc, b, Enter, g.",
+      "reference": "evidence/original/nl-menu-sound-1.png",
+      "port": "evidence/port/nl-menu-sound-1.png",
+      "ignore": []
+    },
+    {
+      "id": "nl-menu-sound-2",
+      "source": "RRRMENU.EXE, src/rrrmenu/menu.c menu_init, draw_race_panel",
+      "how": "Start RRRMENU.EXE /1 with no saved files; type Pip, Enter, Esc, b, Enter, g, g.",
+      "reference": "evidence/original/nl-menu-sound-2.png",
+      "port": "evidence/port/nl-menu-sound-2.png",
+      "ignore": []
+    },
+    {
+      "id": "nl-menu-sound-3",
+      "source": "RRRMENU.EXE, src/rrrmenu/menu.c menu_init, draw_race_panel",
+      "how": "Start RRRMENU.EXE /1 with no saved files; type Pip, Enter, Esc, b, Enter, g, g, g.",
+      "reference": "evidence/original/nl-menu-sound-3.png",
+      "port": "evidence/port/nl-menu-sound-3.png",
+      "ignore": []
+    },
+    {
+      "id": "nl-menu-groep-3",
+      "source": "RRRMENU.EXE, src/rrrmenu/menu.c menu_init, draw_race_panel",
+      "how": "Start RRRMENU.EXE /1 with no saved files; type Pip, Enter, Esc, b, Enter, g, g, g, 3.",
+      "reference": "evidence/original/nl-menu-groep-3.png",
+      "port": "evidence/port/nl-menu-groep-3.png",
+      "ignore": []
+    },
+    {
+      "id": "nl-menu-groep-8",
+      "source": "RRRMENU.EXE, src/rrrmenu/menu.c menu_init, draw_race_panel",
+      "how": "Start RRRMENU.EXE /1 with no saved files; type Pip, Enter, Esc, b, Enter, g, g, g, 3, 8.",
+      "reference": "evidence/original/nl-menu-groep-8.png",
+      "port": "evidence/port/nl-menu-groep-8.png",
+      "ignore": []
+    },
+    {
+      "id": "nl-report-empty",
+      "source": "RRRMENU.EXE, src/rrrmenu/rapport.c rapport_screen",
+      "how": "Start RRRMENU.EXE /1 with no saved files; type Pip, Enter, Esc, b, Enter, g, g, g, 3, 8, p.",
+      "reference": "evidence/original/nl-report-empty.png",
+      "port": "evidence/port/nl-report-empty.png",
+      "ignore": []
+    },
+    {
+      "id": "nl-menu-world-2",
+      "source": "RRRMENU.EXE, src/rrrmenu/menu.c menu_init, draw_race_panel",
+      "how": "Start RRRMENU.EXE /1 with no saved files; type Pip, Enter, Esc, b, Enter, g, g, g, 3, 8, p, t, r.",
+      "reference": "evidence/original/nl-menu-world-2.png",
+      "port": "evidence/port/nl-menu-world-2.png",
+      "ignore": []
+    },
+    {
+      "id": "nl-menu-world-3",
+      "source": "RRRMENU.EXE, src/rrrmenu/menu.c menu_init, draw_race_panel",
+      "how": "Start RRRMENU.EXE /1 with no saved files; type Pip, Enter, Esc, b, Enter, g, g, g, 3, 8, p, t, r, r.",
+      "reference": "evidence/original/nl-menu-world-3.png",
+      "port": "evidence/port/nl-menu-world-3.png",
+      "ignore": []
+    },
+    {
+      "id": "nl-menu-world-4",
+      "source": "RRRMENU.EXE, src/rrrmenu/menu.c menu_init, draw_race_panel",
+      "how": "Start RRRMENU.EXE /1 with no saved files; type Pip, Enter, Esc, b, Enter, g, g, g, 3, 8, p, t, r, r, r.",
+      "reference": "evidence/original/nl-menu-world-4.png",
+      "port": "evidence/port/nl-menu-world-4.png",
+      "ignore": []
+    },
+    {
+      "id": "nl-menu-world-5",
+      "source": "RRRMENU.EXE, src/rrrmenu/menu.c menu_init, draw_race_panel",
+      "how": "Start RRRMENU.EXE /1 with no saved files; type Pip, Enter, Esc, b, Enter, g, g, g, 3, 8, p, t, r, r, r, r.",
+      "reference": "evidence/original/nl-menu-world-5.png",
+      "port": "evidence/port/nl-menu-world-5.png",
+      "ignore": []
+    },
+    {
+      "id": "nl-menu-world-6",
+      "source": "RRRMENU.EXE, src/rrrmenu/menu.c menu_init, draw_race_panel",
+      "how": "Start RRRMENU.EXE /1 with no saved files; type Pip, Enter, Esc, b, Enter, g, g, g, 3, 8, p, t, r, r, r, r, r.",
+      "reference": "evidence/original/nl-menu-world-6.png",
+      "port": "evidence/port/nl-menu-world-6.png",
+      "ignore": []
+    },
+    {
+      "id": "nl-name-longest",
+      "source": "RRRMENU.EXE, src/rrrmenu/naam.c who_plays, forms.c handle_fm",
+      "how": "Start RRRMENU.EXE /1 with no saved files; type 28 letters.",
+      "reference": "evidence/original/nl-name-longest.png",
+      "port": "evidence/port/nl-name-longest.png",
+      "ignore": [],
+      "difference": "Deliberate: the port shows the mouse pointer here, as a player without a keyboard needs it. The original gives it its picture only after this question."
+    },
+    {
+      "id": "nl-report-longest-new",
+      "source": "RRRMENU.EXE, src/rrrmenu/rapport.c rapport_screen",
+      "how": "Start RRRMENU.EXE /1 with no saved files; type 28 letters, Enter, Esc, p.",
+      "reference": "evidence/original/nl-report-longest-new.png",
+      "port": "evidence/port/nl-report-longest-new.png",
+      "ignore": []
+    },
+    {
+      "id": "nl-name-list",
+      "source": "RRRMENU.EXE, src/rrrmenu/naam.c who_plays, forms.c handle_fm",
+      "how": "Start RRRMENU.EXE /1 with full lists with the longest names.",
+      "reference": "evidence/original/nl-name-list.png",
+      "port": "evidence/port/nl-name-list.png",
+      "ignore": [],
+      "difference": "Deliberate: the port shows the mouse pointer here, as a player without a keyboard needs it. The original gives it its picture only after this question."
+    },
+    {
+      "id": "nl-menu-last-world",
+      "source": "RRRMENU.EXE, src/rrrmenu/menu.c menu_init, draw_race_panel",
+      "how": "Start RRRMENU.EXE /1 with full lists with the longest names; Enter, Esc.",
+      "reference": "evidence/original/nl-menu-last-world.png",
+      "port": "evidence/port/nl-menu-last-world.png",
+      "ignore": []
+    },
+    {
+      "id": "nl-report-full",
+      "source": "RRRMENU.EXE, src/rrrmenu/rapport.c rapport_screen",
+      "how": "Start RRRMENU.EXE /1 with full lists with the longest names; Enter, Esc, p.",
+      "reference": "evidence/original/nl-report-full.png",
+      "port": "evidence/port/nl-report-full.png",
+      "ignore": []
+    },
+    {
+      "id": "nl-highscores-full",
+      "source": "RRRMENU.EXE, src/rrrmenu/menu.c einde_film, high_screen",
+      "how": "Start RRRMENU.EXE /1 with full lists with the longest names; Enter, Esc, p, t, e.",
+      "reference": "evidence/original/nl-highscores-full.png",
+      "port": "evidence/port/nl-highscores-full.png",
+      "ignore": []
+    },
+    {
+      "id": "nl-menu",
+      "source": "RRRMENU.EXE, src/rrrmenu/menu.c menu_init, draw_race_panel",
+      "how": "Start RRRMENU.EXE with one player who has played.",
+      "reference": "evidence/original/nl-menu.png",
+      "port": "evidence/port/nl-menu.png",
+      "ignore": []
+    },
+    {
+      "id": "nl-report",
+      "source": "RRRMENU.EXE, src/rrrmenu/rapport.c rapport_screen",
+      "how": "Start RRRMENU.EXE with one player who has played; p.",
+      "reference": "evidence/original/nl-report.png",
+      "port": "evidence/port/nl-report.png",
+      "ignore": []
+    },
+    {
+      "id": "nl-highscores",
+      "source": "RRRMENU.EXE, src/rrrmenu/menu.c einde_film, high_screen",
+      "how": "Start RRRMENU.EXE with one player who has played; p, t, e.",
+      "reference": "evidence/original/nl-highscores.png",
+      "port": "evidence/port/nl-highscores.png",
+      "ignore": []
+    },
+    {
+      "id": "nl-exercise-1",
+      "source": "REKEN.EXE, src/reken/module1.c",
+      "how": "Start REKEN.EXE M1 G6 with one player who has played; Esc.",
+      "reference": "evidence/original/nl-exercise-1.png",
+      "port": "evidence/port/nl-exercise-1.png",
+      "ignore": [],
+      "difference": "The pictures were taken while RedCat’s head and the prize turned."
+    },
+    {
+      "id": "nl-exercise-2",
+      "source": "REKEN.EXE, src/reken/module2.c",
+      "how": "Start REKEN.EXE M2 G6 with one player who has played; Esc.",
+      "reference": "evidence/original/nl-exercise-2.png",
+      "port": "evidence/port/nl-exercise-2.png",
+      "ignore": []
+    },
+    {
+      "id": "nl-exercise-2-groep-3",
+      "source": "REKEN.EXE, src/reken/module2.c",
+      "how": "Start REKEN.EXE M2 G3 with one player who has played; Esc.",
+      "reference": "evidence/original/nl-exercise-2-groep-3.png",
+      "port": "evidence/port/nl-exercise-2-groep-3.png",
+      "ignore": []
+    },
+    {
+      "id": "nl-exercise-3",
+      "source": "REKEN.EXE, src/reken/module3.c",
+      "how": "Start REKEN.EXE M3 G6 with one player who has played; Esc.",
+      "reference": "evidence/original/nl-exercise-3.png",
+      "port": "evidence/port/nl-exercise-3.png",
+      "ignore": []
+    },
+    {
+      "id": "nl-exercise-3-groep-3",
+      "source": "REKEN.EXE, src/reken/module3.c",
+      "how": "Start REKEN.EXE M3 G3 with one player who has played; Esc.",
+      "reference": "evidence/original/nl-exercise-3-groep-3.png",
+      "port": "evidence/port/nl-exercise-3-groep-3.png",
+      "ignore": []
+    },
+    {
+      "id": "nl-exercise-4",
+      "source": "REKEN.EXE, src/reken/module4.c",
+      "how": "Start REKEN.EXE M4 G6 with one player who has played; Esc.",
+      "reference": "evidence/original/nl-exercise-4.png",
+      "port": "evidence/port/nl-exercise-4.png",
+      "ignore": []
+    },
+    {
+      "id": "nl-exercise-4-groep-4",
+      "source": "REKEN.EXE, src/reken/module4.c",
+      "how": "Start REKEN.EXE M4 G4 with one player who has played; Esc.",
+      "reference": "evidence/original/nl-exercise-4-groep-4.png",
+      "port": "evidence/port/nl-exercise-4-groep-4.png",
+      "ignore": []
+    },
+    {
+      "id": "de-exercise-1",
+      "source": "REKEN.EXE, src/reken/module1.c",
+      "how": "Start REKEN.EXE M1 G6 with one player who has played; Esc.",
+      "reference": "evidence/original/de-exercise-1.png",
+      "port": "evidence/port/de-exercise-1.png",
+      "ignore": [],
+      "difference": "The pictures were taken while RedCat’s head and the prize turned."
+    },
+    {
+      "id": "de-exercise-2",
+      "source": "REKEN.EXE, src/reken/module2.c",
+      "how": "Start REKEN.EXE M2 G6 with one player who has played; Esc.",
+      "reference": "evidence/original/de-exercise-2.png",
+      "port": "evidence/port/de-exercise-2.png",
+      "ignore": []
+    },
+    {
+      "id": "de-exercise-2-groep-3",
+      "source": "REKEN.EXE, src/reken/module2.c",
+      "how": "Start REKEN.EXE M2 G3 with one player who has played; Esc.",
+      "reference": "evidence/original/de-exercise-2-groep-3.png",
+      "port": "evidence/port/de-exercise-2-groep-3.png",
+      "ignore": []
+    },
+    {
+      "id": "de-exercise-3",
+      "source": "REKEN.EXE, src/reken/module3.c",
+      "how": "Start REKEN.EXE M3 G6 with one player who has played; Esc.",
+      "reference": "evidence/original/de-exercise-3.png",
+      "port": "evidence/port/de-exercise-3.png",
+      "ignore": []
+    },
+    {
+      "id": "de-exercise-3-groep-3",
+      "source": "REKEN.EXE, src/reken/module3.c",
+      "how": "Start REKEN.EXE M3 G3 with one player who has played; Esc.",
+      "reference": "evidence/original/de-exercise-3-groep-3.png",
+      "port": "evidence/port/de-exercise-3-groep-3.png",
+      "ignore": []
+    },
+    {
+      "id": "de-exercise-4",
+      "source": "REKEN.EXE, src/reken/module4.c",
+      "how": "Start REKEN.EXE M4 G6 with one player who has played; Esc.",
+      "reference": "evidence/original/de-exercise-4.png",
+      "port": "evidence/port/de-exercise-4.png",
+      "ignore": []
+    },
+    {
+      "id": "de-exercise-4-groep-4",
+      "source": "REKEN.EXE, src/reken/module4.c",
+      "how": "Start REKEN.EXE M4 G4 with one player who has played; Esc.",
+      "reference": "evidence/original/de-exercise-4-groep-4.png",
+      "port": "evidence/port/de-exercise-4-groep-4.png",
+      "ignore": []
+    },
+    {
+      "id": "nl-race-loading",
+      "source": "RRR.EXE, src/new2io.c, hud.c, main.c start_lights",
+      "how": "Start RRR.EXE with make-save.py race:0:0:6.",
+      "reference": "evidence/original/nl-race-loading.png",
+      "port": "evidence/port/nl-race-loading.png",
+      "ignore": []
+    },
+    {
+      "id": "nl-race-lights",
+      "source": "RRR.EXE, src/new2io.c, hud.c, main.c start_lights",
+      "how": "Start RRR.EXE with make-save.py race:0:0:6.",
+      "reference": "evidence/original/nl-race-lights.png",
+      "port": "evidence/port/nl-race-lights.png",
+      "ignore": []
+    },
+    {
+      "id": "nl-race-last-lights",
+      "source": "RRR.EXE, src/new2io.c, hud.c, main.c start_lights",
+      "how": "Start RRR.EXE with make-save.py race:5:4:6.",
+      "reference": "evidence/original/nl-race-last-lights.png",
+      "port": "evidence/port/nl-race-last-lights.png",
+      "ignore": []
+    },
+    {
+      "id": "de-race-loading",
+      "source": "RRR.EXE, src/new2io.c, hud.c, main.c start_lights",
+      "how": "Start RRR.EXE with make-save.py race:0:0:6.",
+      "reference": "evidence/original/de-race-loading.png",
+      "port": "evidence/port/de-race-loading.png",
+      "ignore": []
+    },
+    {
+      "id": "de-race-lights",
+      "source": "RRR.EXE, src/new2io.c, hud.c, main.c start_lights",
+      "how": "Start RRR.EXE with make-save.py race:0:0:6.",
+      "reference": "evidence/original/de-race-lights.png",
+      "port": "evidence/port/de-race-lights.png",
+      "ignore": []
+    },
+    {
+      "id": "de-race-last-lights",
+      "source": "RRR.EXE, src/new2io.c, hud.c, main.c start_lights",
+      "how": "Start RRR.EXE with make-save.py race:5:4:6.",
+      "reference": "evidence/original/de-race-last-lights.png",
+      "port": "evidence/port/de-race-last-lights.png",
+      "ignore": []
+    },
+    {
+      "id": "de-players-empty",
+      "source": "RRRM.EXE, original-game-decompiled/rrrm/m_start.c",
+      "how": "Start RRRM.EXE with no saved files.",
+      "reference": "evidence/original/de-players-empty.png",
+      "port": "evidence/port/de-players-empty.png",
+      "ignore": []
+    },
+    {
+      "id": "de-players-help",
+      "source": "RRRM.EXE, original-game-decompiled/rrrm/m_start.c",
+      "how": "Start RRRM.EXE with no saved files; i.",
+      "reference": "evidence/original/de-players-help.png",
+      "port": "evidence/port/de-players-help.png",
+      "ignore": []
+    },
+    {
+      "id": "de-name",
+      "source": "RRRM.EXE, original-game-decompiled/rrrm/m_start.c name_player, req.c",
+      "how": "Start RRRM.EXE with no saved files; i, Esc, Enter.",
+      "reference": "evidence/original/de-name.png",
+      "port": "evidence/port/de-name.png",
+      "ignore": [],
+      "difference": "Only the cursor, which blinks."
+    },
+    {
+      "id": "de-name-typed",
+      "source": "RRRM.EXE, original-game-decompiled/rrrm/m_start.c name_player, req.c",
+      "how": "Start RRRM.EXE with no saved files; i, Esc, Enter, type Pip.",
+      "reference": "evidence/original/de-name-typed.png",
+      "port": "evidence/port/de-name-typed.png",
+      "ignore": [],
+      "difference": "Only the cursor, which blinks."
+    },
+    {
+      "id": "de-menu-new",
+      "source": "RRRM.EXE, original-game-decompiled/rrrm/m_main.c",
+      "how": "Start RRRM.EXE with no saved files; i, Esc, Enter, type Pip, Enter.",
+      "reference": "evidence/original/de-menu-new.png",
+      "port": "evidence/port/de-menu-new.png",
+      "ignore": []
+    },
+    {
+      "id": "de-menu-help",
+      "source": "RRRM.EXE, original-game-decompiled/rrrm/m_main.c",
+      "how": "Start RRRM.EXE with no saved files; i, Esc, Enter, type Pip, Enter, i.",
+      "reference": "evidence/original/de-menu-help.png",
+      "port": "evidence/port/de-menu-help.png",
+      "ignore": []
+    },
+    {
+      "id": "de-controls",
+      "source": "RRRM.EXE, original-game-decompiled/rrrm/m_bedien.c",
+      "how": "Start RRRM.EXE with no saved files; i, Esc, Enter, type Pip, Enter, i, Esc, b.",
+      "reference": "evidence/original/de-controls.png",
+      "port": "evidence/port/de-controls.png",
+      "ignore": [],
+      "difference": "Deliberate: each key stands under its own name. The original shows the two of shooting and jumping under each other’s name."
+    },
+    {
+      "id": "de-controls-press-key",
+      "source": "RRRM.EXE, original-game-decompiled/rrrm/m_bedien.c",
+      "how": "Start RRRM.EXE with no saved files; i, Esc, Enter, type Pip, Enter, i, Esc, b, e.",
+      "reference": "evidence/original/de-controls-press-key.png",
+      "port": "evidence/port/de-controls-press-key.png",
+      "ignore": [],
+      "difference": "Deliberate: each key stands under its own name. The original shows the two of shooting and jumping under each other’s name."
+    },
+    {
+      "id": "de-options",
+      "source": "RRRM.EXE, original-game-decompiled/rrrm/m_optie.c",
+      "how": "Start RRRM.EXE with a player with points; Enter, o.",
+      "reference": "evidence/original/de-options.png",
+      "port": "evidence/port/de-options.png",
+      "ignore": []
+    },
+    {
+      "id": "de-options-sound-2",
+      "source": "RRRM.EXE, original-game-decompiled/rrrm/m_optie.c",
+      "how": "Start RRRM.EXE with a player with points; Enter, o, t.",
+      "reference": "evidence/original/de-options-sound-2.png",
+      "port": "evidence/port/de-options-sound-2.png",
+      "ignore": []
+    },
+    {
+      "id": "de-options-sound-3",
+      "source": "RRRM.EXE, original-game-decompiled/rrrm/m_optie.c",
+      "how": "Start RRRM.EXE with a player with points; Enter, o, t, t.",
+      "reference": "evidence/original/de-options-sound-3.png",
+      "port": "evidence/port/de-options-sound-3.png",
+      "ignore": []
+    },
+    {
+      "id": "de-options-klasse-3",
+      "source": "RRRM.EXE, original-game-decompiled/rrrm/m_optie.c",
+      "how": "Start RRRM.EXE with a player with points; Enter, o, t, t, t, 3.",
+      "reference": "evidence/original/de-options-klasse-3.png",
+      "port": "evidence/port/de-options-klasse-3.png",
+      "ignore": []
+    },
+    {
+      "id": "de-options-klasse-8",
+      "source": "RRRM.EXE, original-game-decompiled/rrrm/m_optie.c",
+      "how": "Start RRRM.EXE with a player with points; Enter, o, t, t, t, 3, 8.",
+      "reference": "evidence/original/de-options-klasse-8.png",
+      "port": "evidence/port/de-options-klasse-8.png",
+      "ignore": []
+    },
+    {
+      "id": "de-question-new-game",
+      "source": "RRRM.EXE, original-game-decompiled/rrrm/m_optie.c",
+      "how": "Start RRRM.EXE with a player with points; Enter, o, t, t, t, 3, 8, o, n.",
+      "reference": "evidence/original/de-question-new-game.png",
+      "port": "evidence/port/de-question-new-game.png",
+      "ignore": []
+    },
+    {
+      "id": "de-highscores-new",
+      "source": "RRRM.EXE, original-game-decompiled/rrrm/score.c, m_start.c",
+      "how": "Start RRRM.EXE with a player with points; Enter, o, t, t, t, 3, 8, o, n, j.",
+      "reference": "evidence/original/de-highscores-new.png",
+      "port": "evidence/port/de-highscores-new.png",
+      "ignore": []
+    },
+    {
+      "id": "de-players-full",
+      "source": "RRRM.EXE, original-game-decompiled/rrrm/m_start.c",
+      "how": "Start RRRM.EXE with full lists with the longest names.",
+      "reference": "evidence/original/de-players-full.png",
+      "port": "evidence/port/de-players-full.png",
+      "ignore": []
+    },
+    {
+      "id": "de-players-full-end",
+      "source": "RRRM.EXE, original-game-decompiled/rrrm/m_start.c",
+      "how": "Start RRRM.EXE with full lists with the longest names; End.",
+      "reference": "evidence/original/de-players-full-end.png",
+      "port": "evidence/port/de-players-full-end.png",
+      "ignore": []
+    },
+    {
+      "id": "de-question-delete",
+      "source": "RRRM.EXE, original-game-decompiled/rrrm/score.c, m_start.c",
+      "how": "Start RRRM.EXE with full lists with the longest names; End, l.",
+      "reference": "evidence/original/de-question-delete.png",
+      "port": "evidence/port/de-question-delete.png",
+      "ignore": []
+    },
+    {
+      "id": "de-menu-last-world",
+      "source": "RRRM.EXE, original-game-decompiled/rrrm/m_main.c",
+      "how": "Start RRRM.EXE with full lists with the longest names; End, l, n, Home, Enter.",
+      "reference": "evidence/original/de-menu-last-world.png",
+      "port": "evidence/port/de-menu-last-world.png",
+      "ignore": []
+    },
+    {
+      "id": "de-highscores-full",
+      "source": "RRRM.EXE, original-game-decompiled/rrrm/score.c, m_start.c",
+      "how": "Start RRRM.EXE with full lists with the longest names; End, l, n, Home, Enter, p.",
+      "reference": "evidence/original/de-highscores-full.png",
+      "port": "evidence/port/de-highscores-full.png",
+      "ignore": []
+    },
+    {
+      "id": "de-players",
+      "source": "RRRM.EXE, original-game-decompiled/rrrm/m_start.c",
+      "how": "Start RRRM.EXE with one player who has played.",
+      "reference": "evidence/original/de-players.png",
+      "port": "evidence/port/de-players.png",
+      "ignore": []
+    },
+    {
+      "id": "de-menu",
+      "source": "RRRM.EXE, original-game-decompiled/rrrm/m_main.c",
+      "how": "Start RRRM.EXE with one player who has played; Enter.",
+      "reference": "evidence/original/de-menu.png",
+      "port": "evidence/port/de-menu.png",
+      "ignore": []
+    },
+    {
+      "id": "de-question-change-player",
+      "source": "RRRM.EXE, original-game-decompiled/rrrm/m_main.c",
+      "how": "Start RRRM.EXE with one player who has played; Enter, u.",
+      "reference": "evidence/original/de-question-change-player.png",
+      "port": "evidence/port/de-question-change-player.png",
+      "ignore": []
+    },
+    {
+      "id": "de-change-player",
+      "source": "RRRM.EXE, original-game-decompiled/rrrm/m_start.c",
+      "how": "Start RRRM.EXE with one player who has played; Enter, u, j.",
+      "reference": "evidence/original/de-change-player.png",
+      "port": "evidence/port/de-change-player.png",
+      "ignore": []
+    },
+    {
+      "id": "nl-joystick",
+      "source": "RRRMENU.EXE, src/rrrmenu/menu.c bediening_screen",
+      "how": "Start RRRMENU.EXE /1 with one player who has played and a joystick; Enter, Esc, b.",
+      "reference": "evidence/original/nl-joystick.png",
+      "port": "evidence/port/nl-joystick.png",
+      "ignore": []
+    },
+    {
+      "id": "nl-joystick-cancelled",
+      "source": "RRRMENU.EXE, src/rrrmenu/menu.c menu_init, draw_race_panel",
+      "how": "Start RRRMENU.EXE /1 with one player who has played and a joystick; Enter, Esc, b, Esc.",
+      "reference": "evidence/original/nl-joystick-cancelled.png",
+      "port": "evidence/port/nl-joystick-cancelled.png",
+      "ignore": []
+    },
+    {
+      "id": "nl-controls-set",
+      "source": "RRRMENU.EXE, src/rrrmenu/menu.c bediening_screen",
+      "how": "Start RRRMENU.EXE with one player who has played; b, a, d, w, x, q, z.",
+      "reference": "evidence/original/nl-controls-set.png",
+      "port": "evidence/port/nl-controls-set.png",
+      "ignore": []
+    },
+    {
+      "id": "nl-controls-cancelled",
+      "source": "RRRMENU.EXE, src/rrrmenu/menu.c menu_init, draw_race_panel",
+      "how": "Start RRRMENU.EXE with one player who has played; b, a, d, w, x, q, z, Enter, b, a, Esc.",
+      "reference": "evidence/original/nl-controls-cancelled.png",
+      "port": "evidence/port/nl-controls-cancelled.png",
+      "ignore": []
+    },
+    {
+      "id": "de-controls-key-used",
+      "source": "RRRM.EXE, original-game-decompiled/rrrm/m_bedien.c",
+      "how": "Start RRRM.EXE with one player who has played; Enter, b, e, a, a.",
+      "reference": "evidence/original/de-controls-key-used.png",
+      "port": "evidence/port/de-controls-key-used.png",
+      "ignore": [],
+      "difference": "Deliberate: each key stands under its own name. The original shows the two of shooting and jumping under each other’s name."
+    },
+    {
+      "id": "nl-intro-1",
+      "source": "INTRO.EXE, src/intro/main.c",
+      "how": "Start INTRO.EXE with no saved files.",
+      "reference": "evidence/original/nl-intro-1.png",
+      "port": "evidence/port/nl-intro-1.png",
+      "ignore": [],
+      "difference": "The same film. The original’s 320 by 200 picture fills a 4:3 screen, as it does here; DOSBox showed it unscaled, with black bars, for this comparison. The film moves, so the moment may be a little off too."
+    },
+    {
+      "id": "nl-intro-2",
+      "source": "INTRO.EXE, src/intro/main.c",
+      "how": "Start INTRO.EXE with no saved files.",
+      "reference": "evidence/original/nl-intro-2.png",
+      "port": "evidence/port/nl-intro-2.png",
+      "ignore": [],
+      "difference": "The same film. The original’s 320 by 200 picture fills a 4:3 screen, as it does here; DOSBox showed it unscaled, with black bars, for this comparison. The film moves, so the moment may be a little off too."
+    },
+    {
+      "id": "de-intro-1",
+      "source": "INTRO.EXE, src/intro/main.c",
+      "how": "Start INTRO.EXE with no saved files.",
+      "reference": "evidence/original/de-intro-1.png",
+      "port": "evidence/port/de-intro-1.png",
+      "ignore": [],
+      "difference": "The same film. The original’s 320 by 200 picture fills a 4:3 screen, as it does here; DOSBox showed it unscaled, with black bars, for this comparison. The film moves, so the moment may be a little off too."
+    },
+    {
+      "id": "de-intro-2",
+      "source": "INTRO.EXE, src/intro/main.c",
+      "how": "Start INTRO.EXE with no saved files.",
+      "reference": "evidence/original/de-intro-2.png",
+      "port": "evidence/port/de-intro-2.png",
+      "ignore": [],
+      "difference": "The same film. The original’s 320 by 200 picture fills a 4:3 screen, as it does here; DOSBox showed it unscaled, with black bars, for this comparison. The film moves, so the moment may be a little off too."
+    },
+    {
+      "id": "nl-closing-1",
+      "source": "RRRMENU.EXE, src/rrrmenu/menu.c menu_loop (EINDANI2.SMK)",
+      "how": "Start RRRMENU.EXE with a finished game; e, Enter.",
+      "reference": "evidence/original/nl-closing-1.png",
+      "port": "evidence/port/nl-closing-1.png",
+      "ignore": [],
+      "difference": "The same film. The original’s 320 by 200 picture fills a 4:3 screen, as it does here; DOSBox showed it unscaled, with black bars, for this comparison. The film moves, so the moment may be a little off too."
+    },
+    {
+      "id": "nl-closing-2",
+      "source": "RRRMENU.EXE, src/rrrmenu/menu.c menu_loop (EINDANI2.SMK)",
+      "how": "Start RRRMENU.EXE with a finished game; e, Enter.",
+      "reference": "evidence/original/nl-closing-2.png",
+      "port": "evidence/port/nl-closing-2.png",
+      "ignore": [],
+      "difference": "The same film. The original’s 320 by 200 picture fills a 4:3 screen, as it does here; DOSBox showed it unscaled, with black bars, for this comparison. The film moves, so the moment may be a little off too."
+    },
+    {
+      "id": "de-closing-1",
+      "source": "RRRM.EXE, original-game-decompiled/rrrm/outro.c",
+      "how": "Start RRRM.EXE with a finished game; Enter, e.",
+      "reference": "evidence/original/de-closing-1.png",
+      "port": "evidence/port/de-closing-1.png",
+      "ignore": [],
+      "difference": "The same film. The original’s 320 by 200 picture fills a 4:3 screen, as it does here; DOSBox showed it unscaled, with black bars, for this comparison. The film moves, so the moment may be a little off too."
+    },
+    {
+      "id": "de-closing-2",
+      "source": "RRRM.EXE, original-game-decompiled/rrrm/outro.c",
+      "how": "Start RRRM.EXE with a finished game; Enter, e.",
+      "reference": "evidence/original/de-closing-2.png",
+      "port": "evidence/port/de-closing-2.png",
+      "ignore": [],
+      "difference": "The same film. The original’s 320 by 200 picture fills a 4:3 screen, as it does here; DOSBox showed it unscaled, with black bars, for this comparison. The film moves, so the moment may be a little off too."
+    },
+    {
+      "id": "nl-podium-rbs",
+      "source": "RRR.EXE, src/init.c podium",
+      "how": "Start RRR.EXE with make-save.py race:0:0:6; the racers 0 1 finish (the finish flags are set in the program’s memory).",
+      "reference": "evidence/original/nl-podium-rbs.png",
+      "port": "evidence/port/nl-podium-rbs.png",
+      "ignore": []
+    },
+    {
+      "id": "nl-podium-rsb",
+      "source": "RRR.EXE, src/init.c podium",
+      "how": "Start RRR.EXE with make-save.py race:0:0:6; the racers 0 2 finish (the finish flags are set in the program’s memory).",
+      "reference": "evidence/original/nl-podium-rsb.png",
+      "port": "evidence/port/nl-podium-rsb.png",
+      "ignore": []
+    },
+    {
+      "id": "nl-podium-brs",
+      "source": "RRR.EXE, src/init.c podium",
+      "how": "Start RRR.EXE with make-save.py race:0:0:6; the racers 1 0 finish (the finish flags are set in the program’s memory).",
+      "reference": "evidence/original/nl-podium-brs.png",
+      "port": "evidence/port/nl-podium-brs.png",
+      "ignore": []
+    },
+    {
+      "id": "nl-podium-bsr",
+      "source": "RRR.EXE, src/init.c podium",
+      "how": "Start RRR.EXE with make-save.py race:0:0:6; the racers 1 2 0 finish (the finish flags are set in the program’s memory).",
+      "reference": "evidence/original/nl-podium-bsr.png",
+      "port": "evidence/port/nl-podium-bsr.png",
+      "ignore": []
+    },
+    {
+      "id": "nl-podium-srb",
+      "source": "RRR.EXE, src/init.c podium",
+      "how": "Start RRR.EXE with make-save.py race:0:0:6; the racers 2 0 finish (the finish flags are set in the program’s memory).",
+      "reference": "evidence/original/nl-podium-srb.png",
+      "port": "evidence/port/nl-podium-srb.png",
+      "ignore": []
+    },
+    {
+      "id": "nl-podium-sbr",
+      "source": "RRR.EXE, src/init.c podium",
+      "how": "Start RRR.EXE with make-save.py race:0:0:6; the racers 2 1 0 finish (the finish flags are set in the program’s memory).",
+      "reference": "evidence/original/nl-podium-sbr.png",
+      "port": "evidence/port/nl-podium-sbr.png",
+      "ignore": []
+    },
+    {
+      "id": "nl-winner-redcat",
+      "source": "RRR.EXE, src/init.c winner_film",
+      "how": "Start RRR.EXE with make-save.py race:5:4:6:0:0:0; the racers 0 1 finish (the finish flags are set in the program’s memory).",
+      "reference": "evidence/original/nl-winner-redcat.png",
+      "port": "evidence/port/nl-winner-redcat.png",
+      "ignore": [],
+      "difference": "The same film. The original’s 320 by 200 picture fills a 4:3 screen, as it does here; DOSBox showed it unscaled, with black bars, for this comparison. The film moves, so the moment may be a little off too."
+    },
+    {
+      "id": "nl-winner-brutus",
+      "source": "RRR.EXE, src/init.c winner_film",
+      "how": "Start RRR.EXE with make-save.py race:5:4:6:1:9:0; the racers 0 1 finish (the finish flags are set in the program’s memory).",
+      "reference": "evidence/original/nl-winner-brutus.png",
+      "port": "evidence/port/nl-winner-brutus.png",
+      "ignore": [],
+      "difference": "The same film. The original’s 320 by 200 picture fills a 4:3 screen, as it does here; DOSBox showed it unscaled, with black bars, for this comparison. The film moves, so the moment may be a little off too."
+    },
+    {
+      "id": "nl-winner-max",
+      "source": "RRR.EXE, src/init.c winner_film",
+      "how": "Start RRR.EXE with make-save.py race:5:4:6:2:0:9; the racers 0 1 finish (the finish flags are set in the program’s memory).",
+      "reference": "evidence/original/nl-winner-max.png",
+      "port": "evidence/port/nl-winner-max.png",
+      "ignore": [],
+      "difference": "The same film. The original’s 320 by 200 picture fills a 4:3 screen, as it does here; DOSBox showed it unscaled, with black bars, for this comparison. The film moves, so the moment may be a little off too."
+    },
+    {
+      "id": "nl-help-1",
+      "source": "REKEN.EXE, src/reken/module1.c to module4.c playmodule1help to playmodule4help",
+      "how": "Start REKEN.EXE M1 G6 with one player who has played; Esc, h.",
+      "reference": "evidence/original/nl-help-1.png",
+      "port": "evidence/port/nl-help-1.png",
+      "ignore": []
+    },
+    {
+      "id": "nl-wrong-1",
+      "source": "REKEN.EXE, src/reken/module1.c",
+      "how": "Start REKEN.EXE M1 G6 with one player who has played; Esc, 1, Enter.",
+      "reference": "evidence/original/nl-wrong-1.png",
+      "port": "evidence/port/nl-wrong-1.png",
+      "ignore": [],
+      "difference": "The pictures were taken while RedCat’s head and the prize turned."
+    },
+    {
+      "id": "nl-help-2",
+      "source": "REKEN.EXE, src/reken/module1.c to module4.c playmodule1help to playmodule4help",
+      "how": "Start REKEN.EXE M2 G6 with one player who has played; Esc, h.",
+      "reference": "evidence/original/nl-help-2.png",
+      "port": "evidence/port/nl-help-2.png",
+      "ignore": []
+    },
+    {
+      "id": "nl-help-3",
+      "source": "REKEN.EXE, src/reken/module1.c to module4.c playmodule1help to playmodule4help",
+      "how": "Start REKEN.EXE M3 G6 with one player who has played; Esc, h.",
+      "reference": "evidence/original/nl-help-3.png",
+      "port": "evidence/port/nl-help-3.png",
+      "ignore": []
+    },
+    {
+      "id": "nl-help-4",
+      "source": "REKEN.EXE, src/reken/module1.c to module4.c playmodule1help to playmodule4help",
+      "how": "Start REKEN.EXE M4 G6 with one player who has played; Esc, h.",
+      "reference": "evidence/original/nl-help-4.png",
+      "port": "evidence/port/nl-help-4.png",
+      "ignore": []
+    },
+    {
+      "id": "nl-wrong-4",
+      "source": "REKEN.EXE, src/reken/module4.c",
+      "how": "Start REKEN.EXE M4 G6 with one player who has played; Esc, 1, Enter.",
+      "reference": "evidence/original/nl-wrong-4.png",
+      "port": "evidence/port/nl-wrong-4.png",
+      "ignore": []
+    },
+    {
+      "id": "de-podium-rbs",
+      "source": "RRR.EXE, src/init.c podium",
+      "how": "Start RRR.EXE with make-save.py race:0:0:6; the racers 0 1 finish (the finish flags are set in the program’s memory).",
+      "reference": "evidence/original/de-podium-rbs.png",
+      "port": "evidence/port/de-podium-rbs.png",
+      "ignore": []
+    },
+    {
+      "id": "de-podium-rsb",
+      "source": "RRR.EXE, src/init.c podium",
+      "how": "Start RRR.EXE with make-save.py race:0:0:6; the racers 0 2 finish (the finish flags are set in the program’s memory).",
+      "reference": "evidence/original/de-podium-rsb.png",
+      "port": "evidence/port/de-podium-rsb.png",
+      "ignore": []
+    },
+    {
+      "id": "de-winner-redcat",
+      "source": "RRR.EXE, src/init.c winner_film",
+      "how": "Start RRR.EXE with make-save.py race:5:4:6:0:0:0; the racers 0 1 finish (the finish flags are set in the program’s memory).",
+      "reference": "evidence/original/de-winner-redcat.png",
+      "port": "evidence/port/de-winner-redcat.png",
+      "ignore": [],
+      "difference": "The same film. The original’s 320 by 200 picture fills a 4:3 screen, as it does here; DOSBox showed it unscaled, with black bars, for this comparison. The film moves, so the moment may be a little off too."
+    },
+    {
+      "id": "de-winner-brutus",
+      "source": "RRR.EXE, src/init.c winner_film",
+      "how": "Start RRR.EXE with make-save.py race:5:4:6:1:9:0; the racers 0 1 finish (the finish flags are set in the program’s memory).",
+      "reference": "evidence/original/de-winner-brutus.png",
+      "port": "evidence/port/de-winner-brutus.png",
+      "ignore": [],
+      "difference": "The same film. The original’s 320 by 200 picture fills a 4:3 screen, as it does here; DOSBox showed it unscaled, with black bars, for this comparison. The film moves, so the moment may be a little off too."
+    },
+    {
+      "id": "de-winner-max",
+      "source": "RRR.EXE, src/init.c winner_film",
+      "how": "Start RRR.EXE with make-save.py race:5:4:6:2:0:9; the racers 0 1 finish (the finish flags are set in the program’s memory).",
+      "reference": "evidence/original/de-winner-max.png",
+      "port": "evidence/port/de-winner-max.png",
+      "ignore": [],
+      "difference": "The same film. The original’s 320 by 200 picture fills a 4:3 screen, as it does here; DOSBox showed it unscaled, with black bars, for this comparison. The film moves, so the moment may be a little off too."
+    },
+    {
+      "id": "de-help-1",
+      "source": "REKEN.EXE, src/reken/module1.c to module4.c playmodule1help to playmodule4help",
+      "how": "Start REKEN.EXE M1 G6 with one player who has played; Esc, i.",
+      "reference": "evidence/original/de-help-1.png",
+      "port": "evidence/port/de-help-1.png",
+      "ignore": []
+    },
+    {
+      "id": "de-wrong-1",
+      "source": "REKEN.EXE, src/reken/module1.c",
+      "how": "Start REKEN.EXE M1 G6 with one player who has played; Esc, 1, Enter.",
+      "reference": "evidence/original/de-wrong-1.png",
+      "port": "evidence/port/de-wrong-1.png",
+      "ignore": [],
+      "difference": "The pictures were taken while RedCat’s head and the prize turned."
+    },
+    {
+      "id": "de-help-2",
+      "source": "REKEN.EXE, src/reken/module1.c to module4.c playmodule1help to playmodule4help",
+      "how": "Start REKEN.EXE M2 G6 with one player who has played; Esc, i.",
+      "reference": "evidence/original/de-help-2.png",
+      "port": "evidence/port/de-help-2.png",
+      "ignore": []
+    },
+    {
+      "id": "de-help-3",
+      "source": "REKEN.EXE, src/reken/module1.c to module4.c playmodule1help to playmodule4help",
+      "how": "Start REKEN.EXE M3 G6 with one player who has played; Esc, i.",
+      "reference": "evidence/original/de-help-3.png",
+      "port": "evidence/port/de-help-3.png",
+      "ignore": []
+    },
+    {
+      "id": "de-help-4",
+      "source": "REKEN.EXE, src/reken/module1.c to module4.c playmodule1help to playmodule4help",
+      "how": "Start REKEN.EXE M4 G6 with one player who has played; Esc, i.",
+      "reference": "evidence/original/de-help-4.png",
+      "port": "evidence/port/de-help-4.png",
+      "ignore": []
+    },
+    {
+      "id": "de-wrong-4",
+      "source": "REKEN.EXE, src/reken/module4.c",
+      "how": "Start REKEN.EXE M4 G6 with one player who has played; Esc, 1, Enter.",
+      "reference": "evidence/original/de-wrong-4.png",
+      "port": "evidence/port/de-wrong-4.png",
+      "ignore": []
+    },
+    {
+      "id": "nl-given-before",
+      "source": "REKEN.EXE, src/reken/module1.c",
+      "how": "Start REKEN.EXE M1 G6 with make-save.py race:0:0:6; Esc.",
+      "reference": "evidence/original/nl-given-before.png",
+      "port": "evidence/port/nl-given-before.png",
+      "ignore": [],
+      "difference": "The pictures were taken while RedCat’s head and the prize turned."
+    },
+    {
+      "id": "nl-given-after",
+      "source": "REKEN.EXE, src/reken/module1.c",
+      "how": "Start REKEN.EXE M1 G6 with make-save.py race:0:0:6; Esc, type 20, Enter, Esc.",
+      "reference": "evidence/original/nl-given-after.png",
+      "port": "evidence/port/nl-given-after.png",
+      "ignore": [],
+      "difference": "The pictures were taken while RedCat’s head and the prize turned."
+    },
+    {
+      "id": "de-given-before",
+      "source": "REKEN.EXE, src/reken/module1.c",
+      "how": "Start REKEN.EXE M1 G6 with make-save.py race:0:0:6; Esc.",
+      "reference": "evidence/original/de-given-before.png",
+      "port": "evidence/port/de-given-before.png",
+      "ignore": [],
+      "difference": "The pictures were taken while RedCat’s head and the prize turned."
+    },
+    {
+      "id": "de-given-after",
+      "source": "REKEN.EXE, src/reken/module1.c",
+      "how": "Start REKEN.EXE M1 G6 with make-save.py race:0:0:6; Esc, type 40, Enter, Esc.",
+      "reference": "evidence/original/de-given-after.png",
+      "port": "evidence/port/de-given-after.png",
+      "ignore": [],
+      "difference": "The pictures were taken while RedCat’s head and the prize turned."
+    }
+  ],
+  "replaced": [],
+  "behavior": [
+    {
+      "id": "nl-new-player",
+      "source": "RRRMENU.EXE, src/rrrmenu/infio.c load_overdracht, save_overdracht",
+      "how": "No saved files; type Pip, leave with Einde. RRRIO.INF is read back.",
+      "reference": "evidence/original/behavior/nl-new-player.json",
+      "port": "evidence/port/behavior/nl-new-player.json"
+    },
+    {
+      "id": "nl-new-player-starts",
+      "source": "RRRMENU.EXE, src/rrrmenu/menu.c menu_loop",
+      "how": "The same, but choose Groep 4 and one step of Geluid, then Start.",
+      "reference": "evidence/original/behavior/nl-new-player-starts.json",
+      "port": "evidence/port/behavior/nl-new-player-starts.json"
+    },
+    {
+      "id": "nl-exercise-stopped",
+      "source": "src/reken/logic.c, main.c",
+      "how": "Open Handig rekenen and press Stop at once.",
+      "reference": "evidence/original/behavior/nl-exercise-stopped.json",
+      "port": "evidence/port/behavior/nl-exercise-stopped.json"
+    },
+    {
+      "id": "nl-given-once",
+      "source": "src/reken/logic.c goedantwoord",
+      "how": "One right answer in Handig rekenen (15 litres more on the screen), Help and back, Stop. Prizes are written at the end of an exercise only, so stopping gives nothing, in both.",
+      "reference": "evidence/original/behavior/nl-given-once.json",
+      "port": "evidence/port/behavior/nl-given-once.json"
+    },
+    {
+      "id": "de-new-player",
+      "source": "RRRM.EXE, original-game-decompiled/rrrm/m_start.c create_player, slot.c save_player",
+      "how": "No saved files; make the player Pip, leave with Ende. All files are read back.",
+      "reference": "evidence/original/behavior/de-new-player.json",
+      "port": "evidence/port/behavior/de-new-player.json",
+      "difference": "Deliberate: in the original the key chosen for shooting makes RedCat jump and the other way round; here each does what it says. A new player’s own files are filled at once, where the original leaves them empty until the program ends."
+    },
+    {
+      "id": "de-new-player-starts",
+      "source": "RRRM.EXE, original-game-decompiled/rrrm/m_main.c main_menu",
+      "how": "The same, then Start.",
+      "reference": "evidence/original/behavior/de-new-player-starts.json",
+      "port": "evidence/port/behavior/de-new-player-starts.json",
+      "difference": "Deliberate: in the original the key chosen for shooting makes RedCat jump and the other way round; here each does what it says. A new player’s own files are filled at once, where the original leaves them empty until the program ends."
+    },
+    {
+      "id": "de-exercise-stopped",
+      "source": "src/reken/logic.c, main.c",
+      "how": "Open Praktisch Rechnen and press Halt at once.",
+      "reference": "evidence/original/behavior/de-exercise-stopped.json",
+      "port": "evidence/port/behavior/de-exercise-stopped.json"
+    },
+    {
+      "id": "de-given-once",
+      "source": "src/reken/logic.c goedantwoord",
+      "how": "As nl-given-once, with Mini-Raketen.",
+      "reference": "evidence/original/behavior/de-given-once.json",
+      "port": "evidence/port/behavior/de-given-once.json"
+    },
+    {
+      "id": "sounds",
+      "source": "the tables of sounds in every program (snd_filenames; rrrm/data.c)",
+      "how": "tools/list-files.py: the sounds each original program names, and those in the port’s WebAssembly. The code that starts them is the original’s own, compiled.",
+      "reference": "evidence/original/behavior/sounds.json",
+      "port": "evidence/port/behavior/sounds.json"
+    },
+    {
+      "id": "unused-files",
+      "source": "every named entry of the game’s archives",
+      "how": "tools/list-files.py: entries that no program names. The port has the same; it ships them inside the archives and offers the sounds in its developer section (docs/hidden-content.md).",
+      "reference": "evidence/original/behavior/unused-files.json",
+      "port": "evidence/port/behavior/unused-files.json"
+    },
+    {
+      "id": "missing-files",
+      "source": "names in the programs without a file on the CD",
+      "how": "tools/list-files.py. The German menu asks for FINISH.WAV, which its CD lacks.",
+      "reference": "evidence/original/behavior/missing-files.json",
+      "port": "evidence/port/behavior/missing-files.json",
+      "difference": "P0.PCX is the header for the original’s own screenshot files (Ctrl, left Shift and F10), which the port leaves to the computer or phone."
+    }
+  ],
+  "cases": {
+    "first-start": [
+      "nl-name",
+      "nl-name-typed",
+      "nl-menu-new",
+      "de-players-empty",
+      "de-name",
+      "de-menu-new",
+      "nl-intro-1",
+      "nl-intro-2",
+      "de-intro-1",
+      "de-intro-2"
+    ],
+    "every-menu": [
+      "nl-name",
+      "nl-name-typed",
+      "nl-menu-new",
+      "nl-controls",
+      "nl-menu-sound-1",
+      "nl-menu-sound-2",
+      "nl-menu-sound-3",
+      "nl-menu-groep-3",
+      "nl-menu-groep-8",
+      "nl-report-empty",
+      "nl-menu-world-2",
+      "nl-menu-world-3",
+      "nl-menu-world-4",
+      "nl-menu-world-5",
+      "nl-menu-world-6",
+      "nl-name-longest",
+      "nl-report-longest-new",
+      "nl-name-list",
+      "nl-menu-last-world",
+      "nl-report-full",
+      "nl-highscores-full",
+      "nl-menu",
+      "nl-report",
+      "nl-highscores",
+      "de-players-empty",
+      "de-players-help",
+      "de-name",
+      "de-name-typed",
+      "de-menu-new",
+      "de-menu-help",
+      "de-controls",
+      "de-controls-press-key",
+      "de-options",
+      "de-options-sound-2",
+      "de-options-sound-3",
+      "de-options-klasse-3",
+      "de-options-klasse-8",
+      "de-question-new-game",
+      "de-highscores-new",
+      "de-players-full",
+      "de-players-full-end",
+      "de-question-delete",
+      "de-menu-last-world",
+      "de-highscores-full",
+      "de-players",
+      "de-menu",
+      "de-question-change-player",
+      "de-change-player",
+      "nl-joystick",
+      "nl-joystick-cancelled",
+      "nl-controls-set",
+      "nl-controls-cancelled",
+      "de-controls-key-used"
+    ],
+    "settings": [
+      "nl-controls",
+      "nl-menu-sound-1",
+      "nl-menu-sound-2",
+      "nl-menu-sound-3",
+      "nl-menu-groep-3",
+      "nl-menu-groep-8",
+      "de-controls",
+      "de-controls-press-key",
+      "de-options",
+      "de-options-sound-2",
+      "de-options-sound-3",
+      "de-options-klasse-3",
+      "de-options-klasse-8",
+      "nl-joystick",
+      "nl-joystick-cancelled",
+      "nl-controls-set",
+      "nl-controls-cancelled",
+      "de-controls-key-used"
+    ],
+    "in-game-menu": {
+      "none": "The race has no pause or menu of its own: Esc or S ends it at once and the menu comes. The exercises have only Stop and Help (…-exercise-…, …-help-…)."
+    },
+    "quit": {
+      "none": "No program asks before it ends. Einde and Ende show the high scores and the closing film (…-highscores…, …-closing-…)."
+    },
+    "failure": [
+      "nl-podium-brs",
+      "nl-podium-bsr",
+      "nl-podium-srb",
+      "nl-podium-sbr",
+      "nl-winner-brutus",
+      "nl-winner-max",
+      "nl-wrong-1",
+      "nl-wrong-4",
+      "de-winner-brutus",
+      "de-winner-max",
+      "de-wrong-1",
+      "de-wrong-4"
+    ],
+    "result": [
+      "nl-podium-rbs",
+      "nl-podium-rsb",
+      "nl-podium-brs",
+      "nl-podium-bsr",
+      "nl-podium-srb",
+      "nl-podium-sbr",
+      "de-podium-rbs",
+      "de-podium-rsb"
+    ],
+    "finished-game": [
+      "nl-menu-last-world",
+      "nl-report-full",
+      "nl-highscores-full",
+      "de-menu-last-world",
+      "de-highscores-full",
+      "de-highscores-new"
+    ],
+    "reward": [
+      "nl-highscores-full",
+      "nl-highscores",
+      "de-highscores-new",
+      "de-highscores-full",
+      "nl-closing-1",
+      "nl-closing-2",
+      "de-closing-1",
+      "de-closing-2",
+      "nl-winner-redcat",
+      "nl-winner-brutus",
+      "nl-winner-max",
+      "de-winner-redcat",
+      "de-winner-brutus",
+      "de-winner-max"
+    ],
+    "full-list": [
+      "nl-name-list",
+      "nl-report-full",
+      "nl-highscores-full",
+      "de-players-full",
+      "de-players-full-end",
+      "de-highscores-full"
+    ],
+    "longest-text": [
+      "nl-name-longest",
+      "nl-report-longest-new",
+      "nl-report-full",
+      "nl-highscores-full",
+      "de-players-full",
+      "de-highscores-full"
+    ],
+    "control-states": [
+      "nl-menu-sound-1",
+      "nl-menu-sound-2",
+      "nl-menu-sound-3",
+      "nl-menu-groep-3",
+      "nl-menu-groep-8",
+      "nl-menu-world-2",
+      "nl-menu-world-3",
+      "nl-menu-world-4",
+      "nl-menu-world-5",
+      "nl-menu-world-6",
+      "de-controls-press-key",
+      "de-options-sound-2",
+      "de-options-sound-3",
+      "de-options-klasse-3",
+      "de-options-klasse-8",
+      "nl-joystick",
+      "nl-joystick-cancelled",
+      "nl-controls-set",
+      "de-controls-key-used"
+    ],
+    "new-save": [
+      "nl-new-player",
+      "nl-new-player-starts",
+      "de-new-player",
+      "de-new-player-starts"
+    ],
+    "sounds": [
+      "sounds"
+    ],
+    "given-once": [
+      "nl-given-once",
+      "de-given-once",
+      "nl-exercise-stopped",
+      "de-exercise-stopped"
+    ],
+    "shop-and-locks": {
+      "none": "Nothing is sold and nothing is locked: the Dutch menu lets a player choose any world at once (nl-menu-world-2 to -6), and prizes come from right answers only."
+    },
+    "old-save": {
+      "none": "1.0.0 is the first release of this port."
+    },
+    "unused-files": [
+      "unused-files",
+      "missing-files"
+    ]
+  }
+}

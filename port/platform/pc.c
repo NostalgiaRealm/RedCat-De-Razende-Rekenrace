@@ -151,7 +151,12 @@ EXPORT void pc_key(int scan, int down)
 }
 
 /* A key that goes down and up at once would not be seen by a game that is busy with an animation: its release waits
-   until it has been down for TAP_MS. */
+   until it has been down for TAP_MS and the game has looked at it, or SEEN_MS have gone by (nobody listens to that key).
+   Not while a name is typed: that goes through pc_char, and Enter must not wait for all those keys. */
+#define SEEN_MS 600
+static char key_seen[128];
+void pc_key_seen(int key) { if (key < 128) key_seen[key] = 1; }
+
 static void send_keys(void)
 {
     static double since[128];
@@ -162,11 +167,15 @@ static void send_keys(void)
         int code = key_queue[i];
 
         if (code & 0x80) {
-            if (is_down[code & 0x7f] && now() - since[code & 0x7f] < TAP_MS)
+            int key = code & 0x7f;
+            double down = now() - since[key];
+
+            if (is_down[key] && (down < TAP_MS || (!key_seen[key] && down < SEEN_MS && now() - typed_at > 300)))
                 break;
-            is_down[code & 0x7f] = 0;
+            is_down[key] = 0;
         } else if (!is_down[code]) {
             is_down[code] = 1;
+            key_seen[code] = 0;
             since[code] = now();
         }
         scan_code = code;

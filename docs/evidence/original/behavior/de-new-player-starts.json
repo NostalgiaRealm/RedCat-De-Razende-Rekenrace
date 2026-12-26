@@ -1,0 +1,187 @@
+{
+ "C0.SVE": {
+  "device": 0,
+  "calibrated": 0,
+  "edges": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "buttons": [
+   0,
+   0
+  ],
+  "keys": [
+   "0x4b",
+   "0x4d",
+   "0x48",
+   "0x50",
+   "0x1c",
+   "0x36"
+  ]
+ },
+ "CTRL.RRR": {
+  "device": 0,
+  "calibrated": 0,
+  "edges": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "buttons": [
+   0,
+   0
+  ],
+  "keys": [
+   "0x4b",
+   "0x4d",
+   "0x48",
+   "0x50",
+   "0x1c",
+   "0x36"
+  ]
+ },
+ "G0.SVE": {
+  "version": 0,
+  "damage": 0,
+  "player": 0,
+  "boosts": 0,
+  "unused10": 0,
+  "rockets": 0,
+  "unused18": 0,
+  "unused1c": 0,
+  "fuel": 0,
+  "stage": 0,
+  "groep": 0,
+  "world": 0,
+  "sound": 0,
+  "joystick": 0,
+  "joystick_edges": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "keys": [
+   "0x0",
+   "0x0",
+   "0x0",
+   "0x0",
+   "0x0",
+   "0x0"
+  ],
+  "names": [
+   "",
+   "",
+   "",
+   ""
+  ],
+  "race_done": 0,
+  "start_order": [
+   0,
+   0,
+   0
+  ],
+  "waypoints": [
+   0,
+   0,
+   0
+  ],
+  "points": [
+   0,
+   0,
+   0
+  ],
+  "joystick_buttons": [
+   0,
+   0
+  ]
+ },
+ "O0.SVE": {
+  "groep": 0,
+  "unused04": 1,
+  "sound": 0
+ },
+ "OPTIE.RRR": {
+  "groep": 0,
+  "unused04": 1,
+  "sound": 0
+ },
+ "SCORE.RRR": [
+  {
+   "name": "Davilex",
+   "world": 0,
+   "groep": 0,
+   "points": 10,
+   "is_new": 0
+  },
+  {
+   "name": "Davilex",
+   "world": 0,
+   "groep": 0,
+   "points": 9,
+   "is_new": 0
+  },
+  {
+   "name": "Davilex",
+   "world": 0,
+   "groep": 0,
+   "points": 8,
+   "is_new": 0
+  },
+  {
+   "name": "Davilex",
+   "world": 0,
+   "groep": 0,
+   "points": 7,
+   "is_new": 0
+  },
+  {
+   "name": "Davilex",
+   "world": 0,
+   "groep": 0,
+   "points": 6,
+   "is_new": 0
+  },
+  {
+   "name": "Davilex",
+   "world": 0,
+   "groep": 0,
+   "points": 5,
+   "is_new": 0
+  },
+  {
+   "name": "Davilex",
+   "world": 0,
+   "groep": 0,
+   "points": 4,
+   "is_new": 0
+  },
+  {
+   "name": "Davilex",
+   "world": 0,
+   "groep": 0,
+   "points": 3,
+   "is_new": 0
+  },
+  {
+   "name": "Davilex",
+   "world": 0,
+   "groep": 0,
+   "points": 2,
+   "is_new": 0
+  },
+  {
+   "name": "Davilex",
+   "world": 0,
+   "groep": 0,
+   "points": 1,
+   "is_new": 0
+  }
+ ],
+ "SLOT.RRR": []
+}

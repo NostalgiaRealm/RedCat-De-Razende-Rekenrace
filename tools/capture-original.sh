@@ -75,6 +75,7 @@ for s in "$@"; do case $s in
  shot:*) still 6 2; cp "$w/now.png" "$w/${s#*:}.png";;
  finish:*) distrobox-host-exec python3 -I "$here/finish-original.py" "$w/dosbox.conf" ${s#*:};;
  change) grab "$w/before.png"; for ((i=0;i<60;i++)); do sleep .25; grab "$w/now.png"; [ "$(compare -extract 640x60+0+415 -metric AE "$w/before.png" "$w/now.png" null: 2>&1 | cut -d' ' -f1)" -gt 25000 ] && break; done;;
+ save:*) sv=${s#*:}; sv="$w/${sv%%:*}"; mkdir "$sv"; for f in "$g"/*.{INF,RRR,SVE,SMD,DAT,inf,rrr,sve,smd,dat}; do [ -f "$f" ] && ! cmp -s "$f" "$disc/$(basename "$f")" && cp "$f" "$sv/"; done; python3 "$here/read-save.py" "$sv" > "$sv.json";;
  now:*) grab "$w/${s#*:}.png";;
 esac; done
 kill $qp 2>/dev/null; distrobox-host-exec pkill -f -- "-conf $w/dosbox.conf"; sleep 1; kill $xp 2>/dev/null; rm -rf "$w/c"; true

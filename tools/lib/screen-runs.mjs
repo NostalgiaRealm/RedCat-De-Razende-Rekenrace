@@ -3,9 +3,10 @@
 //   load           waits until the picture has come and stands still     key:NAME   type:TEXT
 //   move:X:Y  click:X:Y  in the game's 640 x 480                         wait:MS  wait:ORIGINAL:PORT
 //   skip           ends the speech (Esc)                                 shot:ID    a picture that stands still
-// seeds: what the port tries as the random seed, until its pictures are the original's
+// seeds: what the port tries as the random seed, until its pictures are the original's (or, with near, all but for so many pixels)
 //   finish:0 2     racers cross the finish line, in this order
 //   change         waits until the race's dashboard is gone from the screen
+//   save:ID[:FILE] what the program has written by now, as docs/evidence/{original,port}/behavior/ID.json
 //   now:ID         a picture at once, of something that moves: the port then looks for the same moment in the next seconds
 const enter = 'key:Enter';
 const ESC = 'key:Escape';
@@ -29,7 +30,7 @@ export const RUNS = [
   { name: 'de-race-6', edition: 'de', program: ['rrr'], save: 'race:5:4:6', steps: ['load', 'wait:2500', 'now:de-race-last-lights'] },
   // In the German menu Esc ends the program, also in the list of players; its speech needs no key.
   { name: 'de-first', edition: 'de', program: ['rrrm'], save: 'new', steps: ['load', 'shot:de-players-empty', 'key:i', 'load', 'now:de-players-help', ESC, 'load', enter, 'load', 'shot:de-name', 'type:Pip', 'shot:de-name-typed', enter, 'load', 'shot:de-menu-new',
-    'key:i', 'load', 'now:de-menu-help', ESC, 'load',
+    'key:i', 'wait:300', 'now:de-menu-help', ESC, 'load',
     'key:b', 'load', 'shot:de-controls', 'key:e', 'load', 'shot:de-controls-press-key', ESC, 'load', 'key:o', 'load'] },
   { name: 'de-options', edition: 'de', program: ['rrrm'], save: 'points', seeds: [3], steps: ['load', enter, 'load', 'key:o', 'load', 'shot:de-options', 'key:t', 'shot:de-options-sound-2', 'key:t', 'shot:de-options-sound-3', 'key:t', 'key:3', 'shot:de-options-klasse-3', 'key:8', 'shot:de-options-klasse-8', 'key:o', 'load',
     'key:n', 'load', 'shot:de-question-new-game', 'key:j', 'load', 'shot:de-highscores-new'] },
@@ -53,4 +54,14 @@ export const RUNS = [
 ...(m === 1 || m === 4 ? [{ name: `${edition}-wrong-${m}`, edition, program: ['reken', `M${m}`, 'G6'], save: 'played', seeds: [30, 31, 32, 33, 34, 35, 36, 29], steps: ['load', ESC, 'load', 'key:1', enter, 'wait:1500', `now:${edition}-wrong-${m}`] }] : []),
     ]),
   ]),
+  // what the original writes for a new player, and for one who changed everything; the port must write the same
+  { name: 'nl-new-save', edition: 'nl', program: ['rrrmenu', '/1'], save: 'new', steps: ['load', 'type:Pip', enter, 'load', ESC, 'load', 'key:e', 'load', enter, 'wait:9000:6000', 'save:nl-new-player'] },
+  { name: 'nl-start-save', edition: 'nl', program: ['rrrmenu', '/1'], save: 'new', steps: ['load', 'type:Pip', enter, 'load', ESC, 'load', 'key:4', 'key:g', 'load', 'key:s', 'wait:6000:1500', 'save:nl-new-player-starts'] },
+  { name: 'de-new-save', edition: 'de', program: ['rrrm'], save: 'new', steps: ['load', enter, 'load', 'type:Pip', enter, 'load', 'key:e', 'wait:12000:9000', 'save:de-new-player'] },
+  { name: 'de-start-save', edition: 'de', program: ['rrrm'], save: 'new', steps: ['load', enter, 'load', 'type:Pip', enter, 'load', 'key:s', 'wait:6000:1500', 'save:de-new-player-starts'] },
+  // Stop in an exercise: nothing is given
+  ...['nl', 'de'].map((edition) => ({ name: `${edition}-stop-save`, edition, program: ['reken', 'M1', 'G6'], save: 'race:0:0:6', steps: ['load', ESC, 'load', edition === 'nl' ? 'key:s' : 'key:h', 'wait:4000:2500', `save:${edition}-exercise-stopped:RRRIO.INF`] })),
+  // one right answer, Help and back, and Stop: what it gives is given once
+  ...[['nl', '20', 'h', 's'], ['de', '40', 'i', 'h']].map(([edition, answer, help, stop]) => ({ name: `${edition}-once-save`, edition, program: ['reken', 'M1', 'G6'], save: 'race:0:0:6', near: 600, seeds: [30, 31, 32, 33],
+    steps: ['load', ESC, 'load', `shot:${edition}-given-before`, `type:${answer}`, enter, 'wait:2500', ESC, 'load', `now:${edition}-given-after`, `key:${help}`, 'wait:3000', ESC, 'load', `key:${stop}`, 'wait:4000:2500', `save:${edition}-given-once:RRRIO.INF`] })),
 ];

@@ -122,6 +122,19 @@ const parts = {
     check(!(await page.locator('#corner').isVisible()), 'a held F9 does nothing more');
     await page.keyboard.press('F9');
     check(await page.locator('#gear').isVisible(), 'F9 shows them again');
+    // an answer typed faster than the game moves its buttons
+    await page.evaluate(() => { redcat.settings.set('developer', true); redcat.openPanel(); });
+    await page.locator('[data-dev=groep]').selectOption('6');
+    await page.locator('[data-go=exercise]').click();
+    await program(page, 'reken');
+    for (let i = 0; i < 20; i++) { await page.waitForTimeout(300); await page.evaluate(() => { if (redcat.engine.state & 4) redcat.skip(); }); }
+    const typed = async () => page.evaluate(() => { const m = redcat.engine.module; return [...new Int32Array(m.HEAPU8.buffer, m._pc_exercise_state(), 4)]; });
+    const [, , , none] = await typed();
+    await page.keyboard.press('1', { delay: 15 });
+    await page.keyboard.press('2', { delay: 15 });
+    await page.waitForTimeout(900);
+    const [which, answer, , two] = await typed();
+    check(which !== 1 || String(answer).length < 2 || (none === 0 && two === 2), `two digits typed at once are both there (${which} ${answer} ${none} ${two})`);
     await openRace(page);
     await page.evaluate(() => { redcat.skippedAt = performance.now(); redcat.engine.skip(); });
     await page.waitForTimeout(600);

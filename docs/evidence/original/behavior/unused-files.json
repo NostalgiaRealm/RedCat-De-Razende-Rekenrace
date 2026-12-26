@@ -1,0 +1,51 @@
+{
+ "nl": {
+  "INTRO": [],
+  "INTROSND": [],
+  "RCS": [],
+  "REKEN": [],
+  "REKENSND": [],
+  "RRRMENU": [],
+  "RRRMSND": [
+   "GELUID.WAV"
+  ],
+  "SNDRCS": [
+   "SHOT_M.WAV",
+   "TO.WAV",
+   "PING.WAV",
+   "EXPLO.WAV",
+   "KOOK.WAV",
+   "S_YIHA03.WAV"
+  ]
+ },
+ "de": {
+  "INTRO": [],
+  "INTROSND": [],
+  "RCS": [],
+  "REKEN": [],
+  "REKENSND": [],
+  "RRRRCS": [
+   "WACHT_M.PCX"
+  ],
+  "RRRSND": [
+   "REDCAT.WAV",
+   "RRR01.WAV",
+   "RRR35.WAV",
+   "RRR36.WAV",
+   "RRR52.WAV",
+   "RRR53.WAV",
+   "RRR54.WAV",
+   "RRR55.WAV",
+   "RRR58.WAV",
+   "RRR59.WAV"
+  ],
+  "SNDRCS": [
+   "SHOT_M.WAV",
+   "TO.WAV",
+   "PING.WAV",
+   "EXPLO.WAV",
+   "KOOK.WAV",
+   "S_YIHA03.WAV"
+  ]
+ }
+}

@@ -1,0 +1,60 @@
+{
+ "RRRIO.INF": {
+  "version": 3,
+  "damage": 100,
+  "player": 0,
+  "boosts": 5,
+  "unused10": 0,
+  "rockets": 10,
+  "unused18": 0,
+  "unused1c": 0,
+  "fuel": 75,
+  "stage": 0,
+  "groep": 4,
+  "world": 0,
+  "sound": 1,
+  "joystick": 0,
+  "joystick_edges": [
+   -1,
+   -1,
+   -1,
+   -1,
+   -1,
+   -1
+  ],
+  "keys": [
+   "0x1c",
+   "0x36",
+   "0x4b",
+   "0x4d",
+   "0x48",
+   "0x50"
+  ],
+  "names": [
+   "Pip",
+   "",
+   "",
+   ""
+  ],
+  "race_done": 0,
+  "start_order": [
+   0,
+   2,
+   4
+  ],
+  "waypoints": [
+   0,
+   0,
+   0
+  ],
+  "points": [
+   0,
+   0,
+   0
+  ],
+  "joystick_buttons": [
+   0,
+   0
+  ]
+ }
+}

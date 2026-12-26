@@ -1,0 +1,266 @@
+{
+ "C0.SVE": {
+  "device": 0,
+  "calibrated": 0,
+  "edges": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "buttons": [
+   0,
+   0
+  ],
+  "keys": [
+   "0x4b",
+   "0x4d",
+   "0x48",
+   "0x50",
+   "0x1c",
+   "0x36"
+  ]
+ },
+ "CTRL.RRR": {
+  "device": 0,
+  "calibrated": 0,
+  "edges": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "buttons": [
+   0,
+   0
+  ],
+  "keys": [
+   "0x4b",
+   "0x4d",
+   "0x48",
+   "0x50",
+   "0x1c",
+   "0x36"
+  ]
+ },
+ "G0.SVE": {
+  "version": 3,
+  "damage": 100,
+  "player": 0,
+  "boosts": 5,
+  "unused10": 0,
+  "rockets": 10,
+  "unused18": 0,
+  "unused1c": 2,
+  "fuel": 75,
+  "stage": 0,
+  "groep": 3,
+  "world": 0,
+  "sound": 3,
+  "joystick": 0,
+  "joystick_edges": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "keys": [
+   "0x36",
+   "0x1c",
+   "0x4b",
+   "0x4d",
+   "0x48",
+   "0x50"
+  ],
+  "names": [
+   "Pip",
+   "",
+   "",
+   ""
+  ],
+  "race_done": 0,
+  "start_order": [
+   0,
+   2,
+   4
+  ],
+  "waypoints": [
+   0,
+   0,
+   0
+  ],
+  "points": [
+   0,
+   0,
+   0
+  ],
+  "joystick_buttons": [
+   0,
+   0
+  ]
+ },
+ "O0.SVE": {
+  "groep": 0,
+  "unused04": 1,
+  "sound": 0
+ },
+ "OPTIE.RRR": {
+  "groep": 0,
+  "unused04": 1,
+  "sound": 0
+ },
+ "RRRIO.INF": {
+  "version": 3,
+  "damage": 100,
+  "player": 0,
+  "boosts": 5,
+  "unused10": 0,
+  "rockets": 10,
+  "unused18": 0,
+  "unused1c": 2,
+  "fuel": 75,
+  "stage": 0,
+  "groep": 3,
+  "world": 0,
+  "sound": 3,
+  "joystick": 0,
+  "joystick_edges": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "keys": [
+   "0x36",
+   "0x1c",
+   "0x4b",
+   "0x4d",
+   "0x48",
+   "0x50"
+  ],
+  "names": [
+   "Pip",
+   "",
+   "",
+   ""
+  ],
+  "race_done": 0,
+  "start_order": [
+   0,
+   2,
+   4
+  ],
+  "waypoints": [
+   0,
+   0,
+   0
+  ],
+  "points": [
+   0,
+   0,
+   0
+  ],
+  "joystick_buttons": [
+   0,
+   0
+  ]
+ },
+ "SCORE.RRR": [
+  {
+   "name": "Davilex",
+   "world": 0,
+   "groep": 0,
+   "points": 10,
+   "is_new": 0
+  },
+  {
+   "name": "Davilex",
+   "world": 0,
+   "groep": 0,
+   "points": 9,
+   "is_new": 0
+  },
+  {
+   "name": "Davilex",
+   "world": 0,
+   "groep": 0,
+   "points": 8,
+   "is_new": 0
+  },
+  {
+   "name": "Davilex",
+   "world": 0,
+   "groep": 0,
+   "points": 7,
+   "is_new": 0
+  },
+  {
+   "name": "Davilex",
+   "world": 0,
+   "groep": 0,
+   "points": 6,
+   "is_new": 0
+  },
+  {
+   "name": "Davilex",
+   "world": 0,
+   "groep": 0,
+   "points": 5,
+   "is_new": 0
+  },
+  {
+   "name": "Davilex",
+   "world": 0,
+   "groep": 0,
+   "points": 4,
+   "is_new": 0
+  },
+  {
+   "name": "Davilex",
+   "world": 0,
+   "groep": 0,
+   "points": 3,
+   "is_new": 0
+  },
+  {
+   "name": "Davilex",
+   "world": 0,
+   "groep": 0,
+   "points": 2,
+   "is_new": 0
+  },
+  {
+   "name": "Davilex",
+   "world": 0,
+   "groep": 0,
+   "points": 1,
+   "is_new": 0
+  }
+ ],
+ "SLOT.RRR": [
+  {
+   "player": 0,
+   "name": "Pip",
+   "points": [
+    0,
+    0,
+    0
+   ],
+   "groep": 0,
+   "last_played": 1,
+   "files": [
+    "O0.SVE",
+    "C0.SVE",
+    "G0.SVE"
+   ],
+   "stage": 0,
+   "world": 0,
+   "boosts": 0,
+   "rockets": 0
+  }
+ ]
+}
