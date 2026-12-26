@@ -46,7 +46,7 @@ for start in $(seq "$starts"); do
     xdotool type --delay 200 pip; sleep 1; xdotool key Return; sleep 3; shot "in3-menu"
     xdotool key e; sleep 1; xdotool key s; sleep 7; shot "in4-start"; xdotool key e; sleep 3; xdotool key 1; sleep 1; shot "in5-race"
   else # the player of the first start is in the list
-    xdotool mousemove 320 330 click 1; sleep 8; xdotool key e; sleep 6; shot "in$((start + 4))-again"
+    xdotool mousemove 320 330 click 1; sleep 8; xdotool key e; sleep 10; shot "in$((start + 4))-again"
   fi
   note "start $start: $(processes '[A-Z]:.*redcatrekenrace.exe') processes; close"
   xdotool key alt+F4; sleep 4

@@ -104,7 +104,7 @@ index 999c7f0..a02a600 100644
              winner_film(best * 2);
      } else {
          podium(quit);
-+#if defined PORT && !defined RACE_TRACE
++#ifdef PORT
 +        /* last_track is true in the fifth column of the table only: the worlds that end in the fourth (the first
 +           three) never showed the film of who won them */
 +        if (rrrio.stage < 4 && !stage_table[rrrio.world][4] && (rrrio.stage == 3 || !stage_table[rrrio.world][3])) {

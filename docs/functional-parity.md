@@ -8,7 +8,7 @@ The originals ran in DOSBox Staging, not on a PC of the time.
 
 | what | result | how |
 |---|---|---|
-| Races | all 23 the same as RRR.EXE's machine code in an emulator: objects, sprites, sounds, colours, drawing order, step by step | `tools/check-race.sh` |
+| Races | all 23 the same as RRR.EXE's machine code in an emulator: objects, sprites, sounds, colours, drawing order, step by step. The last races of worlds 1 to 3 then show the winner film, which the original forgot | `tools/check-race.sh` |
 | Screens of both editions | 111 of 111 pictures compared, 0 open problems. 22 differ on purpose or by the moment of the picture | `npm run screens`, [screens.json](screens.json) |
 | Saves of a new player, prizes, sounds of the programs | 11 comparisons: 8 the same, 3 with a deliberate difference | `behavior` in screens.json |
 | Fixed tables | none is too small for a number a player can choose, after the corrections below | [table-limits.md](table-limits.md) |
@@ -70,7 +70,8 @@ A race takes 30 steps a second and is drawn as often as the screen shows. With t
 | Website update from a simulated 0.9.0 with a real browser cache | player and settings kept, an old tab goes on, 0.3 MB instead of 17.1 MB fetched again |
 | Chrome 124 on an Android 15 emulator, real taps | both editions, portrait 44 and landscape 56 pictures a second with a software GPU. The engine takes 32 MB |
 | Linux package | both editions, 60 pictures a second, player kept |
-| Windows installer and zip in fresh Wine 11.23 prefixes | see [the release notes](releases/1.0.0.md) |
+| Windows installer and zip, each in a fresh Wine 11.23 prefix | the language screen within 5 seconds without any input, film, name, menu, a race; closes with Alt+F4; three starts, player kept |
+| A build from a fresh clone | the same website byte for byte; plays from another folder on another address |
 
 **Controller:** simulated input only, no physical one. **Vibration:** none in either edition.
 

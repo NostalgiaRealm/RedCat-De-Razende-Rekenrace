@@ -113,6 +113,7 @@ async function exercise(wrong) {
   let sums = 0;
   let done = 0;
   let shown = false;
+  let waited = 0;
   for (;;) {
     const s = await now();
     if (s.program !== 'reken') break;
@@ -145,6 +146,12 @@ async function exercise(wrong) {
       const sum = cards.find((c) => c.kind === 0);
       if (!sum) { await wait(100); continue; }
       const answer = cards.find((c) => c.kind === 1 && (wrong > 0 ? c.answer !== sum.answer : c.answer === sum.answer));
+      if (!answer) {                 // the cards are still being dealt
+        if (++waited > 100) throw new Error('a card without its answer');
+        await wait(100);
+        continue;
+      }
+      waited = 0;
       const left = cards.filter((c) => c.kind >= 0).length;
       await click(sum.x, sum.y);
       await wait(350);

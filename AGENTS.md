@@ -25,7 +25,7 @@ Credit for the decompilation belongs in README.md, `source/strings.js` (aboutTex
 
 - `npm run engine web`, then `npm run data`: C and packs into `game-data/`. Commit that folder. Emscripten 7.0.5 is `toolchain/emsdk`.
 - `npm run build`: `dist/web/`, only from what git has. `npm start` serves it.
-- `npm run desktop:linux`, `desktop:win`, `desktop:mac`: packages in `release/`.
+- `npm run desktop:linux`, `desktop:win`, `desktop:mac`: packages in `release/`. In a container make the Windows ones with `$Q bash tools/package-windows.sh`, which gives Wine a display and prefix of its own.
 - `bash tools/build-engine.sh native` and `sanitize`: the programs for a terminal, the second with memory checks.
 
 ## Checks
@@ -35,11 +35,11 @@ Start everything through `/home/rick/Documents/Work/Ports/references/quiet-audio
 | command | what | time |
 |---|---|---|
 | `$Q node tools/check-page.mjs [chromium\|firefox\|webkit] [keys\|settings\|touch\|places\|controller\|controllerRace]` | the page | 4 min a browser |
-| `$Q node tools/check-play.mjs [browser] [nl\|de]` | the first world played for real, closed, opened again | 8 min |
+| `$Q node tools/check-play.mjs [browser] [nl\|de]` | the first world played for real, closed, opened again | 6 min |
 | `$Q node tools/check-developer.mjs [browser]` | the developer section, and that it saves nothing | 1 min |
 | `$Q python3 tools/check-fixes.py` | the corrected mistakes; needs `native` and `sanitize` | 4 min |
 | `$Q python3 tools/check-tables.py [races\|exercises\|menus]` | every race, exercise and menu with full lists, stops at an access outside a table | 2 min |
-| `tools/check-race.sh` | the race against RRR.EXE's machine code | 10 min |
+| `tools/check-race.sh` | the race against RRR.EXE's machine code | 0.5 min |
 | `$Q node tools/check-flicker.mjs` | nothing is in the halfway picture only; `FAULTY=1` must fail | 1 min and up |
 | `$Q node tools/check-speed.mjs` | 30 steps a second at any number of pictures | 1 min |
 | `$Q node tools/capture-screens.mjs port [run]`, `npm run screens` | the port's side of the 111 original screens, and the comparison | 5 min |

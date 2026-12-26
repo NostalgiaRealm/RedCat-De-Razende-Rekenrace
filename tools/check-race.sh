@@ -18,10 +18,21 @@ cp -r "$root/original-game-decompiled/redcat-rrr/tools" "$here/tools"
 mkdir -p "$here/port" && cp -r "$root/original-game-decompiled/redcat-rrr/port/tools" "$here/port/tools"
 ln -s "$data" "$here/.work/iso"
 (cd "$here" && "$python" tools/leparse.py .work/iso/RRR.EXE .work/le/rrr >/dev/null)
-cat >"$here/port-race" <<END
+cat >"$here/port-race" <<'END'
 #!/bin/bash
 # --save FOLDER --seed N --test SCRIPT DATA
-HOST_SAVE="\$2" HOST_DATA="\$7" HOST_SCRIPT= exec "$root/build/native/race_trace" --seed "\$4"
+# One difference is meant: the last races of the first three worlds end with the winner film, which the original forgot
+# (docs/functional-parity.md). There a second film has to follow the one of the podium, and is then left out of the comparison.
+set -o pipefail
+inf=$(find "$2" -iname rrrio.inf)
+stage=$(od -An -tu4 -j36 -N4 "$inf" | tr -d ' ') world=$(od -An -tu4 -j44 -N4 "$inf" | tr -d ' ')
+run() { HOST_SAVE="$1" HOST_DATA="$3" HOST_SCRIPT= "@RACE@" --seed "$2"; }
+if [ "$stage" = 3 ] && [ "$world" -lt 3 ]; then
+  run "$2" "$4" "$7" | awk '/^X /{if (++n == 2) next} n == 2 && /^F .* w[a-z]+\.smk /{f++; next} {print} /^E exit/{e=1} END{if (e && f != 1) {print "no winner film"; exit 1}}'
+else
+  run "$2" "$4" "$7"
+fi
 END
+sed -i "s|@RACE@|$root/build/native/race_trace|" "$here/port-race"
 chmod +x "$here/port-race"
 "$python" "$here/port/tools/check_race.py" "$@" "$here/port-race" "$here/out"
