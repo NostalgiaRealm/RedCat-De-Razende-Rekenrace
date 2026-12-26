@@ -174,10 +174,20 @@ index 73c87ff..982124a 100644
 +}
 +#endif
 diff --git a/rrrmenu/menu.c b/rrrmenu/menu.c
-index baba9f8..337de5a 100644
+index baba9f8..161416f 100644
 --- a/rrrmenu/menu.c
 +++ b/rrrmenu/menu.c
-@@ -294,8 +294,15 @@ void menu_init(int start)
+@@ -132,6 +132,9 @@ int key_wait(void)
+     int i, j, ok;
+ 
+     for (;;) {
++#ifdef PORT
++        pc_asks(0);
++#endif
+         for (i = 0; i < 46; i++) {
+             if (KEYISPRESSED(key_names[i].code)) {
+                 ok = 1;
+@@ -294,8 +297,15 @@ void menu_init(int start)
              SET_MOUSE_ANIM(8);
              SET_MOUSE_ON();
  #endif
@@ -193,7 +203,7 @@ index baba9f8..337de5a 100644
  #ifdef PORT
              SET_MOUSE_OFF();
              save_overdracht();          /* the original waits until the menu ends */
-@@ -325,6 +332,9 @@ void menu_init(int start)
+@@ -325,6 +335,9 @@ void menu_init(int start)
          SET_MOUSE_OFF();
          menu_sound(10, 0);
          while (!check_track(menu_track)) {
@@ -203,3 +213,27 @@ index baba9f8..337de5a 100644
              if (KEYISPRESSED(1)) {
                  while (KEYISPRESSED(1))
                      ;
+@@ -368,6 +381,9 @@ void play_anim(int x, int y, int anim, int dir, int n)
+ /* wait for the release of a joystick button; which one (3: Esc) */
+ int joystick_button(int joy)
+ {
++#ifdef PORT
++    pc_asks(1);
++#endif
+     if (KEYISPRESSED(1)) {
+         while (KEYISPRESSED(1))
+             ;
+@@ -567,8 +583,13 @@ int bediening_screen(void)
+         pixel_printf(201, 322, "Afgebroken!                  ");
+         pixel_printf(201, 342, "Druk op [Enter]              ");
+     }
++#ifdef PORT
++    while (!KEYISPRESSED(28))
++        pc_asks(2);
++#else
+     while (!KEYISPRESSED(28))
+         ;
++#endif
+     while (KEYISPRESSED(28))
+         ;
+     load_pcx_file("menubs01.pcx", 15);

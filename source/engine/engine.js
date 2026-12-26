@@ -3,14 +3,14 @@ import { fetchOk } from '../fetch-retry.js';
 import { Audio } from './audio.js';
 
 /** What the player can do now: the bits of pc_state in port/platform/pc.c. */
-export const STATE = { TYPING: 1, FILM: 2, SKIP: 4, RACE: 8, LIGHTS: 16 };
+export const STATE = { TYPING: 1, FILM: 2, SKIP: 4, RACE: 8, LIGHTS: 16, ASKS_KEY: 32, ASKS_JOYSTICK: 64, ASKS_ENTER: 128 };
 
 const MENU = { nl: 'rrrmenu', de: 'rrrm' };
 const RACE = 40;
 const MENU_AGAIN = 42;
 const SUMS = 43;
 /** RRRIO.INF: what the programs tell each other. */
-export const INF = { name: 'RRRIO.INF', size: 0x228, keys: 0x50 };
+export const INF = { name: 'RRRIO.INF', size: 0x228, joystick: 0x34, keys: 0x50 };
 
 export class Engine {
   /**
@@ -242,6 +242,12 @@ export class Engine {
   }
 
   /** The keys the player chose for the race, from RRRIO.INF. */
+  /** True when the player chose the joystick in the game's own menu: the race then reads it by itself. */
+  get joystickChosen() {
+    const data = this.saves.get(INF.name);
+    return Boolean(data && data.length >= INF.keys && new DataView(data.buffer, data.byteOffset).getInt32(INF.joystick, true));
+  }
+
   raceKeys() {
     const data = this.saves.get(INF.name);
     if (!data || data.length < INF.keys + 24) return { boost: 0x1c, rocket: 0x36, left: 0x4b, right: 0x4d, forward: 0x48, back: 0x50 };

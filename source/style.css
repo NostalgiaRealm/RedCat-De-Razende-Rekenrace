@@ -39,11 +39,21 @@ button:focus-visible, select:focus-visible, input:focus-visible, summary:focus-v
 #actions #horn { right: 0; top: 0; width: 42%; height: 42%; }
 /* An upright race: everything the port adds is under the picture, the small buttons between the stick and the others. */
 .race.tall #corner { top: calc(var(--hud) + 8px); }
-.race.tall.touch #corner { left: 50%; top: auto; bottom: calc(var(--safe-b) + 12px); transform: translateX(-50%); max-height: var(--stick); gap: 4px; justify-content: center; }
-.race.tall.touch #corner button { width: 40px; height: 40px; }
+.race.tall.touch #corner { left: 50%; top: auto; bottom: calc(var(--safe-b) + 12px); transform: translateX(-50%); gap: 3px; justify-content: center; }
+@media (max-width: 343px) {
+  .race.tall.touch #corner { left: calc(var(--safe-l) + 8px); top: calc(var(--hud) + 8px); bottom: auto; transform: none; flex-direction: row; }
+}
 #skip { position: absolute; right: calc(var(--safe-r) + 16px); bottom: calc(var(--safe-b) + 16px); border-radius: 22px; min-height: 44px; padding: 0 18px; }
 .race.tall #skip { bottom: calc(100% - var(--floor) + 110px); }
 .race:not(.tall) #skip { left: 50%; right: auto; transform: translateX(-50%); bottom: auto; top: calc(var(--safe-t) + 12px); }
+#skip svg { display: none; width: 58%; height: 58%; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linejoin: round; }
+/* A picture that fills nearly all of the screen: everything the port adds is in a strip beside or above it. */
+:is(.beside, .above):not(.race) #skip { width: 44px; height: 44px; padding: 0; border-radius: 50%; opacity: .8; }
+:is(.beside, .above):not(.race) #skip svg { display: block; }
+:is(.beside, .above):not(.race) #skip span { display: none; }
+.beside:not(.race) #skip { left: calc(var(--safe-l) + 8px); right: auto; top: calc(var(--safe-t) + 112px); bottom: auto; }
+.above:not(.race) #corner { flex-direction: row; }
+.above:not(.race) #skip { left: calc(var(--safe-l) + 112px); right: auto; top: calc(var(--safe-t) + 8px); bottom: auto; }
 #fps { position: absolute; left: 50%; top: calc(var(--safe-t) + 6px); transform: translateX(-50%); padding: 2px 8px; background: #000a; font: bold 13px/1.4 monospace; }
 .race.tall #fps { top: calc(var(--hud) + 6px); }
 #notice { position: absolute; left: 50%; bottom: calc(var(--safe-b) + 12px); transform: translateX(-50%); width: max-content; max-width: min(92vw, 520px); background: #000c; border: 1px solid var(--metal-light); border-radius: 8px; padding: 8px 14px; text-align: center; }

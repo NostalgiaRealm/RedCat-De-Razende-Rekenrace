@@ -5,7 +5,8 @@ import { INF } from '../engine/engine.js';
 import { t } from '../strings.js';
 
 /** The races of the six worlds: track_maps in map.c goes on where the world before ends. */
-export const RACES = [3, 3, 4, 4, 4, 5];
+// The original's table (stage_table, 0x57b8c in RRR.EXE): the stages of each world that have a race.
+export const RACES = [[0, 1, 3], [0, 2, 3], [0, 1, 2, 3], [0, 1, 3, 4], [0, 2, 3, 4], [0, 1, 2, 3, 4]];
 const WORLDS = {
   nl: ['De Welkomstrace', 'De Rotsvlakte', 'De Snelweg', 'De Puzzelkloof', 'De Cactusvallei', 'De Laatste Kans'],
   de: ['Das Willkommensrennen', 'Die Felsenebene', 'Die Autobahn', 'Die Rätselschlucht', 'Das Kakteental', 'Die Letzte Chance'],
@@ -41,7 +42,7 @@ export function build(box, app) {
   const { engine } = app;
   const ed = app.edition.id;
   const options = (list, chosen = 0) => list.map(([value, text], i) => `<option value="${value}"${i === chosen ? ' selected' : ''}>${text}</option>`).join('');
-  const races = RACES.flatMap((n, world) => Array.from({ length: n }, (_, stage) => [`${world}:${stage}`, `${WORLDS[ed][world]}, ${stage + 1}`]));
+  const races = RACES.flatMap((stages, world) => stages.map((stage, i) => [`${world}:${stage}`, `${WORLDS[ed][world]}, ${i + 1}`]));
   box.innerHTML = `<p class="note">${t('developerNote')}</p>
     <label><span>${t('groep')}</span><select data-dev="groep">${options([3, 4, 5, 6, 7, 8].map((n) => [n, n]), 3)}</select></label>
     <div class="row"><label><span>${t('race')}</span><select data-dev="race">${options(races)}</select></label>

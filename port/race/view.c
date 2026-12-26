@@ -20,6 +20,7 @@ int view_born[OBJECTS];         /* counts how often an object's number was given
 static struct place { int seen, born, x, y; } before[OBJECTS], here[OBJECTS];
 static struct { int x, y; } camera[2];
 static int steps;
+static int faulty;              /* only tools/check-flicker.mjs: follow objects by their place in the drawing order, which is wrong */
 
 /* the point of the picture that stays put when the picture changes (memimage's cx, cy) */
 static void anchor(struct sprite *s, int *cx, int *cy)
@@ -55,6 +56,23 @@ static void step(void)
     camera[1].y = scroll_y;
     if (!steps++ || abs(camera[1].x - camera[0].x) > FAR || abs(camera[1].y - camera[0].y) > FAR)
         camera[0] = camera[1];
+    if (faulty) {
+        static int was[OBJECTS], places;
+        static struct place old[OBJECTS];
+        int e, k;
+
+        memcpy(old, before, sizeof old);
+        for (k = 0, e = order_head; e >= 0 && k < OBJECTS; e = order[e].next, k++) {
+            int n = order[e].sprite;
+
+            if (n >= 0 && n < OBJECTS && k < places) {
+                before[n] = old[was[k]];
+                before[n].born = view_born[n];
+            }
+            was[k] = n < 0 || n >= OBJECTS ? 0 : n;
+        }
+        places = k;
+    }
     for (i = 0; i < OBJECTS; i++) {
         struct sprite *s = &xvga_sprites[i];
 
@@ -126,6 +144,8 @@ static void sprite(struct sprite *s, int x, int y)
 
 static double between(int a, int b, double alpha) { return a + (b - a) * alpha; }
 
+static int view_at[2];         /* the point of the track at the picture's left top */
+
 static struct pc_view draw(double alpha, int height)
 {
     static int room;
@@ -147,6 +167,8 @@ static struct pc_view draw(double alpha, int height)
         cy = 0;
     left = (int)ceil(cx - 0.5);
     top = (int)ceil(cy - 0.5);
+    view_at[0] = left;
+    view_at[1] = top;
     for (row = top / 40; row * 40 < top + down; row++)
         for (col = left / 32; col * 32 < left + across; col++)
             if (row < (int)map_y_size && col < (int)map_x_size)
@@ -176,6 +198,18 @@ void pc_race_view(void)
     pc_draw_view = draw;
     pc_race_step = step;
 }
+
+/* For tools/check-flicker.mjs: the picture at any moment of the step: its pixels, width, height and place on the track. */
+__attribute__((used)) int *pc_check_view(double alpha, int height)
+{
+    static int out[5];
+    struct pc_view v = draw(alpha, height);
+
+    out[0] = (int)(size_t)v.pixels; out[1] = v.w; out[2] = v.h; out[3] = view_at[0]; out[4] = view_at[1];
+    return out;
+}
+
+__attribute__((used)) void pc_check_fault(int on) { faulty = on; }
 
 /* For the checks: per racer x, y, z, speed, heading, fuel, damage, boosts, rockets, waypoint, finished; then the route of the
    third one, which a driver can follow: how many points, and x, y of each. In whole pixels of the track. */

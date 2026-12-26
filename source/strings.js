@@ -38,6 +38,7 @@ const WORDS = {
   rocket: ['Raket schieten', 'Rakete schießen'],
   horn: ['Toeteren', 'Hupen'],
   skip: ['Overslaan', 'Überspringen'],
+  cancel: ['Annuleren', 'Abbrechen'],
   pause: ['Pauze', 'Pause'],
   goOn: ['Verder', 'Weiter'],
   stopRace: ['Race stoppen', 'Rennen beenden'],

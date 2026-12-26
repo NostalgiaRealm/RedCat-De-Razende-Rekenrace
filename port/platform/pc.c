@@ -81,7 +81,7 @@ static void idle(double ms)
 }
 
 /* What the player can do now, for the page: when each was seen last */
-static double typed_at = -1e9, film_at = -1e9, skip_at = -1e9;
+static double typed_at = -1e9, film_at = -1e9, skip_at = -1e9, asked_at[3] = { -1e9, -1e9, -1e9 };
 
 /* only smack.c calls these two */
 unsigned dospc_ms(void)
@@ -97,6 +97,7 @@ void dospc_wait(int ms)
 }
 
 void pc_may_skip(void) { skip_at = now(); }
+void pc_asks(int what) { asked_at[what] = now(); }
 
 /* Films that follow their sound never look at the clock, so each new picture counts too. */
 void film_next_frame(void *film);           /* smack.c's own, renamed in CMakeLists.txt */
@@ -653,7 +654,7 @@ int fg_getyjoy(int n)
 /* 1: the first button, 2: the second */
 int fg_button(int n)
 {
-    poll();
+    idle(1);                                /* the calibration waits in a loop until the button is up */
     return n == 1 && stick.there ? stick.buttons : 0;
 }
 
@@ -765,15 +766,16 @@ static void present(void)
 }
 
 EXPORT const unsigned char *pc_screen(void) { return screen; }
+EXPORT const unsigned *pc_colours(void) { return dac; }        /* 256 of them: red, green, blue, 0 */
 
 /* 1: a text field is open, 2: a film plays, 4: Esc ends a sound or a wait, 8: the race's view is there, 16: the start
-   lights are still on */
+   lights are still on, 32: it waits for any key, which Esc gives up, 64: for the joystick, likewise, 128: for Enter */
 EXPORT int pc_state(void)
 {
     double t = now();
 
     return (t - typed_at < 300 ? 1 : 0) | (t - film_at < 500 ? 2 : 0) | (t - skip_at < 300 ? 4 : 0) | (view.pixels ? 8 : 0)
-        | (lights.w ? 16 : 0);
+        | (lights.w ? 16 : 0) | (t - asked_at[0] < 300 ? 32 : 0) | (t - asked_at[1] < 300 ? 64 : 0) | (t - asked_at[2] < 300 ? 128 : 0);
 }
 
 /* The places a click does something: n times left, top, right, bottom, and the scan code a button stands for. n is at pc_areas(), the places after it. */

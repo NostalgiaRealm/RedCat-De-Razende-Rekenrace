@@ -146,6 +146,9 @@ static int wait_key(void)
 
     for (;;) {
         poll();
+#ifdef PORT
+        pc_asks(0);
+#endif
         if (KEYISPRESSED(1)) {
             while (KEYISPRESSED(1))
                 ;
@@ -295,6 +298,9 @@ static int ask_joy(char *message, int *x, int *y, int *cx, int *cy)
     show_message(message);
     do {
         poll();
+#ifdef PORT
+        pc_asks(1);
+#endif
         *x = fg_getxjoy(1);
         *y = fg_getyjoy(1);
         if (cx == x)

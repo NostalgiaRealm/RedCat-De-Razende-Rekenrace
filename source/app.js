@@ -20,6 +20,7 @@ const ICONS = {
   pause: icon('<path d="M8 5v14M16 5v14"/>'),
   boost: icon('<path d="M13 2L5 13h6l-1 9 8-12h-6z"/>'),
   rocket: icon('<path d="M4 9h10c3 0 5.5 1.4 7 3-1.500 1.600-4 3-7 3H4l2-3z"/><path d="M8 9l-2-3M8 15l-2 3"/>'),
+  skip: icon('<path d="M5 6l7 6-7 6zM12 6l7 6-7 6zM20.5 6v12"/>'),
   horn: icon('<path d="M4 10v4h3l9 4V6l-9 4zM19 9.500v5"/>'),
 };
 /** Buttons of the game that lead back, in the order B tries them: Terug, Annuleren; Zurück, Abbrechen; Halt. */
@@ -108,6 +109,7 @@ export class App {
     this.releaseAll();
     this.settlePad();
     this.keys = this.engine.raceKeys();
+    this.ownJoystick = this.engine.joystickChosen;
     this.screen.hasView = false;
     this.program = name;
     this.shown = null;
@@ -190,11 +192,25 @@ export class App {
     this.drawn = false;
   }
 
-  /** The menus' room. The port's own buttons stay off the picture where the page has room beside or above it. */
+  /** The menus' room: the port's own buttons are beside or above the picture. */
   menuRoom(inside) {
-    if (this.hidden || !$('name-keyboard')?.childElementCount || $('name-keyboard').hidden) return inside;
-    const { height } = $('name-keyboard').getBoundingClientRect();
-    return inside.h > inside.w ? { ...inside, h: inside.h - height - 12 } : inside;
+    const { port } = this;
+    port.classList.remove('beside', 'above');
+    if (this.hidden) return inside;
+    const names = $('name-keyboard');
+    let room = inside;
+    if (!names.hidden && names.childElementCount && inside.h > inside.w) room = { ...inside, h: inside.h - names.getBoundingClientRect().height - 12 };
+    // On a screen of about 4:3 the picture would fill all of it, with buttons of the game in every corner: it leaves
+    // a strip for those of the port, on the side where that costs the least.
+    const fitted = (r) => Math.min(r.w / 640, r.h / 480);
+    const scale = fitted(room);
+    const STRIP = 60;
+    if ((room.w - 640 * scale) / 2 >= STRIP || room.h - 480 * scale >= 2 * STRIP) return room;
+    const beside = { ...room, x: room.x + STRIP, w: room.w - STRIP };
+    const above = { ...room, y: room.y + STRIP, h: room.h - STRIP };
+    const side = fitted(beside) >= fitted(above);
+    port.classList.add(side ? 'beside' : 'above');
+    return side ? beside : above;
   }
 
   setMaster() { this.engine.audio.setMaster(this.settings.get('volume') / 100, this.settings.get('mute')); }
@@ -250,7 +266,8 @@ export class App {
       $(id).title = t(word);
     }
     $('stick').setAttribute('aria-label', t('drive'));
-    $('skip').textContent = t('skip');
+    $('skip').innerHTML = `<span>${t('skip')}</span>${ICONS.skip}`;
+    $('skip').setAttribute('aria-label', t('skip'));
     this.thumb = [0, 0];
     this.stick = new Stick($('stick'), (x, y) => { this.thumb = [x, y]; this.touchDrive(); });
     this.pressed = {};
@@ -416,7 +433,7 @@ export class App {
 
   /** Esc ends what is said or shown now, and nothing more: the programs wait until the key is up. */
   skip() {
-    if (this.skippable) this.engine.press(SCAN.Escape);
+    if (this.skippable || (this.running && this.engine.state & (STATE.ASKS_KEY | STATE.ASKS_JOYSTICK))) this.engine.press(SCAN.Escape);
   }
 
   bind() {
@@ -460,6 +477,11 @@ export class App {
         this.skip();
         return;
       }
+      if (engine.state & STATE.ASKS_ENTER) {
+        skipped = true;
+        engine.press(SCAN.Enter);
+        return;
+      }
       point(e);
       engine.button(e.button === 2 ? 2 : 1, true);
     });
@@ -499,7 +521,10 @@ export class App {
     $('paused').addEventListener('keydown', (e) => {
       if (/^Arrow/.test(e.code)) moveFocus($('paused'), 0, /Up|Left/.test(e.code) ? -1 : 1);
       else if (e.code === 'Escape' || e.code === 'KeyP') this.closeQuestion();
-      else return;
+      else {
+        if (e.code !== 'F9') e.stopPropagation(); // Enter, Space and Tab are for the buttons here
+        return;
+      }
       e.preventDefault();
       e.stopPropagation();
     });
@@ -560,8 +585,9 @@ export class App {
     const { state } = engine;
     if (state & STATE.RACE) {
       this.hold('pad', {
-        ...directions(pad.x, pad.y),
-        boost: pad.held(PAD.A) || pad.held(PAD.RT), rocket: pad.held(PAD.B) || pad.held(PAD.LT), horn: pad.held(PAD.Y),
+        // With the joystick chosen in the game's menu the race reads the stick, A and B itself, as the player set them.
+        ...(this.ownJoystick ? {} : directions(pad.x, pad.y)),
+        boost: (!this.ownJoystick && pad.held(PAD.A)) || pad.held(PAD.RT), rocket: (!this.ownJoystick && pad.held(PAD.B)) || pad.held(PAD.LT), horn: pad.held(PAD.Y),
       });
       if (pad.pressed(PAD.X)) this.skip();
       if (pad.pressed(PAD.START)) this.ask();
@@ -572,6 +598,18 @@ export class App {
     if (this.skipping && [PAD.X, PAD.A, PAD.B, PAD.START].some((n) => pad.pressed(n))) {
       this.skip();
       this.settlePad();
+      return;
+    }
+    if (state & STATE.ASKS_ENTER) {
+      if ([PAD.A, PAD.B, PAD.X, PAD.START].some((n) => pad.pressed(n))) {
+        engine.press(SCAN.Enter);
+        this.settlePad();
+      }
+      return;
+    }
+    if (state & (STATE.ASKS_KEY | STATE.ASKS_JOYSTICK)) {
+      // To calibrate the joystick the game itself reads the stick, A and B.
+      if (pad.pressed(PAD.BACK) || pad.pressed(PAD.X) || (state & STATE.ASKS_KEY && pad.pressed(PAD.B))) engine.press(SCAN.Escape);
       return;
     }
     if (this.names.isOpen) {
@@ -637,7 +675,10 @@ export class App {
     $('mute').setAttribute('aria-pressed', String(settings.get('mute')));
     $('pause').hidden = !race;
     $('drive').hidden = !touch || !race;
-    $('skip').hidden = !(state & (STATE.FILM | STATE.SKIP)) || !settings.get('skipButton');
+    const asks = Boolean(state & (STATE.ASKS_KEY | STATE.ASKS_JOYSTICK)); // without a keyboard there is no other way back
+    $('skip').hidden = !asks && (!(state & (STATE.FILM | STATE.SKIP)) || !settings.get('skipButton'));
+    $('skip').firstElementChild.textContent = t(asks ? 'cancel' : 'skip');
+    $('skip').setAttribute('aria-label', t(asks ? 'cancel' : 'skip'));
     $('fps').hidden = !settings.get('fps');
     const typing = state & STATE.TYPING && this.input !== 'keys';
     if (typing && !this.names.isOpen) this.names.open(this.input === 'pad');
