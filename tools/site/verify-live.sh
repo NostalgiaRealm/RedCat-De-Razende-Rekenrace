@@ -18,8 +18,9 @@ get = lambda u: urllib.request.urlopen(urllib.request.Request(u, headers={'User-
 page = get('https://www.nostalgiarealm.com/ready-to-play/').read().decode()
 at = page.find('games.nostalgiarealm.com/redcatrekenrace/')
 picture = re.search(r'<img[^>]+src="([^"]*rekenrace[^"]*)"', page, re.I)
-ok = at > 0 and picture and get(picture[1].replace('&#038;', '&')).headers['Content-Type'].startswith('image/')
-print('card with link and picture' if ok else 'the card, its link or its picture is missing'); sys.exit(not ok)
+facts = re.search(r'redcatrekenrace&quot;[^>]*Educational', page)
+ok = at > 0 and facts and picture and get(picture[1].replace('&#038;', '&')).headers['Content-Type'].startswith('image/')
+print('card with link and picture' if ok else 'the card, its link, its facts (inc/games.json) or its picture is missing; the page is cached for 10 minutes'); sys.exit(not ok)
 PY
 fi
 [ $bad = 0 ] && echo "ALL LIVE CHECKS PASSED" || { echo "SOMETHING FAILED"; exit 1; }

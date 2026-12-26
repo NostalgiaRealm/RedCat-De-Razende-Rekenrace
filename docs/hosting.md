@@ -37,3 +37,5 @@
 | 404 and 416 | the server's shared handlers; no `error_page` in the route |
 
 First time: `tools/site/make-kit.sh` sends the release and the install script to the server, and the command it prints is run there once with sudo. It sets up the folder and the route, checks the game on the public address and only then places the card on Ready to Play. Later versions: `tools/deploy-website.sh`. After both: `tools/site/verify-live.sh`.
+
+Live since 26 December 2026. The card also needs, without sudo: facts in the website theme's `inc/games.json`, evidence in `maintenance/games-list/sources.json` and Dutch, Spanish and German texts in `inc/lang/ready-to-play.json`. Without them the game has no type, platform or language in the list. The page is cached for up to 10 minutes.
