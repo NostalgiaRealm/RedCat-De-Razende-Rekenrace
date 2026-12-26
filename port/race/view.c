@@ -176,3 +176,28 @@ void pc_race_view(void)
     pc_draw_view = draw;
     pc_race_step = step;
 }
+
+/* For the checks: per racer x, y, z, speed, heading, fuel, damage, boosts, rockets, waypoint, finished; then the route of the
+   third one, which a driver can follow: how many points, and x, y of each. In whole pixels of the track. */
+__attribute__((used)) int *pc_race_state(void)
+{
+    static int out[3 * 11 + 2 + 400];
+    int at[3], over[3], i, *p = out;
+
+    at[0] = waypoint_index0; at[1] = waypoint_index2; at[2] = waypoint_index4;
+    over[0] = finished0; over[1] = finished2; over[2] = finished4;
+    for (i = 0; i < 3; i++) {
+        struct body *b = &bodies[i * 2];
+        struct stats *s = &stats[i];
+
+        *p++ = b->x >> 16; *p++ = b->y >> 16; *p++ = b->z >> 16; *p++ = b->speed >> 8; *p++ = s->heading;
+        *p++ = s->fuel >> 16; *p++ = s->damage; *p++ = s->boosts; *p++ = s->rockets; *p++ = at[i]; *p++ = over[i];
+    }
+    *p++ = steps;
+    *p++ = waypoint_count4 < 200 ? waypoint_count4 : 200;
+    for (i = 0; i < waypoint_count4 && i < 200; i++) {
+        *p++ = waypoint4[i].x >> 16;
+        *p++ = waypoint4[i].y >> 16;
+    }
+    return out;
+}

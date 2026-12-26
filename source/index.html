@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="nl" translate="no">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="google" content="notranslate">
+<meta name="theme-color" content="#000000">
+<meta name="description" content="RedCat: De Razende Rekenrace (1996) in de browser: race met RedCat tegen Brutus en Max en verdien je brandstof met sommen.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Nostalgia Realm">
+<meta property="og:locale" content="nl_NL">
+<meta property="og:title" content="RedCat: De Razende Rekenrace (1996)">
+<meta property="og:description" content="Speel direct in je browser: race met RedCat tegen Brutus en Max en verdien je brandstof met sommen!">
+<meta property="og:url" content="https://games.nostalgiarealm.com/redcatrekenrace/">
+<meta property="og:image" content="https://games.nostalgiarealm.com/redcatrekenrace/assets/preview/preview.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:type" content="image/jpeg">
+<meta name="twitter:card" content="summary_large_image">
+<title>RedCat's Razende Rekenrace</title>
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="license" href="assets/licenses.txt">
+<script>/* A busy host refused the script or the style: try again. */
+addEventListener('error', (e) => { if (/^(SCRIPT|LINK)$/.test(e.target.tagName)) setTimeout(() => location.reload(), 5000); }, true);</script>
+<link rel="stylesheet" href="src/style.css">
+</head>
+<body>
+<canvas id="canvas" tabindex="-1"></canvas>
+<div id="chooser" hidden></div>
+<div id="port">
+  <i id="probe"></i>
+  <div id="drive" hidden>
+    <div id="stick" role="group" tabindex="-1"><b></b></div>
+    <div id="actions">
+      <button type="button" id="horn"></button>
+      <button type="button" id="rocket"></button>
+      <button type="button" id="boost"></button>
+    </div>
+  </div>
+  <div id="corner" hidden>
+    <button type="button" id="gear"></button>
+    <button type="button" id="mute"></button>
+    <button type="button" id="pause"></button>
+  </div>
+  <button type="button" id="skip" hidden></button>
+  <div id="name-keyboard" role="group" hidden></div>
+  <div id="fps" hidden></div>
+  <div id="notice" role="status" hidden></div>
+  <div id="paused" role="dialog" aria-modal="true" hidden></div>
+  <div id="settings" role="dialog" aria-modal="true" hidden></div>
+</div>
+<div id="loading"><div id="loading-text"></div><div id="loading-bar"><i></i></div></div>
+<div id="problem" role="alert" hidden></div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>

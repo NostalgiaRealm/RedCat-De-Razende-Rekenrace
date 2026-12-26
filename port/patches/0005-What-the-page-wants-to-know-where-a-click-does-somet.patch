@@ -22,17 +22,17 @@ index db3b743..c081ffa 100644
          ;
  }
 diff --git a/lib/form/fm2.c b/lib/form/fm2.c
-index 7e74da1..0c4e834 100644
+index 7e74da1..4ea9a0e 100644
 --- a/lib/form/fm2.c
 +++ b/lib/form/fm2.c
-@@ -909,3 +909,23 @@ short handle_screen_fm(fm_s *fm)
+@@ -909,3 +909,24 @@ short handle_screen_fm(fm_s *fm)
      init_fm_slots();
      return n;
  }
 +
 +#ifdef PORT
 +/* the lines of a list on the screen, as handle_fm_slots takes a click on them */
-+int pc_more_areas(short (*area)[4], int room)
++int pc_more_areas(short (*area)[5], int room)
 +{
 +    fm_s *form = active_fm ? active_fm : active_cl;
 +    field_s *f;
@@ -44,7 +44,8 @@ index 7e74da1..0c4e834 100644
 +        area[n][0] = xvga_ascii_xsize * f->x;
 +        area[n][1] = xvga_ascii_ysize * f->y;
 +        area[n][2] = xvga_ascii_xsize * (f->x + f->w);
-+        area[n++][3] = xvga_ascii_ysize * (f->y + f->h);
++        area[n][3] = xvga_ascii_ysize * (f->y + f->h);
++        area[n++][4] = 0;
 +    }
 +    return n;
 +}
@@ -66,17 +67,17 @@ index e644077..b84d305 100644
  int  show_active_buttons(void);
  #ifdef STREDIT
 diff --git a/lib/rcbutton.c b/lib/rcbutton.c
-index 64a963e..1de6b7b 100644
+index 64a963e..8e1877d 100644
 --- a/lib/rcbutton.c
 +++ b/lib/rcbutton.c
-@@ -477,3 +477,19 @@ short handle_buttons(short y, short x)
+@@ -477,3 +477,20 @@ short handle_buttons(short y, short x)
      }
      return 0;
  }
 +
 +#ifdef PORT
-+/* where the buttons are that a click can reach: left, top, right, bottom. For the page's controller support */
-+int pc_button_areas(short (*area)[4], int room)
++/* where the buttons are that a click can reach: left, top, right, bottom, scan code. For the page's controller support */
++int pc_button_areas(short (*area)[5], int room)
 +{
 +    int i, n = 0;
 +
@@ -84,7 +85,8 @@ index 64a963e..1de6b7b 100644
 +        area[n][0] = current_buttons[i].y1;
 +        area[n][1] = current_buttons[i].x1;
 +        area[n][2] = current_buttons[i].y2;
-+        area[n++][3] = current_buttons[i].x2;
++        area[n][3] = current_buttons[i].x2;
++        area[n++][4] = current_buttons[i].key;
 +    }
 +    return n;
 +}
@@ -146,7 +148,7 @@ index 0933c72..3b0d14c 100644
                      stopped = 1;
                      break;
 diff --git a/reken/module3.c b/reken/module3.c
-index 73c87ff..183f1e7 100644
+index 73c87ff..982124a 100644
 --- a/reken/module3.c
 +++ b/reken/module3.c
 @@ -662,3 +662,21 @@ void initmodule3(void)
@@ -156,7 +158,7 @@ index 73c87ff..183f1e7 100644
 +
 +#ifdef PORT
 +/* the cards on the screen that are still in the game */
-+int pc_more_areas(short (*area)[4], int room)
++int pc_more_areas(short (*area)[5], int room)
 +{
 +    int i, n = 0;
 +
@@ -166,7 +168,7 @@ index 73c87ff..183f1e7 100644
 +            area[n][1] = KAARTY(i / kaartjesonrow);
 +            area[n][2] = area[n][0] + kaartbreedte;
 +            area[n][3] = area[n][1] + kaarthoogte;
-+            n++;
++            area[n++][4] = 0;
 +        }
 +    return n;
 +}

@@ -124,3 +124,20 @@ program(rrrmenu nl int 0 SOURCES ${RRRMENU} ${LIBRARY} ${FILMS} ${FORMS} ${ORIG}
   DEFINES REKEN RRRMENU FOLDERS ${SRC}/rrrmenu ${SRC}/lib/form)
 program(rrrm de int 0 SOURCES ${MENU_DE} ${LIBRARY} ${FILMS} ${FORMS} rrrm_data.c
   DEFINES REKEN RRRMENU RRRM FOLDERS ${RRRM} ${SRC}/rrrmenu ${SRC}/lib/form)
+
+# ---- the race against RRR.EXE's own machine code: tools/check-race.sh ----
+if(NOT EMSCRIPTEN)
+  add_library(race_trace_log OBJECT EXCLUDE_FROM_ALL ${ORIG}/race_trace.c)
+  target_include_directories(race_trace_log PRIVATE ${ORIG}/include ${ORIG} ${SRC})
+  target_compile_options(race_trace_log PRIVATE ${OLD_C})
+  add_executable(race_trace EXCLUDE_FROM_ALL platform/start.c platform/pc.c platform/files.c ${HOST} ${ORIG}/smack.c
+    ${DECOMP}/port/src/smacker.c $<TARGET_OBJECTS:race_trace_log> $<TARGET_OBJECTS:rrr_nl_game>)
+  target_compile_definitions(race_trace PRIVATE ORIGINAL_NAME="RRR" ORIGINAL_MAIN=rrr_main ORIGINAL_RETURNS=int ORIGINAL_FPS=30
+    RACE_TRACE)
+  target_include_directories(race_trace PRIVATE ${ORIG} platform)
+  foreach(f malloc fg_vbpaste fg_setdacs main_sound_init play_sound_fx dos_track_busyp stop_track_fx
+      buffer_play_smack_sound_xy dos_exit)
+    target_link_options(race_trace PRIVATE -Wl,--wrap=${f})
+  endforeach()
+  target_link_libraries(race_trace PRIVATE m)
+endif()

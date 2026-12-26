@@ -83,8 +83,19 @@ static void idle(double ms)
 /* What the player can do now, for the page: when each was seen last */
 static double typed_at = -1e9, film_at = -1e9, skip_at = -1e9;
 
-unsigned dospc_ms(void) { return (unsigned)now(); }
-void dospc_wait(int ms) { film_at = now(); idle(ms); }      /* only smack.c calls it */
+/* only smack.c calls these two */
+unsigned dospc_ms(void)
+{
+    film_at = now();
+    return (unsigned)film_at;
+}
+
+void dospc_wait(int ms)
+{
+    film_at = now();
+    idle(ms);
+}
+
 void pc_may_skip(void) { skip_at = now(); }
 void dospc_poll(void) { poll(); }
 
@@ -756,17 +767,17 @@ EXPORT int pc_state(void)
         | (lights.w ? 16 : 0);
 }
 
-/* The places a click does something: n times left, top, right, bottom. n is at pc_areas(), the places after it. */
-int pc_button_areas(short (*area)[4], int room);
-int pc_more_areas(short (*area)[4], int room);
-__attribute__((weak)) int pc_more_areas(short (*area)[4], int room) { return 0; }
+/* The places a click does something: n times left, top, right, bottom, and the scan code a button stands for. n is at pc_areas(), the places after it. */
+int pc_button_areas(short (*area)[5], int room);
+int pc_more_areas(short (*area)[5], int room);
+__attribute__((weak)) int pc_more_areas(short (*area)[5], int room) { return 0; }
 
 EXPORT const short *pc_areas(void)
 {
-    static short found[1 + 120 * 4];
+    static short found[1 + 120 * 5];
 
-    found[0] = (short)pc_button_areas((short (*)[4])(found + 1), 100);
-    found[0] += (short)pc_more_areas((short (*)[4])(found + 1 + found[0] * 4), 120 - found[0]);
+    found[0] = (short)pc_button_areas((short (*)[5])(found + 1), 100);
+    found[0] += (short)pc_more_areas((short (*)[5])(found + 1 + found[0] * 5), 120 - found[0]);
     return found;
 }
 
@@ -795,6 +806,10 @@ void pc_init(const struct pc_options *o)
 {
     opt = *o;
 }
+
+#ifdef RACE_TRACE
+void dospc_quit(void) { }
+#endif
 
 /* The game's exit(): 40 a race, 42 the menu, 43 the sums, 255 the end */
 void dos_exit(int code)

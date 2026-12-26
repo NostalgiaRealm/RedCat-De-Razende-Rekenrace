@@ -1,0 +1,72 @@
+// The words of the port's own page. The game has its own, in the files of each edition.
+const WORDS = {
+  loading: ['Laden', 'Laden'],
+  loadFailed: ['Het laden is mislukt. Controleer de verbinding.', 'Das Laden ist fehlgeschlagen. Prüfe die Verbindung.'],
+  retry: ['Opnieuw proberen', 'Erneut versuchen'],
+  busy: ['De server is druk. Het spel wacht even en gaat dan verder.', 'Der Server ist ausgelastet. Das Spiel wartet kurz und geht dann weiter.'],
+  failed: ['Er ging iets mis en het spel is gestopt.', 'Etwas ist schiefgegangen und das Spiel wurde beendet.'],
+  noWebGL: ['Deze browser kan het spel niet tekenen: WebGL 2 ontbreekt.', 'Dieser Browser kann das Spiel nicht zeichnen: WebGL 2 fehlt.'],
+  restart: ['Opnieuw starten', 'Neu starten'],
+  settings: ['Instellingen', 'Einstellungen'],
+  close: ['Sluiten', 'Schließen'],
+  language: ['Taal en versie', 'Sprache und Version'],
+  languageNote: ['Elke versie heeft eigen spelers en scores.', 'Jede Version hat eigene Spieler und Punkte.'],
+  picture: ['Beeld', 'Bild'],
+  scaling: ['Beeldpunten', 'Bildpunkte'],
+  sharp: ['Scherp', 'Scharf'],
+  whole: ['Scherp, in hele stappen', 'Scharf, in ganzen Stufen'],
+  smooth: ['Vloeiend', 'Weich'],
+  fps: ['Beeldjes per seconde tonen', 'Bilder pro Sekunde anzeigen'],
+  fullscreen: ['Volledig scherm', 'Vollbild'],
+  sound: ['Geluid', 'Ton'],
+  volume: ['Volume', 'Lautstärke'],
+  mute: ['Geluid uit', 'Ton aus'],
+  controls: ['Besturing', 'Steuerung'],
+  touch: ['Knoppen op het scherm', 'Tasten auf dem Bildschirm'],
+  automatic: ['Automatisch', 'Automatisch'],
+  on: ['Aan', 'An'],
+  off: ['Uit', 'Aus'],
+  deadzone: ['Dode zone van de stick', 'Totzone des Sticks'],
+  pointer: ['Snelheid van de aanwijzer', 'Geschwindigkeit des Zeigers'],
+  skipButton: ['Overslaan-knop tonen', 'Überspringen-Taste anzeigen'],
+  keys: ['Toetsen en controller', 'Tasten und Controller'],
+  action: ['Wat', 'Was'],
+  keyboard: ['Toetsenbord', 'Tastatur'],
+  controller: ['Controller', 'Controller'],
+  drive: ['Rijden, in acht richtingen', 'Fahren, in acht Richtungen'],
+  boost: ['Springen en versnellen', 'Springen und beschleunigen'],
+  rocket: ['Raket schieten', 'Rakete schießen'],
+  horn: ['Toeteren', 'Hupen'],
+  skip: ['Overslaan', 'Überspringen'],
+  pause: ['Pauze', 'Pause'],
+  goOn: ['Verder', 'Weiter'],
+  stopRace: ['Race stoppen', 'Rennen beenden'],
+  point: ['Aanwijzen', 'Zeigen'],
+  click: ['Klikken', 'Klicken'],
+  jump: ['Naar een knop springen', 'Zur nächsten Taste springen'],
+  back: ['Terug', 'Zurück'],
+  hide: ['Alles van deze versie verbergen', 'Alles von dieser Version ausblenden'],
+  hideTouch: ['drie vingers', 'drei Finger'],
+  playerName: ['Naam van de speler', 'Name des Spielers'],
+  space: ['spatie', 'Leerzeichen'],
+  erase: ['Wissen', 'Löschen'],
+  done: ['Klaar', 'Fertig'],
+  notSaved: ['Deze browser bewaart niets: spelers en scores zijn na het afsluiten weg.', 'Dieser Browser speichert nichts: Spieler und Punkte sind nach dem Beenden weg.'],
+  developer: ['Ontwikkelhulp en niet-uitgebracht materiaal', 'Entwicklerwerkzeuge und unveröffentlichtes Material'],
+  developerNote: ['Hier bewaart het spel niets: je spelers, rapporten en scores blijven zoals ze zijn.', 'Hier speichert das Spiel nichts: deine Spieler, Zeugnisse und Punkte bleiben, wie sie sind.'],
+  regular: ['Terug naar het gewone spel', 'Zurück zum normalen Spiel'],
+  about: ['Over deze versie', 'Über diese Version'],
+  aboutText: [
+    'Spel: Davilex (1996, 1997). Gedecompileerde broncode van het Nederlandse spel: NL-Retro-Decomps (MIT), github.com/NL-Retro-Decomps/redcat-rrr. Port: NostalgiaRealm. <a href="assets/licenses.txt" target="_blank" rel="noopener">Licenties</a>',
+    'Spiel: Davilex (1996, 1997). Dekompilierter Quelltext des niederländischen Spiels: NL-Retro-Decomps (MIT), github.com/NL-Retro-Decomps/redcat-rrr. Portierung: NostalgiaRealm. <a href="assets/licenses.txt" target="_blank" rel="noopener">Lizenzen</a>',
+  ],
+};
+export const LANGUAGES = ['nl', 'de'];
+let language = 0;
+
+export function setLanguage(code) {
+  language = Math.max(0, LANGUAGES.indexOf(code));
+  document.documentElement.lang = LANGUAGES[language];
+}
+
+export const t = (key) => WORDS[key][language];

@@ -1,0 +1,24 @@
+{
+  "nl": {
+    "label": "Nederlands",
+    "title": "RedCat's Razende Rekenrace",
+    "year": 1996,
+    "programs": {
+      "intro": ["INTROSND", "INTRO"],
+      "rrrmenu": ["RRRMENU", "RRRANIM", "RRRFONT.IMG", "RRRMSND"],
+      "rrr": ["RC", "RCS", "SNDRCS", "TRANS.DAT"],
+      "reken": ["REKEN", "MENU", "REKENSND"]
+    }
+  },
+  "de": {
+    "label": "Deutsch",
+    "title": "RedCats Rasendes Rechenrennen",
+    "year": 1997,
+    "programs": {
+      "intro": ["INTROSND", "INTRO"],
+      "rrrm": ["RRRM", "RRRRCS", "RRRSND", "DC_18.FNT", "DC_23.FNT"],
+      "rrr": ["RC", "RCS", "SNDRCS", "TRANS.DAT"],
+      "reken": ["REKEN", "MENU", "REKENSND"]
+    }
+  }
+}
