@@ -1,0 +1,1506 @@
+0x10003	13	same	1.00	rrrmenu:0x10003:?	
+0x10010	78	new	0.47	rrrmenu:0x261b3:mod_init_player	
+0x1005e	53	same	1.00	rrrmenu:0x1080a:banner	'ÚÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄ | '³                      Redcats Rasendes Rechenrennen        | '³                      (c) 1997 Davilex Software BV         | 'ÔÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍ
+0x10093	41	near	0.89	rrrmenu:0x1083f:goodbye	'\n \n Sie k\x94nnen das Spiel starten, indem Sie RCRechen e | ' Viel Spass.\n\n'
+0x100bc	258	new	0.40	intro:0x106d8:main	'RCS.IMG' | '/DEBUG'
+0x101be	205	new	0.34	rrr:0x1be78:fatal_exit	'Foto%#4.4d.PCX'
+0x1028b	24	new	0.43	intro:0x244a8:?	
+0x102a3	95	new	0.26	rrrmenu:0x10174:load_sb_data	'òÿÿÿ9'
+0x10302	134	new	0.37	rrrmenu:0x2534b:fload	'òÿÿÿ9'
+0x10388	86	near	0.68	rrrmenu:0x13cff:do_exit_proc	'CLOSING MENU * :\n' | '\t* CLOSED BEFORE SOUND\n' | '\t* CLOSED MENU\n'
+0x103de	43	near	0.74	rrrmenu:0x16240:exit_snd	
+0x10409	58	near	0.67	rrrmenu:0x30db1:change_state1_to_state2	
+0x10443	97	new	0.54	reken:0x1659d:updatescherm	'graphics.c' | '%s(%d) : animation error detected : %s\n' | '%s(%d) : mouse_cfg error detected : %s\n'
+0x104a4	142	new	0.43	rrr:0x1be41:do_exit_proc	'\t* MOUSE  DISABLED\n' | '\t* MOUSE  INSTALLED\n'
+0x10532	95	new	0.48	rrrmenu:0x32541:reset_repeats	'graphics.c' | '%s(%d) : error opening pcx <%s>'
+0x10591	45	new	0.55	rrrmenu:0x261b3:mod_init_player	'graphics.c' | '%s(%d) : error opening pcx <%s>'
+0x105be	29	near	0.78	rrrmenu:0x16240:exit_snd	
+0x105e0	36	near	0.80	rrrmenu:0x16240:exit_snd	
+0x10696	201	new	0.24	intro:0x105b7:PLAY_INTRO	
+0x10857	37	near	0.67	rrr:0x1b67b:check_object_nr	'ÿÿ' | '%s(%d) : illegal frame image.' | 'graphics.c'
+0x10968	169	new	0.46	reken:0x10dd8:teken_frame	'graphics.c'
+0x10a11	156	new	0.38	reken:0x11070:wis_frame	'graphics.c'
+0x10b22	117	new	0.46	rrrmenu:0x17484:xvga_do_screen_update	
+0x10b97	46	new	0.54	rrrmenu:0x16240:exit_snd	
+0x10bc5	42	new	0.52	rrrmenu:0x30dc6:change_state2_to_state1	
+0x10bef	56	new	0.59	rrrmenu:0x22d36:unset_cl	
+0x10c27	99	new	0.37	rrr:0x11db8:save_shade_tables	'%s'
+0x10cad	36	same	1.00	rrrmenu:0x1002e:cd_dir_exists	'd:\\MOVIE' | "Couldn't create directory %s"
+0x10d2d	67	same	1.00	rrrmenu:0x100ab:get_env_port	'BLASTER'
+0x10d70	67	same	1.00	rrrmenu:0x100ee:get_env_irq	'BLASTER'
+0x10db3	67	same	1.00	rrrmenu:0x10131:get_env_dma	'BLASTER'
+0x10df6	198	same	1.00	rrrmenu:0x10174:load_sb_data	'rb' | 'wb+'
+0x10f82	110	near	0.73	rrrmenu:0x10300:check_track	'sndman.c' | '%s(%d): track out of bounds %d (0..4)\n' | '* check_track() : BUSY\n' | '* check_track() : ALL FAILED\n'
+0x10ff0	163	near	0.64	rrr:0x10350:play_track	'sndman.c' | '%s(%d): track out of bounds %d (0..4)\n' | '%s(%d): sample index out of bounds %d (0..%d)\n' | 'PLAYING SOUND ( %d, %d, %d )\n'
+0x11093	611	near	0.94	rrrmenu:0x103ce:install_sound_manager	'/NOSOUND' | 'sb.ins' | 'Adres:%x, IRQ:%d, DMA:%d\n' | 'error setting soundblaster dsp variables {error=%d}' | '/STEREO' | 'Soundblaster initialisatie fout. Probeer andere instellinge
+0x112f6	6	same	1.00	rrrmenu:0x10627:sound_ok	
+0x112fc	35	near	0.62	reken:0x18d8a:handlestatus	'OUTTRO.WAV'
+0x1131f	5	same	1.00	reken:0x34afd:?	
+0x11324	6	new	0.50	rrrmenu:0x10627:sound_ok	
+0x1132a	7	near	0.80	rrrmenu:0x31ce3:__full_io_exit_	
+0x11331	18	new	0.44	rrrmenu:0x31ce3:__full_io_exit_	
+0x11343	134	new	0.39	reken:0x1659d:updatescherm	
+0x113c9	63	new	0.53	rrrmenu:0x10300:check_track	'sound.c' | '%s(%d) : illegal sound fx %d'
+0x11408	34	new	0.24	rrrmenu:0x25310:close_audio	
+0x1142a	21	near	0.77	rrrmenu:0x10010:make_filename	'globdata.c' | '%s(%d) : niet genoeg disk ruimte beschikbaar!'
+0x1143f	211	new	0.34	intro:0x105b7:PLAY_INTRO	'OUTTRO.SMK'
+0x11512	22	near	0.67	reken:0x2f69e:?	
+0x11528	19	new	0.50	reken:0x2f69e:?	
+0x1153b	56	new	0.55	rrrmenu:0x1062d:init_animation	'fileio.c' | '%s(%d), unable to close file %s'
+0x11573	53	near	0.62	rrrmenu:0x16240:exit_snd	'rb'
+0x115a8	101	new	0.38	rrrmenu:0x2534b:fload	'rb' | 'fileio.c' | '%s(%d), unable to close file %s' | 'wb'
+0x11671	5	same	1.00	rrrmenu:0x10029:cd_fopen	
+0x11676	153	new	0.43	rrrmenu:0x121b3:init_anims	'rrrrcs.img' | 'rrrrcs.ind' | 'fileio.c' | '%s(%d) : Unable to initialize resource file %s.\n' | 'rrrsnd.img' | 'rrrsnd.ind'
+0x1170f	59	new	0.39	rrrmenu:0x2937a:copypart	
+0x1174a	188	new	0.35	rrrmenu:0x1acbd:create_pcc_buffer	'rb' | 'fileio.c' | '%s(%d), unable to close file %s'
+0x11806	148	new	0.40	rrrmenu:0x15896:get_wave_info_file	'wb' | 'fileio.c' | '%s(%d), unable to close file %s'
+0x118d6	243	new	0.30	rrrmenu:0x17a9e:load_xvga_map	'text.c' | '%s(%d): not enough memory to allocate for ascii %s \n' | '%s(%d): failed initialise ascii %s \n'
+0x119c9	76	new	0.38	reken:0x1659d:updatescherm	
+0x11a15	24	new	0.53	rrrmenu:0x10052:cd_dir_create	'%s(%d): selcted font (%d) has not been initialized.'
+0x11a2d	81	new	0.26	rrrmenu:0x17500:alloc_xvga_map	
+0x11a7e	48	near	0.61	rrrmenu:0x181b0:calc_word_length	
+0x11aae	31	new	0.32	rrrmenu:0x20bf6:localtime	
+0x11acd	547	new	0.25	rrrmenu:0x119cc:einde_film	'text.c'
+0x11cf0	454	new	0.26	rrrmenu:0x119cc:einde_film	'text.c' | '\n\nBUFFER B_PRINTF\n\t\t LEN=%3d, MAX=%3d, %s\n' | 'nochange %s \n\n'
+0x11eb6	358	new	0.25	rrrmenu:0x119cc:einde_film	'text.c'
+0x1201c	140	new	0.44	rrrmenu:0x16ef3:debugmsg	'text.c'
+0x120a8	132	new	0.34	rrrmenu:0x16ef3:debugmsg	'text.c'
+0x12345	265	new	0.11	rrrmenu:0x32467:find_note	
+0x1244e	26	new	0.47	reken:0x1147e:?	
+0x12466	99	new	0.32	rrr:0x22e32:xvga_src_fclose	
+0x124c9	678	new	0.15	rrrmenu:0x14f27:AllocateDMABuffer	
+0x1276f	65	new	0.36	rrrmenu:0x22d36:unset_cl	
+0x12923	100	same	1.00	rrrmenu:0x121b3:init_anims	'not enough memory for animations' | 'rrrm.img' | 'ÿÿ' | 'not enough memory for animation data'
+0x12987	139	near	0.97	rrrmenu:0x12217:use_menu_cfg_anims	'menuanim.c' | ' %s(%d) : please call init_anims () first' | 'rrrm.ind' | 'rrrm.img'
+0x12b23	139	near	0.97	rrrmenu:0x12217:use_menu_cfg_anims	'menuanim.c' | ' %s(%d) : please call init_anims () first' | 'rrrm.ind' | 'rrrm.img'
+0x12cbf	139	near	0.97	rrrmenu:0x12217:use_menu_cfg_anims	'menuanim.c' | ' %s(%d) : please call init_anims () first' | 'rrrm.ind' | 'rrrm.img'
+0x12e5b	139	near	0.97	rrrmenu:0x12217:use_menu_cfg_anims	'menuanim.c' | ' %s(%d) : please call init_anims () first' | 'rrrm.ind' | 'rrrm.img'
+0x12ff7	139	near	0.97	rrrmenu:0x12217:use_menu_cfg_anims	'menuanim.c' | ' %s(%d) : please call init_anims () first' | 'rrrm.ind' | 'rrrm.img'
+0x13193	139	near	0.97	rrrmenu:0x12217:use_menu_cfg_anims	'menuanim.c' | ' %s(%d) : please call init_anims () first' | 'rrrm.ind' | 'rrrm.img'
+0x1332f	139	near	0.97	rrrmenu:0x12217:use_menu_cfg_anims	'menuanim.c' | ' %s(%d) : please call init_anims () first' | 'rrrm.ind' | 'rrrm.img'
+0x134cb	139	near	0.97	rrrmenu:0x12217:use_menu_cfg_anims	'menuanim.c' | ' %s(%d) : please call init_anims () first' | 'rrrm.ind' | 'rrrm.img'
+0x13667	139	near	0.97	rrrmenu:0x12217:use_menu_cfg_anims	'menuanim.c' | ' %s(%d) : please call init_anims () first' | 'rrrm.ind' | 'rrrm.img'
+0x13803	57	new	0.48	rrrmenu:0x13af9:?	
+0x1383c	94	new	0.53	rrrmenu:0x22d36:unset_cl	'CTRL' | 'control.c' | '%s(%d): %s while loading %s\n'
+0x1389a	74	near	0.63	rrrmenu:0x1b3ba:set_screen	'CTRL'
+0x138e4	220	new	0.33	rrrmenu:0x121b3:init_anims	'CTRL.RRR' | 'control.c' | '%s(%d): %s while writing %s' | '%s(%d): %s while reading %s'
+0x139c0	94	new	0.53	rrrmenu:0x22d36:unset_cl	'OPTI' | 'optie.c' | '%s(%d): %s while loading %s\n'
+0x13a1e	74	near	0.63	rrrmenu:0x1b3ba:set_screen	'OPTI'
+0x13a68	129	new	0.35	rrr:0x21a32:radopen	'OPTIE.RRR' | 'optie.c' | '%s(%d): %s while writing %s' | '%s(%d): %s while reading %s'
+0x13ae9	94	new	0.53	rrrmenu:0x22d36:unset_cl	'GINF' | 'gameinfo.c' | '%s(%d): %s while loading %s\n'
+0x13b47	74	near	0.63	rrrmenu:0x1b3ba:set_screen	'GINF'
+0x13b91	807	new	0.14	rrr:0x1475f:center_camera	'gameinfo.c'
+0x13eb8	368	new	0.17	rrrmenu:0x16ef3:debugmsg	'gameinfo.c'
+0x14028	5	same	1.00	rrrmenu:0x10029:cd_fopen	
+0x1402d	1039	new	0.15	rrrmenu:0x10e69:menu_init	'gameinfo.c'
+0x1443c	32	near	0.80	rrr:0x1b67b:check_object_nr	'%s(%d) : slot index [ %d ] onbekend\n'
+0x1445c	94	new	0.53	rrrmenu:0x22d36:unset_cl	'SLOT' | 'slot.c' | '%s(%d): %s while loading %s\n'
+0x144ba	74	near	0.63	rrrmenu:0x1b3ba:set_screen	'SLOT'
+0x14504	285	new	0.32	rrrmenu:0x121b3:init_anims	'SLOT.RRR' | 'slot.c' | '%s(%d): %s while writing %s' | '%s(%d): %s while reading %s' | ' SLOT USED = %d'
+0x14621	61	new	0.56	rrrmenu:0x10052:cd_dir_create	'SLOT.RRR' | 'slot.c' | '%s(%d): %s while writing %s'
+0x1465e	166	new	0.40	rrr:0x1be41:do_exit_proc	'slot.c'
+0x14704	528	new	0.15	rrrmenu:0x18cb6:file_path	'slot.c' | 'O%d.SVE' | 'C%d.SVE' | 'G%d.SVE'
+0x14914	368	new	0.16	rrr:0x18ae5:cell_checks	'slot.c'
+0x14a84	62	new	0.56	rrrmenu:0x21446:calc_max_buttons	'slot.c'
+0x14ac2	32	near	0.80	rrr:0x1b67b:check_object_nr	'%s(%d) : score index [ %d ] onbekend\n'
+0x14ae2	94	new	0.53	rrrmenu:0x22d36:unset_cl	'SCOR' | 'score.c' | '%s(%d): %s while loading %s\n'
+0x14b40	74	near	0.63	rrrmenu:0x1b3ba:set_screen	'SCOR'
+0x14b8a	311	new	0.30	rrrmenu:0x121b3:init_anims	'SCORE.RRR' | 'score.c' | 'Davilex' | '%s(%d): %s while writing %s' | '%s(%d): %s while reading %s'
+0x14cc1	105	new	0.47	rrrmenu:0x121b3:init_anims	'score.c' | 'SCORE.RRR' | '%s(%d): %s while writing %s'
+0x14d2a	55	new	0.59	rrrmenu:0x1062d:init_animation	'score.c'
+0x14d61	57	new	0.38	rrrmenu:0x1d875:mc_compare	
+0x14d9a	301	new	0.24	reken:0x180af:showcursor	'score.c'
+0x14ec7	358	new	0.48	rrrmenu:0x12364:load_overdracht	
+0x1502d	163	new	0.48	rrrmenu:0x1232d:save_overdracht	'wb' | 'RRRIO.INF' | 'infio.c' | '%s(%d), unable to write %s' | '%s(%d), unable to close file %s' | '%s(%d), error while writing file %s, %d of %d'
+0x150d0	137	new	0.58	rrrmenu:0x1232d:save_overdracht	'rb' | 'RRRIO.INF' | 'infio.c' | '%s(%d), unable to close file %s'
+0x15159	106	near	0.62	rrr:0x1ad9a:do_get_next_module	
+0x152f4	68	new	0.51	rrrmenu:0x37deb:?	
+0x15336	49	new	0.58	rrrmenu:0x37deb:?	
+0x15366	2	new	0.00	:0x0:	
+0x15368	975	new	0.19	rrr:0x111e8:main	'req_rn.c' | '%s(%d) : rnaam_cfg error detected : %s\n' | ' %s(%d) : form init failed\n' | 'Hallo, wie heiát du?'
+0x1573a	18	near	0.62	reken:0x10854:?	
+0x1574a	703	new	0.21	reken:0x12844:genereergetallen	'req_rq.c' | '%s(%d) : req_hvraag_cfg error detected : %s\n'
+0x15a09	595	new	0.21	rrrmenu:0x119cc:einde_film	'req_rw.c' | '%s(%d) : req_vraag_cfg error detected : %s\n'
+0x15c5c	99	new	0.37	rrr:0x11db8:save_shade_tables	
+0x15cbf	48	new	0.19	rrrmenu:0x14db7:busy_fx	
+0x15cef	352	new	0.32	reken:0x19c04:playsample	
+0x15e4f	29	near	0.62	reken:0x2f69e:?	
+0x15e6c	53	new	0.51	rrr:0x1b67b:check_object_nr	'%s(%d) : font (%d) was not allocated.\n' | '%s(%d) : illegal font handle ( %d ) detected\n'
+0x15ebc	76	near	0.61	rrrmenu:0x16240:exit_snd	'font.c'
+0x15f08	228	new	0.26	rrrmenu:0x1b7ab:allocate_ascii_set	'font.c' | '%s(%d) : file %s not found\n' | '%s(%d) : illegal file size %d not found\n' | '%s(%d) : can not handle more than %d fonts.\n' | '%s(%d) : unable to allocate %d bytes for %s.\n' | '%s(%d) : error while reading %s.\n'
+0x15fec	186	new	0.22	rrrmenu:0x2534b:fload	'font.c'
+0x160a6	96	new	0.34	rrrmenu:0x2937a:copypart	'font.c'
+0x16106	66	new	0.46	rrrmenu:0x38edf:?	'font.c'
+0x16148	196	new	0.36	rrrmenu:0x13e48:getenv	'font.c'
+0x1620c	96	new	0.34	rrrmenu:0x2937a:copypart	'font.c'
+0x1626c	188	new	0.29	reken:0x19a50:playintrosamples	'font.c'
+0x16328	123	new	0.42	reken:0x194e7:centerxstring	'font.c' | 's[%i] =%d  '
+0x163cd	45	new	0.33	rrr:0x15cf1:free_object_anims	'font.c'
+0x163fa	116	new	0.48	rrrmenu:0x13cff:do_exit_proc	'm_main.c'
+0x1646e	16	near	0.80	rrrmenu:0x194aa:enable_smack	
+0x1647e	145	new	0.21	rrrmenu:0x1a79c:UNPACK_PCC_FILE_SCREEN	
+0x1650f	730	new	0.16	rrrmenu:0x12afd:load_somdata	'm_main.c'
+0x16aa6	406	new	0.16	rrrmenu:0x17a9e:load_xvga_map	'm_main.c' | '%-14s' | '%-2d' | 'Tastatur' | 'Joystick 1' | 'Unbekannt'
+0x16c3c	269	new	0.30	rrrmenu:0x17a9e:load_xvga_map	'm_main.c' | '%s(%d) : mainmenu_cfg error detected : %s\n' | 'HOOFD.PCX'
+0x16d72	1070	new	0.19	rrrmenu:0x10e69:menu_init	'm_main.c' | 'Bist du sicher, daá du neu anfangen m\x94chtest?' | 'Bist du sicher, daá du dieses Spiel beenden m\x94chtest?' | 'ÿÿÿÿ'
+0x171a0	288	new	0.20	rrrmenu:0x30cca:display_string	'%-23s' | '%-16s' | '%-2d'
+0x172c0	170	new	0.31	rrrmenu:0x3756d:fill_pattern	'L E E R'
+0x1736a	128	new	0.24	rrr:0x1b6bf:high_score	
+0x173ea	113	new	0.31	rrr:0x1b6bf:high_score	
+0x1745b	672	new	0.16	rrr:0x14534:racer_bounce	'm_start.c'
+0x176fb	303	new	0.26	reken:0x10dd8:teken_frame	'm_start.c'
+0x1782a	414	new	0.15	reken:0x198c7:loadstatus	'm_start.c'
+0x179c8	219	new	0.31	rrrmenu:0x21f1a:handle_bonje_fm	'm_start.c' | '%s(%d) : opstarten_cfg error detected : %s\n' | 'NIEWSPLR.PCX' | 'Die Maus wurde nicht gefunden. In LIESMICH.TXT ist beschrie
+0x17aa3	204	new	0.29	rrr:0x15f9e:load_bull_drive_anims	'm_start.c' | '%s(%d) : opstarten_cfg error detected : %s\n' | 'NIEWSPLR.PCX' | 'Die Maus wurde nicht gefunden. In LIESMICH.TXT ist beschrie
+0x17b74	1088	new	0.15	rrrmenu:0x10e69:menu_init	'm_start.c' | 'M\x94chtest du %s l\x94schen?' | 'ÿÿÿÿ'
+0x17fb4	1454	new	0.14	rrr:0x111e8:main	'm_start.c' | 'M\x94chtest du %s laden?' | 'M\x94chtest du %s l\x94schen?' | 'ÿÿÿÿ'
+0x18562	793	new	0.14	rrrmenu:0x1793e:load_xvga_map_images_mem	'm_score.c' | '%-2d' | '%-16s' | '%16s' | '%2d' | '%6d'
+0x1887b	697	new	0.13	rrrmenu:0x12990:rapport_screen	'm_score.c' | '%-2d' | '%-16s' | '%16s' | '%2d' | '%6d'
+0x18b34	196	new	0.37	rrrmenu:0x29688:filelength	'm_score.c' | '%s(%d) : hiscore_cfg error detected : %s\n'
+0x18bf8	176	new	0.35	rrrmenu:0x16158:init_snd	'm_score.c' | '%s(%d) : hiscore_cfg error detected : %s\n'
+0x18cad	109	new	0.31	rrr:0x22e32:xvga_src_fclose	
+0x18d1a	99	new	0.28	reken:0x19a50:playintrosamples	
+0x18d7d	39	near	0.60	rrrmenu:0x10e2d:world_flash	
+0x18da4	41	new	0.59	rrrmenu:0x22d36:unset_cl	
+0x18dcd	37	new	0.42	rrrmenu:0x16240:exit_snd	
+0x18ec2	275	new	0.23	rrr:0x1be78:fatal_exit	
+0x18fd5	37	new	0.44	rrrmenu:0x31c5b:tell	
+0x18ffa	52	new	0.46	rrrmenu:0x30db1:change_state1_to_state2	
+0x1902e	48	new	0.38	rrrmenu:0x296c5:rewind	
+0x1905e	38	near	0.60	rrrmenu:0x14d7d:get_vol_fx2	
+0x19084	46	new	0.45	rrrmenu:0x26482:putch	
+0x190b2	39	new	0.33	rrrmenu:0x1a4ab:srand	
+0x190d9	253	new	0.23	rrrmenu:0x21f1a:handle_bonje_fm	'%-7s'
+0x191d6	63	new	0.31	rrrmenu:0x21430:calc_max_fields	
+0x19215	81	new	0.47	rrrmenu:0x30dc6:change_state2_to_state1	
+0x19266	95	new	0.56	rrrmenu:0x1062d:init_animation	
+0x192c5	268	new	0.28	rrrmenu:0x164f2:claim_snd_file	'Dr\x81cke eine Taste f\x81r: ' | '%s %s' | 'Diese Taste, <%s>, wurde eher definiert. W\x84hle eine ande
+0x193d1	315	new	0.20	rrrmenu:0x2629b:mod_play_once	'SPRINGEN' | '%-8s' | 'SCHIEáEN'
+0x1950c	63	new	0.32	rrr:0x107f6:goodbye	
+0x1954b	133	new	0.22	rrr:0x23b68:load_pcc_file	
+0x195d0	200	new	0.29	rrrmenu:0x37650:release_song	
+0x19698	189	new	0.38	rrrmenu:0x21f1a:handle_bonje_fm	'Joystick 1 ist eingestellt.' | 'Joystick 1 ist noch nicht eingestellt.'
+0x19755	75	near	0.68	rrrmenu:0x1111a:joystick_button	
+0x197a0	35	new	0.56	rrrmenu:0x30dc6:change_state2_to_state1	
+0x197c3	734	new	0.16	reken:0x13d95:wiskaartjes	'CJS.TMP' | 'Er kan niet gecalibreerd worden. Er is niet genoeg schijfge | 'Zentriere den Joystick und dr\x81cke auf einen Knopf.' | 'Halte den Joystick LINKS OBEN und dr\x81cke auf einen Knopf | 'Halte den Joystick RECHTS UNTEN und dr\x81cke auf einen Kno | 'Selektiere einen Knopf f\x81r SPRINGEN.'
+0x19aa1	335	new	0.22	rrrmenu:0x119cc:einde_film	'm_bedien.c' | '%s(%d) : bediening_cfg error detected : %s\n' | 'BEDIEN.PCX'
+0x19bf5	34	new	0.53	reken:0x19ae7:?	
+0x19c15	959	new	0.17	rrrmenu:0x119cc:einde_film	'MB.TMP' | 'De bediening kan niet ingesteld worden. Er is niet genoeg s | 'Joystick 1 ist nicht eingestellt.' | 'CTRL.RRR'
+0x19fd4	49	new	0.32	rrrmenu:0x10bfe:draw_groep_on	
+0x1a005	108	new	0.34	rrrmenu:0x29688:filelength	
+0x1a071	80	new	0.41	rrrmenu:0x10300:check_track	'm_opties.c' | '%s(%d) : graad %d is incorrect'
+0x1a0c1	204	new	0.36	rrrmenu:0x121b3:init_anims	'm_opties.c' | '%s(%d) : opties_cfg error detected : %s\n' | 'OPTIES.PCX'
+0x1a194	52	new	0.51	reken:0x15c3f:?	
+0x1a1c8	504	new	0.20	reken:0x10654:INIT_TEST	'OPT.TMP' | 'OPTIE.RRR'
+0x1a3c0	47	same	1.00	rrrmenu:0x1a452:time	
+0x1a3ef	6	same	1.00	rrrmenu:0x1a481:initrandnext	
+0x1a3f5	36	same	1.00	rrrmenu:0x1a487:rand	
+0x1a419	16	same	1.00	rrrmenu:0x1a4ab:srand	
+0x1a429	34	same	1.00	rrrmenu:0x1ca52:printf	
+0x1a44b	1	new	0.00	:0x0:	
+0x1a44c	24	same	1.00	rrrmenu:0x18b64:exit	
+0x1a464	22	same	1.00	rrrmenu:0x18b7c:_exit	
+0x1a480	86	same	1.00	rrrmenu:0x18b98:is_cdrom_drive	
+0x1a4d6	207	same	1.00	rrr:0x21815:locate_cd_rom	'x:%s\\%s' | 'x:\\%s' | 'NOCD' | 'cdromcheckname=%s\n' | '%s\n'
+0x1a5a5	171	same	1.00	rrrmenu:0x18cb6:file_path	'path=%s\n' | 'failed goto path=%s\n'
+0x1a650	56	same	1.00	rrrmenu:0x13b3d:check_arg_strs	
+0x1a688	41	same	1.00	rrrmenu:0x13b75:RESET_ANIM_BASE	
+0x1a6b1	145	same	1.00	rrrmenu:0x13b9e:ADD_ANIM_BASE	'stdlib.c' | ' %s(%d) : anim base not properly reset.' | ' %s(%d) : too many mem_images '
+0x1a742	48	same	1.00	rrrmenu:0x13c2f:ADD_ARRAY_TO_ANIM_BASE	
+0x1a772	118	same	1.00	rrrmenu:0x13c5f:ADD_DEMI_ARRAY_TO_ANIM_BASE	
+0x1a7e8	42	same	1.00	rrrmenu:0x13cd5:DO_USER_EXIT	
+0x1a849	243	same	1.00	rrr:0x1be78:fatal_exit	'----------------------------------------------------------- | '%s\n'
+0x1a93c	114	same	1.00	rrrmenu:0x16ef3:debugmsg	'at+' | 'debug.txt' | 'CTRL-ALT-X pressed' | 'foto%d.pcx' | 'file %s is aangemaakt.' | 'rctools.c'
+0x1aad7	6	same	1.00	rrrmenu:0x1513c:set_mixer_frequency	
+0x1aadd	6	same	1.00	rrrmenu:0x1513c:set_mixer_frequency	
+0x1aae9	6	same	1.00	rrrmenu:0x1513c:set_mixer_frequency	
+0x1aaf5	6	same	1.00	rrrmenu:0x10627:sound_ok	
+0x1aafb	263	same	1.00	rrr:0x1f222:INIT_XVGA_LIB	'startup memory allocation : not enough free memory\n' | 'rctools.c' | ' %s(%d) : einde init xvga_lib\n'
+0x1ac02	62	same	1.00	rrrmenu:0x171a9:xvga_clear_screen	
+0x1ac40	117	same	1.00	rrr:0x1f367:xvga_restore_screen	'rctools.c' | "screen allocation wasn't ok %s(%d)" | "buffer screen allocation wasn't ok %s(%d)"
+0x1acb5	145	same	1.00	rrr:0x1f3dc:xvga_store_screen	'rctools.c' | "screen allocation wasn't ok %s(%d)" | "buffer screen allocation wasn't ok %s(%d)"
+0x1ad46	29	same	1.00	rrrmenu:0x172ed:exit_screen_buffer	'rctools.c' | '%s(%d) : x coord out of range %d' | '%s(%d) : y coord out of range %d' | "check char  != '?'"
+0x1adee	100	same	1.00	rrrmenu:0x17395:init_screen_buffer	'startup memory allocation : not enough memory free\n'
+0x1ae52	39	same	1.00	rrrmenu:0x173f9:disable_vb	
+0x1ae79	100	same	1.00	rrrmenu:0x17420:enable_vb	'to enable virtual buffers you need to allocate screen buffe
+0x1aedd	70	same	1.00	rrr:0x1f604:xvga_do_screen_update	'rctools.c' | ' %s(%d) : to update the screen you need to allocate a scree
+0x1af59	118	same	1.00	rrr:0x1f680:alloc_xvga_map	'rctools.c' | '%s(%d) : allocate map failed'
+0x1afcf	81	same	1.00	rrr:0x1f6f6:DEALLOC_XVGA_MAP	'rctools.c' | '%s(%d) : dealloc_map called twice or without any alloc !'
+0x1b020	116	same	1.00	rrr:0x1f747:alloc_xvga_map2	'rctools.c' | '%s(%d) : allocate map failed'
+0x1b094	81	same	1.00	rrr:0x1f7bb:DEALLOC_XVGA_MAP2	'rctools.c' | '%s(%d) : dealloc map2 called twice or without any alloc !'
+0x1b0e5	51	same	1.00	rrr:0x1f80c:DEALLOC_XVGA_SPRITES	'rctools.c' | '%s(%d) : dealloc sprites called twice or without any alloc 
+0x1b1bf	187	same	1.00	rrr:0x1f8e6:alloc_mem_bk	'rctools.c' | '%s(%d) : mem bk images alloc failed %d size = %d Bytes' | '%s(%d) : mem bk images alloc failed'
+0x1b27a	97	same	1.00	rrr:0x1f9a1:dealloc_mem_bk	'rctools.c' | '%s(%d) : dealloc mem bk called twice or without any alloc !
+0x1b2f4	121	same	1.00	rrrmenu:0x17883:compile_sprite	'rctools.c' | '%s(%d) : load xvga_map_images : xvga_src_fopen ( %s ) faile | 'Aantal = %d\n' | 'max %d\n' | '%s(%d) : load xvga_map_images : read/write failure <%s>' | 'Kaart bestand kon niet geopend worden.'
+0x1b85a	303	same	1.00	rrr:0x1ff81:scr_printf	'rctools.c' | '%s(%d) : ascii y size <?= 0 ???' | '%s(%d) : ascii x size <?= 0 ???' | '%s(%d) : trying to print beyond screen limits %d'
+0x1b989	272	same	1.00	rrr:0x200b0:pixel_printf	'rctools.c' | '%s(%d) : ascii y size <?= 0 ???' | '%s(%d) : ascii x size <?= 0 ???' | '%s(%d) : trying to print beyond screen limits %d'
+0x1ba99	350	same	1.00	rrrmenu:0x18052:buffer_printf	'rctools.c' | '%s(%d) : ascii y size <?= 0 ???' | '%s(%d) : ascii x size <?= 0 ???' | '%s(%d) : trying to print beyond screen limits %d' | '%s(%d) : trying to print in empty or negative sized buffer 
+0x1bbf7	36	same	1.00	rrrmenu:0x181b0:calc_word_length	
+0x1bc1b	34	same	1.00	rrrmenu:0x181d4:calc_space_length	
+0x1bc3d	110	same	1.00	rrrmenu:0x181f6:calc_line_length	
+0x1bcab	116	same	1.00	rrrmenu:0x18264:calc_nr_of_lines	
+0x1bd1f	258	same	1.00	rrrmenu:0x182d8:print_centered_wrapped	
+0x1be21	178	same	1.00	rrrmenu:0x183da:print_wrapped	' %s(%d) : trying to set fg colors beyond color scope :%d' | ' %s(%d) : trying to set bk colors beyond color scope :%d'
+0x1bf1e	12	same	1.00	rrrmenu:0x184d7:TOGGLE_MSG_COLORS	
+0x1bf2a	608	same	1.00	rrrmenu:0x184e3:message	
+0x1c18a	719	same	1.00	rrrmenu:0x18743:yn_message	'rctools.c' | '%s(%d) : you did not specify an ascii set to use' | 'rb'
+0x1c524	73	same	1.00	rrrmenu:0x25416:realalloc	
+0x1c56d	6	same	1.00	rrrmenu:0x1513c:set_mixer_frequency	'failed to alloc size %d\n' | 'setting vbuffer to size %d\n'
+0x1c5cc	110	same	1.00	rrrmenu:0x254be:realfree	
+0x1c63c	2	near	0.67	rrrmenu:0x38aeb:?	
+0x1c6b0	541	same	1.00	rrrmenu:0x1cae8:?	
+0x1c8cd	59	same	1.00	rrrmenu:0x1cd05:__do_exit_with_msg__	
+0x1c908	9	same	1.00	rrrmenu:0x1cd40:___GETDSStart_	
+0x1c911	5	new	0.50	reken:0x22f2d:?	
+0x1c914	41	same	1.00	rrrmenu:0x1de7b:rev_blt_char	
+0x1c93d	78	same	1.00	rrrmenu:0x1dea4:xvga_check_mouse_buttons	
+0x1c98b	97	same	1.00	rrr:0x293d6:xvga_get_mouse_pos	'mouse.c' | ' %s(%d) : illegal frame nr for mouse %d (max %d), current a
+0x1ca4f	12	same	1.00	rrrmenu:0x1dfad:set_mouse_hotspot	
+0x1ca5b	133	same	1.00	rrrmenu:0x1dfb9:g_bk_mouse_get	
+0x1cae0	144	same	1.00	rrrmenu:0x1e03e:g_bk_mouse_set	
+0x1cb70	469	same	1.00	rrr:0x295bb:g_fg_mouse_set	
+0x1cd45	49	same	1.00	rrr:0x29790:set_bk_mouse	
+0x1cd76	99	same	1.00	rrr:0x297c1:get_bk_mouse	
+0x1cdd9	24	same	1.00	rrrmenu:0x1e354:TMP_SET_MOUSE_OFF	
+0x1cdf1	24	same	1.00	rrrmenu:0x1e354:TMP_SET_MOUSE_OFF	
+0x1ce09	45	same	1.00	rrrmenu:0x1e384:SET_MOUSE_ON	
+0x1ce36	45	same	1.00	rrrmenu:0x1e3b1:SET_MOUSE_OFF	
+0x1ce63	270	same	1.00	rrr:0x298ae:SET_MOUSE_ANIM	'ÿÿ' | 'mouse.c' | ' %s(%d) : illegal animation for mouse %d (max %d), current  | '%s(%d) : image %d used, is out side bounds (%d).\n' | '%s(%d) : mouse image (%d) is trying to dereference a NULL p
+0x1cfb7	6	same	1.00	rrrmenu:0x10627:sound_ok	
+0x1cfbd	314	same	1.00	rrr:0x29a08:INIT_MOUSE_SYSTEM	'mouse.c' | ' %s(%d) : mouse driver NOT found\n' | ' %s(%d) : mouse driver installed\n' | ' N' | ' %s(%d) : mouse buffer allocation failed.' | ' %s(%d) : mouse driver init ok\n'
+0x1d139	1	new	0.00	:0x0:	
+0x1d13a	52	same	1.00	rrr:0x29b85:update_mouse_cursor	
+0x1d16e	239	same	1.00	rrrmenu:0x1e6a9:handle_mouse	"can't handle uninitialised mouse"
+0x1d25d	39	same	1.00	rrrmenu:0x1cd4c:EMPTY_KEY_BUFFER	
+0x1d284	24	same	1.00	rrrmenu:0x1cd73:USE_KEYBUFFER	
+0x1d29c	111	same	1.00	rrrmenu:0x1cd8b:newint9	
+0x1d30b	59	same	1.00	rrrmenu:0x1cdfa:INSTALLINT9	
+0x1d346	43	same	1.00	rrrmenu:0x1ce35:UNINSTALLINT9	
+0x1d371	87	same	1.00	rrrmenu:0x1ce60:KEYISPRESSED	
+0x1d3c8	31	new	0.50	rrrmenu:0x137d5:?	
+0x1d3e7	41	new	0.56	rrrmenu:0x24996:vsprintf	
+0x1d410	39	near	0.76	rrrmenu:0x137e8:sprintf	
+0x1d437	14	same	1.00	rrrmenu:0x1a4bb:xvga_set_palette	
+0x1d445	156	same	1.00	rrrmenu:0x1a4c9:FADE_AWAY	
+0x1d4e1	185	same	1.00	rrrmenu:0x1a565:FADE_IN	
+0x1d59a	82	same	1.00	rrr:0x233f3:read_pcx_line	
+0x1d5ec	129	same	1.00	rrr:0x23445:read_pcx_line2	'rcpcx.c' | '%s(%d) : read_pcx_line out of bounds'
+0x1d6a9	66	same	1.00	rrr:0x23502:UNPACK_PCX_FILE_SCREEN	
+0x1d6eb	81	same	1.00	rrrmenu:0x1a79c:UNPACK_PCC_FILE_SCREEN	
+0x1d7ae	87	same	1.00	rrr:0x23607:unpack_pcc_file_buffer	
+0x1d805	48	same	1.00	rrrmenu:0x1a9ba:UNPACK_PCC_FILE_BUFFER2	
+0x1d846	492	near	0.97	rrr:0x2369f:load_pcx_file	'rcpcx.c' | '%s(%d) : file <%s> could not open' | '%s(%d) : file <%s> read/write error <%s>\n' | ' %s(%d) : error reading\n' | ' %s(%d)  : header read]\n' | ' %s(%d)  : no error header read]\n'
+0x1de21	68	same	1.00	rrrmenu:0x1afd2:save_pcx_file	
+0x1de8b	23	same	1.00	rrr:0x23ce4:get_pixel_xy	
+0x1dea2	100	same	1.00	rrr:0x23cfb:get_pakket	
+0x1df06	137	same	1.00	rrr:0x23d5f:write_pcx_line	
+0x1df8f	33	same	1.00	rrr:0x23de8:pack_pcx_file	'rb' | 'p0.pcx' | 'wb'
+0x1e0a5	93	same	1.00	rrrmenu:0x1d7c3:alloc_mem_images	'ÿÿ' | 'rcimgret.c' | '%s(%d) :\n\t\tnot enough memory free for image allocation.\ | '%s(%d) : out of array bounds %d (max:%d), array item :%d'
+0x1e1c5	719	same	1.00	rrr:0x2643f:use_mem_images	'rb' | 'rcimgret.c' | '%s(%d) : unable to open file <%s>' | 'ÿÿ' | '%s(%d) : out of array bounds %d (max:%d), array item :%d' | '%s(%d) : index file seek error (probably wrong index %d)'
+0x1e494	116	same	1.00	rrr:0x2670e:disable_mem_images	'ÿÿ' | 'rcimgret.c' | '%s(%d) : disable_mem_images array %d is out of array bounds
+0x1e508	520	same	1.00	rrr:0x26782:init_mem_images	'rb' | 'rcimgret.c' | '%s(%d) : file <%s> could not be opened' | 'ÿÿ' | '%s maxmemimages = %d\n' | '%s(%d) : max_mem_image_ptr has impossible value %d'
+0x1e710	260	same	1.00	rrrmenu:0x1e8bd:init_mem_button	'rcbutton.c' | '%s(%d) : write to null button ptr' | '%s(%d) : load mem buton #%d failed.rcbutton.c' | '%s(%d) : load index buton #%d failed.rcbutton.c'
+0x1e814	149	same	1.00	rrrmenu:0x1e9c1:INIT_BUTTON_INDEX	'%s(%d) : filename too big :%d is max.rcbutton.c' | '%s(%d) : indexfilename too big :%d is max.rcbutton.c'
+0x1e8a9	385	same	1.00	rrr:0x2de85:load_button_pcc	'rcbutton.c' | '%s(%d) : write to null button ptr' | '%s(%d) : could not load file <%s> in rcs.img' | '%s(%d) : memory overlfow error :%ld bytes' | '%s(%d) : read/write error.'
+0x1ea2a	556	same	1.00	rrrmenu:0x1ebd7:load_index_button	'rcbutton.c' | '%s(%d) : write to null button ptr' | 'rb' | '%s(%d) : could open img file <%s>' | '%s(%d) : read/write error in indexfile <%s>' | '%s(%d) : size of button image is zero or negative'
+0x1ecd3	186	same	1.00	rrrmenu:0x1ee80:SET_BUTTON	'rcbutton.c' | '%s(%d) : attempting to read NULL button to screen'
+0x1ed8d	326	same	1.00	rrrmenu:0x1ef3a:activate_xvga_buttons	'xvgalib.img' | 'xvgalib.ind' | 'rcbutton.c' | '%s(%d) : attempting to activate NULL buttons' | '%s(%d) : passed internal safety barrier' | '%s(%d) : impossible value'
+0x1eed3	146	same	1.00	rrrmenu:0x1f080:ACTIVATE_BUTTONS	'rcbutton.c' | '%s(%d) : passed internal safety barrier' | '%s(%d) : impossible value'
+0x1ef65	20	same	1.00	rrrmenu:0x1f112:DEACTIVATE_BUTTONS	
+0x1ef79	191	same	1.00	rrrmenu:0x1f126:show_active_buttons	'rcbutton.c' | '%s(%d) : read/write error for button <%d>'
+0x1f038	87	same	1.00	rrrmenu:0x1f1e5:handle_buttons	
+0x1f08f	231	same	1.00	rrrmenu:0x264e2:fg_initpm	
+0x1f176	46	same	1.00	rrrmenu:0x265c9:?	
+0x1f1a4	86	same	1.00	rrrmenu:0x265f7:?	
+0x1f1fa	68	same	1.00	rrrmenu:0x2664d:?	
+0x1f23e	3	new	0.50	rrrmenu:0x10627:sound_ok	
+0x1f241	21	same	1.00	rrrmenu:0x26694:?	
+0x1f256	39	same	1.00	rrrmenu:0x266a9:?	
+0x1f27d	45	same	1.00	rrrmenu:0x266d0:?	
+0x1f2aa	1	new	0.00	:0x0:	
+0x1f2ab	1	new	0.00	:0x0:	
+0x1f2ac	25	same	1.00	rrrmenu:0x266ff:?	
+0x1f2c5	31	same	1.00	rrrmenu:0x26718:?	
+0x1f2e4	32	same	1.00	rrrmenu:0x26737:?	
+0x1f304	15	same	1.00	rrrmenu:0x26757:?	
+0x1f313	11	same	1.00	rrrmenu:0x26766:?	
+0x1f31e	7	new	0.00	:0x0:	
+0x1f323	49	near	0.89	rrrmenu:0x26771:?	
+0x1f354	49	same	1.00	rrrmenu:0x267a7:?	
+0x1f385	22	same	1.00	rrrmenu:0x267d8:?	
+0x1f39b	1	new	0.00	:0x0:	
+0x1f39c	30	same	1.00	rrrmenu:0x28961:fg_vbinit	'ÿ\x90'
+0x1f3c0	145	same	1.00	rrr:0x21995:RADMALLOC	'%d bytes alloc\n' | 'smaller 0\n' | 'success\n' | 'failure\n' | 'radmal.i' | ' %s(%d) : not enough memory, start op met /NOSMACK of /MINI
+0x1f451	9	near	0.80	rrrmenu:0x193d3:RADFREE	
+0x1f458	5	new	0.50	reken:0x22f2d:?	
+0x1f45d	53	same	1.00	rrr:0x21a32:radopen	
+0x1f492	61	same	1.00	rrr:0x21a67:radread	' %s(%d) : smacker file not open yet'
+0x1f4cf	14	same	1.00	rrrmenu:0x1943f:radseekbegin	
+0x1f4dd	23	same	1.00	rrrmenu:0x1944d:radseekcur	
+0x1f4fc	40	same	1.00	rrrmenu:0x1946c:radclose	
+0x1f524	11	same	1.00	rrrmenu:0x19494:init_smack	
+0x1f545	389	same	1.00	rrr:0x21b1a:buffer_play_smack	'smacker.c' | ' %s(%d) : smacker not initialized'
+0x1f6ca	435	same	1.00	rrr:0x21c9f:get_buffer_play_smack	'smacker.c' | ' %s(%d) : smacker not initialized' | ' %s(%d) : please close other smack file first.' | ' %s(%d) : smacke file not opened' | ' %s(%d) : smack file not opened'
+0x1fc26	446	same	1.00	rrr:0x221fb:buffer_play_smack_xy	'smacker.c' | ' %s(%d) : smacker not initialized' | 'error opening smacker %s\n'
+0x1ffab	884	same	1.00	rrr:0x22580:buffer_play_smack_sound_xy	'smacker.c' | ' %s(%d) : smacker not initialized' | 'doei' | 'disable vb---\n' | 'vb disabled--\n' | 'mode set--\n'
+0x2031f	449	same	1.00	rrr:0x228f4:get_buffer_play_smack_xy	'smacker.c' | ' %s(%d) : smacker not initialized'
+0x204e0	61	same	1.00	rrrmenu:0x2eb31:fg_mouseini	
+0x2051d	21	same	1.00	rrrmenu:0x2eb6e:?	
+0x20532	19	same	1.00	rrrmenu:0x2eb83:?	
+0x20545	59	same	1.00	rrrmenu:0x2eb96:?	
+0x20580	90	same	1.00	rrrmenu:0x2ebd1:?	
+0x205da	229	same	1.00	rrrmenu:0x2ec2b:?	
+0x206bf	31	same	1.00	rrrmenu:0x2ed10:?	
+0x206de	167	same	1.00	reken:0x2b4bb:?	
+0x20785	396	same	1.00	rrrmenu:0x2edd6:?	
+0x20911	583	near	0.88	reken:0x2b766:?	
+0x20b58	741	same	1.00	rrrmenu:0x2f1a9:?	
+0x20e3d	34	new	0.18	rrrmenu:0x26757:?	
+0x20e5f	1145	near	0.99	rrrmenu:0x2f48e:?	
+0x212d8	44	new	0.57	rrrmenu:0x1f2ff:fg_setcolor	
+0x21304	13	same	1.00	rrrmenu:0x2d296:?	
+0x21311	21	new	0.44	rrrmenu:0x1f313:?	
+0x21326	243	new	0.21	reken:0x2b766:?	
+0x21419	446	new	0.60	rrrmenu:0x2f1a9:?	
+0x215d7	497	new	0.39	rrrmenu:0x2f48e:?	
+0x217c8	120	new	0.50	rrr:0x215e0:?	
+0x21840	24	same	1.00	rrrmenu:0x28980:memset	
+0x2185e	47	same	1.00	rrrmenu:0x1444b:DSPOut	
+0x2188d	155	same	1.00	rrrmenu:0x1447a:set_dsp_vars	
+0x21928	182	same	1.00	rrrmenu:0x14515:dsp_version	'YES' | 'NO' | 'DSP VERSION:%d.%d\nDMA CHANNEL (8bit):%d\nDMA CHANNEL (16bi
+0x21b04	41	same	1.00	rrrmenu:0x146f1:set_play_mode	'unknown mode selected..\n'
+0x21b2d	252	same	1.00	rrrmenu:0x1471a:dsp_start	
+0x21c36	123	same	1.00	rrrmenu:0x14823:dsp_set_time_const	
+0x21cb1	119	same	1.00	rrrmenu:0x1489e:dsp_set_rate	
+0x21da9	60	same	1.00	rrrmenu:0x14996:INIT_FXS	
+0x21de5	39	same	1.00	rrrmenu:0x149d2:check_free_fx	
+0x21e0c	157	same	1.00	rrrmenu:0x149f9:add_fx2	
+0x21ea9	154	same	1.00	rrrmenu:0x14a96:register_mod	
+0x21f43	165	same	1.00	rrrmenu:0x14b30:add_stereo_fx	
+0x21fe8	35	same	1.00	rrrmenu:0x14bd5:track_busyp	
+0x2200b	160	same	1.00	rrrmenu:0x14bf8:add_track_fx	
+0x220ab	41	same	1.00	rrrmenu:0x14c98:stop_track_fx	
+0x220d4	128	same	1.00	rrrmenu:0x14cc1:get_track_fx_progress	'fxs.c' | ' %s(%d) : reference to illegal track # %d (0..%d)\n'
+0x22154	60	same	1.00	rrrmenu:0x14d41:set_vol_fx2	
+0x22190	58	same	1.00	rrrmenu:0x14d7d:get_vol_fx2	
+0x221ca	49	same	1.00	rrrmenu:0x14db7:busy_fx	
+0x221fb	270	same	1.00	rrrmenu:0x14de8:InitDMADSP	
+0x22309	49	same	1.00	rrrmenu:0x14ef6:same_pagep	
+0x2233a	233	same	1.00	rrrmenu:0x14f27:AllocateDMABuffer	
+0x22423	116	same	1.00	rrrmenu:0x15010:alloc_dma_buffer	
+0x22497	55	same	1.00	rrrmenu:0x15084:SB_RESET_CARD	
+0x224ce	93	same	1.00	rrrmenu:0x150bb:sb_init_card	
+0x2252b	30	same	1.00	rrrmenu:0x15118:init_dma	
+0x22549	6	same	1.00	rrrmenu:0x10627:sound_ok	'ÿÿÿÿ'
+0x2254f	6	same	1.00	rrrmenu:0x1513c:set_mixer_frequency	'ÿÿÿÿ'
+0x22555	125	same	1.00	rrrmenu:0x15142:mixer_voice_volume	
+0x225d2	125	same	1.00	rrrmenu:0x151bf:mixer_master_volume	
+0x2264f	125	same	1.00	rrrmenu:0x1523c:mixer_midi_volume	
+0x226cc	125	same	1.00	rrrmenu:0x152b9:mixer_line_volume	
+0x22749	125	same	1.00	rrrmenu:0x15336:mixer_cd_volume	
+0x22b5c	333	same	1.00	rrrmenu:0x15749:load_wave_file	'opening %s\n' | 'succeeded\n' | 'filelength %d\n' | 'data size %d < 0 -> so quit\n' | '<%s> malloc size %d\n' | '<%s> data size %d\n'
+0x22ca9	97	same	1.00	rrrmenu:0x15896:get_wave_info_file	'getting wave info <%s>\n' | 'done %d,%d\n'
+0x22d0a	63	same	1.00	rrrmenu:0x158f7:get_frequency_file	
+0x22d49	66	same	1.00	rrrmenu:0x15936:check_stereo_file	
+0x22d97	699	same	1.00	rrrmenu:0x15984:newirq7_mono_rm	
+0x23052	473	same	1.00	rrrmenu:0x15c3f:newirq7_stereo_rm	
+0x2322b	365	same	1.00	rrrmenu:0x15e18:init_irq7	'irq7.c' | ' %s(%d) : error : irq int twice\n' | ' %s(%d) : error : irq set failed\n'
+0x23398	273	same	1.00	rrrmenu:0x15f85:exit_irq7	'irq7.c' | ' %s(%d) : error : irq reset twice\n' | 'irq reset : %d\n' | 'exit irq mono failed' | 'exit irq stereo failed'
+0x234a9	60	same	1.00	rrrmenu:0x16096:MASK_IRQ7	
+0x234e5	119	same	1.00	rrrmenu:0x160d2:UNMASK_IRQ7	
+0x2355c	15	same	1.00	rrrmenu:0x16149:set_snd_interval	
+0x2356b	232	same	1.00	rrrmenu:0x16158:init_snd	'init fxs\n' | 'get dsp version\n' | 'get dsp version = %d\n' | 'init irq\n' | 'exit irq\n' | 'buffer size = %d, %d\n'
+0x23653	27	same	1.00	rrrmenu:0x16240:exit_snd	
+0x2366e	278	same	1.00	rrrmenu:0x1625b:init_buffer_snd_system	'sndbuf.c' | ' %s(%d) : illegale (want negatieve) waarde voor het aantal  | ' %s(%d) : illegale (negatieve_ waarde voor het aantal gelui | ' %s(%d) : er moeten altijd evenveel membuffs zijn als track
+0x23784	64	same	1.00	rrrmenu:0x16371:check_snd_buff	
+0x237c4	54	same	1.00	rrrmenu:0x163b1:get_free_snd_buff	
+0x237fa	90	same	1.00	rrrmenu:0x163e7:flush_snd_buffs	
+0x23854	116	same	1.00	rrrmenu:0x16441:get_infreq_snd_buff	
+0x238c8	61	same	1.00	rrrmenu:0x164b5:get_unclaimed_file	
+0x23905	185	same	1.00	rrrmenu:0x164f2:claim_snd_file	'sndbuf.c' | ' %s(%d) : not enough files to claim\n' | '%s is stereo\n' | '%s not the same frequency\n'
+0x23eac	874	same	1.00	rrrmenu:0x16a99:play_sound_fx	'sndbuf.c' | ' %s(%d) : track %d is outside bounds (%d max)\n' | ' %s(%d) : sound index %d is outside bounds (%d max)\n' | 'play sound fx\n' | 'load wave file failed\n' | '1:add track %d (buff%d) %s , size %d \n'
+0x242e9	192	same	1.00	rrrmenu:0x1cf43:init_animations	'rcobj.c' | '%s(%d) : internal safety fuse blown (init_animations)' | 'ÿÿ' | '%s(%d) : out of memory alloc animations'
+0x243a9	96	same	1.00	rrrmenu:0x1d003:alloc_animations	'ÿÿ' | 'ÿÿÿÿ' | 'rcobj.c' | '%s(%d) : out of memory alloc objects' | '%s(%d) : you need to call init animations first!' | '%s(%d) : you need to call alloc_objects first!'
+0x24b6b	7	same	1.00	rrrmenu:0x1787c:get_mem_layers	
+0x24b72	7	same	1.00	rrrmenu:0x1787c:get_mem_layers	
+0x24b99	157	same	1.00	rrr:0x23f2c:set_clipping_limit	'rcascii.c' | ' %s(%d) : illegal clipping limit top x.' | ' %s(%d) : illegal clipping limit top y.' | ' %s(%d) : illegal clipping limit bottom x.' | ' %s(%d) : illegal clipping limit bottom y.'
+0x24c66	6	same	1.00	rrrmenu:0x10627:sound_ok	
+0x24c6c	553	same	1.00	rrr:0x23fff:restore_blt_char	'rcascii.c' | ' %s(%d) : negative y size %d\n' | ' %s(%d) : negative x size %d\n' | ' %s(%d) : negative x coord %d\n' | ' %s(%d) : x coord overflow %d\n' | ' %s(%d) : x + xs coord overflow %d\n'
+0x24eca	579	same	1.00	rrr:0x2425d:blt_char	'rcascii.c' | ' %s(%d) : negative y size %d\n' | ' %s(%d) : negative x size %d\n' | ' %s(%d) : negative x coord %d\n' | ' %s(%d) : x coord overflow %d\n' | ' %s(%d) : x + xs coord overflow %d\n'
+0x2510d	527	same	1.00	rrr:0x244a0:buffer_blt_char	'rcascii.c' | ' %s(%d) : negative y size %d\n' | ' %s(%d) : negative x size %d\n' | ' %s(%d) : negative x coord %d\n' | ' %s(%d) : x coord overflow %d\n' | ' %s(%d) : x + xs coord overflow %d\n'
+0x25322	341	same	1.00	rrr:0x246b5:SET_CURRENT_ASCII_SET	'rcascii.c' | "%s(%d) : trying to set NULL pointer ascii sets won't get yo | '%s(%d) : this value should not be NULL, ascii %d' | '%s(%d) : ascii set appears to have no (allocated) character
+0x25477	111	same	1.00	rrr:0x2480a:allocate_ascii_set	'rcascii.c' | "%s(%d) : trying to allocate a NULL pointer ascii sets won't
+0x254e6	201	same	1.00	rrr:0x24879:SET_ASCII_FG_COLOR	'rcascii.c' | '%s(%d) : trying to set the fore ground color to impossible 
+0x255af	201	same	1.00	rrr:0x24942:SET_ASCII_BK_COLOR	'rcascii.c' | '%s(%d) : trying to set the background color to impossible v
+0x25678	143	same	1.00	rrr:0x24a0b:SET_ASCII_COLOR	'rcascii.c' | '%s(%d) : trying to set the fore ground color to impossible 
+0x25707	537	same	1.00	rrr:0x24a9a:load_ascii_set	'rcascii.c' | '%s(%d) : could not open <%s>.' | '%s(%d) : read/write error for <%s>.' | '%s(%d) : ascii X size out of bounds <%s>.' | '%s(%d) : ascii Y size out of bounds <%s>.' | '%s(%d) : memory overflow for <%s>.'
+0x25920	267	same	1.00	rrrmenu:0x1bc5a:G_WRITE_TEXT2	
+0x25a2b	281	same	1.00	reken:0x21eeb:pixel_write_text	
+0x25c50	199	same	1.00	rrr:0x24fe3:write_buffer_text_xysize	
+0x25d23	202	same	1.00	rrrmenu:0x1c05e:G_WRITE_WORD	
+0x25f3c	87	same	1.00	rrrmenu:0x1c277:G_CLEAR_SLOT	
+0x25f93	117	same	1.00	rrrmenu:0x1c2ce:G_CLEAR_STONE_SLOT	
+0x26008	56	same	1.00	rrr:0x2539b:G_SET_TEXTPOSITION	'rcascii.c' | ' %s(%d) : no current ascii set.'
+0x26040	145	same	1.00	rrr:0x253d3:pixel_set_textposition	'rcascii.c' | ' %s(%d) : no current ascii set.' | 'rb'
+0x2628c	798	same	1.00	rrrmenu:0x1c5c7:RAW_WN_SET	
+0x265aa	41	same	1.00	rrrmenu:0x1c8e5:WN_UNSET	
+0x265d3	171	same	1.00	rrrmenu:0x1c90e:WN_SET	
+0x2667e	209	same	1.00	rrrmenu:0x13818:__open_flags_	
+0x2674f	196	same	1.00	rrrmenu:0x138e9:__doopen_	
+0x26813	57	same	1.00	rrrmenu:0x139ad:fsopen	
+0x2684c	10	same	1.00	rrrmenu:0x139e6:fopen	
+0x26856	104	same	1.00	rrrmenu:0x139f0:close_file	
+0x26900	29	same	1.00	rrrmenu:0x13a9a:dos_findfirst	
+0x2693c	35	same	1.00	rrrmenu:0x13ad6:?	
+0x2695f	35	same	1.00	rrrmenu:0x13af9:?	
+0x26982	33	same	1.00	rrrmenu:0x13b1c:mkdir	
+0x269a3	71	same	1.00	rrrmenu:0x13e01:stricmp	
+0x269ea	97	same	1.00	rrrmenu:0x13e48:getenv	
+0x26a4b	190	same	1.00	rrrmenu:0x13ea9:strstr	
+0x26b09	475	same	1.00	rrrmenu:0x13f67:fread	
+0x26ce4	45	same	1.00	rrrmenu:0x14142:fclose	
+0x26d11	21	same	1.00	rrrmenu:0x1416f:__shutdown_stream_	
+0x26d26	12	same	1.00	rrrmenu:0x14184:__hex_	
+0x26d32	101	same	1.00	rrrmenu:0x14190:__MkTmpFile_	
+0x26d97	144	same	1.00	rrrmenu:0x141f5:__doclose_	
+0x26e27	448	same	1.00	rrrmenu:0x14285:fwrite	
+0x26ff0	49	same	1.00	rrrmenu:0x16e50:__STOSB	
+0x27027	108	same	1.00	rrrmenu:0x16e87:__STOSD	
+0x27093	351	same	1.00	rrr:0x20b80:fast_snd_init	'easy.c' | ' %s(%d) : number of tracks is illegal %d [0..8]\n' | ' %s(%d) : init sample (%d) number out of bounds (%d)\n' | ' %s(%d) : wave info file [%s] not found\n' | 'init_snd error %d\n'
+0x271f2	17	same	1.00	rrrmenu:0x18b52:fast_snd_exit	
+0x27204	5	same	1.00	rrrmenu:0x10029:cd_fopen	
+0x27209	66	same	1.00	rrrmenu:0x23eac:__update_buffer_	
+0x2724b	252	same	1.00	rrrmenu:0x23eee:fseek	
+0x27347	66	same	1.00	rrr:0x29fd6:ftell	
+0x27389	5	same	1.00	rrrmenu:0x10029:cd_fopen	
+0x2738e	163	same	1.00	rrr:0x22ab5:init_fileio	'fileio.c' | '%s(%d) : resource files already opened' | 'rb' | '%s(%d) : could not open <%s>'
+0x27431	210	same	1.00	rrr:0x22b58:xvga_src_fseek	'no copy\n' | 'fileio.c' | '%s(%d) : fseeking past end or begin of file!' | '%s(%d) : fseeking past end file! (%d,%d,%d)'
+0x27503	71	same	1.00	rrr:0x22c2a:xvga_src_filelength	'fileio.c' | '%s(%d) : attempt at reading unopened file length'
+0x2754a	449	same	1.00	rrr:0x22c71:xvga_src_fopen	'rb' | 'fileio.c' | ' %s(%d)  : file open failed [%s]\n' | ' %s(%d)  : file open succeeded [%s]\n' | ' %s(%d)  : file open succeeded [%s] %d/%d pos %d %d %d\n'
+0x2770b	71	same	1.00	rrr:0x22e32:xvga_src_fclose	'closing copying..\n' | '%s(%d) : closing unopened file?'
+0x277a2	163	same	1.00	rrr:0x22ab5:init_fileio	'fileio.c' | '%s(%d) : resource files already opened' | 'rb' | '%s(%d) : could not open <%s>' | '%s(%d) : fseeking past end or begin of file!'
+0x278c3	71	same	1.00	rrr:0x22fea:snd_src_filelength	'fileio.c' | '%s(%d) : attempt at reading unopened file length'
+0x2790a	398	same	1.00	rrr:0x23031:snd_src_fopen	'rb+' | 'fileio.c' | ' %s(%d)  : file open failed [%s]\n' | ' %s(%d)  : file open succeeded [%s]\n'
+0x27a98	24	same	1.00	rrrmenu:0x1905f:xvga_src_fclose	'%s(%d) : closing unopened file?'
+0x27b00	41	new	0.24	rrrmenu:0x163b1:get_free_snd_buff	
+0x27b29	227	same	1.00	rrrmenu:0x20cf2:malloc	
+0x27c0c	37	same	1.00	rrrmenu:0x2649c:strncpy	
+0x27c31	130	same	1.00	rrrmenu:0x20c70:free	
+0x27cb3	23	same	1.00	rrrmenu:0x20dd5:strlen2	
+0x27cca	25	same	1.00	rrrmenu:0x20dec:ignore_fieldp	
+0x27ce3	36	same	1.00	rrrmenu:0x20e05:image_fieldp	
+0x27d07	201	near	0.81	rrrmenu:0x20e29:SET_SLOT	'fm2.c' | ' %s(%d) : slot color is %d,%d,%d\n' | ' %s(%d) : clr clear slot\n' | ' %s(%d) : stone clear slot\n'
+0x27dd0	90	near	0.95	rrrmenu:0x20ee0:SET_FM_COLORS	'fm2.c' | ' %s(%d) : fieldcolor is %d\n'
+0x27e2a	77	same	1.00	rrrmenu:0x20f3a:fm_goto_field	
+0x27e77	49	same	1.00	rrrmenu:0x20f87:fm_first_field	
+0x27ea8	53	same	1.00	rrrmenu:0x20fb8:fm_last_field	
+0x27f21	853	near	0.99	rrrmenu:0x21031:alloc_fm	'fm2.c' | 'te weinig geheugen error, %s : %d\n'
+0x28276	170	near	0.96	rrrmenu:0x21386:alloc_screen_fm	'fm2.c' | 'te weinig geheugen error, %s : %d'
+0x28336	42	same	1.00	rrrmenu:0x21446:calc_max_buttons	
+0x28360	305	same	1.00	rrrmenu:0x21470:handle_fm_slots	
+0x28491	139	new	0.53	rrrmenu:0x215a1:SET_FIELD_PROMPT	'field prompt\n' | '%s'
+0x2851c	155	new	0.53	rrrmenu:0x21616:SET_FIELD_VAR	
+0x285b7	159	near	0.70	rrrmenu:0x21694:SET_FIELD_IMAGE	
+0x28657	135	near	0.75	rrrmenu:0x2174d:SET_FIELD	'fm2.c' | ' %s(%d) : set field %d\n'
+0x28707	95	near	0.97	rrrmenu:0x2174d:SET_FIELD	'fm2.c' | ' %s(%d) : set field CL\n'
+0x28767	135	near	0.77	rrrmenu:0x2185d:SET_ACTIVE_FIELD	'fm2.c' | ' %s(%d) : set active field\n'
+0x287ef	42	new	0.43	rrrmenu:0x29e70:?	
+0x28817	95	near	0.97	rrrmenu:0x2185d:SET_ACTIVE_FIELD	'fm2.c' | ' %s(%d) : set active field CL\n'
+0x28877	42	new	0.50	rrr:0x2f340:?	
+0x2889f	225	same	1.00	rrrmenu:0x2196d:SET_FM	
+0x28983	42	new	0.50	rrrmenu:0x29e70:?	
+0x289ab	132	same	1.00	rrrmenu:0x21a79:SET_SCREEN_FM	
+0x28a2f	63	same	1.00	rrrmenu:0x21afd:search_image_cl_field	
+0x28a6e	32	same	1.00	rrrmenu:0x21b3c:UNSET_FM	
+0x28a8e	20	same	1.00	rrrmenu:0x21b5c:UNSET_SCREEN_FM	
+0x28aa2	1112	near	0.84	rrrmenu:0x21b70:handle_field_edit	'fm2.c' | ' %s (%d) : before %d\n' | ' %s (%d) : after %d\n'
+0x28fa6	734	same	1.00	rrrmenu:0x21fc6:handle_fm	
+0x29284	887	near	0.74	rrrmenu:0x222a4:handle_screen_fm	'fm2.c' | ' %s (%d) : going to return %d\n'
+0x295fb	153	same	1.00	rrrmenu:0x1c9b9:fg_initjoy	'ÿÿÿÿ' | 'ÿÿÿÿÿÿÿÿÿÿÿÿ' | 'ÿÿÿÿÿÿÿÿ' | 'ÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿ'
+0x29694	38	same	1.00	rrrmenu:0x2e54e:byteswap	
+0x296ba	88	same	1.00	rrrmenu:0x2e574:med3	
+0x29712	1081	same	1.00	rrrmenu:0x2e5cc:qsort	
+0x29b4b	87	same	1.00	rrrmenu:0x28bd9:fg_vbpaste	
+0x29ba2	171	same	1.00	rrrmenu:0x28c30:?	
+0x29c4d	180	same	1.00	rrrmenu:0x28cdb:?	
+0x29d01	190	same	1.00	rrrmenu:0x28d8f:?	
+0x29dbf	28	same	1.00	rrrmenu:0x28e4d:?	
+0x29ddb	237	same	1.00	rrrmenu:0x28e69:?	
+0x29ec8	296	same	1.00	rrrmenu:0x28f56:?	
+0x29ff0	65	same	1.00	rrrmenu:0x2907e:?	
+0x2a031	85	same	1.00	rrrmenu:0x290bf:?	
+0x2a086	161	same	1.00	rrrmenu:0x29114:?	
+0x2a127	240	same	1.00	rrrmenu:0x291b5:?	
+0x2a2a3	23	same	1.00	rrrmenu:0x1f23c:fg_button	
+0x2a2ba	86	same	1.00	rrrmenu:0x1f253:fg_getxjoy	'ÿÿÿÿ'
+0x2a310	86	same	1.00	rrrmenu:0x1f2a9:fg_getyjoy	'ÿÿÿÿ'
+0x2a366	195	same	1.00	rrrmenu:0x2c9e4:__getctime_	
+0x2a429	340	same	1.00	rrrmenu:0x2caa7:mktime	'PF'
+0x2a57d	17	same	1.00	rrrmenu:0x2e221:file_putc	
+0x2a58e	127	same	1.00	rrrmenu:0x2e232:__fprtf_	
+0x2a60d	14	same	1.00	rrrmenu:0x29331:toupper	
+0x2a61b	19	same	1.00	reken:0x1a1db:?	
+0x2a62e	48	same	1.00	rrrmenu:0x137e8:sprintf	
+0x2a65e	59	same	1.00	rrrmenu:0x2933f:access	
+0x2a699	54	same	1.00	rrrmenu:0x2937a:copypart	
+0x2a6cf	217	same	1.00	rrrmenu:0x293b0:splitpath	
+0x2a7a8	20	same	1.00	rrrmenu:0x29489:pickup	
+0x2a7bc	491	same	1.00	rrrmenu:0x2949d:makepath	
+0x2a9a7	57	same	1.00	rrrmenu:0x240ac:fg_mousefin	
+0x2a9e0	84	same	1.00	rrrmenu:0x240e5:fg_setmode	'ÿ\x90'
+0x2aa34	10	same	1.00	rrrmenu:0x24139:?	
+0x2aa3e	174	same	1.00	rrrmenu:0x24143:?	
+0x2aaec	166	same	1.00	rrrmenu:0x241f1:?	
+0x2ab92	1279	same	1.00	rrrmenu:0x24297:?	
+0x2b091	120	new	0.56	rrrmenu:0x20b2d:?	
+0x2b109	193	same	1.00	rrrmenu:0x2480e:?	
+0x2b1ca	23	same	1.00	rrrmenu:0x248cf:?	
+0x2b1e1	54	same	1.00	rrrmenu:0x248e6:?	
+0x2b217	54	same	1.00	rrrmenu:0x2491c:?	
+0x2b24d	17	same	1.00	rrrmenu:0x24952:?	
+0x2b25e	32	same	1.00	rrrmenu:0x24963:?	
+0x2b27e	19	same	1.00	reken:0x1a1db:?	
+0x2b291	21	same	1.00	rrrmenu:0x24996:vsprintf	
+0x2b2a6	33	same	1.00	rrrmenu:0x264c1:fprintf	
+0x2b2c7	3226	same	1.00	rrrmenu:0x267ef:fg_svgainit	'AHEAD' | '`ab' | '`abcqtO@AB12abc' | '761295520' | 'abc' | 'abcdTU)*,1+0xy|~jux'
+0x2bf61	1	new	0.00	:0x0:	
+0x2bf62	61	same	1.00	rrrmenu:0x2748a:?	
+0x2bf9f	22	same	1.00	rrrmenu:0x274c7:?	
+0x2bfb5	65	same	1.00	rrrmenu:0x274dd:?	
+0x2bff6	68	same	1.00	rrrmenu:0x2751e:?	
+0x2c03a	70	same	1.00	rrrmenu:0x27562:?	
+0x2c080	34	same	1.00	rrrmenu:0x275a8:?	
+0x2c0a2	47	same	1.00	rrrmenu:0x275ca:?	
+0x2c0d1	36	same	1.00	rrrmenu:0x275f9:?	
+0x2c0f5	86	same	1.00	rrrmenu:0x2761d:?	
+0x2c14b	21	same	1.00	rrrmenu:0x27673:?	
+0x2c160	35	same	1.00	rrrmenu:0x27688:?	
+0x2c183	21	same	1.00	rrrmenu:0x276ab:?	
+0x2c198	27	same	1.00	rrrmenu:0x276c0:?	
+0x2c1b3	31	same	1.00	rrrmenu:0x276db:?	
+0x2c1d2	41	same	1.00	rrrmenu:0x276fa:?	
+0x2c1fb	66	same	1.00	rrrmenu:0x27723:?	
+0x2c23d	25	same	1.00	rrrmenu:0x27765:?	
+0x2c256	35	same	1.00	rrrmenu:0x2777e:?	
+0x2c279	126	same	1.00	rrrmenu:0x277a1:?	
+0x2c2f7	32	same	1.00	rrrmenu:0x2781f:?	
+0x2c317	134	same	1.00	rrrmenu:0x2783f:?	
+0x2c39d	30	same	1.00	rrrmenu:0x278c5:?	
+0x2c3bb	38	same	1.00	rrrmenu:0x278e3:?	
+0x2c3e1	32	same	1.00	rrrmenu:0x27909:?	
+0x2c401	22	same	1.00	rrrmenu:0x27929:?	
+0x2c417	31	same	1.00	rrrmenu:0x2793f:?	
+0x2c436	23	same	1.00	rrrmenu:0x2795e:?	
+0x2c44d	20	same	1.00	rrrmenu:0x27975:?	
+0x2c461	29	same	1.00	rrrmenu:0x27989:?	
+0x2c47e	42	same	1.00	rrrmenu:0x279a6:?	
+0x2c4a8	80	same	1.00	rrrmenu:0x279d0:?	
+0x2c4f8	26	same	1.00	rrrmenu:0x27a20:?	
+0x2c512	28	same	1.00	rrrmenu:0x27a3a:?	
+0x2c52e	5	same	1.00	rrrmenu:0x27a56:?	
+0x2c533	18	same	1.00	rrrmenu:0x27a5b:?	
+0x2c545	21	same	1.00	rrrmenu:0x27a6d:?	
+0x2c55a	22	same	1.00	rrrmenu:0x27a82:?	
+0x2c570	34	same	1.00	rrrmenu:0x27a98:?	
+0x2c592	38	same	1.00	rrrmenu:0x27aba:?	
+0x2c5b8	31	same	1.00	rrrmenu:0x27ae0:?	
+0x2c5d7	15	same	1.00	rrrmenu:0x27aff:?	
+0x2c5e6	17	same	1.00	rrrmenu:0x27b0e:?	
+0x2c5f7	25	same	1.00	rrrmenu:0x27b1f:?	
+0x2c610	25	same	1.00	rrrmenu:0x27b38:?	
+0x2c629	89	same	1.00	rrrmenu:0x27b51:?	
+0x2c682	50	same	1.00	rrrmenu:0x27baa:?	
+0x2c6b4	44	same	1.00	rrrmenu:0x27bdc:?	
+0x2c6e0	44	same	1.00	rrrmenu:0x27c08:?	
+0x2c70c	35	same	1.00	rrrmenu:0x27c34:?	
+0x2c72f	31	same	1.00	rrrmenu:0x27c57:?	
+0x2c74e	31	same	1.00	rrrmenu:0x27c76:?	
+0x2c76d	29	same	1.00	rrrmenu:0x27c95:?	
+0x2c78a	20	same	1.00	rrrmenu:0x27cb2:?	
+0x2c79e	20	same	1.00	rrrmenu:0x27cc6:?	
+0x2c7b2	41	same	1.00	rrrmenu:0x27cda:?	
+0x2c7db	36	same	1.00	rrrmenu:0x27d03:?	
+0x2c7ff	35	same	1.00	rrrmenu:0x27d27:?	
+0x2c822	36	same	1.00	rrrmenu:0x27d4a:?	
+0x2c846	16	same	1.00	rrrmenu:0x27d6e:?	
+0x2c856	16	same	1.00	rrrmenu:0x27d7e:?	
+0x2c866	23	same	1.00	rrrmenu:0x27d8e:?	
+0x2c87d	41	same	1.00	rrrmenu:0x27da5:?	
+0x2c8a6	31	same	1.00	rrrmenu:0x27dce:?	
+0x2c8c5	41	same	1.00	rrrmenu:0x27ded:?	
+0x2c8ee	33	same	1.00	rrrmenu:0x27e16:?	
+0x2c90f	33	same	1.00	rrrmenu:0x27e37:?	
+0x2c930	39	same	1.00	rrrmenu:0x27e58:?	
+0x2c957	28	same	1.00	rrrmenu:0x27e7f:?	
+0x2c973	31	same	1.00	rrrmenu:0x27e9b:?	
+0x2c992	45	same	1.00	rrrmenu:0x27eba:?	
+0x2c9bf	35	same	1.00	rrrmenu:0x27ee7:?	
+0x2c9e2	35	same	1.00	rrrmenu:0x27f0a:?	
+0x2ca05	31	same	1.00	rrrmenu:0x27f2d:?	
+0x2ca24	26	same	1.00	rrrmenu:0x27f4c:?	
+0x2ca3e	26	same	1.00	rrrmenu:0x27f66:?	
+0x2ca58	34	same	1.00	rrrmenu:0x27f80:?	
+0x2ca7a	20	same	1.00	rrrmenu:0x27fa2:?	
+0x2ca8e	17	same	1.00	rrrmenu:0x27fb6:?	
+0x2ca9f	30	same	1.00	rrrmenu:0x27fc7:?	
+0x2cabd	33	same	1.00	rrrmenu:0x27fe5:?	
+0x2cade	24	same	1.00	rrrmenu:0x28006:?	
+0x2caf6	24	same	1.00	rrrmenu:0x2801e:?	
+0x2cb0e	45	same	1.00	rrrmenu:0x28036:?	
+0x2cb3b	63	same	1.00	rrrmenu:0x28063:?	
+0x2cb7a	28	same	1.00	rrrmenu:0x280a2:?	
+0x2cb96	27	same	1.00	rrrmenu:0x280be:?	
+0x2cbb1	24	same	1.00	rrrmenu:0x280d9:?	
+0x2cbc9	26	same	1.00	rrrmenu:0x280f1:?	
+0x2cbe3	22	same	1.00	rrrmenu:0x2810b:?	
+0x2cbf9	22	same	1.00	rrrmenu:0x28121:?	
+0x2cc0f	106	same	1.00	rrrmenu:0x28137:?	
+0x2cc79	53	same	1.00	rrrmenu:0x281a1:?	
+0x2ccae	37	same	1.00	rrrmenu:0x281d6:?	
+0x2ccd3	37	same	1.00	rrrmenu:0x281d6:?	
+0x2ccf8	17	same	1.00	rrrmenu:0x28220:?	
+0x2cd09	55	same	1.00	rrrmenu:0x28231:?	
+0x2cd40	46	same	1.00	rrrmenu:0x28268:?	
+0x2cd6e	64	same	1.00	rrrmenu:0x28296:?	
+0x2cdae	97	same	1.00	rrrmenu:0x282d6:?	
+0x2ce0f	52	same	1.00	rrrmenu:0x28337:?	
+0x2ce43	44	same	1.00	rrrmenu:0x2836b:?	
+0x2ce6f	27	same	1.00	rrrmenu:0x28397:?	
+0x2ce8a	55	same	1.00	rrrmenu:0x283b2:?	
+0x2cec1	49	same	1.00	rrrmenu:0x283e9:?	
+0x2cef2	33	same	1.00	rrrmenu:0x2841a:?	
+0x2cf13	46	same	1.00	rrrmenu:0x2843b:?	
+0x2cf41	55	same	1.00	rrrmenu:0x28469:?	
+0x2cf78	73	same	1.00	rrrmenu:0x284a0:?	
+0x2cfc1	52	same	1.00	rrrmenu:0x284e9:?	
+0x2cff5	52	same	1.00	rrrmenu:0x2851d:?	
+0x2d029	68	same	1.00	rrrmenu:0x28551:?	
+0x2d06d	49	same	1.00	rrrmenu:0x28595:?	
+0x2d09e	47	same	1.00	rrrmenu:0x285c6:?	
+0x2d0cd	135	same	1.00	rrrmenu:0x285f5:?	
+0x2d154	50	same	1.00	rrrmenu:0x2867c:?	
+0x2d186	42	same	1.00	rrrmenu:0x286ae:?	
+0x2d1b0	49	same	1.00	rrrmenu:0x286d8:?	
+0x2d1e1	41	same	1.00	rrrmenu:0x28709:?	
+0x2d20a	21	new	0.55	rrr:0x2f340:?	
+0x2d28e	32	same	1.00	rrrmenu:0x287b6:fg_erase	
+0x2d2ae	14	same	1.00	rrrmenu:0x287d6:?	
+0x2d2bc	26	same	1.00	rrrmenu:0x287e4:?	
+0x2d2d6	71	same	1.00	rrrmenu:0x287fe:?	
+0x2d31d	19	same	1.00	rrrmenu:0x28845:?	
+0x2d330	35	same	1.00	rrrmenu:0x28858:?	
+0x2d353	62	same	1.00	rrrmenu:0x2887b:?	
+0x2d391	48	same	1.00	rrrmenu:0x288b9:?	
+0x2d3c1	121	new	0.29	rrrmenu:0x21725:?	
+0x2d439	134	same	1.00	rrrmenu:0x28998:fg_vbclose	'ÿ\x90'
+0x2d4bf	119	same	1.00	rrrmenu:0x28a1e:fg_vbdefine	
+0x2d536	324	same	1.00	rrrmenu:0x28a95:fg_vbopen	'ÿ\x90'
+0x2d67c	55	same	1.00	rrrmenu:0x2552c:AllocLowMem	
+0x2d6b3	30	same	1.00	rrrmenu:0x25563:FreeLowMem	
+0x2d6d1	39	same	1.00	rrrmenu:0x25581:RealPtr	
+0x2dad3	598	same	1.00	rrrmenu:0x25983:?	
+0x2dd29	1172	same	1.00	rrrmenu:0x25bd9:?	
+0x2e1df	108	same	1.00	rrrmenu:0x2608f:?	
+0x2e24b	51	same	1.00	rrrmenu:0x260fb:?	
+0x2e27e	103	same	1.00	rrrmenu:0x31e92:setvbuf	
+0x2e2e5	79	same	1.00	rrrmenu:0x2e2b1:__CMain	
+0x2e334	75	same	1.00	rrrmenu:0x2e300:__InitRtns	
+0x2e37f	79	same	1.00	rrrmenu:0x2e34b:__FiniRtns	
+0x2e3ce	1	new	0.00	:0x0:	
+0x2e3cf	193	same	1.00	rrr:0x32dbc:__Init_Argv	
+0x2e490	271	same	1.00	rrr:0x32e7d:_SplitParms	
+0x2e59f	165	same	1.00	rrrmenu:0x2ea05:fg_mousebut	
+0x2e644	135	same	1.00	rrrmenu:0x2eaaa:fg_mousepos	
+0x2e6cb	142	same	1.00	rrrmenu:0x2f929:fg_mouselim	
+0x2e759	166	same	1.00	rrrmenu:0x2f9b7:fg_mousemov	
+0x2e7ff	50	same	1.00	rrrmenu:0x26423:dos_getvect	
+0x2e831	45	same	1.00	rrrmenu:0x26455:dos_setvect	
+0x2e85e	927	same	1.00	rrr:0x278fa:__prtf	
+0x2ebfd	318	same	1.00	rrr:0x27c99:getprintspecs	
+0x2ed3b	95	same	1.00	rrr:0x27dd7:evalflags	
+0x2ed9a	36	same	1.00	rrr:0x27e36:far_strlen	
+0x2edbe	35	same	1.00	rrr:0x27e5a:far_other_strlen	
+0x2ede1	94	same	1.00	rrr:0x27e7d:fmt4hex	
+0x2ee3f	245	same	1.00	rrr:0x27edb:FixedPoint_Format	
+0x2ef34	7	same	1.00	rrrmenu:0x235f3:?	
+0x2ef3b	1257	same	1.00	rrr:0x27fd7:formstring	
+0x2f424	24	same	1.00	rrr:0x284c0:zupstr	
+0x2f43c	62	same	1.00	rrrmenu:0x2cbfb:fg_setdacs	
+0x2f47a	138	same	1.00	rrrmenu:0x2cc39:fg_measure	
+0x2f504	13	same	1.00	rrrmenu:0x2ccc3:?	
+0x2f511	64	same	1.00	rrrmenu:0x2ccd0:fg_stall	
+0x2f551	13	same	1.00	rrrmenu:0x2ccc3:?	
+0x2f55e	137	same	1.00	rrrmenu:0x24a95:fgetc	
+0x2f5e7	47	same	1.00	rrrmenu:0x24b1e:__filbuf_	
+0x2f616	172	same	1.00	rrrmenu:0x24b4d:__fill_buffer_	
+0x2f6fd	23	same	1.00	rrrmenu:0x2cd58:GET_VGA_PALETTE	
+0x2f714	17	same	1.00	rrrmenu:0x2cd6f:SET_VGA_PALETTE	
+0x2f725	6	same	1.00	rrrmenu:0x1a481:initrandnext	
+0x2f72b	6	same	1.00	rrrmenu:0x1a481:initrandnext	'unknown error'
+0x2f748	274	same	1.00	rrrmenu:0x2cd97:fg_makepcx	
+0x2f85a	87	same	1.00	rrrmenu:0x2cea9:?	
+0x2f8b1	88	same	1.00	rrrmenu:0x2cf00:?	
+0x2f909	55	same	1.00	rrrmenu:0x2cf58:?	
+0x2f940	105	same	1.00	rrrmenu:0x2cf8f:?	
+0x2f9a9	59	same	1.00	rrrmenu:0x2cff8:?	
+0x2f9e4	37	same	1.00	rrrmenu:0x2d033:?	
+0x2fa09	59	same	1.00	rrrmenu:0x2d058:?	
+0x2fa44	50	same	1.00	rrrmenu:0x2d093:?	
+0x2fa76	256	same	1.00	rrrmenu:0x2d0c5:?	
+0x2fb76	180	same	1.00	rrrmenu:0x2d1c5:?	
+0x2fc2a	29	same	1.00	rrrmenu:0x2d279:?	
+0x2fc47	13	same	1.00	rrrmenu:0x2d296:?	
+0x2fc54	138	same	1.00	rrrmenu:0x2d2a3:?	
+0x2fcde	112	same	1.00	rrrmenu:0x2d32d:?	
+0x2fd4e	123	same	1.00	rrrmenu:0x2d39d:?	
+0x2fdc9	92	same	1.00	rrrmenu:0x2d418:?	
+0x2fe25	44	same	1.00	rrrmenu:0x2d474:?	
+0x2fe51	39	same	1.00	rrrmenu:0x2d4a0:?	
+0x2fe78	147	same	1.00	rrrmenu:0x2d4c7:?	
+0x2ff0b	31	same	1.00	rrrmenu:0x2d55a:?	
+0x2ff2a	33	same	1.00	rrrmenu:0x2d579:?	
+0x2ff4b	50	same	1.00	rrrmenu:0x2d59a:?	
+0x2ff7d	140	same	1.00	rrrmenu:0x2d5cc:?	
+0x30009	120	new	0.42	rrr:0x215e0:?	
+0x30081	108	same	1.00	rrrmenu:0x2d6d0:?	
+0x300ed	211	same	1.00	rrrmenu:0x2d73c:?	
+0x301c0	482	same	1.00	rrrmenu:0x2d80f:fg_makegif	'GIF87a'
+0x303a2	80	same	1.00	rrrmenu:0x2d9f1:?	
+0x303f2	84	same	1.00	rrrmenu:0x2da41:?	
+0x30446	215	same	1.00	rrrmenu:0x2da95:?	
+0x3051d	40	same	1.00	rrrmenu:0x2db6c:?	
+0x30545	61	same	1.00	rrrmenu:0x2db94:?	
+0x30582	52	same	1.00	rrrmenu:0x2dbd1:?	
+0x305b6	151	same	1.00	rrrmenu:0x2dc05:?	
+0x3064d	153	same	1.00	rrrmenu:0x2dc9c:?	
+0x306e6	39	same	1.00	rrrmenu:0x2dd35:?	
+0x3070d	13	same	1.00	rrrmenu:0x2d296:?	
+0x3071a	82	same	1.00	rrrmenu:0x2dd69:?	
+0x3076c	40	same	1.00	rrrmenu:0x2ddbb:?	
+0x30794	50	same	1.00	rrrmenu:0x2dde3:?	
+0x307c6	69	same	1.00	rrrmenu:0x2de15:?	
+0x3080b	31	same	1.00	rrrmenu:0x2de5a:?	
+0x3082a	41	same	1.00	rrrmenu:0x2de79:?	
+0x30853	50	same	1.00	rrrmenu:0x2dea2:?	
+0x30885	176	same	1.00	rrrmenu:0x2ded4:?	
+0x309dd	70	same	1.00	rrrmenu:0x2e02c:?	
+0x30a23	43	same	1.00	rrrmenu:0x2e072:?	
+0x30a4e	73	same	1.00	rrrmenu:0x2e09d:?	
+0x30a97	77	same	1.00	rrrmenu:0x2e0e6:?	
+0x30ae4	55	same	1.00	rrrmenu:0x2e133:?	
+0x30b1b	96	same	1.00	rrrmenu:0x2e16a:?	
+0x30b7b	23	same	1.00	rrrmenu:0x296c5:rewind	
+0x30c20	276	same	1.00	rrrmenu:0x29860:SMACKWAIT	
+0x30e60	639	same	1.00	rrrmenu:0x29aa0:SMACKTOBUFFERRECT	
+0x31230	30	new	0.38	intro:0x18a2c:?	
+0x3124c	269	same	1.00	rrrmenu:0x29e8c:SMACKCOLORREMAP	
+0x31359	71	same	1.00	rrrmenu:0x29f99:?	
+0x313a0	98	same	1.00	rrrmenu:0x29fe0:?	
+0x31402	80	same	1.00	rrrmenu:0x2a042:?	
+0x31452	350	same	1.00	rrrmenu:0x2a092:?	
+0x315d0	544	same	1.00	rrrmenu:0x2a210:SMACKTOBUFFER	
+0x31d50	59	same	1.00	rrr:0x2fe60:PutWidths	
+0x31d90	161	same	1.00	rrrmenu:0x2a9d0:SMACKNEXTFRAME	
+0x31f40	274	same	1.00	rrr:0x30050:timeframe	
+0x32060	213	same	1.00	rrrmenu:0x2aca0:SMACKDOFRAME	
+0x32140	104	same	1.00	rrr:0x30250:doskip	
+0x321b0	644	same	1.00	rrr:0x302c0:soundnext	
+0x32440	322	same	1.00	rrrmenu:0x2b080:SMACKCLOSE	
+0x327d0	2127	same	1.00	rrrmenu:0x2b410:SMACKOPEN	
+0x33050	639	same	1.00	rrr:0x31160:soundopen	
+0x332d0	859	same	1.00	rrr:0x313e0:setuptheframe	
+0x33630	612	same	1.00	rrr:0x31740:gotoframe	
+0x338e0	688	same	1.00	rrr:0x319f0:blockread	
+0x33b90	271	same	1.00	rrr:0x31ca0:backgroundload	
+0x33ca0	41	same	1.00	rrr:0x31db0:smkmalloc	
+0x33cc9	219	same	1.00	rrrmenu:0x2c909:fg_getmode	
+0x33da4	6	same	1.00	rrrmenu:0x10627:sound_ok	
+0x33db0	58	same	1.00	rrrmenu:0x24eb5:create_step_table	
+0x33dea	44	same	1.00	rrrmenu:0x24eef:mod_init_tables	
+0x33e16	11	same	1.00	rrrmenu:0x194aa:enable_smack	'audio.c' | ' %s(%d) : illegal mod track nr %d (0..%d)\n'
+0x33e9a	561	same	1.00	rrrmenu:0x24f9f:mod_resample	'audio.c' | ' %s(%d) : output buffer overflow\n'
+0x340cb	114	same	1.00	rrrmenu:0x251d0:mod_resample_silence	'audio.c' | ' %s(%d) : output buffer overflow\n'
+0x3413d	39	same	1.00	rrrmenu:0x25242:reset_note	
+0x34164	14	same	1.00	rrrmenu:0x25269:set_current_pitch	
+0x34172	24	same	1.00	rrrmenu:0x25277:set_current_volume	
+0x3418a	129	same	1.00	rrrmenu:0x2528f:setup_audio	' mod size : %d\n' | 'audio.c' | ' %s(%d) : Insufficient memory'
+0x3420b	30	same	1.00	rrrmenu:0x25310:close_audio	
+0x3422a	29	same	1.00	rrrmenu:0x2532e:__CHP	
+0x34248	25	same	1.00	rrrmenu:0x2612e:chain_intr	
+0x34261	108	same	1.00	rrrmenu:0x26147:init_channel	
+0x342cd	37	same	1.00	rrrmenu:0x261b3:mod_init_player	
+0x342f2	175	same	1.00	rrrmenu:0x261d8:setup_effect	'`\r'
+0x343a1	20	same	1.00	rrrmenu:0x26287:adjust_sync	
+0x343b5	146	same	1.00	rrrmenu:0x2629b:mod_play_once	
+0x3445a	66	same	1.00	rrrmenu:0x26340:mod_poll_song	
+0x3449c	21	same	1.00	rrrmenu:0x26382:mod_get_snd_buffer_size	
+0x344b1	140	same	1.00	rrrmenu:0x26397:mod_play_song	'resample :%d (%d)\n'
+0x3453d	15	same	1.00	rrrmenu:0x26482:putch	
+0x3454c	5	same	1.00	rrrmenu:0x10029:cd_fopen	
+0x34551	5	same	1.00	rrrmenu:0x10029:cd_fopen	
+0x34558	85	same	1.00	rrrmenu:0x2e1cc:trans_cpy	
+0x345ad	14	same	1.00	rrrmenu:0x23afb:tolower	
+0x345bb	5	same	1.00	rrrmenu:0x23b09:__set_EDOM_	
+0x345c0	12	same	1.00	rrrmenu:0x23b0e:__set_errno_	
+0x345cc	7	same	1.00	rrrmenu:0x23b1a:__set_ERANGE_	
+0x345e3	12	same	1.00	rrrmenu:0x23b0e:__set_errno_	
+0x34613	489	same	1.00	rrrmenu:0x23b61:sopen	
+0x34861	166	same	1.00	rrrmenu:0x23daf:__allocfp_	
+0x34907	87	same	1.00	reken:0x25cbc:?	
+0x3495e	49	same	1.00	rrrmenu:0x23fea:__chktty_	
+0x34990	19	same	1.00	rrrmenu:0x2401c:__doserror_	
+0x349a3	7	same	1.00	rrrmenu:0x24030:dosret0	
+0x349aa	4	same	1.00	rrrmenu:0x24037:dosretax	
+0x349ae	113	same	1.00	rrrmenu:0x2403b:__set_errno_dos_	
+0x34a20	83	same	1.00	rrrmenu:0x249ac:strnicmp	
+0x34a73	119	same	1.00	rrrmenu:0x249ff:__ioalloc_	
+0x34aea	31	same	1.00	rrrmenu:0x24a76:__qread_	
+0x34b09	6	same	1.00	rrrmenu:0x10627:sound_ok	
+0x34b0f	217	same	1.00	rrrmenu:0x24bff:__flush_	
+0x34be8	67	same	1.00	rrrmenu:0x24d08:lseek	
+0x34c2b	53	same	1.00	rrrmenu:0x24d4b:__close_	
+0x34c60	116	same	1.00	rrrmenu:0x24d85:__qwrite_	
+0x34cd4	164	same	1.00	rrrmenu:0x24e05:fputc	
+0x34d78	100	same	1.00	rrrmenu:0x1e798:CALCNOTEFREQ	
+0x34ddc	12	same	1.00	rrrmenu:0x1e7fc:SPEAKERON	
+0x34de8	13	same	1.00	rrrmenu:0x1e808:SETLATCH	
+0x34e01	73	same	1.00	rrrmenu:0x1e821:PLAYFREQ	
+0x34e6e	44	same	1.00	rrrmenu:0x1e88e:WAITMILLISEC	
+0x34e9d	91	same	1.00	rrrmenu:0x332b2:clock_value	
+0x34ef8	51	same	1.00	rrrmenu:0x3330d:__clock_init_	
+0x34f2b	17	same	1.00	rrrmenu:0x31c5b:tell	
+0x34f3c	49	same	1.00	reken:0x2fabc:?	
+0x34f6d	61	same	1.00	rrrmenu:0x29688:filelength	
+0x34faa	168	same	1.00	rrr:0x32f8c:_MemAllocator	
+0x35052	267	same	1.00	rrrmenu:0x30462:__MemFree	
+0x3515d	81	same	1.00	rrr:0x3313f:__unlink	
+0x351ae	92	same	1.00	rrr:0x33190:__FreeDPMIBlocks	
+0x35309	116	same	1.00	rrr:0x332eb:__LinkUpNewMHeap	
+0x3537d	80	same	1.00	rrr:0x3335f:__LastFree	
+0x353cd	209	same	1.00	rrr:0x333af:RationalAlloc	
+0x3549e	176	same	1.00	rrr:0x33480:__CreateNewNHeap	
+0x3554e	332	same	1.00	rrrmenu:0x3094c:__ExpandDGROUP_	
+0x3569a	125	same	1.00	rrr:0x3367c:__AdjustAmount	
+0x35717	3	near	0.67	rrrmenu:0x24030:dosret0	
+0x3571a	77	same	1.00	rrrmenu:0x20f3a:fm_goto_field	
+0x35767	49	same	1.00	rrrmenu:0x20f87:fm_first_field	
+0x35798	53	same	1.00	rrrmenu:0x20fb8:fm_last_field	'cl2.c' | 'te veel velden in question in %s : %d' | 'te weinig geheugen onder DOS in %s : %d'
+0x35960	910	same	1.00	rrrmenu:0x2283c:alloc_cl	'cl2.c' | 'te weinig geheugen onder DOS in %s : %d'
+0x35cee	68	same	1.00	rrrmenu:0x22bca:calc_max_cl_buttons	' buttons not NULL\n' | ' buttons NULL\n'
+0x35d32	32	new	0.52	reken:0x31448:?	
+0x35d52	264	same	1.00	rrrmenu:0x22c2e:set_cl	
+0x35e5a	36	same	1.00	rrrmenu:0x22d36:unset_cl	
+0x35e7e	648	same	1.00	rrrmenu:0x22d5a:handle_cl	
+0x36122	66	same	1.00	rrrmenu:0x30b18:get_char	
+0x361ac	46	near	0.60	rrrmenu:0x24f26:mod_set_track_onoff	'stredit.c' | ' %s(%d) : illegal allow char index\n'
+0x361da	46	new	0.48	rrrmenu:0x3233e:do_portaslide	'stredit.c' | ' %s(%d) : illegal allow char index\n' | ' %s(%d) : illegal insert cursor char\n' | ' %s(%d) : illegal overwrite cursor char\n'
+0x3625e	3	near	0.67	rrrmenu:0x24030:dosret0	
+0x36261	64	same	1.00	rrrmenu:0x30bad:compute_xy	
+0x362a1	52	same	1.00	rrrmenu:0x30bed:check_str	
+0x362d5	33	same	1.00	rrrmenu:0x30c21:uncheck_str	
+0x362f6	14	same	1.00	rrrmenu:0x30c42:goto_xy	
+0x36304	122	same	1.00	rrrmenu:0x30c50:G_FILL_GAP	
+0x3637e	162	same	1.00	rrrmenu:0x30cca:display_string	'%-*.*s'
+0x36420	69	same	1.00	rrrmenu:0x30d6c:HANDLE_CURSOR	'%c'
+0x3649e	1519	new	0.54	rrrmenu:0x30dea:scr_input2	'returning %d\n' | 'String edit Beta Versie 2.0' | 'going to return %d\n'
+0x36a8d	79	same	1.00	rrrmenu:0x313d8:EXIT_NUM_EDIT	'%*.*f'
+0x36adc	61	same	1.00	rrrmenu:0x31427:INIT_NUM_EDIT	'%-*.*f'
+0x36b19	1626	near	0.62	rrrmenu:0x3170a:?	'Number edit Beta  Versie 1.0 , value :%f'
+0x37174	59	same	1.00	rrrmenu:0x2ff73:__leapyear_	
+0x371af	229	same	1.00	rrrmenu:0x2ffae:calc_yday	
+0x37294	52	same	1.00	rrrmenu:0x30093:check_order	
+0x372c8	707	same	1.00	rrrmenu:0x300c7:__isindst_	
+0x3758b	48	same	1.00	rrrmenu:0x3038a:time_less	
+0x375bb	277	same	1.00	rrrmenu:0x2fe33:__brktime_	
+0x376d0	54	near	0.77	rrrmenu:0x2ff48:gmtime	
+0x37767	69	same	1.00	rrrmenu:0x2facf:tzset	'TZ' | 'PF' | 'EST' | 'EDT'
+0x377ac	36	same	1.00	rrrmenu:0x2fb14:parse_time	
+0x377d0	297	same	1.00	rrrmenu:0x2fb38:parse_offset	
+0x378f9	466	same	1.00	rrrmenu:0x2fc61:parse_rule	'EDT' | 'PF'
+0x37acb	62	same	1.00	rrrmenu:0x32a01:mbsnccnt	
+0x37b09	56	same	1.00	reken:0x3069f:?	
+0x37d98	31	same	1.00	rrrmenu:0x32cce:mbsncpy	
+0x37db7	180	same	1.00	rrrmenu:0x32ced:mbsnbcpy	
+0x37e6b	62	same	1.00	rrrmenu:0x32da1:mbptov	
+0x37ec3	52	same	1.00	rrrmenu:0x32df9:__mbvtop_	
+0x37ef7	46	same	1.00	rrrmenu:0x32e2d:?	
+0x37f25	269	same	1.00	rrrmenu:0x32e5b:dos_get_dbcs_lead_table	
+0x38032	109	same	1.00	rrrmenu:0x32f68:mbgetcode	
+0x38137	134	same	1.00	rrrmenu:0x3306d:mbsdec	
+0x381bd	9	same	1.00	rrrmenu:0x3329e:stackavail	
+0x381c6	105	same	1.00	rrr:0x3699c:__CommonInit	
+0x3822f	37	same	1.00	rrrmenu:0x31aa4:Alphabet	
+0x38254	74	same	1.00	rrrmenu:0x31ac9:utoa	
+0x3829e	27	same	1.00	rrrmenu:0x31b13:itoa	
+0x382b9	55	same	1.00	rrrmenu:0x31b2e:?	'Floating-point support not loaded\r\n'
+0x382f0	74	same	1.00	rrrmenu:0x31b65:ultoa	
+0x3833a	27	same	1.00	rrrmenu:0x31b13:itoa	
+0x38355	62	same	1.00	rrrmenu:0x3321d:fg_waitfor	
+0x38393	5	same	1.00	rrrmenu:0x31e20:flushall	
+0x38398	47	same	1.00	rrrmenu:0x31e25:__flushall_	
+0x383c7	29	same	1.00	rrr:0x34e3d:getche	
+0x383e4	67	same	1.00	rrrmenu:0x3325b:fg_getdacs	
+0x38430	168	same	1.00	rrr:0x35e10:DEFSMACKTIMERSETUP	
+0x384e0	1	new	0.00	:0x0:	
+0x384f0	30	same	1.00	rrr:0x35ed0:DEFWINSMACKTIMERREAD	
+0x38510	61	same	1.00	rrr:0x35ef0:DEFSMACKTIMERREAD	
+0x3854d	1	new	0.00	:0x0:	
+0x3854e	17	same	1.00	rrrmenu:0x31efa:do_slide	
+0x3855f	26	same	1.00	rrrmenu:0x31f0b:set_upslide	
+0x38579	29	same	1.00	rrrmenu:0x31f25:set_downslide	
+0x38596	56	same	1.00	rrrmenu:0x31f42:do_vibrato	
+0x385ce	43	same	1.00	rrrmenu:0x31f7a:set_vibrato	
+0x385f9	29	same	1.00	rrrmenu:0x31fa5:do_arpeggio	
+0x38616	247	same	1.00	rrrmenu:0x31fc2:set_arpeggio	'commands.c' | ' %s(%d) : warning : No note present for arpeggio\n' | ' %s(%d) : warning : note 1 out of range\n' | ' %s(%d) : warning : note 2 out of range\n' | '`\r'
+0x3870d	17	same	1.00	rrrmenu:0x320b9:do_slidevol	
+0x3871e	33	same	1.00	rrrmenu:0x320ca:set_slidevol	
+0x3873f	35	same	1.00	rrrmenu:0x320eb:do_retrig	
+0x38762	36	same	1.00	rrrmenu:0x3210e:do_latestart	
+0x38786	21	same	1.00	rrrmenu:0x32132:do_cut	
+0x3879d	47	new	0.51	reken:0x31448:?	
+0x387dd	332	same	1.00	rrrmenu:0x32189:set_extended	
+0x38929	59	same	1.00	rrrmenu:0x322d5:do_portamento	
+0x38964	46	same	1.00	rrrmenu:0x32310:set_portamento	
+0x38992	17	same	1.00	rrrmenu:0x3233e:do_portaslide	
+0x389a3	35	same	1.00	rrrmenu:0x3234f:set_portaslide	
+0x389c6	10	same	1.00	rrrmenu:0x32372:do_vibratoslide	
+0x389d0	13	same	1.00	rrrmenu:0x3237c:set_vibratoslide	
+0x389dd	20	same	1.00	rrrmenu:0x32389:set_speed	
+0x389f1	39	same	1.00	rrrmenu:0x3239d:set_skip	
+0x38a18	20	same	1.00	rrrmenu:0x323c4:set_fastskip	
+0x38a2c	13	same	1.00	rrrmenu:0x323d8:set_offset	
+0x38a39	18	same	1.00	rrrmenu:0x323e5:set_volume	
+0x38a4b	112	same	1.00	rrrmenu:0x323f7:mod_init_effects	
+0x38abb	17	new	0.45	rrrmenu:0x2ccc3:?	
+0x38aca	92	near	0.88	rrrmenu:0x32467:find_note	'`\r'
+0x38b26	89	same	1.00	rrrmenu:0x324d2:set_pattern	
+0x38b7f	22	same	1.00	rrrmenu:0x3252b:clear_repeats	
+0x38b95	35	same	1.00	rrrmenu:0x32541:reset_repeats	
+0x38bb8	117	same	1.00	rrrmenu:0x32564:init_automaton	
+0x38c2d	66	same	1.00	rrrmenu:0x325d9:advance_pattern	
+0x38c6f	305	same	1.00	rrrmenu:0x3261b:next_tick	
+0x38da0	203	same	1.00	rrrmenu:0x3274c:?	
+0x38e6b	29	same	1.00	rrrmenu:0x32817:?	
+0x38e88	77	same	1.00	rrrmenu:0x32834:?	
+0x38ed5	154	same	1.00	rrrmenu:0x32881:?	
+0x38f6f	59	same	1.00	rrrmenu:0x3291b:?	
+0x38faa	33	same	1.00	rrrmenu:0x32956:?	
+0x38fcb	5	same	1.00	rrrmenu:0x32977:?	
+0x38fd0	4	same	1.00	rrrmenu:0x3297c:?	
+0x38fd4	49	same	1.00	rrr:0x339b0:__init_8087	
+0x3900f	74	same	1.00	rrr:0x339eb:__chk8087	
+0x39059	39	same	1.00	rrrmenu:0x31bca:isatty	
+0x39080	85	same	1.00	rrrmenu:0x31bf1:__IOMode_	
+0x390d5	21	same	1.00	rrrmenu:0x31c46:__SetIOMode_	
+0x390ea	119	same	1.00	rrrmenu:0x31c6c:__InitFiles_	'Not enough memory to allocate file structures\r\n'
+0x39161	12	same	1.00	rrrmenu:0x31ce3:__full_io_exit_	
+0x39172	88	same	1.00	rrrmenu:0x31cf4:docloseall	
+0x391ca	212	same	1.00	rrrmenu:0x31d4c:__setenvp_	
+0x3929e	78	same	1.00	rrrmenu:0x36e3b:intdos	
+0x393c4	203	same	1.00	rrrmenu:0x33418:__brk_	
+0x3948f	23	same	1.00	rrrmenu:0x334e3:kbhit	
+0x394a6	499	same	1.00	rrrmenu:0x334fa:strtod	
+0x39699	27	same	1.00	rrr:0x33730:__setEFGfmt	
+0x396b4	63	same	1.00	rrrmenu:0x36cdb:strncat	
+0x396f3	5	same	1.00	rrrmenu:0x10029:cd_fopen	
+0x396f8	244	same	1.00	rrrmenu:0x36d1f:?	'Unable to allocate real mode selector' | 'Unable to set limit of real mode selector'
+0x397ec	40	same	1.00	rrr:0x3a661:fini	
+0x39814	149	same	1.00	rrr:0x3a6d7:__int23_handler	
+0x398a9	120	same	1.00	rrr:0x3a76c:__int_ctrl_break_handler	
+0x39921	148	same	1.00	rrr:0x3a7e4:__DPMI_hosted	
+0x399b5	433	same	1.00	rrr:0x3a878:__restore_int23	
+0x39b66	5	same	1.00	reken:0x34afd:?	
+0x39b6b	56	same	1.00	rrr:0x3aa2e:__restore_int_ctrl_break	
+0x39ba3	283	same	1.00	rrr:0x3aa66:__grab_int23	
+0x39cbe	283	same	1.00	rrr:0x3ab81:__grab_int_ctrl_break	
+0x39dde	29	same	1.00	rrrmenu:0x3370d:__fatal_runtime_error_	'mod player init start\n' | 'MOD MONO :mod player frequency: %d\n' | 'MOD STEREO : mod player frequency: %d\n' | 'init mod player succeeded\n' | 'Play BUffer size = %d\n'
+0x3a030	15	same	1.00	rrr:0x36f58:#	
+0x3a03e	77	same	1.00	rrrmenu:0x3396e:?	
+0x3a08a	3	new	0.00	:0x0:	
+0x3a08c	19	same	1.00	rrrmenu:0x339bc:?	
+0x3a3a8	33	same	1.00	rrr:0x372d0:_int7_pl3	
+0x3a418	35	same	1.00	rrrmenu:0x33d48:__int7	
+0x3a43c	308	same	1.00	rrrmenu:0x33d6c:?	
+0x3a570	60	same	1.00	rrrmenu:0x33ea0:?	
+0x3a5ac	160	same	1.00	rrrmenu:0x33edc:?	
+0x3a64c	78	same	1.00	rrrmenu:0x33f7c:?	
+0x3a69a	6	same	1.00	rrrmenu:0x33fca:?	
+0x3a6a0	6	same	1.00	rrrmenu:0x33fd0:?	
+0x3a6a6	6	same	1.00	rrrmenu:0x33fd6:?	
+0x3a6ac	6	same	1.00	rrrmenu:0x33fdc:?	
+0x3a6b2	8	same	1.00	rrrmenu:0x33fe2:?	
+0x3a6ba	6	same	1.00	rrrmenu:0x33fea:?	
+0x3a6c0	6	same	1.00	rrrmenu:0x33ff0:?	
+0x3a6c6	6	same	1.00	rrrmenu:0x33ff6:?	
+0x3a6cc	8	same	1.00	rrrmenu:0x33ffc:?	
+0x3a6d4	8	same	1.00	rrrmenu:0x34004:?	
+0x3a6dc	8	same	1.00	rrrmenu:0x3400c:?	
+0x3a6e4	8	same	1.00	rrrmenu:0x34014:?	
+0x3a6ec	10	same	1.00	rrrmenu:0x3401c:?	
+0x3a6f6	10	same	1.00	rrrmenu:0x34026:?	
+0x3a700	8	same	1.00	rrrmenu:0x34030:?	
+0x3a708	8	same	1.00	rrrmenu:0x34038:?	
+0x3a710	9	same	1.00	rrrmenu:0x34040:?	
+0x3a719	9	same	1.00	rrrmenu:0x34049:?	
+0x3a722	9	same	1.00	rrrmenu:0x34052:?	
+0x3a72b	9	same	1.00	rrrmenu:0x3405b:?	
+0x3a734	11	same	1.00	rrrmenu:0x34064:?	
+0x3a73f	11	same	1.00	rrrmenu:0x3406f:?	
+0x3a74a	9	same	1.00	rrrmenu:0x3407a:?	
+0x3a753	9	same	1.00	rrrmenu:0x34083:?	
+0x3a75c	2465	near	0.93	rrrmenu:0x3408c:?	
+0x3b13d	773	near	0.77	reken:0x323dd:?	
+0x3b462	385	near	0.77	rrr:0x3838a:?	
+0x3b603	521	near	0.93	reken:0x328a3:?	
+0x3b80c	437	near	0.88	rrrmenu:0x3513c:?	
+0x3b9c1	401	near	0.93	reken:0x32c61:?	
+0x3bb52	14	same	1.00	rrrmenu:0x35482:?	
+0x3bb60	42	same	1.00	rrrmenu:0x35490:?	
+0x3bb8a	48	same	1.00	rrrmenu:0x354ba:?	
+0x3bbba	364	same	1.00	rrrmenu:0x354ea:?	
+0x3bd26	153	same	1.00	rrrmenu:0x35656:?	
+0x3bdbf	42	same	1.00	rrrmenu:0x35490:?	
+0x3bde9	427	same	1.00	rrrmenu:0x35719:?	
+0x3bf94	42	same	1.00	rrrmenu:0x35490:?	
+0x3bfbe	249	same	1.00	rrrmenu:0x358ee:?	
+0x3c10f	5	same	1.00	rrrmenu:0x35a3f:?	
+0x3c114	106	same	1.00	rrrmenu:0x35a44:?	
+0x3c17e	17	same	1.00	rrrmenu:0x35aae:?	
+0x3c18f	53	same	1.00	rrrmenu:0x35abf:?	
+0x3c1c4	128	same	1.00	rrrmenu:0x35af4:?	
+0x3c244	127	same	1.00	rrrmenu:0x35b74:?	
+0x3c2c3	199	same	1.00	rrrmenu:0x35bf3:?	
+0x3c38a	69	same	1.00	rrrmenu:0x35cba:?	
+0x3c44f	307	same	1.00	rrrmenu:0x35d7f:?	
+0x3c582	90	same	1.00	rrrmenu:0x35eb2:?	
+0x3c5dc	182	same	1.00	rrrmenu:0x35f0c:?	
+0x3c692	355	same	1.00	rrrmenu:0x35fc2:?	
+0x3c7f5	102	same	1.00	rrrmenu:0x36125:?	
+0x3c85b	123	same	1.00	rrrmenu:0x3618b:?	
+0x3c8d6	167	same	1.00	rrrmenu:0x36206:?	
+0x3c97e	5	same	1.00	rrrmenu:0x10029:cd_fopen	
+0x3c99c	40	same	1.00	rrrmenu:0x362cc:?	
+0x3c9c4	25	same	1.00	rrrmenu:0x362f4:?	
+0x3c9dd	67	same	1.00	rrrmenu:0x3630d:?	
+0x3ca20	465	same	1.00	rrrmenu:0x36350:?	
+0x3cca6	20	same	1.00	rrrmenu:0x365d6:?	
+0x3ccb8	503	same	1.00	rrrmenu:0x365e8:?	
+0x3ceaf	10	same	1.00	rrrmenu:0x367df:?	
+0x3ceb9	13	same	1.00	rrrmenu:0x367e9:?	
+0x3cec6	13	same	1.00	rrrmenu:0x367f6:?	
+0x3ced4	6	same	1.00	rrrmenu:0x36804:?	
+0x3cefc	154	same	1.00	rrrmenu:0x3682c:?	
+0x3cf95	315	same	1.00	rrrmenu:0x368c5:?	
+0x3d0d0	204	same	1.00	rrrmenu:0x36a00:?	
+0x3d1bc	82	same	1.00	rrrmenu:0x36aec:?	
+0x3d20e	72	same	1.00	rrrmenu:0x36b3e:?	
+0x3d256	212	same	1.00	rrrmenu:0x36b86:__hook387	'RATIONAL DOS/4G'
+0x3d32a	89	same	1.00	rrrmenu:0x36c5a:__unhook387	
+0x3d383	1	new	0.00	:0x0:	
+0x3d384	39	same	1.00	rrrmenu:0x36cb4:__init_80x87	
+0x3d43c	75	same	1.00	rrrmenu:0x36f1a:__ZBuf2F	
+0x3d487	81	same	1.00	rrrmenu:0x36f65:?	
+0x3d4d8	65	same	1.00	rrr:0x3c6a7:_Scale	
+0x3d519	285	same	1.00	rrr:0x3c6e8:_Scale10V	'ÿÿÿÿÿÿï\x7fÿÿÿÿÿÿïÿØ' | 'ÿÿï\x7fÿÿÿÿÿÿïÿØ' | 'ÿÿÿÿÿÿïÿØ' | 'ÿÿïÿØ' | 'é4Çll' | 'ÆùÆ@é4Çll'
+0x3d636	89	new	0.41	rrr:0x36e00:_EFG_Format	
+0x3d68b	50	new	0.16	rrrmenu:0x339bc:?	
+0x3d6bc	100	near	0.62	rrr:0x36e00:_EFG_Format	
+0x3d720	95	same	1.00	rrr:0x36eea:forcedecpt	
+0x3d77f	14	same	1.00	rrrmenu:0x3727c:?	
+0x3d7c6	114	same	1.00	rrrmenu:0x37936:?	
+0x3d838	52	same	1.00	rrrmenu:0x379a8:?	
+0x3d86c	3	new	0.50	rrrmenu:0x10627:sound_ok	
+0x3d93a	1	new	0.00	:0x0:	
+0x3db6c	10	same	1.00	rrr:0x3c3b4:__sigabort	
+0x3db76	53	same	1.00	rrr:0x3c3be:__sigfpe_handler	
+0x3dc30	50	new	0.40	rrr:0x3c478:?	
+0x3dc60	194	same	1.00	rrr:0x3c4a8:raise	
+0x3dd22	32	same	1.00	rrrmenu:0x3728a:__EnterWVIDEO_	
+0x3dd48	27	same	1.00	rrrmenu:0x372b0:checkgetc	
+0x3dd63	36	same	1.00	rrrmenu:0x372cb:getstring	
+0x3dd87	32	same	1.00	rrrmenu:0x372ef:getushort	
+0x3dda7	24	same	1.00	rrrmenu:0x3730f:lread	
+0x3ddbf	299	same	1.00	rrrmenu:0x37327:fill_sample_info	
+0x3deea	102	same	1.00	rrrmenu:0x37452:fill_song_info	
+0x3df50	181	same	1.00	rrrmenu:0x374b8:fill_event	'read.c' | ' %s(%d) : error: pitch %d out of range\n' | ' %s(%d) : warning : no note for pitch %d\n'
+0x3e005	71	same	1.00	rrrmenu:0x3756d:fill_pattern	
+0x3e04c	27	same	1.00	rrrmenu:0x375b4:read_sample	
+0x3e067	129	same	1.00	rrrmenu:0x375cf:new_song	
+0x3e0e8	65	same	1.00	rrrmenu:0x37650:release_song	
+0x3e129	243	same	1.00	rrrmenu:0x37691:check_signature	
+0x3e21c	377	same	1.00	rrrmenu:0x37784:mod_read_song	'rb' | 'read.c' | ' %s(%d) : errors while reading song %s\n'
+0x3e396	58	same	1.00	rrr:0x3cb82:_CmpBigInt	
+0x3e3d0	107	same	1.00	rrr:0x3cbbc:_Rnd2Int	
+0x3e43b	106	same	1.00	rrr:0x3cc27:_Bin2String	
+0x3e4a5	50	same	1.00	rrrmenu:0x37deb:?	
+0x3e4d6	66	same	1.00	rrrmenu:0x37e1c:?	
+0x3e517	53	same	1.00	rrrmenu:0x37e5d:?	
+0x3e55a	2	new	0.50	rrrmenu:0x27a56:?	
+0x3e55c	279	same	1.00	rrr:0x3ac9c:fdiv_main_routine	
+0x3e67d	6	same	1.00	rrrmenu:0x37fc5:?	
+0x3e683	11	same	1.00	rrrmenu:0x37fcb:?	
+0x3e68e	11	same	1.00	rrrmenu:0x37fd6:?	
+0x3e699	6	same	1.00	rrrmenu:0x37fe1:?	
+0x3e69f	6	same	1.00	rrrmenu:0x37fe7:?	
+0x3e6a5	6	same	1.00	rrrmenu:0x37fed:?	
+0x3e6ab	28	same	1.00	rrrmenu:0x37ff3:?	
+0x3e6c7	27	same	1.00	rrrmenu:0x3800f:?	
+0x3e6e2	33	same	1.00	rrrmenu:0x3802a:?	
+0x3e703	16	same	1.00	rrrmenu:0x3804b:?	
+0x3e713	20	same	1.00	rrrmenu:0x3805b:?	
+0x3e727	16	same	1.00	rrrmenu:0x3806f:?	
+0x3e737	32	same	1.00	rrrmenu:0x3807f:?	
+0x3e757	31	same	1.00	rrrmenu:0x3809f:?	
+0x3e776	37	same	1.00	rrrmenu:0x380be:?	
+0x3e79b	20	same	1.00	rrrmenu:0x380e3:?	
+0x3e7af	24	same	1.00	rrrmenu:0x380f7:?	
+0x3e7c7	20	same	1.00	rrrmenu:0x3810f:?	
+0x3e7db	32	same	1.00	rrrmenu:0x38123:?	
+0x3e7fb	31	same	1.00	rrrmenu:0x38143:?	
+0x3e81a	37	same	1.00	rrrmenu:0x38162:?	
+0x3e83f	20	same	1.00	rrrmenu:0x38187:?	
+0x3e853	24	same	1.00	rrrmenu:0x3819b:?	
+0x3e86b	20	same	1.00	rrrmenu:0x381b3:?	
+0x3e87f	32	same	1.00	rrrmenu:0x381c7:?	
+0x3e89f	31	same	1.00	rrrmenu:0x381e7:?	
+0x3e8be	37	same	1.00	rrrmenu:0x38206:?	
+0x3e8e3	20	same	1.00	rrrmenu:0x3822b:?	
+0x3e8f7	24	same	1.00	rrrmenu:0x3823f:?	
+0x3e90f	20	same	1.00	rrrmenu:0x38257:?	
+0x3e923	32	same	1.00	rrrmenu:0x3826b:?	
+0x3e943	31	same	1.00	rrrmenu:0x3828b:?	
+0x3e962	37	same	1.00	rrrmenu:0x382aa:?	
+0x3e987	20	same	1.00	rrrmenu:0x382cf:?	
+0x3e99b	24	same	1.00	rrrmenu:0x382e3:?	
+0x3e9b3	20	same	1.00	rrrmenu:0x382fb:?	
+0x3e9c7	32	same	1.00	rrrmenu:0x3830f:?	
+0x3e9e7	31	same	1.00	rrrmenu:0x3832f:?	
+0x3ea06	37	same	1.00	rrrmenu:0x3834e:?	
+0x3ea2b	20	same	1.00	rrrmenu:0x38373:?	
+0x3ea3f	24	same	1.00	rrrmenu:0x38387:?	
+0x3ea57	20	same	1.00	rrrmenu:0x3839f:?	
+0x3ea6b	32	same	1.00	rrrmenu:0x383b3:?	
+0x3ea8b	31	same	1.00	rrrmenu:0x383d3:?	
+0x3eaaa	37	same	1.00	rrrmenu:0x383f2:?	
+0x3eacf	20	same	1.00	rrrmenu:0x38417:?	
+0x3eae3	24	same	1.00	rrrmenu:0x3842b:?	
+0x3eafb	20	same	1.00	rrrmenu:0x38443:?	
+0x3eb0f	19	same	1.00	rrrmenu:0x38457:?	
+0x3eb22	19	same	1.00	rrrmenu:0x3847d:__fdiv_chk	
+0x3eb94	76	same	1.00	rrrmenu:0x384dc:__fdiv_m64	
+0x3ec7e	163	same	1.00	rrr:0x3b3be:DoEFormat	
+0x3ed21	99	same	1.00	rrr:0x3b461:DoFFormat	
+0x3ed84	113	same	1.00	rrr:0x3b4c4:AdjField	
+0x3edf5	570	same	1.00	rrr:0x3b535:_FtoS	
+0x3f035	18	same	1.00	rrr:0x3cb14:__terminate	'ABNORMAL TERMINATION\r\n'
+0x3f047	5	same	1.00	rrrmenu:0x10029:cd_fopen	
+0x3f04c	85	same	1.00	rrrmenu:0x389c1:verify_pentium_fdiv_bug	':\x8c0â\x8eyE>inf'
+0x3f0a1	146	same	1.00	rrr:0x3c56a:__Nan_Inf	'inf' | 'nan'
+0x3f134	67	same	1.00	rrr:0x3c5fc:IF@LOG	
+0x3f177	4	same	1.00	rrr:0x3c63f:IF@LOG2	
+0x3f17b	4	same	1.00	rrr:0x3c643:IF@LOG10	
+0x3f1a3	60	same	1.00	rrr:0x3c66b:floor	
+0x3f1df	526	near	0.97	rrrmenu:0x38b53:?	
+0x3f3ed	60	same	1.00	rrr:0x3cb2b:__log87_err	
+0x3f42a	25	same	1.00	rrr:0x3cb68:modf	
+0x3f443	111	same	1.00	rrrmenu:0x38d85:?	
+0x3f4b2	93	same	1.00	rrr:0x3cece:__Init_FPE_handler	
+0x3f50f	92	same	1.00	rrr:0x3cf2b:__Fini_FPE_handler	
+0x3f56c	21	same	1.00	rrr:0x3cf88:__Enable_FPE	
+0x3f581	275	same	1.00	rrr:0x3cf9d:__FPEHandler	
+0x3f694	141	same	1.00	reken:0x35bf6:?	
+0x3f721	82	same	1.00	reken:0x35c83:?	
+0x3f773	38	same	1.00	reken:0x35cd5:?	'ÿÿÿÿÿÿï\x7fÿÿ\x7f\x7f' | 'ÿÿ\x7f\x7f'
+0x3f799	37	same	1.00	reken:0x35cfb:?	
+0x3f7be	14	same	1.00	reken:0x35d20:?	
+0x3f7cc	10	same	1.00	rrr:0x3cde8:__math1err	
+0x3f7d6	219	same	1.00	rrr:0x3cdf2:__math2err	
+0x3f8b2	195	same	1.00	rrr:0x3d266:__Phar_hook_init	' \xa0' | '\ru \xa0'
+0x3f975	45	same	1.00	rrr:0x3d329:__Phar_hook_fini	'\ru \xa0'
+0x3f9a2	45	same	1.00	rrr:0x3d356:__DOS4G_hook_init	
+0x3f9cf	25	same	1.00	rrr:0x3d383:__DOS4G_hook_fini	
+0x3f9e8	62	same	1.00	rrr:0x3d39c:__Ergo_hook_init	'u \xa0' | ' \xa0'
+0x3fa26	25	same	1.00	rrr:0x3d383:__DOS4G_hook_fini	'u \xa0'
+0x3fa40	88	same	1.00	rrr:0x3d3f4:__Intel_hook_init	' \xa0'
+0x3fa98	1	new	0.00	:0x0:	
+0x3fa9f	72	same	1.00	rrr:0x3d1ee:__rterrmsg	' in '
+0x3fae7	47	same	1.00	rrr:0x3d236:_matherr	
+0x3fb16	5	same	1.00	rrrmenu:0x10029:cd_fopen	
+0x3fb1b	31	same	1.00	rrrmenu:0x38f5b:__get_std_stream_	
+0x3fb3a	126	same	1.00	rrrmenu:0x38f7a:fputs	
+0x3fc00	148	same	1.00	rrrmenu:0x39000:?	
+0x3fca0	740	same	1.00	rrrmenu:0x390a0:?	
+0x3ff90	108	same	1.00	rrrmenu:0x39390:?	
+0x40000	133	same	1.00	rrrmenu:0x39400:?	
+0x40090	6	same	1.00	rrrmenu:0x39490:?	
+0x400a0	802	same	1.00	rrr:0x3d9a0:SmackDoTables	
+0x403e0	48	same	1.00	rrrmenu:0x397e0:?	
+0x40410	48	same	1.00	rrrmenu:0x39810:?	
+0x40440	799	same	1.00	rrrmenu:0x39840:?	
+0x407a0	1946	same	1.00	rrrmenu:0x39ba0:?	
+0x40fb0	397	same	1.00	rrrmenu:0x3a3b0:?	
+0x41160	12	same	1.00	rrrmenu:0x3a560:?	
+0x4116c	12	same	1.00	rrrmenu:0x3a56c:?	
+0x41178	12	same	1.00	rrrmenu:0x3a578:?	
+0x41184	12	same	1.00	rrrmenu:0x3a584:?	
+0x41190	15	same	1.00	rrrmenu:0x3a590:?	
+0x411a0	15	same	1.00	rrrmenu:0x3a5a0:?	
+0x411b0	15	same	1.00	rrrmenu:0x3a5b0:?	
+0x411c0	15	same	1.00	rrrmenu:0x3a5c0:?	
+0x411d0	12	same	1.00	rrrmenu:0x3a5d0:?	
+0x411dc	12	same	1.00	rrrmenu:0x3a5dc:?	
+0x411e8	12	same	1.00	rrrmenu:0x3a5e8:?	
+0x411f4	12	same	1.00	rrrmenu:0x3a5f4:?	
+0x41200	15	same	1.00	rrrmenu:0x3a600:?	
+0x41210	15	same	1.00	rrrmenu:0x3a610:?	
+0x41220	15	same	1.00	rrrmenu:0x3a620:?	
+0x41230	15	same	1.00	rrrmenu:0x3a630:?	
+0x41240	12	same	1.00	rrrmenu:0x3a640:?	
+0x4124c	10	same	1.00	rrrmenu:0x3a64c:?	
+0x41258	13	same	1.00	rrrmenu:0x3a658:?	
+0x41268	12	same	1.00	rrrmenu:0x3a668:?	
+0x41274	13	same	1.00	rrrmenu:0x3a674:?	
+0x41284	13	same	1.00	rrrmenu:0x3a684:?	
+0x41294	15	same	1.00	rrrmenu:0x3a694:?	
+0x412a4	13	same	1.00	rrrmenu:0x3a6a4:?	
+0x412b4	10	same	1.00	rrrmenu:0x3a6b4:?	
+0x412c0	12	same	1.00	rrrmenu:0x3a6c0:?	
+0x412cc	10	same	1.00	rrrmenu:0x3a6cc:?	
+0x412d8	10	same	1.00	rrrmenu:0x3a6d8:?	
+0x412e4	15	same	1.00	rrrmenu:0x3a6e4:?	
+0x412f4	13	same	1.00	rrrmenu:0x3a6f4:?	
+0x41304	13	same	1.00	rrrmenu:0x3a704:?	
+0x41314	15	same	1.00	rrrmenu:0x3a714:?	
+0x41324	12	same	1.00	rrrmenu:0x3a724:?	
+0x41330	13	same	1.00	rrrmenu:0x3a730:?	
+0x41340	10	same	1.00	rrrmenu:0x3a740:?	
+0x4134c	12	same	1.00	rrrmenu:0x3a74c:?	
+0x41358	13	same	1.00	rrrmenu:0x3a758:?	
+0x41368	13	same	1.00	rrrmenu:0x3a768:?	
+0x41378	15	same	1.00	rrrmenu:0x3a778:?	
+0x41388	13	same	1.00	rrrmenu:0x3a788:?	
+0x41398	10	same	1.00	rrrmenu:0x3a798:?	
+0x413a4	12	same	1.00	rrrmenu:0x3a7a4:?	
+0x413b0	10	same	1.00	rrrmenu:0x3a7b0:?	
+0x413bc	10	same	1.00	rrrmenu:0x3a7bc:?	
+0x413c8	15	same	1.00	rrrmenu:0x3a7c8:?	
+0x413d8	13	same	1.00	rrrmenu:0x3a7d8:?	
+0x413e8	13	same	1.00	rrrmenu:0x3a7e8:?	
+0x413f8	15	same	1.00	rrrmenu:0x3a7f8:?	
+0x41408	12	same	1.00	rrrmenu:0x3a808:?	
+0x41414	12	same	1.00	rrrmenu:0x3a814:?	
+0x41420	12	same	1.00	rrrmenu:0x3a820:?	
+0x4142c	12	same	1.00	rrrmenu:0x3a82c:?	
+0x41438	16	same	1.00	rrrmenu:0x3a838:?	
+0x41448	14	same	1.00	rrrmenu:0x3a848:?	
+0x41458	14	same	1.00	rrrmenu:0x3a858:?	
+0x41468	16	same	1.00	rrrmenu:0x3a868:?	
+0x41478	12	same	1.00	rrrmenu:0x3a878:?	
+0x41484	12	same	1.00	rrrmenu:0x3a884:?	
+0x41490	12	same	1.00	rrrmenu:0x3a890:?	
+0x4149c	12	same	1.00	rrrmenu:0x3a89c:?	
+0x414a8	15	same	1.00	rrrmenu:0x3a8a8:?	
+0x414b8	16	same	1.00	rrrmenu:0x3a8b8:?	
+0x414c8	15	same	1.00	rrrmenu:0x3a8c8:?	
+0x414d8	15	same	1.00	rrrmenu:0x3a8d8:?	
+0x414e8	15	same	1.00	rrrmenu:0x3a8e8:?	
+0x414f8	13	same	1.00	rrrmenu:0x3a8f8:?	
+0x41508	13	same	1.00	rrrmenu:0x3a908:?	
+0x41518	15	same	1.00	rrrmenu:0x3a918:?	
+0x41528	10	same	1.00	rrrmenu:0x3a928:?	
+0x41534	10	same	1.00	rrrmenu:0x3a934:?	
+0x41540	13	same	1.00	rrrmenu:0x3a940:?	
+0x41550	10	same	1.00	rrrmenu:0x3a950:?	
+0x4155c	10	same	1.00	rrrmenu:0x3a95c:?	
+0x41568	12	same	1.00	rrrmenu:0x3a968:?	
+0x41574	10	same	1.00	rrrmenu:0x3a974:?	
+0x41580	10	same	1.00	rrrmenu:0x3a980:?	
+0x4158c	15	same	1.00	rrrmenu:0x3a98c:?	
+0x4159c	13	same	1.00	rrrmenu:0x3a99c:?	
+0x415ac	13	same	1.00	rrrmenu:0x3a9ac:?	
+0x415bc	15	same	1.00	rrrmenu:0x3a9bc:?	
+0x415cc	15	same	1.00	rrrmenu:0x3a9cc:?	
+0x415dc	13	same	1.00	rrrmenu:0x3a9dc:?	
+0x415ec	13	same	1.00	rrrmenu:0x3a9ec:?	
+0x415fc	14	same	1.00	rrrmenu:0x3a9fc:?	
+0x4160c	10	same	1.00	rrrmenu:0x3aa0c:?	
+0x41618	8	same	1.00	rrrmenu:0x3aa18:?	
+0x41620	11	same	1.00	rrrmenu:0x3aa20:?	
+0x4162c	10	same	1.00	rrrmenu:0x3aa2c:?	
+0x41638	10	same	1.00	rrrmenu:0x3aa38:?	
+0x41644	12	same	1.00	rrrmenu:0x3aa44:?	
+0x41650	8	same	1.00	rrrmenu:0x3aa50:?	
+0x41658	10	same	1.00	rrrmenu:0x3aa58:?	
+0x41664	14	same	1.00	rrrmenu:0x3aa64:?	
+0x41674	13	same	1.00	rrrmenu:0x3aa74:?	
+0x41684	13	same	1.00	rrrmenu:0x3aa84:?	
+0x41694	15	same	1.00	rrrmenu:0x3aa94:?	
+0x416a4	15	same	1.00	rrrmenu:0x3aaa4:?	
+0x416b4	16	same	1.00	rrrmenu:0x3aab4:?	
+0x416c4	16	same	1.00	rrrmenu:0x3aac4:?	
+0x416d4	14	same	1.00	rrrmenu:0x3aad4:?	
+0x416e4	13	same	1.00	rrrmenu:0x3aae4:?	
+0x416f4	11	same	1.00	rrrmenu:0x3aaf4:?	
+0x41700	11	same	1.00	rrrmenu:0x3ab00:?	
+0x4170c	13	same	1.00	rrrmenu:0x3ab0c:?	
+0x4171c	13	same	1.00	rrrmenu:0x3ab1c:?	
+0x4172c	10	same	1.00	rrrmenu:0x3ab2c:?	
+0x41738	11	same	1.00	rrrmenu:0x3ab38:?	
+0x41744	13	same	1.00	rrrmenu:0x3ab44:?	
+0x41754	14	same	1.00	rrrmenu:0x3ab54:?	
+0x41764	16	same	1.00	rrrmenu:0x3ab64:?	
+0x41774	16	same	1.00	rrrmenu:0x3ab74:?	
+0x41784	15	same	1.00	rrrmenu:0x3ab84:?	
+0x41794	15	same	1.00	rrrmenu:0x3ab94:?	
+0x417a4	13	same	1.00	rrrmenu:0x3aba4:?	
+0x417b4	13	same	1.00	rrrmenu:0x3abb4:?	
+0x417c4	15	same	1.00	rrrmenu:0x3abc4:?	
+0x417d4	10	same	1.00	rrrmenu:0x3abd4:?	
+0x417e0	10	same	1.00	rrrmenu:0x3abe0:?	
+0x417ec	13	same	1.00	rrrmenu:0x3abec:?	
+0x417fc	10	same	1.00	rrrmenu:0x3abfc:?	
+0x41808	10	same	1.00	rrrmenu:0x3ac08:?	
+0x41814	12	same	1.00	rrrmenu:0x3ac14:?	
+0x41820	10	same	1.00	rrrmenu:0x3ac20:?	
+0x4182c	10	same	1.00	rrrmenu:0x3ac2c:?	
+0x41838	15	same	1.00	rrrmenu:0x3ac38:?	
+0x41848	13	same	1.00	rrrmenu:0x3ac48:?	
+0x41858	13	same	1.00	rrrmenu:0x3ac58:?	
+0x41868	15	same	1.00	rrrmenu:0x3ac68:?	
+0x41878	12	same	1.00	rrrmenu:0x3ac78:?	
+0x41884	10	same	1.00	rrrmenu:0x3ac84:?	
+0x41890	10	same	1.00	rrrmenu:0x3ac90:?	
+0x4189c	12	same	1.00	rrrmenu:0x3ac9c:?	
+0x418a8	10	same	1.00	rrrmenu:0x3aca8:?	
+0x418b4	10	same	1.00	rrrmenu:0x3acb4:?	
+0x418c0	13	same	1.00	rrrmenu:0x3acc0:?	
+0x418d0	10	same	1.00	rrrmenu:0x3acd0:?	
+0x418dc	7	same	1.00	rrrmenu:0x3acdc:?	
+0x418e4	9	same	1.00	rrrmenu:0x3ace4:?	
+0x418f0	7	same	1.00	rrrmenu:0x3acf0:?	
+0x418f8	7	same	1.00	rrrmenu:0x3acf8:?	
+0x41900	12	same	1.00	rrrmenu:0x3ad00:?	
+0x4190c	10	same	1.00	rrrmenu:0x3ad0c:?	
+0x41918	10	same	1.00	rrrmenu:0x3ad18:?	
+0x41924	12	same	1.00	rrrmenu:0x3ad24:?	
+0x41930	12	same	1.00	rrrmenu:0x3ad30:?	
+0x4193c	13	same	1.00	rrrmenu:0x3ad3c:?	
+0x4194c	12	same	1.00	rrrmenu:0x3ad4c:?	
+0x41958	12	same	1.00	rrrmenu:0x3ad58:?	
+0x41964	13	same	1.00	rrrmenu:0x3ad64:?	
+0x41974	11	same	1.00	rrrmenu:0x3ad74:?	
+0x41980	10	same	1.00	rrrmenu:0x3ad80:?	
+0x4198c	13	same	1.00	rrrmenu:0x3ad8c:?	
+0x4199c	9	same	1.00	rrrmenu:0x3ad9c:?	
+0x419a8	9	same	1.00	rrrmenu:0x3ada8:?	
+0x419b4	9	same	1.00	rrrmenu:0x3adb4:?	
+0x419c0	9	same	1.00	rrrmenu:0x3adc0:?	
+0x419cc	12	same	1.00	rrrmenu:0x3adcc:?	
+0x419d8	13	same	1.00	rrrmenu:0x3add8:?	
+0x419e8	12	same	1.00	rrrmenu:0x3ade8:?	
+0x419f4	12	same	1.00	rrrmenu:0x3adf4:?	
+0x41a00	12	same	1.00	rrrmenu:0x3ae00:?	
+0x41a0c	10	same	1.00	rrrmenu:0x3ae0c:?	
+0x41a18	10	same	1.00	rrrmenu:0x3ae18:?	
+0x41a24	12	same	1.00	rrrmenu:0x3ae24:?	
+0x41a30	10	same	1.00	rrrmenu:0x3ae30:?	
+0x41a3c	8	same	1.00	rrrmenu:0x3ae3c:?	
+0x41a44	11	same	1.00	rrrmenu:0x3ae44:?	
+0x41a50	10	same	1.00	rrrmenu:0x3ae50:?	
+0x41a5c	7	same	1.00	rrrmenu:0x3ae5c:?	
+0x41a64	9	same	1.00	rrrmenu:0x3ae64:?	
+0x41a70	5	same	1.00	rrrmenu:0x3ae70:?	
+0x41a78	7	same	1.00	rrrmenu:0x3ae78:?	
+0x41a80	12	same	1.00	rrrmenu:0x3ae80:?	
+0x41a8c	10	same	1.00	rrrmenu:0x3ae8c:?	
+0x41a98	10	same	1.00	rrrmenu:0x3ae98:?	
+0x41aa4	12	same	1.00	rrrmenu:0x3aea4:?	
+0x41ab0	12	same	1.00	rrrmenu:0x3aeb0:?	
+0x41abc	10	same	1.00	rrrmenu:0x3aebc:?	
+0x41ac8	10	same	1.00	rrrmenu:0x3aec8:?	
+0x41ad4	12	same	1.00	rrrmenu:0x3aed4:?	
+0x41ae0	10	same	1.00	rrrmenu:0x3aee0:?	
+0x41aec	10	same	1.00	rrrmenu:0x3aeec:?	
+0x41af8	13	same	1.00	rrrmenu:0x3aef8:?	
+0x41b08	10	same	1.00	rrrmenu:0x3af08:?	
+0x41b14	7	same	1.00	rrrmenu:0x3af14:?	
+0x41b1c	9	same	1.00	rrrmenu:0x3af1c:?	
+0x41b28	7	same	1.00	rrrmenu:0x3af28:?	
+0x41b30	7	same	1.00	rrrmenu:0x3af30:?	
+0x41b38	12	same	1.00	rrrmenu:0x3af38:?	
+0x41b44	10	same	1.00	rrrmenu:0x3af44:?	
+0x41b50	10	same	1.00	rrrmenu:0x3af50:?	
+0x41b5c	12	same	1.00	rrrmenu:0x3af5c:?	
+0x41b68	15	same	1.00	rrrmenu:0x3af68:?	
+0x41b78	16	same	1.00	rrrmenu:0x3af78:?	
+0x41b88	15	same	1.00	rrrmenu:0x3af88:?	
+0x41b98	15	same	1.00	rrrmenu:0x3af98:?	
+0x41ba8	16	same	1.00	rrrmenu:0x3afa8:?	
+0x41bb8	14	same	1.00	rrrmenu:0x3afb8:?	
+0x41bc8	14	same	1.00	rrrmenu:0x3afc8:?	
+0x41bd8	16	same	1.00	rrrmenu:0x3afd8:?	
+0x41be8	12	same	1.00	rrrmenu:0x3afe8:?	
+0x41bf4	12	same	1.00	rrrmenu:0x3aff4:?	
+0x41c00	12	same	1.00	rrrmenu:0x3b000:?	
+0x41c0c	12	same	1.00	rrrmenu:0x3b00c:?	
+0x41c18	12	same	1.00	rrrmenu:0x3b018:?	
+0x41c24	12	same	1.00	rrrmenu:0x3b024:?	
+0x41c30	12	same	1.00	rrrmenu:0x3b030:?	
+0x41c3c	12	same	1.00	rrrmenu:0x3b03c:?	
+0x41c48	15	same	1.00	rrrmenu:0x3b048:?	
+0x41c58	13	same	1.00	rrrmenu:0x3b058:?	
+0x41c68	13	same	1.00	rrrmenu:0x3b068:?	
+0x41c78	15	same	1.00	rrrmenu:0x3b078:?	
+0x41c88	13	same	1.00	rrrmenu:0x3b088:?	
+0x41c98	13	same	1.00	rrrmenu:0x3b098:?	
+0x41ca8	15	same	1.00	rrrmenu:0x3b0a8:?	
+0x41cb8	13	same	1.00	rrrmenu:0x3b0b8:?	
+0x41cc8	10	same	1.00	rrrmenu:0x3b0c8:?	
+0x41cd4	12	same	1.00	rrrmenu:0x3b0d4:?	
+0x41ce0	10	same	1.00	rrrmenu:0x3b0e0:?	
+0x41cec	10	same	1.00	rrrmenu:0x3b0ec:?	
+0x41cf8	12	same	1.00	rrrmenu:0x3b0f8:?	
+0x41d04	10	same	1.00	rrrmenu:0x3b104:?	
+0x41d10	13	same	1.00	rrrmenu:0x3b110:?	
+0x41d20	12	same	1.00	rrrmenu:0x3b120:?	
+0x41d2c	15	same	1.00	rrrmenu:0x3b12c:?	
+0x41d3c	13	same	1.00	rrrmenu:0x3b13c:?	
+0x41d4c	13	same	1.00	rrrmenu:0x3b14c:?	
+0x41d5c	15	same	1.00	rrrmenu:0x3b15c:?	
+0x41d6c	13	same	1.00	rrrmenu:0x3b16c:?	
+0x41d7c	13	same	1.00	rrrmenu:0x3b17c:?	
+0x41d8c	15	same	1.00	rrrmenu:0x3b18c:?	
+0x41d9c	13	same	1.00	rrrmenu:0x3b19c:?	
+0x41dac	10	same	1.00	rrrmenu:0x3b1ac:?	
+0x41db8	12	same	1.00	rrrmenu:0x3b1b8:?	
+0x41dc4	10	same	1.00	rrrmenu:0x3b1c4:?	
+0x41dd0	10	same	1.00	rrrmenu:0x3b1d0:?	
+0x41ddc	12	same	1.00	rrrmenu:0x3b1dc:?	
+0x41de8	13	same	1.00	rrrmenu:0x3b1e8:?	
+0x41df8	10	same	1.00	rrrmenu:0x3b1f8:?	
+0x41e04	12	same	1.00	rrrmenu:0x3b204:?	
+0x41e10	15	same	1.00	rrrmenu:0x3b210:?	
+0x41e20	15	same	1.00	rrrmenu:0x3b220:?	
+0x41e30	15	same	1.00	rrrmenu:0x3b230:?	
+0x41e40	15	same	1.00	rrrmenu:0x3b240:?	
+0x41e50	15	same	1.00	rrrmenu:0x3b250:?	
+0x41e60	15	same	1.00	rrrmenu:0x3b260:?	
+0x41e70	15	same	1.00	rrrmenu:0x3b270:?	
+0x41e80	15	same	1.00	rrrmenu:0x3b280:?	
+0x41e90	12	same	1.00	rrrmenu:0x3b290:?	
+0x41e9c	12	same	1.00	rrrmenu:0x3b29c:?	
+0x41ea8	12	same	1.00	rrrmenu:0x3b2a8:?	
+0x41eb4	12	same	1.00	rrrmenu:0x3b2b4:?	
+0x41ec0	12	same	1.00	rrrmenu:0x3b2c0:?	
+0x41ecc	12	same	1.00	rrrmenu:0x3b2cc:?	
+0x41ed8	12	same	1.00	rrrmenu:0x3b2d8:?	
+0x41ee4	12	same	1.00	rrrmenu:0x3b2e4:?	
+0x41ef0	767	same	1.00	rrrmenu:0x3b2f0:?	
+0x42230	1914	same	1.00	rrrmenu:0x3b630:?	
+0x42a40	289	same	1.00	rrrmenu:0x3be40:?	
+0x42b90	369	same	1.00	rrrmenu:0x3bf90:?	
+0x42d20	929	same	1.00	rrr:0x40620:Unsmack	
+0x430f0	2088	same	1.00	rrr:0x409f0:SmackDoPCM	
+0x43920	23	same	1.00	rrr:0x41220:SmackGetSizeDeltas	
+0x43940	273	same	1.00	rrr:0x41240:SmackGetRect	
+0x43a60	207	same	1.00	rrr:0x41360:SmackRemapTables	

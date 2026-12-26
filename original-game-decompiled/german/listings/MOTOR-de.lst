@@ -1,0 +1,7212 @@
+hdr 0x40 cs:ip 0x0 0xa22 ss 0x456
+['0x0', '0x3e3'] 6
+intro.exe at img 0x4048
+0000 int3 
+0001 jmp 0
+0003 nop 
+0004 nop 
+0005 nop 
+0006 nop 
+0007 add byte ptr [bx + si - 0x48], dl
+000a add al, 0
+000c call 0x343
+000f pop ax
+0010 push dx
+0011 mov dx, 0x31 ; 'te file structures\r\n'
+0014 call 0x510
+0017 test ax, ax
+0019 je 0x21
+001b call 0x5b2
+001e mov ax, 1
+0021 pop dx
+0022 ret 
+0023 mov ax, 0xa ; '/VBUF'
+0026 call 0x343
+0029 push bx
+002a push cx
+002b push dx
+002c push si
+002d mov si, 2
+0030 xor cx, cx
+0032 jmp 0x52
+0034 mov bx, cx
+0036 shl bx, 1
+0038 mov dx, word ptr [bx + 0x330]
+003c mov bx, 0x68a
+003f mov ax, 0x34 ; 'file structures\r\n'
+0042 call 0x6e0
+0045 cmp byte ptr [0x68a], 0
+004a je 0x51
+004c mov ax, 0x68a
+004f jmp 0x59
+0051 inc cx
+0052 cmp cx, si
+0054 jl 0x34
+0056 mov ax, 0x34 ; 'file structures\r\n'
+0059 pop si
+005a pop dx
+005b pop cx
+005c pop bx
+005d ret 
+005e mov ax, 4
+0061 call 0x343
+0064 mov ax, 0x3f ; 'ures\r\n'
+0067 push ax
+0068 call 0x7c4
+006b add sp, 2
+006e mov ax, 0x90
+0071 push ax
+0072 call 0x7c4
+0075 add sp, 2
+0078 mov ax, 0xe1
+007b push ax
+007c call 0x7c4
+007f add sp, 2
+0082 mov ax, 0x132
+0085 push ax
+0086 call 0x7c4
+0089 add sp, 2
+008c ret 
+008d mov ax, 4
+0090 call 0x343
+0093 call 0x5e
+0096 mov ax, 0x183
+0099 push ax
+009a call 0x7c4
+009d add sp, 2
+00a0 mov ax, 0x1db
+00a3 push ax
+00a4 call 0x7c4
+00a7 add sp, 2
+00aa xor ax, ax
+00ac jmp 0x7e5
+00af push ax
+00b0 mov ax, 0xa ; '/VBUF'
+00b3 call 0x343
+00b6 pop ax
+00b7 push bx
+00b8 mov bx, ax
+00ba call 0x5e
+00bd push dx
+00be push bx
+00bf mov dx, 0x1ea
+00c2 push dx
+00c3 call 0x7c4
+00c6 add sp, 6
+00c9 pop bx
+00ca ret 
+00cb push ax
+00cc mov ax, 0x36 ; 'le structures\r\n'
+00cf call 0x343
+00d2 pop ax
+00d3 push bx
+00d4 push cx
+00d5 push si
+00d6 push di
+00d7 push bp
+00d8 mov bp, sp
+00da sub sp, 0x28 ; 'to allocate file structures\r\n'
+00dd push ax
+00de mov di, dx
+00e0 mov ax, 0x218
+00e3 call 8
+00e6 test ax, ax
+00e8 je 0x143
+00ea call 0x23
+00ed mov word ptr [bp - 0x28], ax
+00f0 mov word ptr [bp - 0x26], 0x218
+00f5 mov ax, 1
+00f8 mov dx, 2
+00fb jmp 0x10b
+00fd mov bx, ax
+00ff shl bx, 1
+0101 add bx, di
+0103 mov dx, word ptr [bx]
+0105 mov word ptr [bp + si - 0x28], dx
+0108 mov dx, cx
+010a inc ax
+010b mov cx, dx
+010d inc cx
+010e mov si, dx
+0110 shl si, 1
+0112 cmp ax, word ptr [bp - 0x2a]
+0115 jl 0xfd
+0117 mov word ptr [bp + si - 0x28], 0
+011c lea bx, [bp - 0x28]
+011f mov dx, word ptr [bp - 0x28]
+0122 xor ax, ax
+0124 call 0x807
+0127 test ax, ax
+0129 jl 0x143
+012b cmp ax, 0x65 ; 'OMMAND'
+012e jb 0x139
+0130 jbe 0x13e
+0132 cmp ax, 0xff
+0135 je 0x13e
+0137 jmp 0x143
+0139 cmp ax, 1
+013c jne 0x143
+013e xor ax, ax
+0140 call 0x7e5
+0143 mov sp, bp
+0145 pop bp
+0146 pop di
+0147 pop si
+0148 pop cx
+0149 pop bx
+014a ret 
+014b push ax
+014c mov ax, 0x34 ; 'file structures\r\n'
+014f call 0x343
+0152 pop ax
+0153 push cx
+0154 push si
+0155 push di
+0156 push bp
+0157 mov bp, sp
+0159 sub sp, 0x2a ; ' allocate file structures\r\n'
+015c mov si, ax
+015e mov cx, dx
+0160 call 0x23
+0163 mov word ptr [bp - 0x2a], ax
+0166 cmp si, 0x2b ; 'allocate file structures\r\n'
+0169 jb 0x188
+016b jbe 0x1cc
+016d cmp si, 0x64 ; 'COMMAND'
+0170 jb 0x180
+0172 cmp si, 0x65 ; 'OMMAND'
+0175 jbe 0x1db
+0177 cmp si, 0xff
+017b je 0x1db
+017d jmp 0x25c
+0180 cmp si, 0x2d ; 'locate file structures\r\n'
+0183 je 0x1de
+0185 jmp 0x25c
+0188 cmp si, 0x28 ; 'to allocate file structures\r\n'
+018b jb 0x194
+018d jbe 0x197
+018f cmp si, 0x2a ; ' allocate file structures\r\n'
+0192 je 0x1ce
+0194 jmp 0x25c
+0197 mov word ptr [bp - 0x28], 0x222
+019c mov ax, 1
+019f mov dx, 2
+01a2 jmp 0x1b1
+01a4 mov si, ax
+01a6 shl si, 1
+01a8 add si, bx
+01aa mov si, word ptr [si]
+01ac mov word ptr [bp + di - 0x2a], si
+01af inc dx
+01b0 inc ax
+01b1 mov di, dx
+01b3 shl di, 1
+01b5 cmp ax, cx
+01b7 jl 0x1a4
+01b9 mov word ptr [bp + di - 0x2a], 0
+01be lea bx, [bp - 0x2a]
+01c1 mov dx, word ptr [bp - 0x2a]
+01c4 xor ax, ax
+01c6 call 0x807
+01c9 jmp 0x26c
+01cc jmp 0x20e
+01ce mov word ptr [bp - 0x28], 0x22a
+01d3 mov ax, 1
+01d6 mov dx, 2
+01d9 jmp 0x1ef
+01db jmp 0x257
+01de jmp 0x232
+01e0 mov di, ax
+01e2 shl di, 1
+01e4 add di, bx
+01e6 mov dx, word ptr [di]
+01e8 mov word ptr [bp + si - 0x2a], dx
+01eb mov dx, word ptr [bp - 2]
+01ee inc ax
+01ef mov si, dx
+01f1 inc si
+01f2 mov word ptr [bp - 2], si
+01f5 mov si, dx
+01f7 shl si, 1
+01f9 cmp ax, cx
+01fb jl 0x1e0
+01fd mov word ptr [bp + si - 0x2a], 0x233
+0202 mov si, word ptr [bp - 2]
+0205 shl si, 1
+0207 mov word ptr [bp + si - 0x2a], 0
+020c jmp 0x1be
+020e mov word ptr [bp - 0x28], 0x239
+0213 mov ax, 1
+0216 mov dx, 2
+0219 jmp 0x228
+021b mov si, ax
+021d shl si, 1
+021f add si, bx
+0221 mov si, word ptr [si]
+0223 mov word ptr [bp + di - 0x2a], si
+0226 inc dx
+0227 inc ax
+0228 mov di, dx
+022a shl di, 1
+022c cmp ax, cx
+022e jl 0x21b
+0230 jmp 0x1b9
+0232 mov word ptr [bp - 0x28], 0x22a
+0237 mov ax, 1
+023a mov dx, 2
+023d jmp 0x24c
+023f mov si, ax
+0241 shl si, 1
+0243 add si, bx
+0245 mov si, word ptr [si]
+0247 mov word ptr [bp + di - 0x2a], si
+024a inc dx
+024b inc ax
+024c mov di, dx
+024e shl di, 1
+0250 cmp ax, cx
+0252 jl 0x23f
+0254 jmp 0x1b9
+0257 xor ax, ax
+0259 call 0x7e5
+025c mov dx, si
+025e mov ax, 0x22a
+0261 call 0xaf
+0264 xor ax, ax
+0266 call 0x7e5
+0269 mov ax, 0x64 ; 'COMMAND'
+026c mov sp, bp
+026e pop bp
+026f pop di
+0270 pop si
+0271 pop cx
+0272 ret 
+0273 push ax
+0274 mov ax, 0xa ; '/VBUF'
+0277 call 0x343
+027a pop ax
+027b push bx
+027c push cx
+027d push si
+027e push di
+027f mov di, ax
+0281 mov si, dx
+0283 mov cx, 0x2d ; 'locate file structures\r\n'
+0286 mov ax, 0x243
+0289 call 0x811
+028c mov ax, di
+028e call 0x2fb
+0291 cmp word ptr [0x336], 0
+0296 jne 0x29b
+0298 call 0x8d
+029b cmp word ptr [0x352], 0
+02a0 jne 0x2a9
+02a2 mov dx, si
+02a4 mov ax, di
+02a6 call 0xcb
+02a9 mov bx, si
+02ab mov dx, di
+02ad mov ax, cx
+02af call 0x14b
+02b2 mov cx, ax
+02b4 jmp 0x2a9
+02b6 push ax
+02b7 mov ax, 0xc ; 'BUF'
+02ba call 0x343
+02bd pop ax
+02be push cx
+02bf push si
+02c0 push di
+02c1 push bp
+02c2 mov bp, sp
+02c4 sub sp, 2
+02c7 mov cx, ax
+02c9 mov di, dx
+02cb mov word ptr [bp - 2], bx
+02ce test dx, dx
+02d0 je 0x2f2
+02d2 mov bx, 1
+02d5 jmp 0x2ee
+02d7 mov si, bx
+02d9 shl si, 1
+02db add si, word ptr [bp - 2]
+02de mov ax, word ptr [si]
+02e0 mov dx, cx
+02e2 call 0xc82
+02e5 test ax, ax
+02e7 jne 0x2ed
+02e9 mov ax, bx
+02eb jmp 0x2f4
+02ed inc bx
+02ee cmp bx, di
+02f0 jl 0x2d7
+02f2 xor ax, ax
+02f4 mov sp, bp
+02f6 pop bp
+02f7 pop di
+02f8 pop si
+02f9 pop cx
+02fa ret 
+02fb push ax
+02fc mov ax, 0xa ; '/VBUF'
+02ff call 0x343
+0302 pop ax
+0303 push bx
+0304 push cx
+0305 push si
+0306 push di
+0307 mov di, ax
+0309 mov si, dx
+030b xor cx, cx
+030d mov bx, cx
+030f shl bx, 1
+0311 shl bx, 1
+0313 mov ax, word ptr [bx + 0x334]
+0317 mov bx, si
+0319 mov dx, di
+031b call 0x2b6
+031e test ax, ax
+0320 jle 0x327
+0322 mov ax, 1
+0325 jmp 0x329
+0327 xor ax, ax
+0329 mov bx, cx
+032b shl bx, 1
+032d shl bx, 1
+032f mov word ptr [bx + 0x336], ax
+0333 inc cx
+0334 cmp cx, 0x11 ; 'ATH'
+0337 jl 0x30d
+0339 pop di
+033a pop si
+033b pop cx
+033c pop bx
+033d ret 
+033e mov word ptr [0x378], ss
+0342 ret 
+0343 cmp ax, sp
+0345 jae 0x35a
+0347 sub ax, sp
+0349 neg ax
+034b cmp ax, word ptr [0x38e]
+034f ja 0x359
+0351 mov ax, ss
+0353 cmp ax, word ptr [0x378]
+0357 je 0x35a
+0359 ret 
+035a push cs
+035b pop dx
+035c mov ax, 0x365
+035f mov bx, 1
+0362 call 0xccb
+0365 push bx
+0366 je 0x3c9
+0368 arpl word ptr [bp + di + 0x20], bp
+036b dec di
+036c jbe 0x3d3
+036e jb 0x3d6
+0370 insb byte ptr es:[di], dx
+0371 outsw dx, word ptr [si]
+0372 ja 0x395
+0374 or ax, 0xa ; '/VBUF'
+0377 push bx
+0378 push cx
+0379 push dx
+037a push si
+037b push bp
+037c mov bp, sp
+037e sub sp, 2
+0381 mov bx, ax
+0383 mov al, byte ptr [bx]
+0385 xor ah, ah
+0387 call 0xce2
+038a mov byte ptr [bp - 2], al
+038d xor ah, ah
+038f xor dx, dx
+0391 cmp ax, 0x72 ; 'ng-point support not loaded\r\n'
+0394 je 0x3ab
+0396 cmp ax, 0x77 ; 'int support not loaded\r\n'
+0399 je 0x3ab
+039b cmp ax, 0x61
+039e je 0x3ab
+03a0 mov ax, 9
+03a3 call 0xcf3
+03a6 xor ax, ax
+03a8 jmp 0x42a
+03ab mov cl, byte ptr [bx + 1]
+03ae mov ax, dx
+03b0 xor ch, ch
+03b2 or al, 3
+03b4 cmp cx, 0x2b ; 'allocate file structures\r\n'
+03b7 jne 0x3d8
+03b9 mov bl, byte ptr [bx + 2]
+03bc mov dx, ax
+03be xor bh, bh
+03c0 or al, 0x40 ; 'res\r\n'
+03c2 cmp bx, 0x62
+03c5 je 0x3d4
+03c7 cmp bx, 0x74 ; '-point support not loaded\r\n'
+03ca je 0x40c
+03cc cmp word ptr [0x4c9], 0x200
+03d2 jne 0x40c
+03d4 mov dx, ax
+03d6 jmp 0x40c
+03d8 mov si, dx
+03da or si, 0x40 ; 'res\r\n'
+03dd cmp cx, 0x62
+03e0 jne 0x3f3
+03e2 mov al, byte ptr [bx + 2]
+03e5 xor ah, ah
+03e7 mov dx, si
+03e9 cmp ax, 0x2b ; 'allocate file structures\r\n'
+03ec jne 0x40c
+03ee or si, 3
+03f1 jmp 0x40a
+03f3 cmp cx, 0x74 ; '-point support not loaded\r\n'
+03f6 jne 0x402
+03f8 mov bl, byte ptr [bx + 2]
+03fb xor bh, bh
+03fd cmp bx, 0x2b ; 'allocate file structures\r\n'
+0400 jmp 0x3d2
+0402 cmp word ptr [0x4c9], 0x200
+0408 jne 0x40c
+040a mov dx, si
+040c mov al, byte ptr [bp - 2]
+040f xor ah, ah
+0411 cmp ax, 0x77 ; 'int support not loaded\r\n'
+0414 jne 0x41b
+0416 or dl, 2
+0419 jmp 0x428
+041b cmp ax, 0x61
+041e jne 0x425
+0420 or dl, 0x82 ; ' not loaded\r\n'
+0423 jmp 0x428
+0425 or dl, 1
+0428 mov ax, dx
+042a mov sp, bp
+042c pop bp
+042d pop si
+042e pop dx
+042f pop cx
+0430 pop bx
+0431 ret 
+0432 push si
+0433 push di
+0434 push bp
+0435 mov bp, sp
+0437 mov si, word ptr [bp + 8]
+043a mov di, ax
+043c mov al, dl
+043e and byte ptr [si + 6], 0xfc
+0442 xor ah, ah
+0444 or word ptr [si + 6], bx
+0447 call 0xce2
+044a xor ah, ah
+044c cmp ax, 0x72 ; 'ng-point support not loaded\r\n'
+044f jne 0x46c
+0451 xor al, al
+0453 test bl, 2
+0456 je 0x45b
+0458 mov ax, 2
+045b test bl, 0x40 ; 'res\r\n'
+045e je 0x465
+0460 or ah, 2
+0463 jmp 0x468
+0465 or ah, 1
+0468 xor dx, dx
+046a jmp 0x494
+046c test bl, 1
+046f je 0x476
+0471 mov ax, 0x22 ; 'emory to allocate file structures\r\n'
+0474 jmp 0x479
+0476 mov ax, 0x21 ; 'memory to allocate file structures\r\n'
+0479 test bl, 0x80 ; 'rt not loaded\r\n'
+047c je 0x482
+047e or al, 0x10 ; 'PATH'
+0480 jmp 0x484
+0482 or al, 0x40 ; 'res\r\n'
+0484 test bl, 0x40 ; 'res\r\n'
+0487 je 0x48e
+0489 or ah, 2
+048c jmp 0x491
+048e or ah, 1
+0491 mov dx, 0x180
+0494 push dx
+0495 push cx
+0496 push ax
+0497 push di
+0498 call 0xd38
+049b add sp, 8
+049e mov word ptr [si + 8], ax
+04a1 cmp word ptr [si + 8], -1
+04a5 jne 0x4b0
+04a7 mov ax, si
+04a9 call 0xf86
+04ac xor ax, ax
+04ae jmp 0x4d7
+04b0 mov word ptr [si + 2], 0
+04b5 mov word ptr [si + 4], 0
+04ba mov word ptr [si + 0xa], 0
+04bf test bl, 0x80 ; 'rt not loaded\r\n'
+04c2 je 0x4d0
+04c4 mov dx, 2
+04c7 mov ax, si
+04c9 xor bx, bx
+04cb xor cx, cx
+04cd call 0x1017
+04d0 mov ax, si
+04d2 call 0x1116
+04d5 mov ax, si
+04d7 pop bp
+04d8 pop di
+04d9 pop si
+04da ret 2
+04dd push cx
+04de push si
+04df push di
+04e0 mov di, ax
+04e2 mov si, dx
+04e4 mov cx, bx
+04e6 mov ax, dx
+04e8 call 0x377
+04eb mov bx, ax
+04ed test ax, ax
+04ef je 0x50c
+04f1 xor ax, ax
+04f3 call 0xef6
+04f6 mov dx, ax
+04f8 test ax, ax
+04fa je 0x50a
+04fc push ax
+04fd mov al, byte ptr [si]
+04ff xor ah, ah
+0501 mov dx, ax
+0503 mov ax, di
+0505 call 0x432
+0508 mov dx, ax
+050a mov ax, dx
+050c pop di
+050d pop si
+050e pop cx
+050f ret 
+0510 push bx
+0511 xor bx, bx
+0513 call 0x4dd
+0516 pop bx
+0517 ret 
+0518 push bx
+0519 push dx
+051a push si
+051b push di
+051c mov si, ax
+051e mov bx, word ptr [0x71c]
+0522 test bx, bx
+0524 je 0x53f
+0526 cmp si, word ptr [bx + 2]
+0529 jne 0x53b
+052b test byte ptr [si + 6], 3
+052f je 0x569
+0531 mov dx, 1
+0534 mov ax, si
+0536 call 0x65d
+0539 jmp 0x569
+053b mov bx, word ptr [bx]
+053d jmp 0x522
+053f mov di, 0x71a
+0542 mov bx, word ptr [di]
+0544 test bx, bx
+0546 je 0x561
+0548 cmp si, word ptr [bx + 2]
+054b jne 0x55d
+054d mov ax, word ptr [bx]
+054f mov word ptr [di], ax
+0551 mov di, word ptr [0x71c]
+0555 mov word ptr [bx], di
+0557 mov word ptr [0x71c], bx
+055b jmp 0x569
+055d mov di, bx
+055f jmp 0x542
+0561 mov ax, 4
+0564 call 0xcf3
+0567 xor si, si
+0569 mov ax, si
+056b pop di
+056c pop si
+056d pop dx
+056e pop bx
+056f ret 
+0570 push cx
+0571 push si
+0572 push di
+0573 mov di, ax
+0575 mov si, dx
+0577 mov ax, dx
+0579 call 0x377
+057c mov dx, ax
+057e test ax, ax
+0580 jne 0x586
+0582 xor bx, bx
+0584 jmp 0x5ad
+0586 mov ax, bx
+0588 call 0x518
+058b mov bx, ax
+058d test ax, ax
+058f je 0x5ad
+0591 mov byte ptr [bx + 6], 0
+0595 and byte ptr [bx + 7], 0x40 ; 'res\r\n'
+0599 mov bl, byte ptr [si]
+059b push ax
+059c xor bh, ah
+059e xor cx, cx
+05a0 mov si, bx
+05a2 mov ax, di
+05a4 mov bx, dx
+05a6 mov dx, si
+05a8 call 0x432
+05ab mov bx, ax
+05ad mov ax, bx
+05af jmp 0x50c
+05b2 push bx
+05b3 push dx
+05b4 mov bx, word ptr [0x71c]
+05b8 test bx, bx
+05ba jne 0x5c2
+05bc mov ax, 0xffff
+05bf pop dx
+05c0 pop bx
+05c1 ret 
+05c2 cmp ax, word ptr [bx + 2]
+05c5 je 0x5cb
+05c7 mov bx, word ptr [bx]
+05c9 jmp 0x5b8
+05cb mov dx, 1
+05ce call 0x5d4
+05d1 pop dx
+05d2 pop bx
+05d3 ret 
+05d4 push bx
+05d5 mov bx, ax
+05d7 call 0x65d
+05da mov dx, ax
+05dc mov ax, bx
+05de call 0xf86
+05e1 mov ax, dx
+05e3 pop bx
+05e4 ret 
+05e5 add ax, 0x30 ; 'ate file structures\r\n'
+05e8 cmp ax, 0x39 ; 'structures\r\n'
+05eb jle 0x5f0
+05ed add ax, 0x27 ; ' to allocate file structures\r\n'
+05f0 ret 
+05f1 push bx
+05f2 push cx
+05f3 push si
+05f4 push di
+05f5 push bp
+05f6 mov bp, sp
+05f8 sub sp, 2
+05fb mov si, ax
+05fd mov word ptr [bp - 2], dx
+0600 call 0x113a
+0603 mov cl, 4
+0605 mov dx, ax
+0607 lea bx, [si + 4]
+060a mov byte ptr [si], 0x74 ; '-point support not loaded\r\n'
+060d mov di, si
+060f mov ax, dx
+0611 xor ah, dh
+0613 and al, 0xf
+0615 call 0x5e5
+0618 mov byte ptr [bx], al
+061a dec bx
+061b shr dx, cl
+061d cmp bx, di
+061f jne 0x60f
+0621 mov ax, word ptr [bp - 2]
+0624 sar ax, cl
+0626 xor ah, ah
+0628 and al, 0xf
+062a mov byte ptr [si + 5], 0x5f
+062e call 0x5e5
+0631 mov byte ptr [si + 6], al
+0634 mov ax, word ptr [bp - 2]
+0637 xor ah, ah
+0639 and al, 0xf
+063b call 0x5e5
+063e mov byte ptr [si + 8], 0x2e ; 'ocate file structures\r\n'
+0642 mov byte ptr [si + 9], 0x74 ; '-point support not loaded\r\n'
+0646 mov byte ptr [si + 0xa], 0x6d ; 'loating-point support not loaded\r\n'
+064a mov byte ptr [si + 0xb], 0x70 ; 'ting-point support not loaded\r\n'
+064e mov byte ptr [si + 0xc], 0
+0652 mov byte ptr [si + 7], al
+0655 mov sp, bp
+0657 pop bp
+0658 pop di
+0659 pop si
+065a pop cx
+065b pop bx
+065c ret 
+065d push bx
+065e push cx
+065f push si
+0660 push di
+0661 push bp
+0662 mov bp, sp
+0664 sub sp, 0x12
+0667 mov si, ax
+0669 mov word ptr [bp - 2], dx
+066c cmp word ptr [si + 6], 0
+0670 jne 0x677
+0672 mov ax, 0xffff
+0675 jmp 0x655
+0677 xor di, di
+0679 test byte ptr [si + 7], 0x10 ; 'PATH'
+067d je 0x684
+067f call 0x113e
+0682 mov di, ax
+0684 mov ax, si
+0686 call 0x11fe
+0689 mov cx, dx
+068b cmp dx, -1
+068e jne 0x695
+0690 cmp ax, 0xffff
+0693 je 0x6a5
+0695 mov dx, word ptr [si + 8]
+0698 mov word ptr [bp - 4], dx
+069b mov bx, ax
+069d mov ax, word ptr [bp - 4]
+06a0 xor dx, dx
+06a2 call 0x1255
+06a5 cmp word ptr [bp - 2], 0
+06a9 je 0x6b3
+06ab mov ax, word ptr [si + 8]
+06ae call 0x1291
+06b1 or di, ax
+06b3 test byte ptr [si + 6], 8
+06b7 je 0x6c4
+06b9 mov ax, word ptr [si + 4]
+06bc call 0x12bc
+06bf mov word ptr [si + 4], 0
+06c4 test byte ptr [si + 7], 8
+06c8 je 0x6db
+06ca mov dl, byte ptr [si + 0xd]
+06cd lea ax, [bp - 0x12]
+06d0 xor dh, dh
+06d2 call 0x5f1
+06d5 lea ax, [bp - 0x12]
+06d8 call 0x1312
+06db mov ax, di
+06dd jmp 0x655
+06e0 push cx
+06e1 push si
+06e2 push di
+06e3 push bp
+06e4 mov bp, sp
+06e6 push ax
+06e7 mov di, ax
+06e9 mov si, dx
+06eb mov word ptr [bp - 2], bx
+06ee call 0x1315
+06f1 mov bx, ax
+06f3 xor dx, dx
+06f5 mov ax, di
+06f7 mov cx, word ptr [bx]
+06f9 call 0x131d
+06fc test ax, ax
+06fe jne 0x74e
+0700 mov al, byte ptr [di]
+0702 xor ah, ah
+0704 mov bx, word ptr [bp - 2]
+0707 cmp ax, 0x5c ; 'PEC'
+070a je 0x744
+070c cmp ax, 0x2e ; 'ocate file structures\r\n'
+070f je 0x744
+0711 cmp ax, 0x2f ; 'cate file structures\r\n'
+0714 je 0x744
+0716 test al, al
+0718 je 0x722
+071a mov al, byte ptr [di + 1]
+071d cmp ax, 0x3a ; 'tructures\r\n'
+0720 je 0x744
+0722 mov dx, 0x90
+0725 mov ax, word ptr [bp - 2]
+0728 call 0x1340
+072b mov ax, word ptr [bp - 2]
+072e mov bx, word ptr [bp - 2]
+0731 call 0x13be
+0734 add bx, ax
+0736 mov al, byte ptr [bx - 1]
+0739 xor ah, ah
+073b cmp ax, 0x5c ; 'PEC'
+073e je 0x744
+0740 mov byte ptr [bx], 0x5c ; 'PEC'
+0743 inc bx
+0744 mov dx, di
+0746 mov ax, bx
+0748 call 0x13d7
+074b jmp 0x7bd
+074e mov ax, si
+0750 call 0x1416
+0753 mov si, ax
+0755 test ax, ax
+0757 je 0x7b7
+0759 cmp byte ptr [si], 0
+075c je 0x7b7
+075e mov bx, word ptr [bp - 2]
+0761 cmp byte ptr [si], 0
+0764 je 0x775
+0766 mov al, byte ptr [si]
+0768 xor ah, ah
+076a cmp ax, 0x3b ; 'ructures\r\n'
+076d je 0x775
+076f inc si
+0770 mov byte ptr [bx], al
+0772 inc bx
+0773 jmp 0x761
+0775 cmp bx, word ptr [bp - 2]
+0778 je 0x7af
+077a mov al, byte ptr [bx - 1]
+077d xor ah, ah
+077f cmp ax, 0x5c ; 'PEC'
+0782 je 0x792
+0784 cmp ax, 0x2f ; 'cate file structures\r\n'
+0787 je 0x792
+0789 cmp ax, 0x3a ; 'tructures\r\n'
+078c je 0x792
+078e mov byte ptr [bx], 0x5c ; 'PEC'
+0791 inc bx
+0792 mov dx, di
+0794 mov ax, bx
+0796 mov byte ptr [bx], 0
+0799 call 0x1477
+079c mov ax, word ptr [bp - 2]
+079f xor dx, dx
+07a1 call 0x131d
+07a4 test ax, ax
+07a6 jne 0x7af
+07a8 mov ax, cx
+07aa call 0xcf3
+07ad jmp 0x7bd
+07af cmp byte ptr [si], 0
+07b2 je 0x7b7
+07b4 inc si
+07b5 jmp 0x759
+07b7 mov bx, word ptr [bp - 2]
+07ba mov byte ptr [bx], 0
+07bd mov sp, bp
+07bf pop bp
+07c0 pop di
+07c1 pop si
+07c2 pop cx
+07c3 ret 
+07c4 push bx
+07c5 push dx
+07c6 push bp
+07c7 mov bp, sp
+07c9 sub sp, 2
+07cc lea ax, [bp + 0xa]
+07cf lea bx, [bp - 2]
+07d2 mov dx, word ptr [bp + 8]
+07d5 mov word ptr [bp - 2], ax
+07d8 mov ax, 0x3be
+07db call 0x14b9
+07de mov sp, bp
+07e0 pop bp
+07e1 pop dx
+07e2 pop bx
+07e3 ret 
+07e4 ret 
+07e5 push dx
+07e6 mov dx, ax
+07e8 call word ptr [0x37a]
+07ec call word ptr [0x37c]
+07f0 mov ax, dx
+07f2 call 0x7f7
+07f5 pop dx
+07f6 ret 
+07f7 push dx
+07f8 mov dx, ax
+07fa call word ptr [0x37c]
+07fe call word ptr [0x37e]
+0802 mov ax, dx
+0804 jmp 0xc20
+0807 push cx
+0808 mov cx, word ptr [0x4ce]
+080c call 0x1520
+080f pop cx
+0810 ret 
+0811 push bx
+0812 push cx
+0813 push dx
+0814 push si
+0815 push di
+0816 push es
+0817 push bp
+0818 mov bp, sp
+081a sub sp, 6
+081d push ax
+081e test ax, ax
+0820 jne 0x828
+0822 mov ax, 0xffff
+0825 jmp 0x94e
+0828 mov bx, ax
+082a jmp 0x836
+082c mov al, byte ptr [bx]
+082e xor ah, ah
+0830 cmp ax, 0x3d ; 'ctures\r\n'
+0833 je 0x83b
+0835 inc bx
+0836 cmp byte ptr [bx], 0
+0839 jne 0x82c
+083b cmp byte ptr [bx], 0
+083e je 0x822
+0840 cmp byte ptr [bx + 1], 0
+0844 jne 0x84b
+0846 mov bx, 1
+0849 jmp 0x84d
+084b xor bx, bx
+084d mov si, word ptr [0x4ce]
+0851 mov word ptr [bp - 4], si
+0854 test si, si
+0856 jne 0x885
+0858 test bx, bx
+085a je 0x861
+085c xor ax, ax
+085e jmp 0x94e
+0861 mov ax, 5
+0864 call 0x1638
+0867 mov bx, ax
+0869 mov word ptr [bp - 4], ax
+086c test ax, ax
+086e je 0x822
+0870 mov word ptr [bx], si
+0872 mov word ptr [bp - 2], si
+0875 mov word ptr [bx + 2], si
+0878 add bx, 4
+087b mov word ptr [0x4ce], ax
+087e mov word ptr [0x4d0], bx
+0882 jmp 0x935
+0885 mov ax, word ptr [bp - 8]
+0888 mov dx, bx
+088a call 0x958
+088d test bx, bx
+088f jne 0x85c
+0891 test ax, ax
+0893 jg 0x8f6
+0895 mov word ptr [bp - 2], ax
+0898 neg word ptr [bp - 2]
+089b mov cx, word ptr [bp - 2]
+089e shl cx, 1
+08a0 mov ax, cx
+08a2 mov dx, word ptr [bp - 2]
+08a5 add ax, 4
+08a8 inc dx
+08a9 mov word ptr [bp - 6], ax
+08ac add ax, dx
+08ae cmp word ptr [0x4d0], 0
+08b3 jne 0x8f8
+08b5 call 0x1638
+08b8 mov bx, ax
+08ba mov word ptr [bp - 4], ax
+08bd test ax, ax
+08bf jne 0x8c4
+08c1 jmp 0x822
+08c4 mov si, word ptr [0x4ce]
+08c8 mov di, ax
+08ca push di
+08cb mov ax, ds
+08cd mov es, ax
+08cf shr cx, 1
+08d1 rep movsw word ptr es:[di], word ptr [si]
+08d3 adc cx, cx
+08d5 rep movsb byte ptr es:[di], byte ptr [si]
+08d7 pop di
+08d8 mov ax, word ptr [bp - 6]
+08db add ax, bx
+08dd mov cx, dx
+08df mov word ptr [0x4d0], ax
+08e2 mov di, ax
+08e4 xor al, al
+08e6 push di
+08e7 push ds
+08e8 pop es
+08e9 mov ah, al
+08eb shr cx, 1
+08ed rep stosw word ptr es:[di], ax
+08ef adc cx, cx
+08f1 rep stosb byte ptr es:[di], al
+08f3 pop di
+08f4 jmp 0x91b
+08f6 jmp 0x931
+08f8 mov dx, ax
+08fa mov ax, si
+08fc call 0x16e5
+08ff mov word ptr [bp - 4], ax
+0902 test ax, ax
+0904 je 0x8c1
+0906 mov cx, word ptr [bp - 6]
+0909 mov bx, word ptr [bp - 2]
+090c add cx, ax
+090e mov dx, word ptr [0x4d0]
+0912 mov ax, cx
+0914 call 0x1755
+0917 mov word ptr [0x4d0], cx
+091b mov bx, word ptr [bp - 2]
+091e shl bx, 1
+0920 add bx, word ptr [bp - 4]
+0923 mov word ptr [bx + 2], 0
+0928 mov bx, word ptr [bp - 4]
+092b mov word ptr [0x4ce], bx
+092f jmp 0x935
+0931 dec ax
+0932 mov word ptr [bp - 2], ax
+0935 mov bx, word ptr [bp - 2]
+0938 shl bx, 1
+093a add bx, word ptr [bp - 4]
+093d mov ax, word ptr [bp - 8]
+0940 mov word ptr [bx], ax
+0942 mov bx, word ptr [0x4d0]
+0946 add bx, word ptr [bp - 2]
+0949 xor ax, ax
+094b mov byte ptr [bx], 0
+094e mov sp, bp
+0950 pop bp
+0951 pop es
+0952 pop di
+0953 pop si
+0954 pop dx
+0955 pop cx
+0956 pop bx
+0957 ret 
+0958 push bx
+0959 push cx
+095a push si
+095b push di
+095c push bp
+095d mov bp, sp
+095f sub sp, 2
+0962 mov cx, ax
+0964 mov word ptr [bp - 2], dx
+0967 mov di, word ptr [0x4ce]
+096b jmp 0xa0a
+096e mov si, cx
+0970 jmp 0x9ff
+0973 mov al, byte ptr [bx]
+0975 xor ah, ah
+0977 call 0x179a
+097a mov dx, ax
+097c mov al, byte ptr [si]
+097e xor ah, ah
+0980 call 0x179a
+0983 cmp dx, ax
+0985 jne 0x9e5
+0987 mov al, byte ptr [bx]
+0989 xor ah, ah
+098b cmp ax, 0x3d ; 'ctures\r\n'
+098e jne 0x9f6
+0990 mov cx, di
+0992 sub cx, word ptr [0x4ce]
+0996 sar cx, 1
+0998 cmp word ptr [bp - 2], 0
+099c je 0x9f8
+099e mov si, di
+09a0 mov bx, word ptr [di]
+09a2 jmp 0x9ac
+09a4 mov ax, word ptr [si + 2]
+09a7 mov word ptr [si], ax
+09a9 add si, 2
+09ac cmp word ptr [si], 0
+09af jne 0x9a4
+09b1 cmp word ptr [0x4d0], 0
+09b6 je 0x9f2
+09b8 mov di, word ptr [0x4d0]
+09bc add di, cx
+09be cmp byte ptr [di], 0
+09c1 je 0x9c8
+09c3 mov ax, bx
+09c5 call 0x12bc
+09c8 mov di, si
+09ca sub di, word ptr [0x4ce]
+09ce mov dx, word ptr [0x4d0]
+09d2 sar di, 1
+09d4 mov ax, si
+09d6 mov bx, di
+09d8 call 0x1755
+09db mov bx, cx
+09dd mov word ptr [0x4d0], si
+09e1 add bx, si
+09e3 jmp 0x9ee
+09e5 jmp 0xa07
+09e7 mov al, byte ptr [bx + 1]
+09ea inc cx
+09eb mov byte ptr [bx], al
+09ed inc bx
+09ee cmp cx, di
+09f0 jl 0x9e7
+09f2 xor ax, ax
+09f4 jmp 0xa1a
+09f6 jmp 0x9fd
+09f8 mov ax, cx
+09fa inc ax
+09fb jmp 0xa1a
+09fd inc bx
+09fe inc si
+09ff cmp byte ptr [si], 0
+0a02 je 0xa07
+0a04 jmp 0x973
+0a07 add di, 2
+0a0a mov bx, word ptr [di]
+0a0c test bx, bx
+0a0e je 0xa13
+0a10 jmp 0x96e
+0a13 mov ax, word ptr [0x4ce]
+0a16 sub ax, di
+0a18 sar ax, 1
+0a1a mov sp, bp
+0a1c pop bp
+0a1d pop di
+0a1e pop si
+0a1f pop cx
+0a20 pop bx
+0a21 ret 
+0a22 jmp 0xacb
+0a25 push di
+0a26 inc cx
+0a27 push sp
+0a28 inc bx
+0a29 dec di
+0a2a dec bp
+0a2b and byte ptr [bp + di + 0x2f], al
+0a2e inc bx
+0a2f sub bp, word ptr [bp + di]
+0a31 xor word ptr [0x5220], si
+0a35 jne 0xaa5
+0a37 sub ax, 0x6954
+0a3a insw word ptr es:[di], dx
+0a3b and byte ptr gs:[bp + di + 0x79], dh
+0a3f jae 0xab5
+0a41 insw word ptr es:[di], dx
+0a43 and byte ptr cs:[bx + si], ch
+0a46 arpl word ptr [bx + di], bp
+0a48 and byte ptr [bp + di + 0x6f], al
+0a4b jo 0xac6
+0a4d jb 0xab8
+0a4f push 0x2074
+0a53 bound di, dword ptr [bx + di + 0x20]
+0a56 push di
+0a57 inc cx
+0a58 push sp
+0a59 inc bx
+0a5a dec di
+0a5b dec bp
+0a5c and byte ptr [bx + di + 0x6e], cl
+0a5f je 0xac6
+0a61 jb 0xad1
+0a63 popaw 
+0a64 je 0xacf
+0a66 outsw dx, word ptr [si]
+0a67 outsb dx, byte ptr [si]
+0a68 popaw 
+0a69 insb byte ptr es:[di], dx
+0a6a and byte ptr [bp + di + 0x6f], al
+0a6d jb 0xadf
+0a6f and byte ptr cs:[bx + di], dh
+0a72 cmp word ptr [bx + si], di
+0a74 cmp byte ptr [di], ch
+0a76 xor word ptr [bx + di], di
+0a78 cmp word ptr [di], si
+0a7a and byte ptr cs:[bx + di + 0x6c], al
+0a7e insb byte ptr es:[di], dx
+0a7f and byte ptr [bp + si + 0x69], dh
+0a82 push 0x7374
+0a86 and byte ptr [bp + si + 0x65], dh
+0a89 jae 0xaf0
+0a8b jb 0xb03
+0a8d or ax, 0x2a0a
+0a93 sub ch, byte ptr [bp + si]
+0a95 and byte ptr [bp + 0x55], cl
+0a98 dec sp
+0a99 dec sp
+0a9a and byte ptr [bx + di + 0x73], ah
+0a9d jae 0xb08
+0a9f outsb dx, byte ptr [esi]
+0aa1 insw word ptr es:[di], dx
+0aa2 outsb dx, byte ptr gs:[si]
+0aa4 je 0xac6
+0aa6 je 0xb0f
+0aaa arpl word ptr [si + 0x65], si
+0aad or ax, 0xa ; '/VBUF'
+0ab1 dec si
+0ab2 outsw dx, word ptr [si]
+0ab3 je 0xad5
+0ab5 outsb dx, byte ptr gs:[si]
+0ab7 outsw dx, word ptr [si]
+0ab8 jne 0xb21
+0aba push 0x6d20
+0abd insw word ptr es:[di], dx
+0abf outsw dx, word ptr [si]
+0ac0 jb 0xb3b
+0ac2 or ax, 0xa ; '/VBUF'
+0ac5 arpl word ptr [bx + 0x6e], bp
+0ac8 add byte ptr [bp + di], al
+0aca add bl, bh
+0acc mov cx, 0x3e3
+0acf mov es, cx
+0ad1 mov bx, 0x730
+0ad5 add bx, 0xf
+0ad8 and bl, 0xf0
+0adb mov word ptr es:[0x38e], bx
+0ae0 mov word ptr es:[0x388], ds
+0ae5 add bx, sp
+0ae7 add bx, 0xf
+0aea and bl, 0xf0
+0aed mov ss, cx
+0aef mov sp, bx
+0af1 mov word ptr es:[0x390], bx
+0af6 mov dx, bx
+0af8 shr dx, 1
+0afa shr dx, 1
+0afc shr dx, 1
+0afe shr dx, 1
+0b00 cmp byte ptr es:[0x38c], 0
+0b06 jne 0xb45
+0b08 mov cx, word ptr [2]
+0b0c mov ax, es
+0b0e sub cx, ax
+0b10 cmp dx, cx
+0b12 jb 0xb1f
+0b14 mov bx, 1
+0b17 mov ax, 0xab1
+0b1a mov dx, cs
+0b1c call 0xccb
+0b1f mov ax, es
+0b21 mov bx, dx
+0b23 shl bx, 1
+0b25 shl bx, 1
+0b27 shl bx, 1
+0b29 shl bx, 1
+0b2b jne 0xb30
+0b2d mov bx, 0xfffe
+0b30 mov word ptr es:[0x386], bx
+0b35 mov bx, dx
+0b37 add bx, ax
+0b39 mov ax, word ptr es:[0x388]
+0b3d mov es, ax
+0b3f sub bx, ax
+0b41 mov ah, 0x4a ; 'bat'
+0b43 int 0x21
+0b45 mov di, ds
+0b47 mov es, di
+0b49 mov di, 0x81 ; 't not loaded\r\n'
+0b4c mov cl, byte ptr [di - 1]
+0b4f mov ch, 0
+0b51 cld 
+0b52 mov al, 0x20 ; ' memory to allocate file structures\r\n'
+0b54 repe scasb al, byte ptr es:[di]
+0b56 lea si, [di - 1]
+0b59 mov dx, 0x3e3
+0b5c mov es, dx
+0b5e mov di, word ptr es:[0x38e]
+0b63 mov word ptr es:[0x3a8], di
+0b68 mov word ptr es:[0x3aa], es
+0b6d je 0xb72
+0b6f inc cx
+0b70 rep movsb byte ptr es:[di], byte ptr [si]
+0b72 sub al, al
+0b74 stosb byte ptr es:[di], al
+0b75 mov al, 0
+0b77 stosb byte ptr es:[di], al
+0b78 dec di
+0b79 mov ah, 0x30 ; 'ate file structures\r\n'
+0b7b int 0x21
+0b7d mov byte ptr es:[0x38a], al
+0b81 mov byte ptr es:[0x38b], ah
+0b86 mov cx, di
+0b88 cmp al, 3
+0b8a jb 0xbbb
+0b8c mov ds, word ptr [0x2c]
+0b90 sub si, si
+0b92 xor bp, bp
+0b94 mov ax, word ptr [si]
+0b96 or ax, 0x2020
+0b99 cmp ax, 0x6f6e
+0b9c jne 0xba7
+0b9e mov ax, word ptr [si + 2]
+0ba1 cmp ax, 0x3738
+0ba4 jne 0xba7
+0ba6 inc bp
+0ba7 cmp byte ptr [si], 0
+0baa lodsb al, byte ptr [si]
+0bab jne 0xba7
+0bad cmp byte ptr [si], 0
+0bb0 jne 0xb94
+0bb2 lodsb al, byte ptr [si]
+0bb3 inc si
+0bb4 inc si
+0bb5 cmp byte ptr [si], 0
+0bb8 movsb byte ptr es:[di], byte ptr [si]
+0bb9 jne 0xbb5
+0bbb mov si, cx
+0bbd mov word ptr es:[0x3ac], si
+0bc2 mov word ptr es:[0x3ae], es
+0bc7 mov ax, word ptr es:[0x388]
+0bcb mov es, ax
+0bcd mov bx, sp
+0bcf mov dx, 0x3e3
+0bd2 mov ds, dx
+0bd4 mov es, dx
+0bd6 mov word ptr [0x396], bp
+0bda mov word ptr [0x38e], di
+0bde mov cx, 0x730
+0be2 mov di, 0x68a
+0be6 sub cx, di
+0be8 mov al, 0
+0bea rep stosb byte ptr es:[di], al
+0bec cmp word ptr [0x398], 0
+0bf1 jne 0xc0b
+0bf3 mov ax, 0xc81
+0bf6 mov word ptr [0x398], ax
+0bf9 mov word ptr [0x39a], cs
+0bfd mov word ptr [0x39c], ax
+0c00 mov word ptr [0x39e], cs
+0c04 mov word ptr [0x3a0], ax
+0c07 mov word ptr [0x3a2], cs
+0c0b xor bp, bp
+0c0d mov ax, 0xc80
+0c10 mov word ptr [0x3a4], ax
+0c13 mov word ptr [0x3a6], cs
+0c17 mov ax, 0xff
+0c1a call 0x1814
+0c1d call 0x17a8
+0c20 push ax
+0c21 mov dx, 0x3e3
+0c24 mov ds, dx
+0c26 cld 
+0c27 lea di, [0]
+0c2b mov es, dx
+0c2d mov cx, 0x10 ; 'PATH'
+0c30 mov ax, 0x101
+0c33 repe scasw ax, word ptr es:[di]
+0c35 pop ax
+0c36 je 0xc69
+0c38 mov bx, ax
+0c3a mov ax, 0xa90
+0c3d mov dx, cs
+0c3f mov sp, 0x7b0
+0c43 push bx
+0c44 push ax
+0c45 push dx
+0c46 mov dx, 0
+0c49 mov ds, dx
+0c4b mov dx, 0xac5
+0c4e mov ax, 0x3d01
+0c51 int 0x21
+0c53 mov bx, ax
+0c55 pop ds
+0c56 pop dx
+0c57 mov si, dx
+0c59 cld 
+0c5a lodsb al, byte ptr [si]
+0c5b cmp al, 0
+0c5d jne 0xc5a
+0c5f mov cx, si
+0c61 sub cx, dx
+0c63 dec cx
+0c64 mov ah, 0x40 ; 'res\r\n'
+0c66 int 0x21
+0c68 pop ax
+0c69 push ax
+0c6a mov ax, 0
+0c6d mov dx, 0xff
+0c70 call 0x1832
+0c73 pop ax
+0c74 mov ah, 0x4c
+0c76 int 0x21
+0c78 push ax
+0c79 mov ax, 0x3e3
+0c7c mov ds, ax
+0c7e pop ax
+0c7f ret 
+0c80 retf 
+0c81 retf 
+0c82 push bx
+0c83 push si
+0c84 mov bx, ax
+0c86 mov si, dx
+0c88 mov al, byte ptr [bx]
+0c8a mov ah, byte ptr [si]
+0c8c mov dl, al
+0c8e xor dh, dh
+0c90 cmp dx, 0x41 ; 'es\r\n'
+0c93 jl 0xc9c
+0c95 cmp dx, 0x5a ; 'MSPEC'
+0c98 jg 0xc9c
+0c9a add al, 0x20 ; ' memory to allocate file structures\r\n'
+0c9c mov dl, ah
+0c9e xor dh, dh
+0ca0 cmp dx, 0x41 ; 'es\r\n'
+0ca3 jl 0xcad
+0ca5 cmp dx, 0x5a ; 'MSPEC'
+0ca8 jg 0xcad
+0caa add ah, 0x20 ; ' memory to allocate file structures\r\n'
+0cad cmp al, ah
+0caf jne 0xcb9
+0cb1 test ah, ah
+0cb3 je 0xcb9
+0cb5 inc bx
+0cb6 inc si
+0cb7 jmp 0xc88
+0cb9 mov dl, al
+0cbb mov al, ah
+0cbd xor dh, dh
+0cbf xor ah, ah
+0cc1 sub dx, ax
+0cc3 mov ax, dx
+0cc5 pop si
+0cc6 pop bx
+0cc7 ret 
+0cc8 jmp 0xc3f
+0ccb push cx
+0ccc push si
+0ccd mov cx, ax
+0ccf mov si, dx
+0cd1 call 0x19ea
+0cd4 test ax, ax
+0cd6 jne 0xcdf
+0cd8 mov ax, cx
+0cda mov dx, si
+0cdc call 0xc3f
+0cdf pop si
+0ce0 pop cx
+0ce1 ret 
+0ce2 cmp ax, 0x41 ; 'es\r\n'
+0ce5 jl 0xcef
+0ce7 cmp ax, 0x5a ; 'MSPEC'
+0cea jg 0xcef
+0cec add ax, 0x20 ; ' memory to allocate file structures\r\n'
+0cef ret 
+0cf0 mov ax, 0xd
+0cf3 push bx
+0cf4 push dx
+0cf5 mov dx, ax
+0cf7 call 0x1315
+0cfa mov bx, ax
+0cfc mov word ptr [bx], dx
+0cfe pop dx
+0cff pop bx
+0d00 ret 
+0d01 mov ax, 0xe
+0d04 jmp 0xcf3
+0d06 mov ax, 9
+0d09 call 0xcf3
+0d0c mov ax, 0xffff
+0d0f ret 
+0d10 push bx
+0d11 push dx
+0d12 mov dx, ax
+0d14 call 0x1319
+0d17 jmp 0xcfa
+0d19 push bx
+0d1a push bp
+0d1b mov bp, sp
+0d1d lea bx, [bp + 0xa]
+0d20 mov ax, word ptr [bx]
+0d22 push ax
+0d23 xor ax, ax
+0d25 push ax
+0d26 push word ptr [bp + 8]
+0d29 push word ptr [bp + 6]
+0d2c add bx, 2
+0d2f call 0xd38
+0d32 add sp, 8
+0d35 pop bp
+0d36 pop bx
+0d37 ret 
+0d38 push bx
+0d39 push cx
+0d3a push dx
+0d3b push si
+0d3c push di
+0d3d push bp
+0d3e mov bp, sp
+0d40 sub sp, 4
+0d43 mov si, word ptr [bp + 0xe]
+0d46 mov al, byte ptr [si]
+0d48 xor ah, ah
+0d4a cmp ax, 0x20 ; ' memory to allocate file structures\r\n'
+0d4d jne 0xd52
+0d4f inc si
+0d50 jmp 0xd46
+0d52 mov ax, word ptr [bp + 0x10]
+0d55 xor ah, ah
+0d57 and al, 0x83 ; 'not loaded\r\n'
+0d59 mov word ptr [bp - 4], ax
+0d5c mov al, byte ptr [bp - 4]
+0d5f mov dx, si
+0d61 or al, byte ptr [bp + 0x12]
+0d64 mov di, 0xffff
+0d67 mov ah, 0x3d ; 'ctures\r\n'
+0d69 int 0x21
+0d6b sbb dx, dx
+0d6d mov cx, dx
+0d6f mov dx, ax
+0d71 test cx, cx
+0d73 jg 0xd77
+0d75 jne 0xd79
+0d77 mov di, ax
+0d79 test byte ptr [bp + 0x10], 3
+0d7d je 0xdda
+0d7f cmp di, -1
+0d82 je 0xdda
+0d84 mov ax, di
+0d86 call 0x1a06
+0d89 test ax, ax
+0d8b jne 0xdda
+0d8d test byte ptr [bp + 0x11], 4
+0d91 je 0xdad
+0d93 test byte ptr [bp + 0x10], 0x20 ; ' memory to allocate file structures\r\n'
+0d97 je 0xdad
+0d99 mov bx, di
+0d9b mov ah, 0x3e ; 'tures\r\n'
+0d9d int 0x21
+0d9f sbb dx, dx
+0da1 mov ax, 7
+0da4 call 0xcf3
+0da7 mov ax, 0xffff
+0daa jmp 0xea6
+0dad test byte ptr [bp + 0x10], 0x40 ; 'res\r\n'
+0db1 je 0xdda
+0db3 lea dx, [bp - 2]
+0db6 mov bx, di
+0db8 xor cx, cx
+0dba mov ah, 0x40 ; 'res\r\n'
+0dbc int 0x21
+0dbe sbb dx, dx
+0dc0 mov cx, ax
+0dc2 mov ax, dx
+0dc4 mov dx, cx
+0dc6 test ax, ax
+0dc8 jge 0xdda
+0dca mov bx, di
+0dcc mov ah, 0x3e ; 'tures\r\n'
+0dce int 0x21
+0dd0 sbb dx, dx
+0dd2 mov ax, cx
+0dd4 call 0x1a2d
+0dd7 jmp 0xea6
+0dda cmp di, -1
+0ddd jne 0xdee
+0ddf test byte ptr [bp + 0x10], 0x20 ; ' memory to allocate file structures\r\n'
+0de3 je 0xdea
+0de5 cmp dx, 2
+0de8 je 0xdf0
+0dea mov ax, dx
+0dec jmp 0xdd4
+0dee jmp 0xe46
+0df0 lea di, [bp + 0x14]
+0df3 add di, dx
+0df5 mov ax, word ptr [di - 2]
+0df8 test ax, ax
+0dfa jne 0xdff
+0dfc mov ax, 0x180
+0dff mov dx, word ptr [0x4ee]
+0e03 not dx
+0e05 and ax, dx
+0e07 xor cx, cx
+0e09 test al, 0x80 ; 'rt not loaded\r\n'
+0e0b jne 0xe10
+0e0d mov cx, 1
+0e10 mov dx, si
+0e12 xor ch, ch
+0e14 mov ah, 0x3c ; 'uctures\r\n'
+0e16 int 0x21
+0e18 sbb dx, dx
+0e1a test dx, dx
+0e1c jl 0xdd4
+0e1e mov di, ax
+0e20 cmp word ptr [bp + 0x12], 0
+0e24 je 0xe46
+0e26 mov bx, ax
+0e28 mov ah, 0x3e ; 'tures\r\n'
+0e2a int 0x21
+0e2c sbb dx, dx
+0e2e test dx, dx
+0e30 jl 0xdd4
+0e32 mov al, byte ptr [bp - 4]
+0e35 mov dx, si
+0e37 or al, byte ptr [bp + 0x12]
+0e3a mov ah, 0x3d ; 'ctures\r\n'
+0e3c int 0x21
+0e3e sbb dx, dx
+0e40 test dx, dx
+0e42 jl 0xdd4
+0e44 mov di, ax
+0e46 mov ax, di
+0e48 call 0x1a86
+0e4b and al, 0x3c ; 'uctures\r\n'
+0e4d mov dx, ax
+0e4f mov ax, di
+0e51 call 0x1a06
+0e54 test ax, ax
+0e56 je 0xe5b
+0e58 or dh, 0x20 ; ' memory to allocate file structures\r\n'
+0e5b and byte ptr [bp - 4], 0x7f ; 'ort not loaded\r\n'
+0e5f cmp word ptr [bp - 4], 2
+0e63 jne 0xe68
+0e65 or dl, 3
+0e68 cmp word ptr [bp - 4], 0
+0e6c jne 0xe71
+0e6e or dl, 1
+0e71 cmp word ptr [bp - 4], 1
+0e75 jne 0xe7a
+0e77 or dl, 2
+0e7a test byte ptr [bp + 0x10], 0x10 ; 'PATH'
+0e7e je 0xe83
+0e80 or dl, 0x80 ; 'rt not loaded\r\n'
+0e83 mov ax, dx
+0e85 or al, 0x40 ; 'res\r\n'
+0e87 test byte ptr [bp + 0x11], 3
+0e8b je 0xe95
+0e8d test byte ptr [bp + 0x11], 2
+0e91 je 0xe9f
+0e93 jmp 0xe9d
+0e95 cmp word ptr [0x4c9], 0x200
+0e9b jne 0xe9f
+0e9d mov dx, ax
+0e9f mov ax, di
+0ea1 call 0x1acd
+0ea4 mov ax, di
+0ea6 mov sp, bp
+0ea8 pop bp
+0ea9 pop di
+0eaa pop si
+0eab pop dx
+0eac pop cx
+0ead pop bx
+0eae ret 
+0eaf push bx
+0eb0 push cx
+0eb1 push dx
+0eb2 push si
+0eb3 mov si, ax
+0eb5 call 0x1a86
+0eb8 or al, 0x40 ; 'res\r\n'
+0eba mov bx, ax
+0ebc mov dx, ax
+0ebe mov ax, si
+0ec0 call 0x1acd
+0ec3 test bh, 0x20 ; ' memory to allocate file structures\r\n'
+0ec6 je 0xef2
+0ec8 mov bx, si
+0eca mov ax, 0x4400
+0ecd int 0x21
+0ecf sbb cx, cx
+0ed1 mov ax, dx
+0ed3 mov bx, dx
+0ed5 test cx, cx
+0ed7 jge 0xede
+0ed9 call 0x1a2d
+0edc jmp 0xeaa
+0ede or dl, 0x20 ; ' memory to allocate file structures\r\n'
+0ee1 mov bx, si
+0ee3 xor dh, dh
+0ee5 mov ax, 0x4401
+0ee8 int 0x21
+0eea sbb cx, cx
+0eec mov ax, dx
+0eee test cx, cx
+0ef0 jl 0xed9
+0ef2 xor ax, ax
+0ef4 jmp 0xeaa
+0ef6 push bx
+0ef7 push cx
+0ef8 push dx
+0ef9 push si
+0efa push di
+0efb push es
+0efc mov si, word ptr [0x71a]
+0f00 test si, si
+0f02 je 0xf18
+0f04 mov ax, word ptr [si]
+0f06 mov word ptr [0x71a], ax
+0f09 mov bx, word ptr [si + 2]
+0f0c mov dx, word ptr [bx + 6]
+0f0f and dx, 0x4003
+0f13 or dl, 3
+0f16 jmp 0xf4f
+0f18 mov bx, 0x3b0
+0f1b jmp 0xf37
+0f1d test byte ptr [bx + 6], 3
+0f21 jne 0xf34
+0f23 mov ax, 4
+0f26 call 0x1638
+0f29 mov si, ax
+0f2b test ax, ax
+0f2d je 0xf77
+0f2f mov dx, 3
+0f32 jmp 0xf4f
+0f34 add bx, 0xe
+0f37 cmp bx, 0x4c8
+0f3b jb 0xf1d
+0f3d mov ax, 0x12
+0f40 mov dx, 0x4003
+0f43 call 0x1638
+0f46 mov si, ax
+0f48 test ax, ax
+0f4a je 0xf77
+0f4c lea bx, [si + 4]
+0f4f mov cx, 0xe
+0f52 mov di, bx
+0f54 xor al, al
+0f56 push di
+0f57 push ds
+0f58 pop es
+0f59 mov ah, al
+0f5b shr cx, 1
+0f5d rep stosw word ptr es:[di], ax
+0f5f adc cx, cx
+0f61 rep stosb byte ptr es:[di], al
+0f63 pop di
+0f64 mov word ptr [bx + 6], dx
+0f67 mov ax, word ptr [0x71c]
+0f6a mov word ptr [si + 2], bx
+0f6d mov word ptr [si], ax
+0f6f mov word ptr [0x71c], si
+0f73 mov ax, bx
+0f75 jmp 0xf7f
+0f77 mov ax, 5
+0f7a call 0xcf3
+0f7d xor ax, ax
+0f7f pop es
+0f80 pop di
+0f81 pop si
+0f82 pop dx
+0f83 pop cx
+0f84 pop bx
+0f85 ret 
+0f86 push bx
+0f87 push si
+0f88 push di
+0f89 mov di, ax
+0f8b mov si, 0x71c
+0f8e mov bx, word ptr [si]
+0f90 test bx, bx
+0f92 je 0xfaf
+0f94 cmp di, word ptr [bx + 2]
+0f97 je 0xf9d
+0f99 mov si, bx
+0f9b jmp 0xf8e
+0f9d or byte ptr [di + 6], 3
+0fa1 mov di, word ptr [bx]
+0fa3 mov word ptr [si], di
+0fa5 mov si, word ptr [0x71a]
+0fa9 mov word ptr [bx], si
+0fab mov word ptr [0x71a], bx
+0faf pop di
+0fb0 pop si
+0fb1 pop bx
+0fb2 ret 
+0fb3 push bx
+0fb4 push cx
+0fb5 push dx
+0fb6 mov cx, word ptr [0x71a]
+0fba test cx, cx
+0fbc je 0xfcf
+0fbe mov bx, cx
+0fc0 mov ax, cx
+0fc2 mov word ptr [0x71a], cx
+0fc6 mov dx, word ptr [bx]
+0fc8 call 0x12bc
+0fcb mov cx, dx
+0fcd jmp 0xfba
+0fcf mov word ptr [0x71a], cx
+0fd3 jmp 0xf82
+0fd5 push cx
+0fd6 push si
+0fd7 mov cx, ax
+0fd9 mov si, dx
+0fdb mov ax, word ptr [bx + 2]
+0fde cdq 
+0fdf and byte ptr [bx + 6], 0xef
+0fe3 cmp si, dx
+0fe5 jl 0xfed
+0fe7 jne 0x1007
+0fe9 cmp cx, ax
+0feb ja 0x1007
+0fed mov ax, word ptr [bx + 4]
+0ff0 sub ax, word ptr [bx]
+0ff2 cdq 
+0ff3 cmp si, dx
+0ff5 jg 0xffd
+0ff7 jne 0x1007
+0ff9 cmp cx, ax
+0ffb jb 0x1007
+0ffd add word ptr [bx], cx
+0fff xor ax, ax
+1001 sub word ptr [bx + 2], cx
+1004 pop si
+1005 pop cx
+1006 ret 
+1007 mov ax, word ptr [bx + 4]
+100a mov word ptr [bx + 2], 0
+100f mov word ptr [bx], ax
+1011 mov ax, 1
+1014 pop si
+1015 pop cx
+1016 ret 
+1017 push si
+1018 push di
+1019 push bp
+101a mov bp, sp
+101c sub sp, 0xa ; '/VBUF'
+101f mov si, ax
+1021 mov di, bx
+1023 mov word ptr [bp - 2], dx
+1026 test byte ptr [si + 6], 6
+102a je 0x107f
+102c test byte ptr [si + 7], 0x10 ; 'PATH'
+1030 je 0x1049
+1032 call 0x113e
+1035 test ax, ax
+1037 je 0x1060
+1039 test dx, dx
+103b jne 0x1079
+103d test cx, cx
+103f jge 0x1079
+1041 mov ax, 9
+1044 call 0xcf3
+1047 jmp 0x1079
+1049 cmp dx, 1
+104c jne 0x1056
+104e mov ax, word ptr [si + 2]
+1051 cdq 
+1052 sub di, ax
+1054 sbb cx, dx
+1056 mov ax, word ptr [si + 4]
+1059 mov word ptr [si + 2], 0
+105e mov word ptr [si], ax
+1060 mov dx, word ptr [bp - 2]
+1063 mov bx, di
+1065 mov ax, word ptr [si + 8]
+1068 and byte ptr [si + 6], 0xeb
+106c call 0x1255
+106f cmp dx, -1
+1072 jne 0x10ba
+1074 cmp ax, 0xffff
+1077 jne 0x10ba
+1079 mov ax, 0xffff
+107c jmp 0x1110
+107f cmp dx, 1
+1082 jb 0x108d
+1084 jbe 0x1093
+1086 cmp dx, 2
+1089 je 0x10fa
+108b jmp 0x1041
+108d test dx, dx
+108f je 0x10bc
+1091 jmp 0x1041
+1093 mov ax, word ptr [si + 2]
+1096 cdq 
+1097 mov bx, si
+1099 mov word ptr [bp - 6], ax
+109c mov word ptr [bp - 4], dx
+109f mov ax, di
+10a1 mov dx, cx
+10a3 call 0xfd5
+10a6 test ax, ax
+10a8 je 0x110e
+10aa mov dx, word ptr [bp - 2]
+10ad mov bx, di
+10af mov ax, word ptr [si + 8]
+10b2 sub bx, word ptr [bp - 6]
+10b5 sbb cx, word ptr [bp - 4]
+10b8 jmp 0x106c
+10ba jmp 0x110e
+10bc mov ax, word ptr [si + 8]
+10bf call 0x1add
+10c2 mov word ptr [bp - 0xa], ax
+10c5 mov word ptr [bp - 8], dx
+10c8 mov ax, word ptr [si + 2]
+10cb mov bx, word ptr [bp - 0xa]
+10ce cdq 
+10cf sub bx, ax
+10d1 mov ax, bx
+10d3 mov bx, word ptr [bp - 8]
+10d6 sbb bx, dx
+10d8 mov dx, bx
+10da mov bx, di
+10dc sub bx, ax
+10de mov ax, bx
+10e0 mov bx, cx
+10e2 sbb bx, dx
+10e4 mov dx, bx
+10e6 mov bx, si
+10e8 call 0xfd5
+10eb test ax, ax
+10ed je 0x110e
+10ef mov dx, word ptr [bp - 2]
+10f2 mov bx, di
+10f4 mov ax, word ptr [si + 8]
+10f7 jmp 0x106c
+10fa mov ax, word ptr [si + 4]
+10fd mov word ptr [si + 2], 0
+1102 mov word ptr [si], ax
+1104 mov ax, word ptr [si + 8]
+1107 and byte ptr [si + 6], 0xef
+110b jmp 0x106c
+110e xor ax, ax
+1110 mov sp, bp
+1112 pop bp
+1113 pop di
+1114 pop si
+1115 ret 
+1116 push bx
+1117 mov bx, ax
+1119 test byte ptr [bx + 7], 0x20 ; ' memory to allocate file structures\r\n'
+111d jne 0x1137
+111f mov ax, word ptr [bx + 8]
+1122 call 0x1a06
+1125 test ax, ax
+1127 je 0x1137
+1129 or byte ptr [bx + 7], 0x20 ; ' memory to allocate file structures\r\n'
+112d test byte ptr [bx + 7], 7
+1131 jne 0x1137
+1133 or byte ptr [bx + 7], 2
+1137 pop bx
+1138 ret 
+1139 add byte ptr [bx + di + 0x388], ah
+113d ret 
+113e push bx
+113f push cx
+1140 push dx
+1141 push si
+1142 push di
+1143 push bp
+1144 mov bp, sp
+1146 sub sp, 2
+1149 mov si, ax
+114b mov word ptr [bp - 2], 0
+1150 test byte ptr [si + 7], 0x10 ; 'PATH'
+1154 je 0x11a7
+1156 and byte ptr [si + 7], 0xef
+115a test byte ptr [si + 6], 2
+115e je 0x11a5
+1160 cmp word ptr [si + 4], 0
+1164 je 0x11a5
+1166 mov di, word ptr [si + 4]
+1169 mov cx, word ptr [si + 2]
+116c test cx, cx
+116e je 0x11a5
+1170 cmp word ptr [bp - 2], 0
+1174 jne 0x11a5
+1176 mov bx, cx
+1178 mov dx, di
+117a mov ax, word ptr [si + 8]
+117d call 0x1b9f
+1180 mov dx, ax
+1182 cmp ax, 0xffff
+1185 jne 0x118c
+1187 mov word ptr [bp - 2], ax
+118a jmp 0x119b
+118c test ax, ax
+118e jne 0x119f
+1190 mov ax, 0xc ; 'BUF'
+1193 mov word ptr [bp - 2], 0xffff
+1198 call 0xcf3
+119b or byte ptr [si + 6], 0x20 ; ' memory to allocate file structures\r\n'
+119f add di, dx
+11a1 sub cx, dx
+11a3 jmp 0x116c
+11a5 jmp 0x11e8
+11a7 cmp word ptr [si + 4], 0
+11ab je 0x11e8
+11ad and byte ptr [si + 6], 0xef
+11b1 test byte ptr [si + 7], 0x20 ; ' memory to allocate file structures\r\n'
+11b5 jne 0x11e8
+11b7 mov ax, word ptr [si + 2]
+11ba cdq 
+11bb mov bx, dx
+11bd or bx, ax
+11bf je 0x11d5
+11c1 mov cx, dx
+11c3 mov bx, ax
+11c5 mov dx, 1
+11c8 neg cx
+11ca mov ax, word ptr [si + 8]
+11cd neg bx
+11cf sbb cx, 0
+11d2 call 0x1255
+11d5 cmp dx, -1
+11d8 jne 0x11e8
+11da cmp ax, 0xffff
+11dd jne 0x11e8
+11df mov word ptr [bp - 2], 0xffff
+11e4 or byte ptr [si + 6], 0x20 ; ' memory to allocate file structures\r\n'
+11e8 mov ax, word ptr [si + 4]
+11eb mov word ptr [si + 2], 0
+11f0 mov word ptr [si], ax
+11f2 mov ax, word ptr [bp - 2]
+11f5 mov sp, bp
+11f7 pop bp
+11f8 pop di
+11f9 pop si
+11fa pop dx
+11fb pop cx
+11fc pop bx
+11fd ret 
+11fe push bx
+11ff push cx
+1200 push si
+1201 mov bx, ax
+1203 mov ax, word ptr [bx + 8]
+1206 call 0x1add
+1209 mov cx, ax
+120b mov si, dx
+120d cmp dx, -1
+1210 jne 0x121e
+1212 cmp ax, 0xffff
+1215 jne 0x121e
+1217 mov cx, 0xffff
+121a mov si, cx
+121c jmp 0x124d
+121e test byte ptr [bx + 6], 0x80 ; 'rt not loaded\r\n'
+1222 je 0x122f
+1224 test byte ptr [bx + 7], 0x10 ; 'PATH'
+1228 je 0x122f
+122a mov ax, bx
+122c call 0x1bf5
+122f cmp word ptr [bx + 2], 0
+1233 je 0x124d
+1235 test byte ptr [bx + 7], 0x10 ; 'PATH'
+1239 je 0x1245
+123b mov ax, word ptr [bx + 2]
+123e cdq 
+123f add cx, ax
+1241 adc si, dx
+1243 jmp 0x124d
+1245 mov ax, word ptr [bx + 2]
+1248 cdq 
+1249 sub cx, ax
+124b sbb si, dx
+124d mov ax, cx
+124f mov dx, si
+1251 pop si
+1252 pop cx
+1253 pop bx
+1254 ret 
+1255 push si
+1256 push di
+1257 push bp
+1258 mov bp, sp
+125a sub sp, 4
+125d mov si, ax
+125f lea di, [bp - 4]
+1262 mov al, dl
+1264 mov dx, bx
+1266 mov bx, si
+1268 mov ah, 0x42 ; 's\r\n'
+126a int 0x21
+126c mov word ptr ss:[di], ax
+126f mov word ptr ss:[di + 2], dx
+1273 rcl dx, 1
+1275 ror dx, 1
+1277 test dx, dx
+1279 jge 0x1285
+127b call 0x1a2d
+127e mov ax, 0xffff
+1281 mov dx, ax
+1283 jmp 0x128b
+1285 mov ax, word ptr [bp - 4]
+1288 mov dx, word ptr [bp - 2]
+128b mov sp, bp
+128d pop bp
+128e pop di
+128f pop si
+1290 ret 
+1291 push bx
+1292 push cx
+1293 push dx
+1294 mov cx, ax
+1296 mov bx, ax
+1298 mov ah, 0x3e ; 'tures\r\n'
+129a int 0x21
+129c sbb dx, dx
+129e test dx, dx
+12a0 jg 0x12a4
+12a2 jne 0x12af
+12a4 mov ax, cx
+12a6 xor dx, dx
+12a8 call 0x1acd
+12ab xor ax, ax
+12ad jmp 0x12b8
+12af mov ax, 4
+12b2 call 0xcf3
+12b5 mov ax, 0xffff
+12b8 pop dx
+12b9 pop cx
+12ba pop bx
+12bb ret 
+12bc push bx
+12bd push dx
+12be push si
+12bf test ax, ax
+12c1 je 0x130e
+12c3 mov si, word ptr [0x71e]
+12c7 test si, si
+12c9 je 0x12d4
+12cb cmp si, ax
+12cd ja 0x12d4
+12cf cmp ax, word ptr [si + 4]
+12d2 jb 0x12ec
+12d4 mov si, word ptr [0x4d2]
+12d8 jmp 0x12e6
+12da cmp si, ax
+12dc ja 0x12e3
+12de cmp ax, word ptr [si + 4]
+12e1 jb 0x12ec
+12e3 mov si, word ptr [si + 4]
+12e6 cmp word ptr [si + 4], 0
+12ea jne 0x12da
+12ec mov dx, ds
+12ee mov bx, si
+12f0 call 0x1ca6
+12f3 mov word ptr [0x71e], si
+12f7 cmp si, word ptr [0x4d4]
+12fb jae 0x1309
+12fd mov ax, word ptr [si + 0xa]
+1300 cmp ax, word ptr [0x4d6]
+1304 jbe 0x1309
+1306 mov word ptr [0x4d6], ax
+1309 mov byte ptr [0x724], 0
+130e pop si
+130f pop dx
+1310 pop bx
+1311 ret 
+1312 jmp 0x1daf
+1315 mov ax, 0x720
+1318 ret 
+1319 mov ax, 0x722
+131c ret 
+131d push bx
+131e push cx
+131f mov bx, dx
+1321 mov dx, ax
+1323 mov ax, 0x4300
+1326 int 0x21
+1328 jb 0x1338
+132a test bl, 2
+132d je 0x1338
+132f test cl, 1
+1332 je 0x1338
+1334 mov ax, 0x600
+1337 stc 
+1338 sbb dx, dx
+133a call 0x1a22
+133d pop cx
+133e pop bx
+133f ret 
+1340 push bx
+1341 push cx
+1342 push si
+1343 push di
+1344 push es
+1345 push bp
+1346 mov bp, sp
+1348 sub sp, 0x90
+134c push ax
+134d sub bp, 0x10c
+1351 mov bx, dx
+1353 lea si, [bp + 0x7f]
+1356 xor dl, dl
+1358 mov ah, 0x47
+135a int 0x21
+135c sbb dx, dx
+135e test dx, dx
+1360 jge 0x136c
+1362 mov ax, 1
+1365 call 0xcf3
+1368 xor ax, ax
+136a jmp 0x13b3
+136c mov ah, 0x19 ; ' enough memory to allocate file structures\r\n'
+136e int 0x21
+1370 mov byte ptr [bp + 0x7d], 0x3a ; 'tructures\r\n'
+1374 mov byte ptr [bp + 0x7e], 0x5c ; 'PEC'
+1378 add al, 0x41 ; 'es\r\n'
+137a lea di, [bp + 0x7c]
+137d mov byte ptr [bp + 0x7c], al
+1380 mov ax, ds
+1382 mov es, ax
+1384 mov cx, 0xffff
+1387 xor ax, ax
+1389 repne scasb al, byte ptr es:[di]
+138b not cx
+138d dec cx
+138e mov dx, cx
+1390 inc dx
+1391 cmp word ptr [bp + 0x7a], 0
+1395 jne 0x13aa
+1397 mov ax, dx
+1399 call 0x1638
+139c mov word ptr [bp + 0x7a], ax
+139f test ax, ax
+13a1 jne 0x13a8
+13a3 mov ax, 5
+13a6 jmp 0x1365
+13a8 mov bx, dx
+13aa lea dx, [bp + 0x7c]
+13ad mov ax, word ptr [bp + 0x7a]
+13b0 call 0x1dc5
+13b3 lea sp, [bp + 0x10c]
+13b7 pop bp
+13b8 pop es
+13b9 pop di
+13ba pop si
+13bb pop cx
+13bc pop bx
+13bd ret 
+13be push cx
+13bf push di
+13c0 push es
+13c1 mov di, ax
+13c3 mov ax, ds
+13c5 mov es, ax
+13c7 mov cx, 0xffff
+13ca xor ax, ax
+13cc repne scasb al, byte ptr es:[di]
+13ce not cx
+13d0 dec cx
+13d1 mov ax, cx
+13d3 pop es
+13d4 pop di
+13d5 pop cx
+13d6 ret 
+13d7 push si
+13d8 push di
+13d9 mov di, ax
+13db mov si, dx
+13dd push di
+13de test si, 1
+13e2 je 0x13ec
+13e4 lodsb al, byte ptr [si]
+13e5 mov byte ptr [di], al
+13e7 inc di
+13e8 cmp al, 0
+13ea je 0x1412
+13ec mov ax, word ptr [si]
+13ee test al, al
+13f0 je 0x1410
+13f2 mov word ptr [di], ax
+13f4 add di, 2
+13f7 test ah, ah
+13f9 je 0x1412
+13fb mov ax, word ptr [si + 2]
+13fe test al, al
+1400 je 0x1410
+1402 mov word ptr [di], ax
+1404 add si, 4
+1407 add di, 2
+140a test ah, ah
+140c jne 0x13ec
+140e je 0x1412
+1410 mov byte ptr [di], al
+1412 pop ax
+1413 pop di
+1414 pop si
+1415 ret 
+1416 push bx
+1417 push cx
+1418 push dx
+1419 push si
+141a push di
+141b push es
+141c push bp
+141d mov bp, sp
+141f push ax
+1420 mov si, word ptr [0x4ce]
+1424 test si, si
+1426 je 0x146b
+1428 test ax, ax
+142a je 0x146b
+142c mov di, ax
+142e mov ax, ds
+1430 mov es, ax
+1432 mov cx, 0xffff
+1435 xor ax, ax
+1437 repne scasb al, byte ptr es:[di]
+1439 not cx
+143b dec cx
+143c mov di, cx
+143e jmp 0x1465
+1440 mov dx, word ptr [bp - 2]
+1443 mov bx, di
+1445 mov ax, cx
+1447 call 0x1dee
+144a test ax, ax
+144c jne 0x1462
+144e mov bx, cx
+1450 add bx, di
+1452 mov al, byte ptr [bx]
+1454 xor ah, ah
+1456 cmp ax, 0x3d ; 'ctures\r\n'
+1459 jne 0x1462
+145b lea ax, [di + 1]
+145e add ax, cx
+1460 jmp 0x146d
+1462 add si, 2
+1465 mov cx, word ptr [si]
+1467 test cx, cx
+1469 jne 0x1440
+146b xor ax, ax
+146d mov sp, bp
+146f pop bp
+1470 pop es
+1471 pop di
+1472 pop si
+1473 pop dx
+1474 pop cx
+1475 pop bx
+1476 ret 
+1477 push cx
+1478 push si
+1479 push di
+147a push es
+147b mov si, dx
+147d mov di, ax
+147f push ds
+1480 pop es
+1481 push di
+1482 mov cx, 0xffff
+1485 mov al, 0
+1487 repne scasb al, byte ptr es:[di]
+1489 dec di
+148a mov al, byte ptr [si]
+148c mov byte ptr [di], al
+148e cmp al, 0
+1490 je 0x14a2
+1492 mov al, byte ptr [si + 1]
+1495 add si, 2
+1498 mov byte ptr [di + 1], al
+149b add di, 2
+149e cmp al, 0
+14a0 jne 0x148a
+14a2 pop di
+14a3 mov ax, di
+14a5 pop es
+14a6 pop di
+14a7 pop si
+14a8 pop cx
+14a9 ret 
+14aa push bx
+14ab mov bx, ax
+14ad mov ax, dx
+14af mov dx, word ptr [bx]
+14b1 call 0x1e41
+14b4 inc word ptr [bx + 8]
+14b7 pop bx
+14b8 ret 
+14b9 push cx
+14ba push si
+14bb push di
+14bc push bp
+14bd mov bp, sp
+14bf sub sp, 2
+14c2 mov si, ax
+14c4 mov di, word ptr [si + 6]
+14c7 and di, 0x30 ; 'ate file structures\r\n'
+14ca and byte ptr [si + 6], 0xcf
+14ce mov word ptr [bp - 2], di
+14d1 cmp word ptr [si + 4], 0
+14d5 jne 0x14da
+14d7 call 0x1ec9
+14da xor di, di
+14dc test byte ptr [si + 7], 4
+14e0 je 0x14ed
+14e2 and byte ptr [si + 7], 0xfa
+14e6 mov di, 1
+14e9 or byte ptr [si + 7], 1
+14ed mov cx, 0x14aa
+14f0 mov ax, si
+14f2 call 0x1f26
+14f5 mov dx, ax
+14f7 test di, di
+14f9 je 0x1508
+14fb and byte ptr [si + 7], 0xfa
+14ff mov ax, si
+1501 or byte ptr [si + 7], 4
+1505 call 0x113e
+1508 test byte ptr [si + 6], 0x20 ; ' memory to allocate file structures\r\n'
+150c je 0x1511
+150e mov dx, 0xffff
+1511 mov bx, word ptr [bp - 2]
+1514 mov ax, dx
+1516 or word ptr [si + 6], bx
+1519 mov sp, bp
+151b pop bp
+151c pop di
+151d pop si
+151e pop cx
+151f ret 
+1520 push ax
+1521 mov ax, 0xa4
+1524 call 0x343
+1527 pop ax
+1528 push si
+1529 push di
+152a push bp
+152b mov bp, sp
+152d sub sp, 0x9a
+1531 push ax
+1532 sub bp, 0x80 ; 'rt not loaded\r\n'
+1536 mov si, dx
+1538 mov word ptr [bp + 0x7c], bx
+153b mov word ptr [bp + 0x7e], cx
+153e call 0x29c3
+1541 mov dx, ax
+1543 cmp ax, 0xffff
+1546 je 0x154b
+1548 jmp 0x162e
+154b call 0x1315
+154e mov di, ax
+1550 cmp word ptr [di], 1
+1553 je 0x155f
+1555 call 0x1315
+1558 mov di, ax
+155a cmp word ptr [di], 9
+155d jne 0x1548
+155f mov al, byte ptr [si]
+1561 xor ah, ah
+1563 cmp ax, 0x5c ; 'PEC'
+1566 je 0x1548
+1568 test al, al
+156a je 0x1548
+156c mov al, byte ptr [si + 1]
+156f cmp ax, 0x3a ; 'tructures\r\n'
+1572 je 0x1548
+1574 mov ax, 0x2b0
+1577 call 0x1416
+157a mov di, ax
+157c test ax, ax
+157e je 0x1548
+1580 mov ax, si
+1582 call 0x13be
+1585 inc ax
+1586 mov word ptr [bp + 0x76], ax
+1589 mov ax, 0x90
+158c sub ax, word ptr [bp + 0x76]
+158f mov word ptr [bp + 0x7a], ax
+1592 cmp byte ptr [di], 0
+1595 je 0x1548
+1597 mov dx, 0x3b ; 'ructures\r\n'
+159a mov ax, di
+159c call 0x2cac
+159f mov word ptr [bp + 0x78], ax
+15a2 test ax, ax
+15a4 jne 0x15b2
+15a6 mov ax, di
+15a8 mov bx, di
+15aa call 0x13be
+15ad add bx, ax
+15af mov word ptr [bp + 0x78], bx
+15b2 mov cx, word ptr [bp + 0x78]
+15b5 sub cx, di
+15b7 cmp cx, word ptr [bp + 0x7a]
+15ba jbe 0x15cd
+15bc mov ax, 2
+15bf call 0xcf3
+15c2 mov ax, 0xa ; '/VBUF'
+15c5 call 0xd10
+15c8 mov ax, 0xffff
+15cb jmp 0x1630
+15cd lea ax, [bp - 0x1a]
+15d0 mov dx, di
+15d2 lea di, [bp - 0x1a]
+15d5 mov bx, cx
+15d7 add di, cx
+15d9 call 0x2cc5
+15dc mov al, byte ptr [di - 1]
+15df xor ah, ah
+15e1 cmp ax, 0x5c ; 'PEC'
+15e4 je 0x15ea
+15e6 mov byte ptr [di], 0x5c ; 'PEC'
+15e9 inc di
+15ea mov bx, word ptr [bp + 0x76]
+15ed mov dx, si
+15ef mov ax, di
+15f1 mov cx, word ptr [bp + 0x7e]
+15f4 call 0x2cc5
+15f7 mov bx, word ptr [bp + 0x7c]
+15fa lea dx, [bp - 0x1a]
+15fd mov ax, word ptr [bp - 0x1c]
+1600 call 0x29c3
+1603 mov dx, ax
+1605 cmp ax, 0xffff
+1608 jne 0x162e
+160a call 0x1315
+160d mov di, ax
+160f cmp word ptr [di], 1
+1612 je 0x161e
+1614 call 0x1315
+1617 mov di, ax
+1619 cmp word ptr [di], 9
+161c jne 0x162e
+161e mov di, word ptr [bp + 0x78]
+1621 mov al, byte ptr [di]
+1623 xor ah, ah
+1625 cmp ax, 0x3b ; 'ructures\r\n'
+1628 jne 0x162e
+162a inc di
+162b jmp 0x1592
+162e mov ax, dx
+1630 lea sp, [bp + 0x80]
+1634 pop bp
+1635 pop di
+1636 pop si
+1637 ret 
+1638 push bx
+1639 push cx
+163a push dx
+163b push si
+163c push di
+163d push es
+163e push bp
+163f mov bp, sp
+1641 sub sp, 2
+1644 mov cx, ax
+1646 test ax, ax
+1648 je 0x164f
+164a cmp ax, 0xffea
+164d jbe 0x1654
+164f xor ax, ax
+1651 jmp 0x16db
+1654 mov di, ax
+1656 mov byte ptr [bp - 2], 0
+165a inc di
+165b xor dx, dx
+165d and di, 0xfffe
+1660 mov ax, di
+1662 cmp di, 6
+1665 jae 0x166a
+1667 mov ax, 6
+166a cmp ax, word ptr [0x4d6]
+166e jbe 0x1682
+1670 mov si, word ptr [0x4d4]
+1674 test si, si
+1676 jne 0x16ac
+1678 mov word ptr [0x4d6], si
+167c mov si, word ptr [0x4d2]
+1680 jmp 0x16ac
+1682 mov word ptr [0x4d6], 0
+1688 jmp 0x167c
+168a mov dx, ds
+168c mov bx, si
+168e mov ax, cx
+1690 mov word ptr [0x4d4], si
+1694 call 0x1c02
+1697 mov dx, ax
+1699 test ax, ax
+169b jne 0x16d4
+169d mov ax, word ptr [si + 0xa]
+16a0 cmp ax, word ptr [0x4d6]
+16a4 jbe 0x16a9
+16a6 mov word ptr [0x4d6], ax
+16a9 mov si, word ptr [si + 4]
+16ac test si, si
+16ae jne 0x168a
+16b0 cmp byte ptr [bp - 2], 0
+16b4 jne 0x16bf
+16b6 mov ax, cx
+16b8 call 0x2d72
+16bb test ax, ax
+16bd jne 0x16ce
+16bf mov ax, cx
+16c1 call 0x2e84
+16c4 test ax, ax
+16c6 je 0x16d4
+16c8 mov byte ptr [bp - 2], 0
+16cc jmp 0x1660
+16ce mov byte ptr [bp - 2], 1
+16d2 jmp 0x1660
+16d4 mov byte ptr [0x724], 0
+16d9 mov ax, dx
+16db mov sp, bp
+16dd pop bp
+16de pop es
+16df pop di
+16e0 pop si
+16e1 pop dx
+16e2 pop cx
+16e3 pop bx
+16e4 ret 
+16e5 push bx
+16e6 push cx
+16e7 push si
+16e8 push di
+16e9 push es
+16ea push bp
+16eb mov bp, sp
+16ed sub sp, 2
+16f0 mov bx, ax
+16f2 mov cx, dx
+16f4 test ax, ax
+16f6 jne 0x16ff
+16f8 mov ax, dx
+16fa call 0x1638
+16fd jmp 0x174c
+16ff test dx, dx
+1701 jne 0x170a
+1703 call 0x12bc
+1706 xor ax, ax
+1708 jmp 0x174c
+170a call 0x2e87
+170d mov si, ax
+170f mov ax, bx
+1711 call 0x2e94
+1714 mov word ptr [bp - 2], ax
+1717 test ax, ax
+1719 jne 0x1749
+171b mov ax, cx
+171d call 0x1638
+1720 mov word ptr [bp - 2], ax
+1723 test ax, ax
+1725 je 0x1742
+1727 mov cx, si
+1729 mov di, ax
+172b mov si, bx
+172d push di
+172e mov ax, ds
+1730 mov es, ax
+1732 shr cx, 1
+1734 rep movsw word ptr es:[di], word ptr [si]
+1736 adc cx, cx
+1738 rep movsb byte ptr es:[di], byte ptr [si]
+173a pop di
+173b mov ax, bx
+173d call 0x12bc
+1740 jmp 0x1749
+1742 mov dx, si
+1744 mov ax, bx
+1746 call 0x2e94
+1749 mov ax, word ptr [bp - 2]
+174c mov sp, bp
+174e pop bp
+174f pop es
+1750 pop di
+1751 pop si
+1752 pop cx
+1753 pop bx
+1754 ret 
+1755 push cx
+1756 push si
+1757 push di
+1758 push es
+1759 mov cx, bx
+175b cmp dx, ax
+175d je 0x1795
+175f jae 0x1785
+1761 mov bx, dx
+1763 add bx, cx
+1765 cmp bx, ax
+1767 jbe 0x1785
+1769 lea si, [bx - 1]
+176c mov di, ax
+176e mov dx, ds
+1770 add di, cx
+1772 mov es, dx
+1774 dec di
+1775 std 
+1776 dec si
+1777 dec di
+1778 shr cx, 1
+177a rep movsw word ptr es:[di], word ptr [si]
+177c adc cx, cx
+177e inc si
+177f inc di
+1780 rep movsb byte ptr es:[di], byte ptr [si]
+1782 cld 
+1783 jmp 0x1795
+1785 mov bx, ds
+1787 mov si, dx
+1789 mov di, ax
+178b mov es, bx
+178d shr cx, 1
+178f rep movsw word ptr es:[di], word ptr [si]
+1791 adc cx, cx
+1793 rep movsb byte ptr es:[di], byte ptr [si]
+1795 pop es
+1796 pop di
+1797 pop si
+1798 pop cx
+1799 ret 
+179a cmp ax, 0x61
+179d jl 0x17a7
+179f cmp ax, 0x7a ; ' support not loaded\r\n'
+17a2 jg 0x17a7
+17a4 sub ax, 0x20 ; ' memory to allocate file structures\r\n'
+17a7 ret 
+17a8 push dx
+17a9 mov dx, word ptr [0x728]
+17ad mov ax, word ptr [0x726]
+17b0 mov word ptr [0x51c], 0x2000
+17b6 call 0x273
+17b9 call 0x7e5
+17bc pop dx
+17bd ret 
+17be push ds
+17bf push bx
+17c0 call 0xc78
+17c3 mov bx, di
+17c5 push si
+17c6 mov al, dl
+17c8 cmp si, di
+17ca jae 0x17e1
+17cc cmp byte ptr [si], 2
+17cf je 0x17dc
+17d1 mov ah, byte ptr [si + 1]
+17d4 call cx
+17d6 ja 0x17dc
+17d8 mov bx, si
+17da mov al, ah
+17dc add si, 6
+17df jmp 0x17c8
+17e1 pop si
+17e2 cmp bx, di
+17e4 je 0x180e
+17e6 mov ah, dh
+17e8 call cx
+17ea ja 0x1809
+17ec mov ax, word ptr [bx + 2]
+17ef push dx
+17f0 push ds
+17f1 cmp byte ptr [bx], 1
+17f4 jne 0x1800
+17f6 or ax, word ptr [bx + 4]
+17f9 je 0x17fe
+17fb lcall [bx + 2]
+17fe jmp 0x1807
+1800 or ax, ax
+1802 je 0x1807
+1804 call word ptr [bx + 2]
+1807 pop ds
+1808 pop dx
+1809 mov byte ptr [bx], 2
+180c jmp 0x17c3
+180e pop bx
+180f pop ds
+1810 ret 
+1811 cmp ah, al
+1813 ret 
+1814 push di
+1815 push si
+1816 push dx
+1817 push cx
+1818 mov si, 0x666
+181c mov di, 0x684
+1820 mov cx, 0x1811
+1823 mov dh, 0
+1825 mov dl, al
+1827 call 0x17be
+182a pop cx
+182b pop dx
+182c pop si
+182d pop di
+182e ret 
+182f cmp al, ah
+1831 ret 
+1832 push di
+1833 push si
+1834 push cx
+1835 mov si, 0x684
+1839 mov di, 0x68a
+183d mov cx, 0x182f
+1840 mov dh, dl
+1842 mov dl, al
+1844 call 0x17be
+1847 pop cx
+1848 pop si
+1849 pop di
+184a ret 
+184b call 0x1814
+184e retf 
+184f call 0x1832
+1852 retf 
+1853 add bl, al
+1855 push bp
+1856 mov bp, sp
+1858 push bx
+1859 push cx
+185a push dx
+185b push si
+185c push di
+185d push es
+185e sub sp, 8
+1861 lea bx, [bp - 0x14]
+1864 mov ax, word ptr [0x3a8]
+1867 xor dx, dx
+1869 call 0x18e7
+186c inc ax
+186d mov cx, word ptr [bp - 0x14]
+1870 mov word ptr [bp - 0x10], ax
+1873 sub cx, word ptr [0x3a8]
+1877 shl ax, 1
+1879 inc cx
+187a mov word ptr [bp - 0x12], ax
+187d add ax, 2
+1880 add ax, cx
+1882 call 0x1638
+1885 mov word ptr [bp - 0xe], ax
+1888 test ax, ax
+188a je 0x18ca
+188c mov di, word ptr [bp - 0xe]
+188f add ax, cx
+1891 mov si, word ptr [0x3a8]
+1895 mov word ptr [0x382], ax
+1898 push di
+1899 mov ax, ds
+189b mov es, ax
+189d shr cx, 1
+189f rep movsw word ptr es:[di], word ptr [si]
+18a1 adc cx, cx
+18a3 rep movsb byte ptr es:[di], byte ptr [si]
+18a5 pop di
+18a6 mov bx, word ptr [0x382]
+18aa mov ax, word ptr [0x3ac]
+18ad lea dx, [bx + 2]
+18b0 mov word ptr [bx], ax
+18b2 lea bx, [bp - 0x14]
+18b5 mov ax, di
+18b7 call 0x18e7
+18ba mov bx, word ptr [0x382]
+18be add bx, word ptr [bp - 0x12]
+18c1 mov ax, word ptr [bp - 0x10]
+18c4 mov word ptr [bx], 0
+18c8 jmp 0x18cd
+18ca mov word ptr [0x382], ax
+18cd mov word ptr [0x380], ax
+18d0 mov ax, word ptr [bp - 0x10]
+18d3 mov word ptr [0x726], ax
+18d6 mov ax, word ptr [0x382]
+18d9 mov word ptr [0x728], ax
+18dc lea sp, [bp - 0xc]
+18df pop es
+18e0 pop di
+18e1 pop si
+18e2 pop dx
+18e3 pop cx
+18e4 pop bx
+18e5 pop bp
+18e6 ret 
+18e7 push cx
+18e8 push si
+18e9 push di
+18ea push bp
+18eb mov bp, sp
+18ed sub sp, 8
+18f0 mov cx, word ptr [0x72a]
+18f4 mov si, ax
+18f6 mov word ptr [bp - 2], dx
+18f9 mov word ptr [bp - 6], bx
+18fc mov word ptr [bp - 8], 0
+1901 mov ah, 1
+1903 mov dl, byte ptr [si]
+1905 xor dh, dh
+1907 cmp dx, 0x20 ; ' memory to allocate file structures\r\n'
+190a je 0x1911
+190c cmp dx, 9
+190f jne 0x1914
+1911 inc si
+1912 jmp 0x1903
+1914 test dl, dl
+1916 je 0x194a
+1918 xor al, al
+191a cmp dx, 0x22 ; 'emory to allocate file structures\r\n'
+191d jne 0x1922
+191f mov al, ah
+1921 inc si
+1922 mov word ptr [bp - 4], si
+1925 mov bx, si
+1927 mov dl, byte ptr [si]
+1929 xor dh, dh
+192b cmp dx, 0x22 ; 'emory to allocate file structures\r\n'
+192e jne 0x194d
+1930 cmp al, 1
+1932 je 0x197b
+1934 test cx, cx
+1936 jne 0x194d
+1938 test al, al
+193a jne 0x1941
+193c mov al, 2
+193e inc si
+193f jmp 0x1927
+1941 cmp al, 2
+1943 jne 0x194d
+1945 inc si
+1946 xor al, al
+1948 jmp 0x1927
+194a jmp 0x19d7
+194d mov dl, byte ptr [si]
+194f xor dh, dh
+1951 cmp dx, 0x20 ; ' memory to allocate file structures\r\n'
+1954 je 0x195b
+1956 cmp dx, 9
+1959 jne 0x195f
+195b test al, al
+195d je 0x19a5
+195f cmp byte ptr [si], 0
+1962 je 0x19a5
+1964 mov dl, byte ptr [si]
+1966 xor dh, dh
+1968 cmp dx, 0x5c ; 'PEC'
+196b jne 0x1997
+196d test cx, cx
+196f jne 0x197d
+1971 mov dl, byte ptr [si + 1]
+1974 cmp dx, 0x22 ; 'emory to allocate file structures\r\n'
+1977 jne 0x1997
+1979 jmp 0x1996
+197b jmp 0x19a5
+197d cmp al, 1
+197f jne 0x198e
+1981 mov dl, byte ptr [si + 1]
+1984 cmp dx, 0x22 ; 'emory to allocate file structures\r\n'
+1987 je 0x1996
+1989 cmp dx, 0x5c ; 'PEC'
+198c jmp 0x1977
+198e mov dl, byte ptr [si + 1]
+1991 cmp dx, 0x22 ; 'emory to allocate file structures\r\n'
+1994 jne 0x1997
+1996 inc si
+1997 cmp word ptr [bp - 2], 0
+199b je 0x193e
+199d mov dl, byte ptr [si]
+199f inc si
+19a0 mov byte ptr [bx], dl
+19a2 inc bx
+19a3 jmp 0x1927
+19a5 cmp word ptr [bp - 2], 0
+19a9 je 0x19cc
+19ab mov di, word ptr [bp - 8]
+19ae shl di, 1
+19b0 add di, word ptr [bp - 2]
+19b3 mov dx, word ptr [bp - 4]
+19b6 mov word ptr [di], dx
+19b8 inc word ptr [bp - 8]
+19bb cmp byte ptr [si], 0
+19be jne 0x19c5
+19c0 mov byte ptr [bx], 0
+19c3 jmp 0x19d7
+19c5 inc si
+19c6 mov byte ptr [bx], 0
+19c9 jmp 0x1903
+19cc inc word ptr [bp - 8]
+19cf cmp byte ptr [si], 0
+19d2 je 0x19d7
+19d4 jmp 0x1911
+19d7 mov bx, word ptr [bp - 6]
+19da mov ax, word ptr [bp - 8]
+19dd mov word ptr [bx], si
+19df mov word ptr [0x72a], cx
+19e3 mov sp, bp
+19e5 pop bp
+19e6 pop di
+19e7 pop si
+19e8 pop cx
+19e9 ret 
+19ea cmp byte ptr [0x4d8], 0
+19ef je 0x1a03
+19f1 push dx
+19f2 push ax
+19f3 int3 
+19f4 jmp 0x19fc
+19f6 push di
+19f7 push si
+19f8 dec cx
+19f9 inc sp
+19fa inc bp
+19fb dec di
+19fc mov ax, 1
+19ff add sp, 4
+1a02 ret 
+1a03 xor ax, ax
+1a05 ret 
+1a06 push bx
+1a07 push cx
+1a08 push dx
+1a09 mov bx, ax
+1a0b mov ax, 0x4400
+1a0e int 0x21
+1a10 sbb cx, cx
+1a12 test dl, 0x80 ; 'rt not loaded\r\n'
+1a15 je 0x1a1c
+1a17 mov ax, 1
+1a1a jmp 0x1a1e
+1a1c xor ax, ax
+1a1e pop dx
+1a1f pop cx
+1a20 pop bx
+1a21 ret 
+1a22 test dx, dx
+1a24 jne 0x1a29
+1a26 xor ax, ax
+1a28 ret 
+1a29 test dx, dx
+1a2b je 0x1a28
+1a2d push bx
+1a2e push dx
+1a2f mov bx, ax
+1a31 mov dl, al
+1a33 xor ah, ah
+1a35 call 0xd10
+1a38 cmp bx, 0x100
+1a3c jae 0x1a79
+1a3e mov al, byte ptr [0x38a]
+1a41 xor ah, ah
+1a43 cmp ax, 3
+1a46 jl 0x1a63
+1a48 xor bh, bh
+1a4a cmp bx, 0x50
+1a4d jne 0x1a53
+1a4f mov dl, 0xe
+1a51 jmp 0x1a63
+1a53 cmp bx, 0x22 ; 'emory to allocate file structures\r\n'
+1a56 jl 0x1a5c
+1a58 mov dl, 0x13
+1a5a jmp 0x1a63
+1a5c cmp bx, 0x20 ; ' memory to allocate file structures\r\n'
+1a5f jl 0x1a63
+1a61 mov dl, 5
+1a63 mov al, dl
+1a65 xor ah, ah
+1a67 cmp ax, 0x13
+1a6a jle 0x1a6e
+1a6c mov dl, 0x13
+1a6e mov bl, dl
+1a70 xor bh, bh
+1a72 mov al, byte ptr [bx + 0x4da]
+1a76 cwde 
+1a77 jmp 0x1a7d
+1a79 mov al, bh
+1a7b xor ah, ah
+1a7d call 0xcf3
+1a80 mov ax, 0xffff
+1a83 pop dx
+1a84 pop bx
+1a85 ret 
+1a86 push bx
+1a87 push cx
+1a88 push dx
+1a89 mov dx, ax
+1a8b cmp ax, word ptr [0x4f0]
+1a8f jb 0x1a95
+1a91 xor ax, ax
+1a93 jmp 0x1ac9
+1a95 cmp ax, 5
+1a98 jg 0x1abf
+1a9a mov cx, ax
+1a9c mov bx, word ptr [0x51a]
+1aa0 shl cx, 1
+1aa2 add bx, cx
+1aa4 test byte ptr [bx + 1], 0x40 ; 'res\r\n'
+1aa8 jne 0x1abf
+1aaa or byte ptr [bx + 1], 0x40 ; 'res\r\n'
+1aae call 0x1a06
+1ab1 test ax, ax
+1ab3 je 0x1abf
+1ab5 mov bx, word ptr [0x51a]
+1ab9 add bx, cx
+1abb or byte ptr [bx + 1], 0x20 ; ' memory to allocate file structures\r\n'
+1abf mov bx, word ptr [0x51a]
+1ac3 shl dx, 1
+1ac5 add bx, dx
+1ac7 mov ax, word ptr [bx]
+1ac9 pop dx
+1aca pop cx
+1acb pop bx
+1acc ret 
+1acd push bx
+1ace mov bx, word ptr [0x51a]
+1ad2 shl ax, 1
+1ad4 add bx, ax
+1ad6 or dh, 0x40 ; 'res\r\n'
+1ad9 mov word ptr [bx], dx
+1adb pop bx
+1adc ret 
+1add push bx
+1ade push cx
+1adf mov dx, 1
+1ae2 xor bx, bx
+1ae4 xor cx, cx
+1ae6 call 0x1255
+1ae9 pop cx
+1aea pop bx
+1aeb ret 
+1aec push bx
+1aed push dx
+1aee push si
+1aef push di
+1af0 and byte ptr [0x3d3], 0xf8
+1af5 mov di, 0x3b0
+1af8 or byte ptr [0x3d3], 4
+1afd jmp 0x1b31
+1aff mov ax, 4
+1b02 call 0x1638
+1b05 mov si, ax
+1b07 test ax, ax
+1b09 jne 0x1b22
+1b0b mov ax, 4
+1b0e call 0x1638
+1b11 mov si, ax
+1b13 test ax, ax
+1b15 jne 0x1b22
+1b17 mov bx, 1
+1b1a mov ax, 0x2b6
+1b1d mov dx, ds
+1b1f call 0xccb
+1b22 mov ax, word ptr [0x71c]
+1b25 mov word ptr [si + 2], di
+1b28 add di, 0xe
+1b2b mov word ptr [si], ax
+1b2d mov word ptr [0x71c], si
+1b31 cmp word ptr [di + 6], 0
+1b35 jne 0x1aff
+1b37 mov word ptr [0x71a], 0
+1b3d pop di
+1b3e pop si
+1b3f pop dx
+1b40 pop bx
+1b41 ret 
+1b42 xor ax, ax
+1b44 call 0x1b4d
+1b47 jmp 0xfb3
+1b4a mov ax, 5
+1b4d push bx
+1b4e push cx
+1b4f push dx
+1b50 push si
+1b51 push di
+1b52 mov bx, ax
+1b54 mov cl, 3
+1b56 mov dx, ax
+1b58 shl dx, cl
+1b5a mov di, 0x3b0
+1b5d sub dx, ax
+1b5f mov bx, word ptr [0x71c]
+1b63 shl dx, 1
+1b65 xor cx, cx
+1b67 add di, dx
+1b69 jmp 0x1b93
+1b6b mov si, word ptr [bx]
+1b6d mov bx, word ptr [bx + 2]
+1b70 mov dx, 1
+1b73 test byte ptr [bx + 7], 0x40 ; 'res\r\n'
+1b77 jne 0x1b8b
+1b79 test byte ptr [bx + 7], 8
+1b7d jne 0x1b8b
+1b7f cmp bx, di
+1b81 jb 0x1b91
+1b83 cmp bx, 0x3f6
+1b87 jae 0x1b8b
+1b89 xor dx, dx
+1b8b mov ax, bx
+1b8d call 0x5d4
+1b90 inc cx
+1b91 mov bx, si
+1b93 test bx, bx
+1b95 jne 0x1b6b
+1b97 mov ax, cx
+1b99 pop di
+1b9a pop si
+1b9b pop dx
+1b9c pop cx
+1b9d pop bx
+1b9e ret 
+1b9f push cx
+1ba0 push si
+1ba1 push di
+1ba2 push bp
+1ba3 mov bp, sp
+1ba5 sub sp, 2
+1ba8 mov si, ax
+1baa mov word ptr [bp - 2], dx
+1bad mov di, bx
+1baf call 0x1a86
+1bb2 test al, 0x80 ; 'rt not loaded\r\n'
+1bb4 je 0x1bcf
+1bb6 mov al, 2
+1bb8 mov bx, si
+1bba xor dx, dx
+1bbc xor cx, cx
+1bbe mov ah, 0x42 ; 's\r\n'
+1bc0 int 0x21
+1bc2 rcl dx, 1
+1bc4 ror dx, 1
+1bc6 test dx, dx
+1bc8 jge 0x1bcf
+1bca call 0x1a2d
+1bcd jmp 0x1bee
+1bcf mov dx, word ptr [bp - 2]
+1bd2 mov cx, di
+1bd4 mov bx, si
+1bd6 mov ah, 0x40 ; 'res\r\n'
+1bd8 int 0x21
+1bda sbb dx, dx
+1bdc mov si, ax
+1bde test dx, dx
+1be0 jl 0x1bca
+1be2 cmp ax, di
+1be4 je 0x1bec
+1be6 mov ax, 0xc ; 'BUF'
+1be9 call 0xcf3
+1bec mov ax, si
+1bee mov sp, bp
+1bf0 pop bp
+1bf1 pop di
+1bf2 pop si
+1bf3 pop cx
+1bf4 ret 
+1bf5 test ax, ax
+1bf7 jne 0x1bff
+1bf9 call 0x3072
+1bfc xor ax, ax
+1bfe ret 
+1bff jmp 0x113e
+1c02 push si
+1c03 push di
+1c04 push cx
+1c05 push ds
+1c06 mov ds, dx
+1c08 or ax, ax
+1c0a je 0x1c4f
+1c0c add ax, 3
+1c0f jb 0x1c4f
+1c11 and al, 0xfe
+1c13 mov dx, 6
+1c16 sub ax, dx
+1c18 cmc 
+1c19 sbb cx, cx
+1c1b and ax, cx
+1c1d add ax, dx
+1c1f cmp ax, word ptr [bx + 0xa]
+1c22 ja 0x1c4f
+1c24 mov si, word ptr [bx + 6]
+1c27 mov di, word ptr [bx + 8]
+1c2a cmp ax, di
+1c2c ja 0x1c33
+1c2e mov si, word ptr [bx + 0x14]
+1c31 sub di, di
+1c33 mov dx, word ptr [si]
+1c35 cmp ax, dx
+1c37 jbe 0x1c53
+1c39 sub di, dx
+1c3b cmc 
+1c3c sbb cx, cx
+1c3e and di, cx
+1c40 add di, dx
+1c42 lea dx, [bx + 0x10]
+1c45 mov si, word ptr [si + 4]
+1c48 cmp si, dx
+1c4a jne 0x1c33
+1c4c mov word ptr [bx + 0xa], di
+1c4f sub ax, ax
+1c51 jmp 0x1c9e
+1c53 sub dx, ax
+1c55 mov word ptr [bx + 8], di
+1c58 inc word ptr [bx + 0xc]
+1c5b mov cx, word ptr [si + 4]
+1c5e cmp dx, 6
+1c61 jb 0x1c81
+1c63 mov di, si
+1c65 add di, ax
+1c67 mov word ptr [bx + 6], di
+1c6a mov word ptr [di], dx
+1c6c mov word ptr [si], ax
+1c6e mov bx, word ptr [si + 2]
+1c71 mov word ptr [di + 2], bx
+1c74 mov word ptr [di + 4], cx
+1c77 mov word ptr [bx + 4], di
+1c7a mov bx, cx
+1c7c mov word ptr [bx + 2], di
+1c7f jmp 0x1c96
+1c81 dec word ptr [bx + 0xe]
+1c84 mov ax, si
+1c86 mov di, cx
+1c88 mov si, word ptr [si + 2]
+1c8b mov word ptr [si + 4], di
+1c8e mov word ptr [di + 2], si
+1c91 mov word ptr [bx + 6], si
+1c94 mov si, ax
+1c96 or word ptr [si], 1
+1c99 mov ax, si
+1c9b add ax, 2
+1c9e pop ds
+1c9f pop cx
+1ca0 pop di
+1ca1 pop si
+1ca2 ret 
+1ca3 jmp 0x1daa
+1ca6 push si
+1ca7 push di
+1ca8 push cx
+1ca9 push ds
+1caa mov ds, dx
+1cac or ax, ax
+1cae je 0x1ca3
+1cb0 mov si, ax
+1cb2 sub si, 2
+1cb5 mov ax, word ptr [si]
+1cb7 test al, 1
+1cb9 je 0x1ca3
+1cbb and al, 0xfe
+1cbd mov di, si
+1cbf add di, ax
+1cc1 test word ptr [di], 1
+1cc5 jne 0x1ce6
+1cc7 cmp di, word ptr [bx + 6]
+1cca jne 0x1ccf
+1ccc mov word ptr [bx + 6], si
+1ccf add ax, word ptr [di]
+1cd1 mov word ptr [si], ax
+1cd3 push bx
+1cd4 mov bx, word ptr [di + 2]
+1cd7 mov di, word ptr [di + 4]
+1cda mov word ptr [bx + 4], di
+1cdd mov word ptr [di + 2], bx
+1ce0 pop bx
+1ce1 dec word ptr [bx + 0xe]
+1ce4 jmp 0x1d62
+1ce6 mov word ptr [si], ax
+1ce8 mov di, word ptr [bx + 6]
+1ceb cmp si, di
+1ced jae 0x1cfd
+1cef cmp si, word ptr [di + 2]
+1cf2 ja 0x1d62
+1cf4 mov di, word ptr [bx + 0x14]
+1cf7 cmp si, di
+1cf9 jb 0x1d62
+1cfb jmp 0x1d0c
+1cfd mov di, word ptr [di + 4]
+1d00 cmp si, di
+1d02 jb 0x1d62
+1d04 lea di, [bx + 0x10]
+1d07 cmp si, word ptr [bx + 0x12]
+1d0a ja 0x1d62
+1d0c sub dx, dx
+1d0e mov ax, word ptr [bx + 0xc]
+1d11 mov cx, word ptr [bx + 0xe]
+1d14 inc cx
+1d15 div cx
+1d17 dec cx
+1d18 cmp ax, cx
+1d1a jae 0x1d41
+1d1c mov dx, word ptr [bx + 0xc]
+1d1f sub dx, cx
+1d21 add ax, ax
+1d23 cmp dx, cx
+1d25 ja 0x1d29
+1d27 sub ax, ax
+1d29 mov di, si
+1d2b add di, word ptr [si]
+1d2d mov dx, word ptr [di]
+1d2f test dl, 1
+1d32 je 0x1d62
+1d34 cmp dx, -1
+1d37 je 0x1d41
+1d39 and dl, 0xfe
+1d3c add di, dx
+1d3e dec ax
+1d3f jne 0x1d2d
+1d41 mov di, word ptr [bx + 6]
+1d44 cmp si, di
+1d46 jae 0x1d4b
+1d48 mov di, word ptr [bx + 0x14]
+1d4b cmp si, di
+1d4d jb 0x1d62
+1d4f mov di, word ptr [di + 4]
+1d52 cmp si, di
+1d54 jb 0x1d62
+1d56 mov di, word ptr [di + 4]
+1d59 cmp si, di
+1d5b jb 0x1d62
+1d5d mov di, word ptr [di + 4]
+1d60 jmp 0x1d4b
+1d62 mov dx, word ptr [di + 2]
+1d65 mov cx, word ptr [si]
+1d67 xchg dx, di
+1d69 mov ax, di
+1d6b add ax, word ptr [di]
+1d6d cmp ax, si
+1d6f jne 0x1d81
+1d71 add cx, word ptr [di]
+1d73 mov word ptr [di], cx
+1d75 cmp si, word ptr [bx + 6]
+1d78 jne 0x1d7d
+1d7a mov word ptr [bx + 6], di
+1d7d mov si, di
+1d7f jmp 0x1d92
+1d81 inc word ptr [bx + 0xe]
+1d84 mov word ptr [si + 4], dx
+1d87 mov word ptr [si + 2], di
+1d8a mov word ptr [di + 4], si
+1d8d mov di, dx
+1d8f mov word ptr [di + 2], si
+1d92 dec word ptr [bx + 0xc]
+1d95 cmp si, word ptr [bx + 6]
+1d98 jae 0x1da2
+1d9a cmp cx, word ptr [bx + 8]
+1d9d jbe 0x1da2
+1d9f mov word ptr [bx + 8], cx
+1da2 cmp cx, word ptr [bx + 0xa]
+1da5 jbe 0x1daa
+1da7 mov word ptr [bx + 0xa], cx
+1daa pop ds
+1dab pop cx
+1dac pop di
+1dad pop si
+1dae ret 
+1daf push dx
+1db0 mov dx, ax
+1db2 mov ah, 0x41 ; 'es\r\n'
+1db4 int 0x21
+1db6 sbb dx, dx
+1db8 test dx, dx
+1dba jge 0x1dc1
+1dbc call 0x1a2d
+1dbf pop dx
+1dc0 ret 
+1dc1 xor ax, ax
+1dc3 pop dx
+1dc4 ret 
+1dc5 push cx
+1dc6 push si
+1dc7 push di
+1dc8 push es
+1dc9 mov si, dx
+1dcb test bx, bx
+1dcd je 0x1de9
+1dcf mov dx, ds
+1dd1 mov cx, bx
+1dd3 mov di, ax
+1dd5 mov es, dx
+1dd7 push di
+1dd8 lodsb al, byte ptr [si]
+1dd9 stosb byte ptr es:[di], al
+1dda test al, al
+1ddc loopne 0x1dd8
+1dde xor ax, ax
+1de0 shr cx, 1
+1de2 rep stosw word ptr es:[di], ax
+1de4 adc cx, cx
+1de6 rep stosb byte ptr es:[di], al
+1de8 pop ax
+1de9 pop es
+1dea pop di
+1deb pop si
+1dec pop cx
+1ded ret 
+1dee push si
+1def push di
+1df0 mov di, ax
+1df2 mov si, dx
+1df4 test bx, bx
+1df6 jne 0x1dfd
+1df8 xor ax, ax
+1dfa pop di
+1dfb pop si
+1dfc ret 
+1dfd mov al, byte ptr [di]
+1dff mov ah, byte ptr [si]
+1e01 mov dl, al
+1e03 xor dh, dh
+1e05 cmp dx, 0x41 ; 'es\r\n'
+1e08 jl 0x1e11
+1e0a cmp dx, 0x5a ; 'MSPEC'
+1e0d jg 0x1e11
+1e0f add al, 0x20 ; ' memory to allocate file structures\r\n'
+1e11 mov dl, ah
+1e13 xor dh, dh
+1e15 cmp dx, 0x41 ; 'es\r\n'
+1e18 jl 0x1e22
+1e1a cmp dx, 0x5a ; 'MSPEC'
+1e1d jg 0x1e22
+1e1f add ah, 0x20 ; ' memory to allocate file structures\r\n'
+1e22 cmp al, ah
+1e24 je 0x1e35
+1e26 mov dl, al
+1e28 mov al, ah
+1e2a xor dh, dh
+1e2c xor ah, ah
+1e2e sub dx, ax
+1e30 mov ax, dx
+1e32 pop di
+1e33 pop si
+1e34 ret 
+1e35 test ah, ah
+1e37 je 0x1e3e
+1e39 inc di
+1e3a inc si
+1e3b dec bx
+1e3c jmp 0x1df4
+1e3e pop di
+1e3f pop si
+1e40 ret 
+1e41 push bx
+1e42 push cx
+1e43 push si
+1e44 mov cx, ax
+1e46 mov bx, dx
+1e48 test byte ptr [bx + 6], 2
+1e4c jne 0x1e5e
+1e4e mov ax, 4
+1e51 call 0xcf3
+1e54 mov ax, 0xffff
+1e57 or byte ptr [bx + 6], 0x20 ; ' memory to allocate file structures\r\n'
+1e5b jmp 0x1ec5
+1e5e cmp word ptr [bx + 4], 0
+1e62 jne 0x1e69
+1e64 mov ax, dx
+1e66 call 0x1ec9
+1e69 mov dx, 0x400
+1e6c cmp cx, 0xa ; '/VBUF'
+1e6f jne 0x1e9e
+1e71 mov dx, 0x600
+1e74 test byte ptr [bx + 6], 0x40 ; 'res\r\n'
+1e78 jne 0x1e9e
+1e7a mov si, word ptr [bx]
+1e7c or byte ptr [bx + 7], 0x10 ; 'PATH'
+1e80 mov byte ptr [si], 0xd
+1e83 inc word ptr [bx]
+1e85 inc word ptr [bx + 2]
+1e88 mov ax, word ptr [bx + 2]
+1e8b cmp ax, word ptr [bx + 0xa]
+1e8e jne 0x1e9e
+1e90 mov ax, bx
+1e92 call 0x113e
+1e95 test ax, ax
+1e97 je 0x1e9e
+1e99 mov ax, 0xffff
+1e9c jmp 0x1ec5
+1e9e mov si, word ptr [bx]
+1ea0 or byte ptr [bx + 7], 0x10 ; 'PATH'
+1ea4 mov byte ptr [si], cl
+1ea6 inc word ptr [bx]
+1ea8 inc word ptr [bx + 2]
+1eab test word ptr [bx + 6], dx
+1eae jne 0x1eb8
+1eb0 mov ax, word ptr [bx + 2]
+1eb3 cmp ax, word ptr [bx + 0xa]
+1eb6 jne 0x1ec1
+1eb8 mov ax, bx
+1eba call 0x113e
+1ebd test ax, ax
+1ebf jne 0x1e99
+1ec1 mov al, cl
+1ec3 xor ah, ah
+1ec5 pop si
+1ec6 pop cx
+1ec7 pop bx
+1ec8 ret 
+1ec9 push bx
+1eca mov bx, ax
+1ecc call 0x1116
+1ecf cmp word ptr [bx + 0xa], 0
+1ed3 jne 0x1ef4
+1ed5 test byte ptr [bx + 7], 2
+1ed9 je 0x1ee2
+1edb mov word ptr [bx + 0xa], 0x86 ; ' loaded\r\n'
+1ee0 jmp 0x1ef4
+1ee2 test byte ptr [bx + 7], 4
+1ee6 je 0x1eef
+1ee8 mov word ptr [bx + 0xa], 1
+1eed jmp 0x1ef4
+1eef mov word ptr [bx + 0xa], 0x200
+1ef4 mov ax, word ptr [bx + 0xa]
+1ef7 call 0x1638
+1efa mov word ptr [bx + 4], ax
+1efd test ax, ax
+1eff jne 0x1f16
+1f01 mov word ptr [bx + 0xa], 1
+1f06 lea ax, [bx + 0xc]
+1f09 and byte ptr [bx + 7], 0xf8
+1f0d mov word ptr [bx + 4], ax
+1f10 or byte ptr [bx + 7], 4
+1f14 jmp 0x1f1a
+1f16 or byte ptr [bx + 6], 8
+1f1a mov ax, word ptr [bx + 4]
+1f1d mov word ptr [bx + 2], 0
+1f22 mov word ptr [bx], ax
+1f24 pop bx
+1f25 ret 
+1f26 push si
+1f27 push di
+1f28 push es
+1f29 push bp
+1f2a mov bp, sp
+1f2c sub sp, 0x3e ; 'tures\r\n'
+1f2f mov si, bx
+1f31 mov word ptr [bp - 4], cx
+1f34 mov byte ptr [bp - 2], 0
+1f38 mov byte ptr [bp - 0xc], 0
+1f3c mov word ptr [bp - 0xe], 0
+1f41 mov word ptr [bp - 0x16], ax
+1f44 mov word ptr [bp - 6], dx
+1f47 jmp 0x1ff5
+1f4a lea bx, [bp - 0x16]
+1f4d mov dx, si
+1f4f mov ax, di
+1f51 call 0x2150
+1f54 mov bx, ax
+1f56 mov al, byte ptr [bx]
+1f58 inc bx
+1f59 mov byte ptr [bp - 0xb], al
+1f5c mov word ptr [bp - 6], bx
+1f5f test al, al
+1f61 je 0x1fbf
+1f63 xor ah, ah
+1f65 cmp ax, 0x6e ; 'oating-point support not loaded\r\n'
+1f68 jne 0x1fc2
+1f6a mov al, byte ptr [bp - 0xc]
+1f6d mov dl, byte ptr [bp - 0xc]
+1f70 and al, 0x40 ; 'res\r\n'
+1f72 and dl, 0x20 ; ' memory to allocate file structures\r\n'
+1f75 mov ah, byte ptr [bp - 0xc]
+1f78 xor dh, dh
+1f7a and ah, 0x80 ; 'rt not loaded\r\n'
+1f7d test dx, dx
+1f7f je 0x1fc4
+1f81 mov dl, ah
+1f83 test dx, dx
+1f85 je 0x1f9c
+1f87 mov ax, word ptr [bp - 0xe]
+1f8a add word ptr [si], 4
+1f8d mov di, word ptr [si]
+1f8f les bx, ptr [di - 4]
+1f92 cdq 
+1f93 mov word ptr es:[bx], ax
+1f96 mov word ptr es:[bx + 2], dx
+1f9a jmp 0x1ff5
+1f9c xor ah, ah
+1f9e test ax, ax
+1fa0 je 0x1fb5
+1fa2 add word ptr [si], 2
+1fa5 mov bx, word ptr [si]
+1fa7 mov ax, word ptr [bp - 0xe]
+1faa mov bx, word ptr [bx - 2]
+1fad cdq 
+1fae mov word ptr [bx], ax
+1fb0 mov word ptr [bx + 2], dx
+1fb3 jmp 0x1ff5
+1fb5 mov ax, word ptr [bp - 0xe]
+1fb8 add word ptr [si], 2
+1fbb mov bx, word ptr [si]
+1fbd jmp 0x1faa
+1fbf jmp 0x2146
+1fc2 jmp 0x2025
+1fc4 mov dl, byte ptr [bp - 0xc]
+1fc7 and dl, 0x10 ; 'PATH'
+1fca test dx, dx
+1fcc je 0x2019
+1fce mov dl, ah
+1fd0 test dx, dx
+1fd2 je 0x1fe4
+1fd4 add word ptr [si], 4
+1fd7 mov bx, word ptr [si]
+1fd9 les di, ptr [bx - 4]
+1fdc mov ax, word ptr [bp - 0xe]
+1fdf mov word ptr es:[di], ax
+1fe2 jmp 0x1ff5
+1fe4 xor ah, ah
+1fe6 test ax, ax
+1fe8 add word ptr [si], 2
+1feb mov bx, word ptr [si]
+1fed mov bx, word ptr [bx - 2]
+1ff0 mov ax, word ptr [bp - 0xe]
+1ff3 mov word ptr [bx], ax
+1ff5 mov bx, word ptr [bp - 6]
+1ff8 cmp byte ptr [bx], 0
+1ffb je 0x1fbf
+1ffd mov al, byte ptr [bx]
+1fff xor ah, ah
+2001 lea di, [bx + 1]
+2004 cmp ax, 0x25 ; 'ry to allocate file structures\r\n'
+2007 jne 0x200c
+2009 jmp 0x1f4a
+200c mov dx, ax
+200e lea ax, [bp - 0x16]
+2011 mov word ptr [bp - 6], di
+2014 call word ptr [bp - 4]
+2017 jmp 0x1ff5
+2019 mov dl, ah
+201b test dx, dx
+201d jne 0x1fd4
+201f xor ah, ah
+2021 test ax, ax
+2023 jmp 0x1fe8
+2025 lea cx, [bp - 2]
+2028 lea bx, [bp - 0x16]
+202b lea ax, [bp - 0x3e]
+202e mov dx, si
+2030 call 0x2461
+2033 mov bx, ax
+2035 mov al, byte ptr [bp - 0xc]
+2038 and al, 8
+203a xor ah, ah
+203c mov cx, dx
+203e test ax, ax
+2040 jne 0x2060
+2042 mov al, byte ptr [bp - 0xa]
+2045 cmp ax, 0x20 ; ' memory to allocate file structures\r\n'
+2048 jne 0x2060
+204a dec word ptr [bp - 0x14]
+204d cmp word ptr [bp - 0x14], 0
+2051 jl 0x2060
+2053 mov dl, byte ptr [bp - 0xa]
+2056 lea ax, [bp - 0x16]
+2059 xor dh, dh
+205b call word ptr [bp - 4]
+205e jmp 0x204a
+2060 lea di, [bp - 9]
+2063 cmp byte ptr [di], 0
+2066 je 0x2075
+2068 mov dl, byte ptr [di]
+206a lea ax, [bp - 0x16]
+206d xor dh, dh
+206f call word ptr [bp - 4]
+2072 inc di
+2073 jmp 0x2063
+2075 mov ax, word ptr [bp - 0x10]
+2078 dec word ptr [bp - 0x10]
+207b test ax, ax
+207d je 0x208a
+207f mov dx, 0x30 ; 'ate file structures\r\n'
+2082 lea ax, [bp - 0x16]
+2085 call word ptr [bp - 4]
+2088 jmp 0x2075
+208a mov al, byte ptr [bp - 0xc]
+208d and al, 8
+208f xor ah, ah
+2091 test ax, ax
+2093 jne 0x20b3
+2095 mov al, byte ptr [bp - 0xa]
+2098 cmp ax, 0x20 ; ' memory to allocate file structures\r\n'
+209b je 0x20b3
+209d dec word ptr [bp - 0x14]
+20a0 cmp word ptr [bp - 0x14], 0
+20a4 jl 0x20b3
+20a6 mov dl, byte ptr [bp - 0xa]
+20a9 lea ax, [bp - 0x16]
+20ac xor dh, dh
+20ae call word ptr [bp - 4]
+20b1 jmp 0x209d
+20b3 mov al, byte ptr [bp - 0xb]
+20b6 xor ah, ah
+20b8 cmp ax, 0x73 ; 'g-point support not loaded\r\n'
+20bb je 0x20c2
+20bd cmp ax, 0x53 ; '.exe'
+20c0 jne 0x2103
+20c2 mov al, byte ptr [bp - 0xc]
+20c5 and al, 0x20 ; ' memory to allocate file structures\r\n'
+20c7 xor ah, ah
+20c9 test ax, ax
+20cb je 0x20e9
+20cd mov es, cx
+20cf mov ax, word ptr [bp - 0x12]
+20d2 dec word ptr [bp - 0x12]
+20d5 test ax, ax
+20d7 je 0x211d
+20d9 mov dl, byte ptr es:[bx]
+20dc lea ax, [bp - 0x16]
+20df xor dh, dh
+20e1 call word ptr [bp - 4]
+20e4 add bx, 2
+20e7 jmp 0x20cf
+20e9 mov es, cx
+20eb mov ax, word ptr [bp - 0x12]
+20ee dec word ptr [bp - 0x12]
+20f1 test ax, ax
+20f3 je 0x211d
+20f5 mov dl, byte ptr es:[bx]
+20f8 lea ax, [bp - 0x16]
+20fb xor dh, dh
+20fd inc bx
+20fe call word ptr [bp - 4]
+2101 jmp 0x20eb
+2103 mov es, cx
+2105 mov ax, word ptr [bp - 0x12]
+2108 dec word ptr [bp - 0x12]
+210b test ax, ax
+210d je 0x211d
+210f mov dl, byte ptr es:[bx]
+2112 lea ax, [bp - 0x16]
+2115 xor dh, dh
+2117 inc bx
+2118 call word ptr [bp - 4]
+211b jmp 0x2105
+211d mov al, byte ptr [bp - 0xc]
+2120 and al, 8
+2122 xor ah, ah
+2124 test ax, ax
+2126 jne 0x212b
+2128 jmp 0x1ff5
+212b cmp word ptr [bp - 0x14], 0
+212f jle 0x2128
+2131 mov ax, word ptr [bp - 0x14]
+2134 dec word ptr [bp - 0x14]
+2137 test ax, ax
+2139 je 0x2128
+213b mov dx, 0x20 ; ' memory to allocate file structures\r\n'
+213e lea ax, [bp - 0x16]
+2141 call word ptr [bp - 4]
+2144 jmp 0x2131
+2146 mov ax, word ptr [bp - 0xe]
+2149 mov sp, bp
+214b pop bp
+214c pop es
+214d pop di
+214e pop si
+214f ret 
+2150 push cx
+2151 push si
+2152 push di
+2153 push bp
+2154 mov bp, sp
+2156 sub sp, 2
+2159 mov si, ax
+215b mov word ptr [bp - 2], dx
+215e mov byte ptr [bx + 0xd], 0
+2162 mov dx, bx
+2164 mov byte ptr [bx + 0xc], 0x20 ; ' memory to allocate file structures\r\n'
+2168 call 0x226f
+216b mov di, ax
+216d mov word ptr [bx + 2], 0
+2172 mov si, ax
+2174 mov al, byte ptr [di]
+2176 xor ah, ah
+2178 cmp ax, 0x30 ; 'ate file structures\r\n'
+217b jl 0x21a7
+217d cmp ax, 0x39 ; 'structures\r\n'
+2180 jg 0x21a7
+2182 mov dx, 0xa ; '/VBUF'
+2185 mov ax, word ptr [bx + 2]
+2188 imul dx
+218a mov cl, byte ptr [si]
+218c xor ch, ch
+218e sub cx, 0x30 ; 'ate file structures\r\n'
+2191 add ax, cx
+2193 inc si
+2194 mov word ptr [bx + 2], ax
+2197 mov cl, byte ptr [si]
+2199 xor ch, ch
+219b cmp cx, 0x30 ; 'ate file structures\r\n'
+219e jl 0x21ca
+21a0 cmp cx, 0x39 ; 'structures\r\n'
+21a3 jle 0x2182
+21a5 jmp 0x21ca
+21a7 mov al, byte ptr [si]
+21a9 xor ah, ah
+21ab cmp ax, 0x2a ; ' allocate file structures\r\n'
+21ae jne 0x21ca
+21b0 mov di, word ptr [bp - 2]
+21b3 add word ptr [di], 2
+21b6 mov di, word ptr [di]
+21b8 mov ax, word ptr [di - 2]
+21bb mov word ptr [bx + 2], ax
+21be test ax, ax
+21c0 jge 0x21c9
+21c2 neg word ptr [bx + 2]
+21c5 or byte ptr [bx + 0xa], 8
+21c9 inc si
+21ca mov word ptr [bx + 4], 0xffff
+21cf mov al, byte ptr [si]
+21d1 xor ah, ah
+21d3 cmp ax, 0x2e ; 'ocate file structures\r\n'
+21d6 jne 0x2220
+21d8 inc si
+21d9 mov word ptr [bx + 4], 0
+21de mov al, byte ptr [si]
+21e0 cmp ax, 0x2a ; ' allocate file structures\r\n'
+21e3 jne 0x21ff
+21e5 mov di, word ptr [bp - 2]
+21e8 add word ptr [di], 2
+21eb mov di, word ptr [di]
+21ed mov ax, word ptr [di - 2]
+21f0 mov word ptr [bx + 4], ax
+21f3 test ax, ax
+21f5 jge 0x21fc
+21f7 mov word ptr [bx + 4], 0xffff
+21fc inc si
+21fd jmp 0x2220
+21ff mov cl, byte ptr [si]
+2201 xor ch, ch
+2203 cmp cx, 0x30 ; 'ate file structures\r\n'
+2206 jl 0x2220
+2208 cmp cx, 0x39 ; 'structures\r\n'
+220b jg 0x2220
+220d mov dx, 0xa ; '/VBUF'
+2210 mov ax, word ptr [bx + 4]
+2213 imul dx
+2215 sub cx, 0x30 ; 'ate file structures\r\n'
+2218 add ax, cx
+221a inc si
+221b mov word ptr [bx + 4], ax
+221e jmp 0x21ff
+2220 mov al, byte ptr [si]
+2222 lea dx, [si + 1]
+2225 cmp al, 0x4e ; '.com'
+2227 jb 0x223d
+2229 jbe 0x2260
+222b cmp al, 0x6c ; 'Floating-point support not loaded\r\n'
+222d jb 0x2237
+222f jbe 0x2249
+2231 cmp al, 0x77 ; 'int support not loaded\r\n'
+2233 je 0x2249
+2235 jmp 0x2266
+2237 cmp al, 0x68 ; 'AND'
+2239 je 0x2250
+223b jmp 0x2266
+223d cmp al, 0x46
+223f jb 0x2266
+2241 jbe 0x2258
+2243 cmp al, 0x4c
+2245 je 0x2260
+2247 jmp 0x2266
+2249 inc si
+224a or byte ptr [bx + 0xa], 0x20 ; ' memory to allocate file structures\r\n'
+224e jmp 0x2266
+2250 mov si, dx
+2252 or byte ptr [bx + 0xa], 0x10 ; 'PATH'
+2256 jmp 0x2266
+2258 mov si, dx
+225a or byte ptr [bx + 0xa], 0x80 ; 'rt not loaded\r\n'
+225e jmp 0x2266
+2260 mov si, dx
+2262 or byte ptr [bx + 0xa], 0x40 ; 'res\r\n'
+2266 mov ax, si
+2268 mov sp, bp
+226a pop bp
+226b pop di
+226c pop si
+226d pop cx
+226e ret 
+226f push bx
+2270 push si
+2271 mov si, ax
+2273 mov bx, dx
+2275 mov byte ptr [bx + 0xa], 0
+2279 mov al, byte ptr [si]
+227b xor ah, ah
+227d cmp ax, 0x2d ; 'locate file structures\r\n'
+2280 jne 0x2288
+2282 or byte ptr [bx + 0xa], 8
+2286 jmp 0x22bf
+2288 cmp ax, 0x23 ; 'mory to allocate file structures\r\n'
+228b jne 0x2293
+228d or byte ptr [bx + 0xa], 1
+2291 jmp 0x22bf
+2293 cmp ax, 0x2b ; 'allocate file structures\r\n'
+2296 jne 0x22a2
+2298 or byte ptr [bx + 0xa], 4
+229c and byte ptr [bx + 0xa], 0xfd
+22a0 jmp 0x22bf
+22a2 cmp ax, 0x20 ; ' memory to allocate file structures\r\n'
+22a5 jne 0x22b6
+22a7 mov al, byte ptr [bx + 0xa]
+22aa and al, 4
+22ac test ax, ax
+22ae jne 0x22bf
+22b0 or byte ptr [bx + 0xa], 2
+22b4 jmp 0x22bf
+22b6 cmp ax, 0x30 ; 'ate file structures\r\n'
+22b9 jne 0x22c2
+22bb mov byte ptr [bx + 0xc], 0x30 ; 'ate file structures\r\n'
+22bf inc si
+22c0 jmp 0x2279
+22c2 mov ax, si
+22c4 pop si
+22c5 pop bx
+22c6 ret 
+22c7 push si
+22c8 push di
+22c9 push es
+22ca mov si, ax
+22cc mov di, dx
+22ce mov dx, bx
+22d0 mov es, di
+22d2 xor ax, ax
+22d4 mov bx, si
+22d6 inc si
+22d7 cmp byte ptr es:[bx], 0
+22db jne 0x22e0
+22dd jmp 0x214c
+22e0 cmp ax, dx
+22e2 je 0x22dd
+22e4 inc ax
+22e5 jmp 0x22d4
+22e7 push cx
+22e8 push si
+22e9 push es
+22ea mov si, ax
+22ec mov cx, dx
+22ee mov dx, bx
+22f0 mov bx, si
+22f2 mov es, cx
+22f4 xor ax, ax
+22f6 mov si, bx
+22f8 add bx, 2
+22fb cmp word ptr es:[si], 0
+22ff je 0x2308
+2301 cmp ax, dx
+2303 je 0x2308
+2305 inc ax
+2306 jmp 0x22f6
+2308 pop es
+2309 pop si
+230a pop cx
+230b ret 
+230c push cx
+230d push si
+230e push di
+230f push es
+2310 push bp
+2311 mov bp, sp
+2313 push dx
+2314 push bx
+2315 mov bx, 0x10 ; 'PATH'
+2318 mov di, word ptr [bp - 2]
+231b mov si, word ptr [bp - 2]
+231e call 0x310f
+2321 mov ax, ds
+2323 mov es, ax
+2325 mov cx, 0xffff
+2328 xor ax, ax
+232a repne scasb al, byte ptr es:[di]
+232c not cx
+232e dec cx
+232f mov ax, word ptr [bp - 4]
+2332 mov bx, word ptr [bp - 2]
+2335 mov di, word ptr [bp - 2]
+2338 dec ax
+2339 add bx, cx
+233b add si, ax
+233d jmp 0x2346
+233f dec bx
+2340 mov dl, byte ptr [bx]
+2342 dec ax
+2343 mov byte ptr [si], dl
+2345 dec si
+2346 cmp bx, di
+2348 jne 0x233f
+234a mov bx, word ptr [bp - 2]
+234d add bx, ax
+234f test ax, ax
+2351 jl 0x235a
+2353 dec ax
+2354 mov byte ptr [bx], 0x30 ; 'ate file structures\r\n'
+2357 dec bx
+2358 jmp 0x234f
+235a mov bx, word ptr [bp - 2]
+235d add bx, word ptr [bp - 4]
+2360 mov byte ptr [bx], 0
+2363 mov sp, bp
+2365 pop bp
+2366 pop es
+2367 jmp 0x226b
+236a push si
+236b push di
+236c push bp
+236d mov bp, sp
+236f sub sp, 8
+2372 mov si, ax
+2374 mov word ptr [bp - 6], dx
+2377 mov word ptr [bp - 4], bx
+237a mov word ptr [bp - 2], cx
+237d test cx, cx
+237f jge 0x238f
+2381 neg word ptr [bp - 2]
+2384 mov byte ptr [si], 0x2d ; 'locate file structures\r\n'
+2387 neg word ptr [bp - 4]
+238a sbb word ptr [bp - 2], 0
+238e inc si
+238f mov bx, word ptr [bp - 6]
+2392 cmp word ptr [bx + 4], -1
+2396 jne 0x239d
+2398 mov word ptr [bx + 4], 4
+239d mov bx, 0xa ; '/VBUF'
+23a0 mov ax, word ptr [bp - 2]
+23a3 mov dx, si
+23a5 call 0x310f
+23a8 mov word ptr [bp - 8], si
+23ab lea ax, [si + 1]
+23ae cmp byte ptr [si], 0
+23b1 je 0x23b7
+23b3 mov si, ax
+23b5 jmp 0x23ab
+23b7 mov bx, word ptr [bp - 6]
+23ba cmp word ptr [bx + 4], 0
+23be je 0x23f5
+23c0 mov byte ptr [si], 0x2e ; 'ocate file structures\r\n'
+23c3 xor di, di
+23c5 mov si, ax
+23c7 jmp 0x23ea
+23c9 mov ax, word ptr [bp - 4]
+23cc mov bx, 0xa ; '/VBUF'
+23cf xor dx, dx
+23d1 xor cx, cx
+23d3 mov word ptr [bp - 2], 0
+23d8 call 0x3128
+23db mov word ptr [bp - 2], dx
+23de mov word ptr [bp - 4], ax
+23e1 mov al, byte ptr [bp - 2]
+23e4 add al, 0x30 ; 'ate file structures\r\n'
+23e6 inc di
+23e7 mov byte ptr [si], al
+23e9 inc si
+23ea mov bx, word ptr [bp - 6]
+23ed cmp di, word ptr [bx + 4]
+23f0 jl 0x23c9
+23f2 mov byte ptr [si], 0
+23f5 test byte ptr [bp - 3], 0x80 ; 'rt not loaded\r\n'
+23f9 je 0x2456
+23fb cmp si, word ptr [bp - 8]
+23fe jne 0x2437
+2400 mov byte ptr [si], 0x31 ; 'te file structures\r\n'
+2403 inc si
+2404 mov al, byte ptr [si]
+2406 xor ah, ah
+2408 lea di, [si + 1]
+240b cmp ax, 0x30 ; 'ate file structures\r\n'
+240e jne 0x2414
+2410 mov si, di
+2412 jmp 0x2404
+2414 cmp ax, 0x2e ; 'ocate file structures\r\n'
+2417 jne 0x242e
+2419 mov byte ptr [si], 0x30 ; 'ate file structures\r\n'
+241c lea si, [di + 1]
+241f mov byte ptr [di], 0x2e ; 'ocate file structures\r\n'
+2422 mov al, byte ptr [si]
+2424 xor ah, ah
+2426 cmp ax, 0x30 ; 'ate file structures\r\n'
+2429 jne 0x242e
+242b inc si
+242c jmp 0x2422
+242e mov byte ptr [si], 0x30 ; 'ate file structures\r\n'
+2431 inc si
+2432 mov byte ptr [si], 0
+2435 jmp 0x2456
+2437 dec si
+2438 mov al, byte ptr [si]
+243a xor ah, ah
+243c cmp ax, 0x2e ; 'ocate file structures\r\n'
+243f jne 0x2442
+2441 dec si
+2442 mov al, byte ptr [si]
+2444 xor ah, ah
+2446 cmp ax, 0x39 ; 'structures\r\n'
+2449 je 0x2451
+244b inc al
+244d mov byte ptr [si], al
+244f jmp 0x2456
+2451 mov byte ptr [si], 0x30 ; 'ate file structures\r\n'
+2454 jmp 0x23fb
+2456 mov sp, bp
+2458 pop bp
+2459 pop di
+245a pop si
+245b ret 
+245c call word ptr [0x51e]
+2460 ret 
+2461 push si
+2462 push di
+2463 push es
+2464 push bp
+2465 mov bp, sp
+2467 sub sp, 8
+246a push ax
+246b mov di, dx
+246d mov si, bx
+246f mov dx, cx
+2471 mov word ptr [bp - 8], 1
+2476 mov ax, ds
+2478 mov bx, word ptr [bp - 0xa]
+247b mov es, ax
+247d mov word ptr [bp - 2], bx
+2480 mov al, byte ptr [si + 0xb]
+2483 mov word ptr [si + 6], 0
+2488 cmp al, 0x69
+248a jb 0x249e
+248c jbe 0x24e3
+248e cmp al, 0x75 ; 'point support not loaded\r\n'
+2490 jb 0x249a
+2492 jbe 0x24aa
+2494 cmp al, 0x78 ; 'nt support not loaded\r\n'
+2496 je 0x24aa
+2498 jmp 0x24ed
+249a cmp al, 0x6f ; 'ating-point support not loaded\r\n'
+249c jmp 0x2496
+249e cmp al, 0x58 ; 'COMSPEC'
+24a0 jb 0x24ed
+24a2 jbe 0x24aa
+24a4 cmp al, 0x64 ; 'COMMAND'
+24a6 je 0x24e3
+24a8 jmp 0x24ed
+24aa mov al, byte ptr [si + 0xa]
+24ad and al, 0x20 ; ' memory to allocate file structures\r\n'
+24af xor ah, ah
+24b1 test ax, ax
+24b3 je 0x24c8
+24b5 add word ptr [di], 4
+24b8 mov bx, word ptr [di]
+24ba mov ax, word ptr [bx - 4]
+24bd mov word ptr [bp - 4], ax
+24c0 mov ax, word ptr [bx - 2]
+24c3 mov word ptr [bp - 6], ax
+24c6 jmp 0x24df
+24c8 mov al, byte ptr [si + 0xa]
+24cb and al, 0x10 ; 'PATH'
+24cd test ax, ax
+24cf add word ptr [di], 2
+24d2 mov bx, word ptr [di]
+24d4 mov ax, word ptr [bx - 2]
+24d7 mov word ptr [bp - 6], 0
+24dc mov word ptr [bp - 4], ax
+24df and byte ptr [si + 0xa], 0xf9
+24e3 cmp word ptr [si + 4], -1
+24e7 je 0x24ed
+24e9 mov byte ptr [si + 0xc], 0x20 ; ' memory to allocate file structures\r\n'
+24ed mov al, byte ptr [si + 0xb]
+24f0 mov bx, 0xa ; '/VBUF'
+24f3 cmp al, 0x65 ; 'OMMAND'
+24f5 jb 0x2526
+24f7 jbe 0x253b
+24f9 cmp al, 0x6f ; 'ating-point support not loaded\r\n'
+24fb jb 0x2519
+24fd jbe 0x2544
+24ff cmp al, 0x73 ; 'g-point support not loaded\r\n'
+2501 jb 0x2512
+2503 jbe 0x2546
+2505 cmp al, 0x75 ; 'point support not loaded\r\n'
+2507 jb 0x2541
+2509 jbe 0x2556
+250b cmp al, 0x78 ; 'nt support not loaded\r\n'
+250d je 0x255d
+250f jmp 0x27bc
+2512 cmp al, 0x70 ; 'ting-point support not loaded\r\n'
+2514 je 0x2560
+2516 jmp 0x27bc
+2519 cmp al, 0x67 ; 'MAND'
+251b jb 0x2563
+251d jbe 0x253b
+251f cmp al, 0x69
+2521 je 0x2538
+2523 jmp 0x27bc
+2526 cmp al, 0x50
+2528 jb 0x2549
+252a jbe 0x2560
+252c cmp al, 0x58 ; 'COMSPEC'
+252e jb 0x253d
+2530 jbe 0x255d
+2532 cmp al, 0x63
+2534 jb 0x2553
+2536 jbe 0x2597
+2538 jmp 0x25f7
+253b jmp 0x259a
+253d cmp al, 0x53 ; '.exe'
+253f je 0x2546
+2541 jmp 0x27bc
+2544 jmp 0x25ae
+2546 jmp 0x2640
+2549 cmp al, 0x46
+254b jb 0x2559
+254d jbe 0x2563
+254f cmp al, 0x47
+2551 je 0x259a
+2553 jmp 0x27bc
+2556 jmp 0x2714
+2559 cmp al, 0x45
+255b jmp 0x2551
+255d jmp 0x26f0
+2560 jmp 0x2738
+2563 mov al, byte ptr [si + 0xa]
+2566 and al, 0x10 ; 'PATH'
+2568 xor ah, ah
+256a test ax, ax
+256c je 0x259a
+256e add word ptr [di], 4
+2571 mov bx, word ptr [di]
+2573 mov dx, si
+2575 mov ax, word ptr [bx - 4]
+2578 mov cx, word ptr [bx - 2]
+257b mov bx, ax
+257d mov ax, word ptr [bp - 0xa]
+2580 call 0x236a
+2583 mov bx, word ptr [bp - 0xa]
+2586 mov ax, ds
+2588 mov dx, ds
+258a mov es, ax
+258c mov word ptr [bp - 2], bx
+258f mov bx, 0xffff
+2592 mov ax, word ptr [bp - 0xa]
+2595 jmp 0x25f1
+2597 jmp 0x27af
+259a mov ax, word ptr [bp - 0xa]
+259d mov bx, si
+259f mov dx, di
+25a1 call 0x245c
+25a4 mov bx, 0xffff
+25a7 mov word ptr [bp - 2], ax
+25aa mov es, dx
+25ac jmp 0x25f1
+25ae mov al, byte ptr [si + 0xa]
+25b1 and al, 1
+25b3 xor ah, ah
+25b5 mov cx, 8
+25b8 test ax, ax
+25ba je 0x25c5
+25bc mov bx, word ptr [bp - 0xa]
+25bf inc word ptr [bp - 0xa]
+25c2 mov byte ptr [bx], 0x30 ; 'ate file structures\r\n'
+25c5 mov bx, word ptr [bp - 0xa]
+25c8 mov ax, word ptr [bp - 4]
+25cb mov dx, word ptr [bp - 6]
+25ce call 0x31c9
+25d1 cmp word ptr [si + 4], 0
+25d5 jne 0x25e9
+25d7 mov bx, word ptr [bp - 0xa]
+25da mov al, byte ptr [bx]
+25dc xor ah, ah
+25de cmp ax, 0x30 ; 'ate file structures\r\n'
+25e1 jne 0x25e9
+25e3 mov bx, word ptr [bp - 2]
+25e6 mov byte ptr es:[bx], ah
+25e9 mov bx, 0xffff
+25ec mov ax, word ptr [bp - 2]
+25ef mov dx, es
+25f1 call 0x22c7
+25f4 jmp 0x27de
+25f7 mov al, byte ptr [si + 0xa]
+25fa and al, 0x20 ; ' memory to allocate file structures\r\n'
+25fc xor ah, ah
+25fe test ax, ax
+2600 je 0x2617
+2602 add word ptr [di], 4
+2605 mov cx, bx
+2607 mov di, word ptr [di]
+2609 mov bx, word ptr [bp - 0xa]
+260c mov ax, word ptr [di - 4]
+260f mov dx, word ptr [di - 2]
+2612 call 0x31c9
+2615 jmp 0x25d1
+2617 mov al, byte ptr [si + 0xa]
+261a and al, 0x10 ; 'PATH'
+261c test ax, ax
+261e je 0x2630
+2620 add word ptr [di], 2
+2623 mov di, word ptr [di]
+2625 mov cx, bx
+2627 mov ax, word ptr [di - 2]
+262a mov bx, word ptr [bp - 0xa]
+262d cdq 
+262e jmp 0x2612
+2630 add word ptr [di], 2
+2633 mov di, word ptr [di]
+2635 mov dx, word ptr [bp - 0xa]
+2638 mov ax, word ptr [di - 2]
+263b call 0x310f
+263e jmp 0x25d1
+2640 mov al, byte ptr [si + 0xa]
+2643 and al, 0x80 ; 'rt not loaded\r\n'
+2645 xor ah, ah
+2647 test ax, ax
+2649 je 0x266a
+264b add word ptr [di], 4
+264e mov bx, word ptr [di]
+2650 mov ax, word ptr [bx - 2]
+2653 mov di, word ptr [bx - 4]
+2656 test ax, ax
+2658 jne 0x265e
+265a test di, di
+265c je 0x2663
+265e mov word ptr [bp - 2], di
+2661 jmp 0x2697
+2663 mov ax, ds
+2665 mov word ptr [bp - 2], dx
+2668 jmp 0x2697
+266a mov al, byte ptr [si + 0xa]
+266d and al, 0x40 ; 'res\r\n'
+266f test ax, ax
+2671 je 0x2686
+2673 add word ptr [di], 2
+2676 mov bx, word ptr [di]
+2678 mov bx, word ptr [bx - 2]
+267b test bx, bx
+267d je 0x2663
+267f mov ax, ds
+2681 mov word ptr [bp - 2], bx
+2684 jmp 0x2697
+2686 add word ptr [di], 2
+2689 mov bx, word ptr [di]
+268b mov bx, word ptr [bx - 2]
+268e test bx, bx
+2690 jne 0x267f
+2692 mov ax, ds
+2694 mov word ptr [bp - 2], dx
+2697 mov es, ax
+2699 mov al, byte ptr [si + 0xb]
+269c mov word ptr [bp - 8], 0
+26a1 xor ah, ah
+26a3 and byte ptr [si + 0xa], 0xf9
+26a7 cmp ax, 0x53 ; '.exe'
+26aa jne 0x26ce
+26ac mov al, byte ptr [si + 0xa]
+26af and al, 0x20 ; ' memory to allocate file structures\r\n'
+26b1 test ax, ax
+26b3 je 0x26c2
+26b5 mov bx, word ptr [bp - 2]
+26b8 add word ptr [bp - 2], 2
+26bc mov ax, word ptr es:[bx]
+26bf jmp 0x27de
+26c2 mov bx, word ptr [bp - 2]
+26c5 inc word ptr [bp - 2]
+26c8 mov al, byte ptr es:[bx]
+26cb jmp 0x27de
+26ce mov al, byte ptr [si + 0xa]
+26d1 and al, 0x20 ; ' memory to allocate file structures\r\n'
+26d3 test ax, ax
+26d5 je 0x26e5
+26d7 mov ax, word ptr [bp - 2]
+26da mov dx, es
+26dc mov bx, word ptr [si + 4]
+26df call 0x22e7
+26e2 jmp 0x27de
+26e5 mov ax, word ptr [bp - 2]
+26e8 mov dx, es
+26ea mov bx, word ptr [si + 4]
+26ed jmp 0x25f1
+26f0 mov al, byte ptr [si + 0xa]
+26f3 and al, 1
+26f5 xor ah, ah
+26f7 test ax, ax
+26f9 je 0x2711
+26fb mov ax, word ptr [bp - 6]
+26fe or ax, word ptr [bp - 4]
+2701 je 0x2711
+2703 mov byte ptr [si + 0xd], 0x30 ; 'ate file structures\r\n'
+2707 mov al, byte ptr [si + 0xb]
+270a mov byte ptr [si + 0xf], 0
+270e mov byte ptr [si + 0xe], al
+2711 mov bx, 0x10 ; 'PATH'
+2714 mov ax, word ptr [bp - 4]
+2717 mov dx, word ptr [bp - 6]
+271a mov cx, bx
+271c mov bx, word ptr [bp - 0xa]
+271f call 0x3175
+2722 mov al, byte ptr [si + 0xb]
+2725 xor ah, ah
+2727 cmp ax, 0x58 ; 'COMSPEC'
+272a je 0x272f
+272c jmp 0x25d1
+272f mov ax, word ptr [bp - 0xa]
+2732 call 0x2873
+2735 jmp 0x25d1
+2738 cmp word ptr [si + 2], 0
+273c jne 0x2755
+273e mov al, byte ptr [si + 0xa]
+2741 and al, 0x80 ; 'rt not loaded\r\n'
+2743 xor ah, ah
+2745 test ax, ax
+2747 je 0x2750
+2749 mov word ptr [si + 2], 9
+274e jmp 0x2755
+2750 mov word ptr [si + 2], 4
+2755 and byte ptr [si + 0xa], 0xf9
+2759 add word ptr [di], 2
+275c mov al, byte ptr [si + 0xa]
+275f and al, 0x80 ; 'rt not loaded\r\n'
+2761 mov bx, word ptr [di]
+2763 xor ah, ah
+2765 mov cx, word ptr [bx - 2]
+2768 test ax, ax
+276a je 0x278e
+276c add bx, 2
+276f mov word ptr [di], bx
+2771 mov dx, word ptr [bp - 0xa]
+2774 mov ax, word ptr [bx - 2]
+2777 mov bx, 4
+277a call 0x230c
+277d mov bx, word ptr [bp - 0xa]
+2780 mov ax, cx
+2782 lea dx, [bx + 5]
+2785 mov byte ptr [bx + 4], 0x3a ; 'tructures\r\n'
+2789 mov bx, 4
+278c jmp 0x2796
+278e mov bx, 4
+2791 mov dx, word ptr [bp - 0xa]
+2794 mov ax, cx
+2796 call 0x230c
+2799 mov al, byte ptr [si + 0xb]
+279c xor ah, ah
+279e cmp ax, 0x50
+27a1 je 0x27a6
+27a3 jmp 0x25e9
+27a6 mov ax, word ptr [bp - 0xa]
+27a9 call 0x2873
+27ac jmp 0x25e9
+27af add word ptr [di], 2
+27b2 mov bx, word ptr [di]
+27b4 mov al, byte ptr [bx - 2]
+27b7 mov bx, word ptr [bp - 0xa]
+27ba jmp 0x27c7
+27bc mov word ptr [si + 2], 0
+27c1 mov bx, word ptr [bp - 0xa]
+27c4 mov al, byte ptr [si + 0xb]
+27c7 mov byte ptr [bx + 1], 0
+27cb mov byte ptr [bx], al
+27cd mov word ptr [bp - 8], 0
+27d2 mov word ptr [si + 4], 1
+27d7 mov ax, 1
+27da and byte ptr [si + 0xa], 0xf9
+27de cmp word ptr [bp - 8], 0
+27e2 je 0x282e
+27e4 mov bx, word ptr [bp - 2]
+27e7 mov dl, byte ptr es:[bx]
+27ea xor dh, dh
+27ec cmp dx, 0x2d ; 'locate file structures\r\n'
+27ef jne 0x27fb
+27f1 inc word ptr [bp - 2]
+27f4 mov byte ptr [si + 0xd], 0x2d ; 'locate file structures\r\n'
+27f8 dec ax
+27f9 jmp 0x2819
+27fb mov dl, byte ptr [si + 0xa]
+27fe and dl, 2
+2801 test dx, dx
+2803 je 0x280b
+2805 mov byte ptr [si + 0xd], 0x20 ; ' memory to allocate file structures\r\n'
+2809 jmp 0x2819
+280b mov dl, byte ptr [si + 0xa]
+280e and dl, 4
+2811 test dx, dx
+2813 je 0x281c
+2815 mov byte ptr [si + 0xd], 0x2b ; 'allocate file structures\r\n'
+2819 mov byte ptr [si + 0xe], dh
+281c cmp ax, word ptr [si + 4]
+281f jle 0x2826
+2821 mov word ptr [si + 4], ax
+2824 jmp 0x282e
+2826 mov dx, word ptr [si + 4]
+2829 sub dx, ax
+282b mov word ptr [si + 6], dx
+282e mov dl, byte ptr [si + 0xc]
+2831 xor dh, dh
+2833 cmp dx, 0x2a ; ' allocate file structures\r\n'
+2836 jne 0x283f
+2838 mov byte ptr [si + 0xd], dh
+283b and byte ptr [si + 0xa], 0xf9
+283f cmp word ptr [si + 4], -1
+2843 je 0x284a
+2845 cmp ax, word ptr [si + 4]
+2848 jge 0x2857
+284a mov dl, byte ptr [si + 0xb]
+284d xor dh, dh
+284f cmp dx, 0x63
+2852 je 0x2857
+2854 mov word ptr [si + 4], ax
+2857 mov bx, 0xffff
+285a lea ax, [si + 0xd]
+285d mov dx, ds
+285f call 0x22c7
+2862 add ax, word ptr [si + 4]
+2865 add ax, word ptr [si + 6]
+2868 mov dx, es
+286a sub word ptr [si + 2], ax
+286d mov ax, word ptr [bp - 2]
+2870 jmp 0x2149
+2873 push bx
+2874 mov bx, ax
+2876 cmp byte ptr [bx], 0
+2879 jne 0x287e
+287b jmp 0x22c5
+287e mov al, byte ptr [bx]
+2880 xor ah, ah
+2882 call 0x179a
+2885 mov byte ptr [bx], al
+2887 inc bx
+2888 jmp 0x2876
+288a push bx
+288b push cx
+288c push dx
+288d push si
+288e push di
+288f push es
+2890 cmp word ptr [0x4ce], 0
+2895 jne 0x28c3
+2897 mov bx, 0x2c ; 'llocate file structures\r\n'
+289a mov es, word ptr [0x388]
+289e xor cx, cx
+28a0 xor dx, dx
+28a2 mov ax, word ptr es:[bx]
+28a5 xor di, di
+28a7 mov si, ax
+28a9 mov es, ax
+28ab xor al, al
+28ad cmp al, byte ptr es:[di]
+28b0 je 0x28c6
+28b2 lea bx, [di + 1]
+28b5 cmp al, byte ptr es:[di]
+28b8 je 0x28be
+28ba mov di, bx
+28bc jmp 0x28b2
+28be inc dx
+28bf mov di, bx
+28c1 jmp 0x28ad
+28c3 jmp 0x2943
+28c6 mov ax, di
+28c8 sub ax, cx
+28ca jne 0x28cf
+28cc mov ax, 1
+28cf call 0x1638
+28d2 mov bx, ax
+28d4 mov di, ax
+28d6 test ax, ax
+28d8 je 0x2943
+28da mov ax, dx
+28dc shl ax, 1
+28de add ax, 2
+28e1 add ax, dx
+28e3 call 0x1638
+28e6 test ax, ax
+28e8 je 0x293e
+28ea mov word ptr [0x4ce], ax
+28ed mov bx, cx
+28ef xor dx, dx
+28f1 mov es, si
+28f3 xor cx, cx
+28f5 xor ah, ah
+28f7 cmp ah, byte ptr es:[bx]
+28fa je 0x2915
+28fc mov si, word ptr [0x4ce]
+2900 add si, cx
+2902 mov word ptr [si], di
+2904 mov al, byte ptr es:[bx]
+2907 inc bx
+2908 mov byte ptr [di], al
+290a inc di
+290b test al, al
+290d jne 0x2904
+290f add cx, 2
+2912 inc dx
+2913 jmp 0x28f7
+2915 mov ax, word ptr [0x4ce]
+2918 mov bx, ax
+291a add bx, cx
+291c add cx, 2
+291f add ax, cx
+2921 mov word ptr [bx], 0
+2925 mov word ptr [0x4d0], ax
+2928 mov di, ax
+292a mov cx, dx
+292c xor al, al
+292e push di
+292f push ds
+2930 pop es
+2931 mov ah, al
+2933 shr cx, 1
+2935 rep stosw word ptr es:[di], ax
+2937 adc cx, cx
+2939 rep stosb byte ptr es:[di], al
+293b pop di
+293c jmp 0x2943
+293e mov ax, bx
+2940 call 0x12bc
+2943 pop es
+2944 pop di
+2945 pop si
+2946 pop dx
+2947 pop cx
+2948 pop bx
+2949 ret 
+294a push bx
+294b mov bx, ax
+294d test dl, dl
+294f je 0x2956
+2951 mov byte ptr [bx], 0x2f ; 'cate file structures\r\n'
+2954 jmp 0x2964
+2956 push dx
+2957 mov ah, 0x37 ; 'e structures\r\n'
+2959 mov al, 0
+295b int 0x21
+295d mov al, dl
+295f mov ah, 0
+2961 pop dx
+2962 mov byte ptr [bx], al
+2964 mov byte ptr [bx + 1], 0x63
+2968 mov ax, bx
+296a mov byte ptr [bx + 2], 0
+296e pop bx
+296f ret 
+2970 push bx
+2971 push dx
+2972 push bp
+2973 mov bp, sp
+2975 sub sp, 0x2c ; 'llocate file structures\r\n'
+2978 lea bx, [bp - 0x2c]
+297b mov dx, 7
+297e call 0x31e8
+2981 test ax, ax
+2983 jne 0x298a
+2985 mov ax, 1
+2988 jmp 0x298c
+298a xor ax, ax
+298c mov sp, bp
+298e pop bp
+298f pop dx
+2990 pop bx
+2991 ret 
+2992 push si
+2993 push di
+2994 push bp
+2995 mov bp, sp
+2997 push ax
+2998 push ax
+2999 mov si, dx
+299b mov di, bx
+299d mov word ptr [bp - 2], cx
+29a0 mov dx, word ptr [bp + 8]
+29a3 mov ax, si
+29a5 xor cx, cx
+29a7 call 0x335a
+29aa push word ptr [bp + 8]
+29ad push word ptr [bp - 2]
+29b0 push di
+29b1 push si
+29b2 push word ptr [bp - 4]
+29b5 call 0x33ae
+29b8 add sp, 0xa ; '/VBUF'
+29bb mov sp, bp
+29bd pop bp
+29be pop di
+29bf pop si
+29c0 ret 2
+29c3 push ax
+29c4 mov ax, 0x9e
+29c7 call 0x343
+29ca pop ax
+29cb push si
+29cc push di
+29cd push es
+29ce push bp
+29cf mov bp, sp
+29d1 sub sp, 0x84 ; 'ot loaded\r\n'
+29d5 push ax
+29d6 sub bp, 0x80 ; 'rt not loaded\r\n'
+29da mov si, dx
+29dc mov word ptr [bp + 0x70], bx
+29df mov dx, cx
+29e1 mov byte ptr [bp + 0x7e], 0
+29e5 cmp ax, 2
+29e8 jne 0x2a07
+29ea call 0x3495
+29ed mov cx, ax
+29ef test ax, ax
+29f1 je 0x29ff
+29f3 mov bx, dx
+29f5 mov ax, si
+29f7 mov dx, word ptr [bp + 0x70]
+29fa call cx
+29fc jmp 0x2ca3
+29ff mov ax, 9
+2a02 call 0xcf3
+2a05 jmp 0x2a60
+2a07 xor ax, ax
+2a09 push ax
+2a0a lea ax, [bp + 0x6e]
+2a0d lea cx, [bp + 0x66]
+2a10 push ax
+2a11 lea ax, [bp + 0x64]
+2a14 lea bx, [bp + 0x68]
+2a17 push ax
+2a18 mov ax, word ptr [bp + 0x70]
+2a1b call 0x3230
+2a1e mov word ptr [bp + 0x7c], ax
+2a21 cmp ax, 0xffff
+2a24 je 0x2a63
+2a26 mov di, ax
+2a28 mov ax, si
+2a2a call 0x13be
+2a2d add ax, 0x9a
+2a30 mov dx, ax
+2a32 call 0x1638
+2a35 mov word ptr [bp + 0x76], ax
+2a38 test ax, ax
+2a3a jne 0x2a66
+2a3c mov bx, dx
+2a3e inc bx
+2a3f and bl, 0xfe
+2a42 call 0x3499
+2a45 cmp bx, ax
+2a47 jae 0x2a51
+2a49 mov ax, bx
+2a4b sub sp, ax
+2a4d mov bx, sp
+2a4f jmp 0x2a53
+2a51 xor bx, bx
+2a53 mov word ptr [bp + 0x7a], bx
+2a56 test bx, bx
+2a58 jne 0x2a69
+2a5a mov ax, word ptr [bp + 0x68]
+2a5d call 0x12bc
+2a60 mov ax, 0xffff
+2a63 jmp 0x2ca3
+2a66 mov word ptr [bp + 0x7a], ax
+2a69 lea ax, [bp + 0x62]
+2a6c lea cx, [bp + 0x60]
+2a6f lea bx, [bp + 0x6a]
+2a72 sub dx, 0x93
+2a76 push ax
+2a77 lea ax, [bp + 0x5e]
+2a7a add dx, word ptr [bp + 0x7a]
+2a7d push ax
+2a7e mov ax, si
+2a80 call 0x34e8
+2a83 lea ax, [bp - 4]
+2a86 call word ptr [0x55c]
+2a8a cmp byte ptr [0x38c], 0
+2a8f je 0x2abd
+2a91 lea dx, [bp + 0x6c]
+2a94 mov ax, di
+2a96 call 0x35ba
+2a99 test ax, ax
+2a9b je 0x2aa5
+2a9d mov ax, word ptr [bp + 0x76]
+2aa0 call 0x12bc
+2aa3 jmp 0x2a5a
+2aa5 mov ax, word ptr [bp + 0x6c]
+2aa8 mov cl, 4
+2aaa mov bx, word ptr [bp + 0x66]
+2aad mov dx, word ptr [bp + 0x6c]
+2ab0 shl di, cl
+2ab2 mov word ptr [bp + 0x64], ax
+2ab5 push di
+2ab6 mov cx, ds
+2ab8 xor ax, ax
+2aba call 0x35f6
+2abd mov ax, word ptr [bp + 0x6e]
+2ac0 call 0x1638
+2ac3 mov word ptr [bp + 0x74], ax
+2ac6 test ax, ax
+2ac8 jne 0x2b02
+2aca mov ax, word ptr [bp + 0x6e]
+2acd inc ax
+2ace and al, 0xfe
+2ad0 mov dx, ax
+2ad2 call 0x3499
+2ad5 cmp dx, ax
+2ad7 jae 0x2ae5
+2ad9 mov ax, word ptr [bp + 0x6e]
+2adc inc ax
+2add and al, 0xfe
+2adf sub sp, ax
+2ae1 mov ax, sp
+2ae3 jmp 0x2ae7
+2ae5 xor ax, ax
+2ae7 mov word ptr [bp + 0x72], ax
+2aea test ax, ax
+2aec jne 0x2b05
+2aee mov ax, 2
+2af1 call 0xcf3
+2af4 mov ax, 0xa ; '/VBUF'
+2af7 mov word ptr [bp + 0x7c], 0xffff
+2afc call 0xd10
+2aff jmp 0x2c7a
+2b02 mov word ptr [bp + 0x72], ax
+2b05 mov al, byte ptr [0x38a]
+2b08 xor ah, ah
+2b0a cmp ax, 3
+2b0d jl 0x2b24
+2b0f mov si, word ptr [bp + 0x6a]
+2b12 cmp byte ptr [si], 0
+2b15 jne 0x2b24
+2b17 mov si, word ptr [bp + 0x60]
+2b1a cmp byte ptr [si], 0
+2b1d jne 0x2b24
+2b1f mov word ptr [bp + 0x60], 0x2e6
+2b24 push word ptr [bp + 0x62]
+2b27 mov cx, word ptr [bp + 0x5e]
+2b2a mov bx, word ptr [bp + 0x60]
+2b2d mov dx, word ptr [bp + 0x6a]
+2b30 mov ax, word ptr [bp + 0x7a]
+2b33 call 0x3635
+2b36 mov ax, 1
+2b39 call 0xcf3
+2b3c mov bx, word ptr [bp + 0x62]
+2b3f cmp byte ptr [bx], 0
+2b42 je 0x2b7c
+2b44 mov dx, 0x2e9
+2b47 mov ax, bx
+2b49 call 0xc82
+2b4c test ax, ax
+2b4e jne 0x2b62
+2b50 mov ax, word ptr [bp + 0x7a]
+2b53 mov word ptr [bp + 0x7c], 0xffff
+2b58 call 0x2970
+2b5b test ax, ax
+2b5d jne 0x2b98
+2b5f jmp 0x2c7a
+2b62 mov bx, word ptr [bp + 0x72]
+2b65 xor ax, ax
+2b67 mov dx, word ptr [bp + 0x7a]
+2b6a call 0xcf3
+2b6d push word ptr [bp + 0x70]
+2b70 mov cx, word ptr [bp + 0x64]
+2b73 mov ax, word ptr [bp - 6]
+2b76 call 0x2992
+2b79 jmp 0x2c77
+2b7c mov ax, word ptr [bp + 0x7a]
+2b7f mov bx, word ptr [bp + 0x7a]
+2b82 call 0x13be
+2b85 add bx, ax
+2b87 mov word ptr [bp + 0x78], bx
+2b8a cmp byte ptr [bp + 0x7e], 0
+2b8e je 0x2b9b
+2b90 mov ax, 1
+2b93 call 0xcf3
+2b96 jmp 0x2bbf
+2b98 jmp 0x2c29
+2b9b mov dx, word ptr [bp + 0x7a]
+2b9e push ds
+2b9f pop es
+2ba0 mov di, bx
+2ba2 xor ax, ax
+2ba4 mov si, 0x2ee
+2ba7 mov bx, word ptr [bp + 0x72]
+2baa movsw word ptr es:[di], word ptr [si]
+2bab movsw word ptr es:[di], word ptr [si]
+2bac movsb byte ptr es:[di], byte ptr [si]
+2bad call 0xcf3
+2bb0 push word ptr [bp + 0x70]
+2bb3 mov cx, word ptr [bp + 0x64]
+2bb6 mov ax, word ptr [bp - 6]
+2bb9 call 0x2992
+2bbc mov word ptr [bp + 0x7c], ax
+2bbf call 0x1315
+2bc2 mov si, ax
+2bc4 cmp word ptr [si], 1
+2bc7 je 0x2bd6
+2bc9 call 0x1315
+2bcc mov si, ax
+2bce cmp word ptr [si], 9
+2bd1 je 0x2bd6
+2bd3 jmp 0x2c7a
+2bd6 mov di, word ptr [bp + 0x78]
+2bd9 mov bx, word ptr [bp + 0x72]
+2bdc xor ax, ax
+2bde mov dx, word ptr [bp + 0x7a]
+2be1 call 0xcf3
+2be4 push ds
+2be5 pop es
+2be6 mov si, 0x2f3
+2be9 push word ptr [bp + 0x70]
+2bec movsw word ptr es:[di], word ptr [si]
+2bed movsw word ptr es:[di], word ptr [si]
+2bee movsb byte ptr es:[di], byte ptr [si]
+2bef mov ax, word ptr [bp - 6]
+2bf2 mov cx, word ptr [bp + 0x64]
+2bf5 call 0x2992
+2bf8 mov word ptr [bp + 0x7c], ax
+2bfb call 0x1315
+2bfe mov si, ax
+2c00 cmp word ptr [si], 1
+2c03 je 0x2c0f
+2c05 call 0x1315
+2c08 mov si, ax
+2c0a cmp word ptr [si], 9
+2c0d jne 0x2c7a
+2c0f xor ax, ax
+2c11 mov di, word ptr [bp + 0x78]
+2c14 call 0xcf3
+2c17 push ds
+2c18 pop es
+2c19 mov si, 0x2e9
+2c1c mov ax, word ptr [bp + 0x7a]
+2c1f movsw word ptr es:[di], word ptr [si]
+2c20 movsw word ptr es:[di], word ptr [si]
+2c21 movsb byte ptr es:[di], byte ptr [si]
+2c22 call 0x2970
+2c25 test ax, ax
+2c27 je 0x2c7a
+2c29 mov ax, word ptr [bp + 0x68]
+2c2c mov cx, 1
+2c2f mov bx, word ptr [bp + 0x72]
+2c32 mov dx, word ptr [bp + 0x70]
+2c35 call 0x12bc
+2c38 mov ax, word ptr [bp + 0x7a]
+2c3b mov word ptr [bp + 0x68], 0
+2c40 call 0x335a
+2c43 xor ax, ax
+2c45 push ax
+2c46 mov dl, byte ptr [bp + 0x7e]
+2c49 push word ptr [bp + 0x72]
+2c4c xor dh, dh
+2c4e push word ptr [bp + 0x7a]
+2c51 lea ax, [bp + 0x5a]
+2c54 call 0x294a
+2c57 push ax
+2c58 cmp byte ptr [bp + 0x7e], 0
+2c5c je 0x2c63
+2c5e mov ax, 0x300
+2c61 jmp 0x2c66
+2c63 mov ax, 0x304
+2c66 push ax
+2c67 mov ax, 0x2f8
+2c6a call 0x1416
+2c6d push ax
+2c6e push word ptr [bp - 6]
+2c71 call 0x3815
+2c74 add sp, 0xe
+2c77 mov word ptr [bp + 0x7c], ax
+2c7a mov ax, word ptr [bp + 0x74]
+2c7d call 0x12bc
+2c80 mov ax, word ptr [bp + 0x76]
+2c83 call 0x12bc
+2c86 mov ax, word ptr [bp + 0x68]
+2c89 call 0x12bc
+2c8c cmp byte ptr [0x38c], 0
+2c91 je 0x2c99
+2c93 mov ax, word ptr [bp + 0x64]
+2c96 call 0x35d4
+2c99 lea ax, [bp - 4]
+2c9c call word ptr [0x55e]
+2ca0 mov ax, word ptr [bp + 0x7c]
+2ca3 lea sp, [bp + 0x80]
+2ca7 pop bp
+2ca8 pop es
+2ca9 pop di
+2caa pop si
+2cab ret 
+2cac push bx
+2cad push si
+2cae mov bx, ax
+2cb0 mov al, dl
+2cb2 cmp al, byte ptr [bx]
+2cb4 je 0x2cc0
+2cb6 mov si, bx
+2cb8 inc bx
+2cb9 cmp byte ptr [si], 0
+2cbc jne 0x2cb2
+2cbe xor bx, bx
+2cc0 mov ax, bx
+2cc2 pop si
+2cc3 pop bx
+2cc4 ret 
+2cc5 push cx
+2cc6 push si
+2cc7 push di
+2cc8 push es
+2cc9 mov cx, bx
+2ccb mov si, dx
+2ccd mov di, ax
+2ccf push di
+2cd0 mov ax, ds
+2cd2 mov es, ax
+2cd4 shr cx, 1
+2cd6 rep movsw word ptr es:[di], word ptr [si]
+2cd8 adc cx, cx
+2cda rep movsb byte ptr es:[di], byte ptr [si]
+2cdc pop di
+2cdd mov ax, di
+2cdf pop es
+2ce0 pop di
+2ce1 pop si
+2ce2 pop cx
+2ce3 ret 
+2ce4 push bx
+2ce5 push si
+2ce6 push di
+2ce7 mov si, ax
+2ce9 mov bx, word ptr [0x4d2]
+2ced xor di, di
+2cef jmp 0x2cfa
+2cf1 cmp si, bx
+2cf3 jb 0x2cfe
+2cf5 mov di, bx
+2cf7 mov bx, word ptr [bx + 4]
+2cfa test bx, bx
+2cfc jne 0x2cf1
+2cfe mov word ptr [si + 2], di
+2d01 mov word ptr [si + 4], bx
+2d04 test di, di
+2d06 je 0x2d0d
+2d08 mov word ptr [di + 4], si
+2d0b jmp 0x2d11
+2d0d mov word ptr [0x4d2], si
+2d11 test bx, bx
+2d13 je 0x2d18
+2d15 mov word ptr [bx + 2], si
+2d18 lea di, [si + 0x10]
+2d1b mov bx, word ptr [si]
+2d1d add si, 0x16 ; 'Not enough memory to allocate file structures\r\n'
+2d20 mov word ptr [si - 6], 0
+2d25 mov word ptr [si - 0xe], 0
+2d2a mov word ptr [si - 0xa], 0
+2d2f mov word ptr [si - 8], 0
+2d34 mov word ptr [si - 4], di
+2d37 mov word ptr [si - 2], di
+2d3a sub bx, 0x16 ; 'Not enough memory to allocate file structures\r\n'
+2d3d mov word ptr [si - 0x10], di
+2d40 mov word ptr [si], bx
+2d42 add bx, si
+2d44 mov ax, si
+2d46 mov word ptr [bx], 0xffff
+2d4a pop di
+2d4b pop si
+2d4c pop bx
+2d4d ret 
+2d4e push bx
+2d4f cmp word ptr [0x4d2], 0
+2d54 je 0x2d6e
+2d56 mov bx, word ptr [0x4d2]
+2d5a mov bx, word ptr [bx + 0x12]
+2d5d mov ax, word ptr [bx]
+2d5f add ax, bx
+2d61 add ax, 2
+2d64 cmp ax, word ptr [0x386]
+2d68 jne 0x2d6e
+2d6a mov ax, word ptr [bx]
+2d6c pop bx
+2d6d ret 
+2d6e xor ax, ax
+2d70 pop bx
+2d71 ret 
+2d72 push bx
+2d73 push si
+2d74 push di
+2d75 push bp
+2d76 mov bp, sp
+2d78 push ax
+2d79 cmp word ptr [0x560], 0
+2d7e jne 0x2d85
+2d80 xor ax, ax
+2d82 jmp 0x2e42
+2d85 cmp word ptr [0x386], -2
+2d8a je 0x2d80
+2d8c lea ax, [bp - 2]
+2d8f call 0x2e48
+2d92 test ax, ax
+2d94 je 0x2dd0
+2d96 mov bx, word ptr [bp - 2]
+2d99 add bx, word ptr [0x386]
+2d9d cmp bx, word ptr [0x386]
+2da1 jae 0x2da6
+2da3 mov bx, 0xfffe
+2da6 mov ax, bx
+2da8 call 0x3840
+2dab cmp ax, 0xffff
+2dae je 0x2d80
+2db0 mov si, ax
+2db2 cmp ax, 0xfff8
+2db5 ja 0x2d80
+2db7 cmp bx, ax
+2db9 jbe 0x2d80
+2dbb sub bx, ax
+2dbd mov word ptr [bp - 2], bx
+2dc0 lea ax, [bx - 2]
+2dc3 cmp ax, bx
+2dc5 ja 0x2d80
+2dc7 mov bx, word ptr [0x4d2]
+2dcb mov word ptr [bp - 2], ax
+2dce jmp 0x2de5
+2dd0 jmp 0x2e42
+2dd3 cmp word ptr [bx + 4], 0
+2dd7 je 0x2de9
+2dd9 cmp bx, si
+2ddb ja 0x2de2
+2ddd cmp si, word ptr [bx + 4]
+2de0 jb 0x2de9
+2de2 mov bx, word ptr [bx + 4]
+2de5 test bx, bx
+2de7 jne 0x2dd3
+2de9 test bx, bx
+2deb je 0x2e0c
+2ded mov ax, word ptr [bx]
+2def lea di, [si - 2]
+2df2 add ax, bx
+2df4 cmp di, ax
+2df6 jne 0x2e0c
+2df8 add word ptr [bp - 2], 2
+2dfc mov si, ax
+2dfe mov ax, word ptr [bp - 2]
+2e01 add word ptr [bx], ax
+2e03 add di, word ptr [bp - 2]
+2e06 mov word ptr [di], 0xffff
+2e0a jmp 0x2e2a
+2e0c cmp word ptr [bp - 2], 0x1c ; 'ough memory to allocate file structures\r\n'
+2e10 jae 0x2e15
+2e12 jmp 0x2d80
+2e15 mov ax, word ptr [bp - 2]
+2e18 mov word ptr [si], ax
+2e1a mov ax, si
+2e1c mov bx, si
+2e1e call 0x2ce4
+2e21 mov di, ax
+2e23 mov si, ax
+2e25 mov ax, word ptr [di]
+2e27 mov word ptr [bp - 2], ax
+2e2a mov ax, word ptr [bp - 2]
+2e2d or al, 1
+2e2f mov word ptr [si], ax
+2e31 mov word ptr [bx + 0xa], 0xffff
+2e36 lea ax, [si + 2]
+2e39 inc word ptr [bx + 0xc]
+2e3c call 0x12bc
+2e3f mov ax, 1
+2e42 mov sp, bp
+2e44 pop bp
+2e45 jmp 0x2d4a
+2e48 push bx
+2e49 push dx
+2e4a mov bx, ax
+2e4c mov dx, word ptr [bx]
+2e4e add dx, 3
+2e51 and dl, 0xfe
+2e54 test dx, dx
+2e56 je 0x2e7f
+2e58 call 0x2d4e
+2e5b sub dx, ax
+2e5d mov word ptr [bx], dx
+2e5f add dx, 0x1e ; 'gh memory to allocate file structures\r\n'
+2e62 cmp dx, word ptr [bx]
+2e64 jb 0x2e7f
+2e66 cmp dx, word ptr [0x51c]
+2e6a jae 0x2e73
+2e6c mov dx, word ptr [0x51c]
+2e70 and dl, 0xfe
+2e73 mov word ptr [bx], dx
+2e75 test dx, dx
+2e77 je 0x2e7f
+2e79 mov ax, 1
+2e7c pop dx
+2e7d pop bx
+2e7e ret 
+2e7f xor ax, ax
+2e81 pop dx
+2e82 pop bx
+2e83 ret 
+2e84 xor ax, ax
+2e86 ret 
+2e87 push bx
+2e88 mov bx, ax
+2e8a mov ax, word ptr [bx - 2]
+2e8d and al, 0xfe
+2e8f sub ax, 2
+2e92 pop bx
+2e93 ret 
+2e94 push bx
+2e95 push cx
+2e96 push si
+2e97 push di
+2e98 push bp
+2e99 mov bp, sp
+2e9b sub sp, 4
+2e9e mov si, ax
+2ea0 mov di, dx
+2ea2 and byte ptr [bp - 2], 0xfe
+2ea6 lea cx, [bp - 4]
+2ea9 mov ax, ds
+2eab mov bx, di
+2ead mov dx, si
+2eaf call 0x2ebb
+2eb2 test ax, ax
+2eb4 jne 0x2f0e
+2eb6 mov ax, si
+2eb8 jmp 0x306a
+2ebb push si
+2ebc push di
+2ebd push es
+2ebe push bp
+2ebf mov bp, sp
+2ec1 sub sp, 0xa ; '/VBUF'
+2ec4 mov si, bx
+2ec6 mov word ptr [bp - 4], cx
+2ec9 add bx, 3
+2ecc and bl, 0xfe
+2ecf cmp bx, si
+2ed1 jae 0x2ed6
+2ed3 mov bx, 0xffff
+2ed6 cmp bx, 6
+2ed9 jae 0x2ede
+2edb mov bx, 6
+2ede mov si, dx
+2ee0 mov es, ax
+2ee2 sub si, 2
+2ee5 mov cx, word ptr es:[si]
+2ee8 and cl, 0xfe
+2eeb mov word ptr [bp - 0xa], si
+2eee cmp bx, cx
+2ef0 jbe 0x2f4c
+2ef2 mov di, word ptr [bp - 4]
+2ef5 sub bx, cx
+2ef7 add si, cx
+2ef9 mov word ptr [di], bx
+2efb mov es, ax
+2efd mov bx, word ptr es:[si]
+2f00 mov word ptr [bp - 2], bx
+2f03 cmp bx, -1
+2f06 jne 0x2f11
+2f08 mov bx, 2
+2f0b jmp 0x303b
+2f0e jmp 0x3044
+2f11 test byte ptr [bp - 2], 1
+2f15 jne 0x2f4f
+2f17 mov bx, word ptr es:[si + 4]
+2f1b mov word ptr [bp - 8], bx
+2f1e mov bx, word ptr es:[si + 2]
+2f22 mov word ptr [bp - 6], bx
+2f25 mov bx, ds
+2f27 cmp ax, bx
+2f29 jne 0x2f52
+2f2b mov bx, word ptr [0x4d2]
+2f2f jmp 0x2f41
+2f31 cmp bx, dx
+2f33 ja 0x2f3b
+2f35 cmp dx, word ptr es:[bx + 4]
+2f39 jb 0x2f54
+2f3b mov es, ax
+2f3d mov bx, word ptr es:[bx + 4]
+2f41 mov es, ax
+2f43 cmp word ptr es:[bx + 4], 0
+2f48 jne 0x2f31
+2f4a jmp 0x2f54
+2f4c jmp 0x2fe4
+2f4f jmp 0x2fdf
+2f52 xor bx, bx
+2f54 mov es, ax
+2f56 cmp si, word ptr es:[bx + 6]
+2f5a jne 0x2f64
+2f5c mov cx, word ptr es:[si + 2]
+2f60 mov word ptr es:[bx + 6], cx
+2f64 mov di, word ptr [bp - 4]
+2f67 mov cx, word ptr [bp - 2]
+2f6a cmp cx, word ptr [di]
+2f6c jb 0x2f75
+2f6e sub cx, word ptr [di]
+2f70 cmp cx, 6
+2f73 jae 0x2fa6
+2f75 mov di, word ptr [bp - 6]
+2f78 mov es, ax
+2f7a mov cx, word ptr [bp - 8]
+2f7d mov word ptr es:[di + 4], cx
+2f81 mov di, cx
+2f83 mov cx, word ptr [bp - 6]
+2f86 mov word ptr es:[di + 2], cx
+2f8a mov di, word ptr [bp - 0xa]
+2f8d mov cx, word ptr [bp - 2]
+2f90 add word ptr es:[di], cx
+2f93 mov byte ptr [0x725], 0
+2f98 mov di, word ptr [bp - 4]
+2f9b dec word ptr es:[bx + 0xe]
+2f9f cmp cx, word ptr [di]
+2fa1 jb 0x2fd8
+2fa3 jmp 0x3039
+2fa6 add si, word ptr [di]
+2fa8 mov es, ax
+2faa mov bx, word ptr [bp - 6]
+2fad mov word ptr es:[si + 2], bx
+2fb1 mov bx, word ptr [bp - 8]
+2fb4 mov word ptr es:[si + 4], bx
+2fb8 mov bx, word ptr [bp - 6]
+2fbb mov word ptr es:[si], cx
+2fbe mov word ptr es:[bx + 4], si
+2fc2 mov bx, word ptr [bp - 8]
+2fc5 mov word ptr es:[bx + 2], si
+2fc9 mov bx, word ptr [bp - 0xa]
+2fcc mov ax, word ptr [di]
+2fce add word ptr es:[bx], ax
+2fd1 mov byte ptr [0x725], 0
+2fd6 jmp 0x3039
+2fd8 add si, cx
+2fda sub word ptr [di], cx
+2fdc jmp 0x2efb
+2fdf mov bx, 1
+2fe2 jmp 0x303b
+2fe4 sub cx, bx
+2fe6 cmp cx, 6
+2fe9 jb 0x3039
+2feb mov di, word ptr [bp - 0xa]
+2fee mov si, bx
+2ff0 or cl, 1
+2ff3 or si, 1
+2ff6 add bx, di
+2ff8 mov word ptr es:[di], si
+2ffb mov word ptr [bp - 0xa], bx
+2ffe mov word ptr es:[bx], cx
+3001 mov bx, ds
+3003 cmp ax, bx
+3005 jne 0x3028
+3007 mov si, word ptr [0x4d2]
+300b jmp 0x301d
+300d cmp si, dx
+300f ja 0x3017
+3011 cmp dx, word ptr es:[si + 4]
+3015 jb 0x302a
+3017 mov es, ax
+3019 mov si, word ptr es:[si + 4]
+301d mov es, ax
+301f cmp word ptr es:[si + 4], 0
+3024 jne 0x300d
+3026 jmp 0x302a
+3028 xor si, si
+302a mov dx, word ptr [bp - 0xa]
+302d mov es, ax
+302f add dx, 2
+3032 inc word ptr es:[si + 0xc]
+3036 call 0x3896
+3039 xor bx, bx
+303b mov ax, bx
+303d mov sp, bp
+303f pop bp
+3040 pop es
+3041 pop di
+3042 pop si
+3043 ret 
+3044 cmp ax, 1
+3047 je 0x3068
+3049 cmp ax, 2
+304c je 0x3051
+304e jmp 0x2ea6
+3051 test byte ptr [bp - 2], 1
+3055 jne 0x3068
+3057 mov ax, word ptr [bp - 4]
+305a call 0x2d72
+305d test ax, ax
+305f je 0x3068
+3061 or byte ptr [bp - 2], 1
+3065 jmp 0x2ea6
+3068 xor ax, ax
+306a mov sp, bp
+306c pop bp
+306d pop di
+306e pop si
+306f pop cx
+3070 pop bx
+3071 ret 
+3072 mov ax, 0xffff
+3075 push bx
+3076 push cx
+3077 push dx
+3078 push si
+3079 mov cx, ax
+307b mov si, word ptr [0x71c]
+307f xor dx, dx
+3081 jmp 0x3099
+3083 mov bx, word ptr [si + 2]
+3086 test word ptr [bx + 6], cx
+3089 je 0x3097
+308b inc dx
+308c test byte ptr [bx + 7], 0x10 ; 'PATH'
+3090 je 0x3097
+3092 mov ax, bx
+3094 call 0x113e
+3097 mov si, word ptr [si]
+3099 test si, si
+309b jne 0x3083
+309d mov ax, dx
+309f pop si
+30a0 pop dx
+30a1 pop cx
+30a2 pop bx
+30a3 ret 
+30a4 xor byte ptr [bx + di], dh
+30a6 xor dh, byte ptr [bp + di]
+30a8 xor al, 0x35 ; 'ile structures\r\n'
+30aa aaa 
+30ac cmp byte ptr [bx + di], bh
+30ae popaw 
+30af bound sp, dword ptr [bp + di + 0x64]
+30b2 push 0x6c6b6a69
+30ba insw word ptr es:[di], dx
+30bb outsb dx, byte ptr [si]
+30bc outsw dx, word ptr [si]
+30bd jo 0x3130
+30bf jb 0x3134
+30c1 je 0x3138
+30c3 jbe 0x313c
+30c5 js 0x3140
+30c7 jp 0x30c9
+30c9 push cx
+30ca push si
+30cb push di
+30cc push bp
+30cd mov bp, sp
+30cf sub sp, 0x24 ; 'ory to allocate file structures\r\n'
+30d2 push dx
+30d3 mov cx, bx
+30d5 mov byte ptr [bp - 0x24], 0
+30d9 lea si, [bp - 0x23]
+30dc mov di, dx
+30de lea bx, [bp - 2]
+30e1 mov word ptr [bp - 2], cx
+30e4 xor dx, dx
+30e6 div word ptr [bx]
+30e8 mov word ptr [bx], ax
+30ea mov bx, dx
+30ec mov al, byte ptr cs:[bx + 0x30a4]
+30f1 mov byte ptr [si], al
+30f3 mov ax, word ptr [bp - 2]
+30f6 inc si
+30f7 test ax, ax
+30f9 jne 0x30de
+30fb dec si
+30fc mov al, byte ptr [si]
+30fe mov byte ptr [di], al
+3100 inc di
+3101 test al, al
+3103 jne 0x30fb
+3105 mov ax, word ptr [bp - 0x26]
+3108 mov sp, bp
+310a pop bp
+310b pop di
+310c pop si
+310d pop cx
+310e ret 
+310f push si
+3110 mov si, dx
+3112 cmp bx, 0xa ; '/VBUF'
+3115 jne 0x3121
+3117 test ax, ax
+3119 jge 0x3121
+311b neg ax
+311d inc dx
+311e mov byte ptr [si], 0x2d ; 'locate file structures\r\n'
+3121 call 0x30c9
+3124 mov ax, si
+3126 pop si
+3127 ret 
+3128 xchg bx, ax
+3129 push ax
+312a xchg dx, ax
+312b or ax, ax
+312d je 0x3131
+312f mul dx
+3131 xchg cx, ax
+3132 or ax, ax
+3134 je 0x313a
+3136 mul bx
+3138 add cx, ax
+313a pop ax
+313b mul bx
+313d add dx, cx
+313f ret 
+3140 push bx
+3141 push dx
+3142 mov bx, 1
+3145 mov ax, 0x30c
+3148 mov dx, ds
+314a call 0xccb
+314d pop dx
+314e pop bx
+314f ret 
+3150 xor byte ptr [bx + di], dh
+3152 xor dh, byte ptr [bp + di]
+3154 xor al, 0x35 ; 'ile structures\r\n'
+3156 aaa 
+3158 cmp byte ptr [bx + di], bh
+315a popaw 
+315b bound sp, dword ptr [bp + di + 0x64]
+315e push 0x6c6b6a69
+3166 insw word ptr es:[di], dx
+3167 outsb dx, byte ptr [si]
+3168 outsw dx, word ptr [si]
+3169 jo 0x31dc
+316b jb 0x31e0
+316d je 0x31e4
+316f jbe 0x31e8
+3171 js 0x31ec
+3173 jp 0x3175
+3175 push si
+3176 push di
+3177 push bp
+3178 mov bp, sp
+317a sub sp, 0x24 ; 'ory to allocate file structures\r\n'
+317d push bx
+317e push cx
+317f mov byte ptr [bp - 0x24], 0
+3183 lea si, [bp - 0x23]
+3186 mov di, bx
+3188 mov bx, word ptr [bp - 0x28]
+318b mov word ptr [bp - 2], bx
+318e lea bx, [bp - 2]
+3191 xor cx, cx
+3193 cmp dx, word ptr [bx]
+3195 jb 0x319d
+3197 xchg dx, ax
+3198 xchg cx, dx
+319a div word ptr [bx]
+319c xchg cx, ax
+319d div word ptr [bx]
+319f mov word ptr [bx], dx
+31a1 mov dx, cx
+31a3 mov bx, word ptr [bp - 2]
+31a6 mov bl, byte ptr cs:[bx + 0x3150]
+31ab mov byte ptr [si], bl
+31ad inc si
+31ae test dx, dx
+31b0 jne 0x3188
+31b2 test ax, ax
+31b4 jne 0x3188
+31b6 dec si
+31b7 mov al, byte ptr [si]
+31b9 mov byte ptr [di], al
+31bb inc di
+31bc test al, al
+31be jne 0x31b6
+31c0 mov ax, word ptr [bp - 0x26]
+31c3 mov sp, bp
+31c5 pop bp
+31c6 pop di
+31c7 pop si
+31c8 ret 
+31c9 push si
+31ca mov si, bx
+31cc cmp cx, 0xa ; '/VBUF'
+31cf jne 0x31e0
+31d1 test dx, dx
+31d3 jge 0x31e0
+31d5 neg dx
+31d7 mov byte ptr [bx], 0x2d ; 'locate file structures\r\n'
+31da neg ax
+31dc sbb dx, 0
+31df inc bx
+31e0 call 0x3175
+31e3 mov ax, si
+31e5 pop si
+31e6 ret 
+31e7 add byte ptr [di - 0x77], dl
+31ea in ax, 0x53 ; '.exe'
+31ec push cx
+31ed push dx
+31ee push ds
+31ef push ax
+31f0 mov cx, dx
+31f2 mov dx, bx
+31f4 mov ah, 0x1a ; 'enough memory to allocate file structures\r\n'
+31f6 int 0x21
+31f8 pop dx
+31f9 pop ds
+31fa mov ah, 0x4e ; '.com'
+31fc int 0x21
+31fe call 0x38b8
+3201 pop dx
+3202 pop cx
+3203 pop bx
+3204 pop bp
+3205 ret 
+3206 push dx
+3207 mov dx, ax
+3209 mov ah, 0x1a ; 'enough memory to allocate file structures\r\n'
+320b int 0x21
+320d mov ah, 0x4f ; 'com'
+320f int 0x21
+3211 call 0x38b8
+3214 pop dx
+3215 ret 
+3216 xor ax, ax
+3218 ret 
+3219 push bx
+321a push si
+321b mov bx, ax
+321d mov si, dx
+321f mov al, byte ptr [si]
+3221 mov byte ptr [bx], al
+3223 test al, al
+3225 je 0x322b
+3227 inc bx
+3228 inc si
+3229 jmp 0x321f
+322b mov ax, bx
+322d pop si
+322e pop bx
+322f ret 
+3230 push si
+3231 push di
+3232 push bp
+3233 mov bp, sp
+3235 sub sp, 8
+3238 mov si, ax
+323a mov word ptr [bp - 4], bx
+323d mov word ptr [bp - 8], cx
+3240 test dx, dx
+3242 jne 0x3248
+3244 mov dx, word ptr [0x4ce]
+3248 mov word ptr [bp - 2], 0
+324d test dx, dx
+324f je 0x3265
+3251 mov bx, dx
+3253 jmp 0x3260
+3255 mov ax, word ptr [bx]
+3257 call 0x13be
+325a inc ax
+325b inc bx
+325c inc bx
+325d add word ptr [bp - 2], ax
+3260 cmp word ptr [bx], 0
+3263 jne 0x3255
+3265 inc word ptr [bp - 2]
+3268 cmp word ptr [bp + 0xc], 0
+326c je 0x3279
+326e mov ax, word ptr [si]
+3270 call 0x13be
+3273 add ax, 3
+3276 add word ptr [bp - 2], ax
+3279 mov ax, word ptr [0x51c]
+327c add word ptr [bp - 2], 0xf
+3280 mov word ptr [bp - 6], ax
+3283 mov ax, word ptr [bp - 2]
+3286 mov word ptr [0x51c], 0x10 ; 'PATH'
+328c call 0x1638
+328f test ax, ax
+3291 jne 0x32b7
+3293 mov ax, word ptr [bp - 2]
+3296 call 0x1638
+3299 mov bx, ax
+329b test ax, ax
+329d jne 0x32b9
+329f mov ax, 5
+32a2 call 0xcf3
+32a5 mov ax, 8
+32a8 call 0xd10
+32ab mov ax, word ptr [bp - 6]
+32ae mov word ptr [0x51c], ax
+32b1 mov ax, 0xffff
+32b4 jmp 0x3352
+32b7 mov bx, ax
+32b9 mov ax, word ptr [bp - 6]
+32bc mov di, word ptr [bp - 4]
+32bf mov word ptr [0x51c], ax
+32c2 mov word ptr [di], bx
+32c4 add bx, 0xf
+32c7 and bl, 0xf0
+32ca mov cl, 4
+32cc mov di, bx
+32ce shr di, cl
+32d0 mov ax, ds
+32d2 mov cx, di
+32d4 mov di, word ptr [bp + 8]
+32d7 add cx, ax
+32d9 mov word ptr [di], cx
+32db mov di, word ptr [bp - 8]
+32de mov word ptr [di], bx
+32e0 test dx, dx
+32e2 je 0x32f9
+32e4 mov di, dx
+32e6 jmp 0x32f4
+32e8 mov ax, bx
+32ea mov dx, word ptr [di]
+32ec call 0x3219
+32ef mov bx, ax
+32f1 inc di
+32f2 inc di
+32f3 inc bx
+32f4 cmp word ptr [di], 0
+32f7 jne 0x32e8
+32f9 mov byte ptr [bx], 0
+32fc inc bx
+32fd cmp word ptr [bp + 0xc], 0
+3301 je 0x330b
+3303 lea ax, [bx + 2]
+3306 mov dx, word ptr [si]
+3308 call 0x13d7
+330b xor dx, dx
+330d cmp word ptr [si], 0
+3310 je 0x3328
+3312 inc si
+3313 inc si
+3314 jmp 0x3322
+3316 test dx, dx
+3318 je 0x331b
+331a inc dx
+331b call 0x13be
+331e inc si
+331f inc si
+3320 add dx, ax
+3322 mov ax, word ptr [si]
+3324 test ax, ax
+3326 jne 0x3316
+3328 cmp dx, 0x7e ; 'port not loaded\r\n'
+332b jbe 0x3344
+332d mov ax, 2
+3330 call 0xcf3
+3333 mov ax, 0xa ; '/VBUF'
+3336 mov bx, word ptr [bp - 4]
+3339 call 0xd10
+333c mov ax, word ptr [bx]
+333e call 0x12bc
+3341 jmp 0x32b1
+3344 mov bx, word ptr [bp + 0xa]
+3347 mov cl, 4
+3349 mov ax, word ptr [bp - 2]
+334c mov word ptr [bx], 0x90
+3350 shr ax, cl
+3352 mov sp, bp
+3354 pop bp
+3355 pop di
+3356 pop si
+3357 ret 6
+335a push si
+335b push di
+335c push bp
+335d mov bp, sp
+335f push ax
+3360 mov si, dx
+3362 mov word ptr [bp - 2], bx
+3365 test cx, cx
+3367 jne 0x336a
+3369 inc bx
+336a cmp word ptr [si], 0
+336d je 0x3390
+336f inc si
+3370 inc si
+3371 cmp word ptr [si], 0
+3374 je 0x3390
+3376 mov ax, bx
+3378 mov dx, word ptr [si]
+337a call 0x3219
+337d mov di, ax
+337f inc si
+3380 inc si
+3381 mov bx, ax
+3383 cmp word ptr [si], 0
+3386 je 0x3390
+3388 lea bx, [di + 1]
+338b mov byte ptr [di], 0x20 ; ' memory to allocate file structures\r\n'
+338e jmp 0x3376
+3390 test cx, cx
+3392 je 0x3399
+3394 mov byte ptr [bx], 0
+3397 jmp 0x33a8
+3399 mov dl, bl
+339b mov byte ptr [bx], 0xd
+339e sub dl, byte ptr [bp - 2]
+33a1 mov bx, word ptr [bp - 2]
+33a4 dec dl
+33a6 mov byte ptr [bx], dl
+33a8 mov sp, bp
+33aa pop bp
+33ab pop di
+33ac pop si
+33ad ret 
+33ae push bp
+33af mov bp, sp
+33b1 push si
+33b2 push di
+33b3 push dx
+33b4 push cx
+33b5 push bx
+33b6 push es
+33b7 push ds
+33b8 mov ax, ss
+33ba mov ds, ax
+33bc mov ax, word ptr [bp + 0xa]
+33bf mov word ptr [0x542], ax
+33c2 mov ax, word ptr [bp + 8]
+33c5 mov word ptr [0x544], ax
+33c8 mov word ptr [0x546], ds
+33cc mov word ptr [0x54e], ds
+33d0 push ds
+33d1 pop es
+33d2 mov si, ax
+33d4 inc si
+33d5 mov di, 0x522
+33d9 mov word ptr [0x548], di
+33dd mov word ptr [0x54a], ds
+33e1 mov al, 1
+33e3 mov ah, 0x29 ; 'o allocate file structures\r\n'
+33e5 int 0x21
+33e7 mov di, 0x532
+33eb mov word ptr [0x54c], di
+33ef mov word ptr [0x54e], ds
+33f3 mov al, 1
+33f5 mov ah, 0x29 ; 'o allocate file structures\r\n'
+33f7 int 0x21
+33f9 push bp
+33fa push es
+33fb push ds
+33fc mov word ptr [0x552], ss
+3400 mov word ptr [0x550], sp
+3404 mov word ptr [0x558], ds
+3408 cmp byte ptr [0x38a], 2
+340d jne 0x341f
+340f mov di, 0x2e ; 'ocate file structures\r\n'
+3412 mov si, word ptr [di]
+3414 mov word ptr [0x554], si
+3418 mov si, word ptr [di + 2]
+341b mov word ptr [0x556], si
+341f mov bx, 0x542
+3423 cmp word ptr [bp + 4], 1
+3427 jne 0x342f
+3429 mov al, 4
+342b xor cx, cx
+342d jmp 0x3431
+342f xor al, al
+3431 clc 
+3432 push ax
+3433 mov ah, 0xb ; 'VBUF'
+3435 int 0x21
+3437 pop ax
+3438 mov word ptr [0x394], 1
+343e mov dx, word ptr [bp + 6]
+3441 push ax
+3442 lcall [0x3a0]
+3446 pop ax
+3447 mov ah, 0x4b
+3449 int 0x21
+344b push ax
+344c lahf 
+344d pop bx
+344e push ax
+344f call 0xc78
+3452 pop ax
+3453 mov ss, word ptr [0x552]
+3457 mov sp, word ptr [0x550]
+345b mov ds, word ptr [0x558]
+345f cmp byte ptr [0x38a], 2
+3464 jne 0x3476
+3466 mov di, 0x2e ; 'ocate file structures\r\n'
+3469 mov si, word ptr [0x556]
+346d mov word ptr [di + 2], si
+3470 mov si, word ptr [0x554]
+3474 mov word ptr [di], si
+3476 sahf 
+3477 xchg bx, ax
+3478 pop ds
+3479 mov word ptr [0x394], 0
+347f pop es
+3480 pop bp
+3481 jb 0x3487
+3483 mov ah, 0x4d
+3485 int 0x21
+3487 sbb dx, dx
+3489 call 0x1a29
+348c pop ds
+348d pop es
+348e pop bx
+348f pop cx
+3490 pop dx
+3491 pop di
+3492 pop si
+3493 pop bp
+3494 ret 
+3495 mov ax, word ptr [0x55a]
+3498 ret 
+3499 mov ax, sp
+349b sub ax, word ptr [0x38e]
+349f ret 
+34a0 push si
+34a1 push di
+34a2 mov si, dx
+34a4 mov di, bx
+34a6 test ax, ax
+34a8 je 0x34e3
+34aa mov bx, ax
+34ac mov word ptr [bx], dx
+34ae mov dx, cx
+34b0 sub dx, di
+34b2 cmp dx, 0x93
+34b6 jb 0x34bb
+34b8 mov dx, 0x92
+34bb mov ax, di
+34bd call 0x38c8
+34c0 mov cx, ax
+34c2 mov bx, ax
+34c4 mov dx, di
+34c6 mov ax, si
+34c8 call 0x3b35
+34cb mov dx, cx
+34cd mov ax, si
+34cf mov di, si
+34d1 call 0x3902
+34d4 mov dx, cx
+34d6 add di, ax
+34d8 mov ax, si
+34da mov byte ptr [di], 0
+34dd call 0x3902
+34e0 add si, ax
+34e2 inc si
+34e3 mov ax, si
+34e5 pop di
+34e6 pop si
+34e7 ret 
+34e8 push si
+34e9 push di
+34ea push bp
+34eb mov bp, sp
+34ed sub sp, 8
+34f0 mov si, ax
+34f2 mov word ptr [bp - 2], dx
+34f5 mov word ptr [bp - 8], cx
+34f8 cmp byte ptr [si], 0
+34fb je 0x352a
+34fd mov al, byte ptr [si + 1]
+3500 xor ah, ah
+3502 cmp ax, 0x3a ; 'tructures\r\n'
+3505 jne 0x352a
+3507 test bx, bx
+3509 je 0x351e
+350b mov word ptr [bx], dx
+350d mov di, dx
+350f mov al, byte ptr [si]
+3511 mov byte ptr [di + 1], 0x3a ; 'tructures\r\n'
+3515 mov byte ptr [di], al
+3517 add word ptr [bp - 2], 3
+351b mov byte ptr [di + 2], ah
+351e mov dx, 2
+3521 mov ax, si
+3523 call 0x3933
+3526 mov si, ax
+3528 jmp 0x3539
+352a test bx, bx
+352c je 0x3539
+352e mov di, word ptr [bp - 2]
+3531 mov word ptr [bx], di
+3533 inc word ptr [bp - 2]
+3536 mov byte ptr [di], 0
+3539 mov word ptr [bp - 4], si
+353c mov word ptr [bp - 6], si
+353f xor di, di
+3541 mov ax, si
+3543 call 0x3c0c
+3546 mov dx, ax
+3548 test ax, ax
+354a je 0x357f
+354c cmp ax, 0x2e ; 'ocate file structures\r\n'
+354f jne 0x3556
+3551 mov di, si
+3553 inc si
+3554 jmp 0x3541
+3556 cmp word ptr [0x562], 0
+355b je 0x356b
+355d mov bl, byte ptr [si]
+355f xor bh, bh
+3561 mov al, byte ptr [bx + 0x565]
+3565 and al, 1
+3567 xor ah, ah
+3569 jmp 0x356d
+356b xor ax, ax
+356d inc si
+356e add si, ax
+3570 cmp dx, 0x5c ; 'PEC'
+3573 je 0x357a
+3575 cmp dx, 0x2f ; 'cate file structures\r\n'
+3578 jne 0x3541
+357a mov word ptr [bp - 4], si
+357d jmp 0x353f
+357f mov cx, word ptr [bp - 4]
+3582 mov bx, word ptr [bp - 6]
+3585 mov dx, word ptr [bp - 2]
+3588 mov ax, word ptr [bp - 8]
+358b call 0x34a0
+358e mov word ptr [bp - 2], ax
+3591 test di, di
+3593 jne 0x3597
+3595 mov di, si
+3597 mov bx, word ptr [bp - 4]
+359a mov dx, word ptr [bp - 2]
+359d mov ax, word ptr [bp + 8]
+35a0 mov cx, di
+35a2 call 0x34a0
+35a5 mov cx, si
+35a7 mov bx, di
+35a9 mov dx, ax
+35ab mov ax, word ptr [bp + 0xa]
+35ae call 0x34a0
+35b1 mov sp, bp
+35b3 pop bp
+35b4 pop di
+35b5 pop si
+35b6 ret 4
+35b9 ret 
+35ba push bx
+35bb push dx
+35bc mov bx, ax
+35be mov ah, 0x48
+35c0 int 0x21
+35c2 xchg bx, dx
+35c4 jb 0x35cc
+35c6 mov dx, ax
+35c8 sub ax, ax
+35ca jmp 0x35cf
+35cc call 0x38b8
+35cf mov word ptr [bx], dx
+35d1 pop dx
+35d2 pop bx
+35d3 ret 
+35d4 push es
+35d5 mov es, ax
+35d7 mov ah, 0x49 ; '.bat'
+35d9 int 0x21
+35db call 0x38b8
+35de pop es
+35df ret 
+35e0 push es
+35e1 push bx
+35e2 mov es, dx
+35e4 mov bx, ax
+35e6 mov ah, 0x4a ; 'bat'
+35e8 int 0x21
+35ea mov dx, bx
+35ec pop bx
+35ed jae 0x35f1
+35ef mov word ptr [bx], dx
+35f1 call 0x38b8
+35f4 pop es
+35f5 ret 
+35f6 push si
+35f7 push di
+35f8 push es
+35f9 push bp
+35fa mov bp, sp
+35fc mov di, ax
+35fe mov ax, word ptr [bp + 0xa]
+3601 mov si, bx
+3603 mov es, dx
+3605 push ds
+3606 push di
+3607 xchg cx, ax
+3608 mov ds, ax
+360a shr cx, 1
+360c rep movsw word ptr es:[di], word ptr [si]
+360e adc cx, cx
+3610 rep movsb byte ptr es:[di], byte ptr [si]
+3612 pop di
+3613 pop ds
+3614 mov ax, di
+3616 pop bp
+3617 pop es
+3618 pop di
+3619 pop si
+361a ret 2
+361d push bx
+361e mov bx, dx
+3620 cmp ax, 0x5c ; 'PEC'
+3623 je 0x362a
+3625 cmp ax, 0x2f ; 'cate file structures\r\n'
+3628 jne 0x3633
+362a cmp word ptr [bx], 0
+362d jne 0x3631
+362f mov word ptr [bx], ax
+3631 mov ax, word ptr [bx]
+3633 pop bx
+3634 ret 
+3635 push si
+3636 push di
+3637 push bp
+3638 mov bp, sp
+363a sub sp, 4
+363d push ax
+363e mov si, dx
+3640 mov word ptr [bp - 2], bx
+3643 mov bx, cx
+3645 mov word ptr [bp - 4], 0
+364a mov cx, ax
+364c test dx, dx
+364e je 0x3667
+3650 cmp byte ptr [si], 0
+3653 je 0x3667
+3655 mov al, byte ptr [si]
+3657 mov si, cx
+3659 inc word ptr [bp - 6]
+365c mov byte ptr [si], al
+365e mov si, word ptr [bp - 6]
+3661 inc word ptr [bp - 6]
+3664 mov byte ptr [si], 0x3a ; 'tructures\r\n'
+3667 mov si, word ptr [bp - 6]
+366a mov byte ptr [si], 0
+366d cmp word ptr [bp - 2], 0
+3671 je 0x36e1
+3673 mov si, word ptr [bp - 2]
+3676 cmp byte ptr [si], 0
+3679 je 0x36e1
+367b mov ax, word ptr [bp - 2]
+367e lea dx, [bp - 4]
+3681 mov di, word ptr [bp - 6]
+3684 call 0x3c0c
+3687 call 0x361d
+368a call 0x3c51
+368d mov si, ax
+368f push di
+3690 mov al, byte ptr [si]
+3692 mov byte ptr [di], al
+3694 cmp al, 0
+3696 je 0x36a8
+3698 mov al, byte ptr [si + 1]
+369b add si, 2
+369e mov byte ptr [di + 1], al
+36a1 add di, 2
+36a4 cmp al, 0
+36a6 jne 0x3690
+36a8 pop di
+36a9 cmp word ptr [0x562], 0
+36ae je 0x36be
+36b0 mov al, byte ptr [di]
+36b2 xor ah, ah
+36b4 mov si, ax
+36b6 mov al, byte ptr [si + 0x565]
+36ba and al, 1
+36bc jmp 0x36c0
+36be xor ax, ax
+36c0 mov dx, word ptr [bp - 6]
+36c3 inc dx
+36c4 add dx, ax
+36c6 mov word ptr [bp - 6], dx
+36c9 cmp word ptr [0x562], 0
+36ce je 0x36e3
+36d0 mov si, word ptr [bp - 2]
+36d3 mov al, byte ptr [si]
+36d5 xor ah, ah
+36d7 mov si, ax
+36d9 mov al, byte ptr [si + 0x565]
+36dd and al, 1
+36df jmp 0x36e5
+36e1 jmp 0x3720
+36e3 xor ax, ax
+36e5 mov dx, word ptr [bp - 2]
+36e8 inc dx
+36e9 add dx, ax
+36eb mov si, dx
+36ed mov word ptr [bp - 2], dx
+36f0 cmp byte ptr [si], 0
+36f3 jne 0x367b
+36f5 cmp word ptr [bp - 4], 0
+36f9 jne 0x3700
+36fb mov word ptr [bp - 4], 0x5c ; 'PEC'
+3700 mov dx, word ptr [bp - 6]
+3703 mov ax, cx
+3705 call 0x3d7e
+3708 mov si, ax
+370a mov al, byte ptr [si]
+370c xor ah, ah
+370e cmp ax, word ptr [bp - 4]
+3711 jne 0x3718
+3713 dec word ptr [bp - 6]
+3716 jmp 0x3720
+3718 mov si, word ptr [bp - 6]
+371b mov al, byte ptr [bp - 4]
+371e mov byte ptr [si], al
+3720 cmp word ptr [bp - 4], 0
+3724 jne 0x372b
+3726 mov word ptr [bp - 4], 0x5c ; 'PEC'
+372b mov si, word ptr [bp - 6]
+372e inc si
+372f test bx, bx
+3731 je 0x3795
+3733 mov ax, bx
+3735 lea dx, [bp - 4]
+3738 call 0x3c0c
+373b call 0x361d
+373e cmp ax, word ptr [bp - 4]
+3741 je 0x3752
+3743 mov di, word ptr [bp - 6]
+3746 mov al, byte ptr [di]
+3748 xor ah, ah
+374a cmp ax, word ptr [bp - 4]
+374d jne 0x3752
+374f mov word ptr [bp - 6], si
+3752 xor cx, cx
+3754 lea dx, [bp - 4]
+3757 mov ax, bx
+3759 mov di, word ptr [bp - 6]
+375c call 0x3c0c
+375f call 0x361d
+3762 call 0x3c51
+3765 mov si, ax
+3767 push di
+3768 mov al, byte ptr [si]
+376a mov byte ptr [di], al
+376c cmp al, 0
+376e je 0x3780
+3770 mov al, byte ptr [si + 1]
+3773 add si, 2
+3776 mov byte ptr [di + 1], al
+3779 add di, 2
+377c cmp al, 0
+377e jne 0x3768
+3780 pop di
+3781 cmp cx, word ptr [0x562]
+3785 je 0x3797
+3787 mov al, byte ptr [di]
+3789 xor ah, ah
+378b mov si, ax
+378d mov al, byte ptr [si + 0x565]
+3791 and al, 1
+3793 jmp 0x3799
+3795 jmp 0x37c1
+3797 mov ax, cx
+3799 mov dx, word ptr [bp - 6]
+379c inc dx
+379d add dx, ax
+379f mov word ptr [bp - 6], dx
+37a2 cmp cx, word ptr [0x562]
+37a6 je 0x37b6
+37a8 mov al, byte ptr [bx]
+37aa xor ah, ah
+37ac mov si, ax
+37ae mov al, byte ptr [si + 0x565]
+37b2 and al, 1
+37b4 jmp 0x37b8
+37b6 mov ax, cx
+37b8 inc bx
+37b9 add bx, ax
+37bb cmp cl, byte ptr [bx]
+37bd jne 0x3754
+37bf jmp 0x37d0
+37c1 mov bx, word ptr [bp - 6]
+37c4 mov al, byte ptr [bx]
+37c6 xor ah, ah
+37c8 cmp ax, word ptr [bp - 4]
+37cb jne 0x37d0
+37cd mov word ptr [bp - 6], si
+37d0 cmp word ptr [bp + 8], 0
+37d4 je 0x3807
+37d6 mov bx, word ptr [bp + 8]
+37d9 cmp byte ptr [bx], 0
+37dc je 0x3807
+37de mov al, byte ptr [bx]
+37e0 xor ah, ah
+37e2 cmp ax, 0x2e ; 'ocate file structures\r\n'
+37e5 je 0x37f0
+37e7 mov bx, word ptr [bp - 6]
+37ea inc word ptr [bp - 6]
+37ed mov byte ptr [bx], 0x2e ; 'ocate file structures\r\n'
+37f0 mov bx, word ptr [bp + 8]
+37f3 cmp byte ptr [bx], 0
+37f6 je 0x3807
+37f8 inc word ptr [bp + 8]
+37fb mov al, byte ptr [bx]
+37fd mov bx, word ptr [bp - 6]
+3800 inc word ptr [bp - 6]
+3803 mov byte ptr [bx], al
+3805 jmp 0x37f0
+3807 mov bx, word ptr [bp - 6]
+380a mov byte ptr [bx], 0
+380d mov sp, bp
+380f pop bp
+3810 pop di
+3811 pop si
+3812 ret 2
+3815 push bx
+3816 push cx
+3817 push dx
+3818 push bp
+3819 mov bp, sp
+381b mov ax, word ptr [bp + 0xa]
+381e lea bx, [bp + 0xe]
+3821 mov dx, word ptr [bp + 0xc]
+3824 mov cx, word ptr [0x4ce]
+3828 call 0x29c3
+382b pop bp
+382c pop dx
+382d pop cx
+382e pop bx
+382f ret 
+3830 push dx
+3831 mov dx, ax
+3833 mov ax, word ptr [0x560]
+3836 mov word ptr [0x560], dx
+383a pop dx
+383b ret 
+383c add ax, word ptr [0x386]
+3840 push bx
+3841 push cx
+3842 push dx
+3843 push es
+3844 mov dx, ax
+3846 cmp ax, word ptr [0x390]
+384a jae 0x385a
+384c call 0x1315
+384f mov bx, ax
+3851 mov ax, 0xffff
+3854 mov word ptr [bx], 5
+3858 jmp 0x3891
+385a mov bx, ax
+385c mov cl, 4
+385e add bx, 0xf
+3861 shr bx, cl
+3863 test bx, bx
+3865 jne 0x386a
+3867 mov bx, 0x1000
+386a mov ax, ds
+386c cmp byte ptr [0x38c], 0
+3871 jne 0x387e
+3873 mov ax, ss
+3875 sub ax, word ptr [0x388]
+3879 add bx, ax
+387b mov ax, word ptr [0x388]
+387e mov es, ax
+3880 mov ah, 0x4a ; 'bat'
+3882 int 0x21
+3884 sbb ax, ax
+3886 test ax, ax
+3888 jne 0x384c
+388a mov ax, word ptr [0x386]
+388d mov word ptr [0x386], dx
+3891 pop es
+3892 pop dx
+3893 pop cx
+3894 pop bx
+3895 ret 
+3896 push bx
+3897 push cx
+3898 mov cx, ax
+389a mov ax, dx
+389c cmp dx, -1
+389f je 0x38b4
+38a1 mov dx, ds
+38a3 cmp cx, dx
+38a5 jne 0x38ad
+38a7 call 0x12bc
+38aa pop cx
+38ab pop bx
+38ac ret 
+38ad mov dx, cx
+38af xor bx, bx
+38b1 call 0x1ca6
+38b4 pop cx
+38b5 pop bx
+38b6 ret 
+38b7 add byte ptr [bp + di + 0xb], dh
+38ba push dx
+38bb push ax
+38bc mov dx, ax
+38be call 0x1a2d
+38c1 pop ax
+38c2 pop dx
+38c3 jmp 0x38c7
+38c5 sub ax, ax
+38c7 ret 
+38c8 push bx
+38c9 push cx
+38ca push si
+38cb push bp
+38cc mov bp, sp
+38ce sub sp, 2
+38d1 mov bx, ax
+38d3 mov ax, dx
+38d5 cmp word ptr [0x562], 0
+38da je 0x38fb
+38dc mov si, bx
+38de xor cx, cx
+38e0 add si, dx
+38e2 lea dx, [bp - 2]
+38e5 mov ax, bx
+38e7 call 0x3cab
+38ea mov bx, ax
+38ec cmp word ptr [bp - 2], 0
+38f0 je 0x38f9
+38f2 cmp ax, si
+38f4 ja 0x38f9
+38f6 inc cx
+38f7 jmp 0x38e2
+38f9 mov ax, cx
+38fb mov sp, bp
+38fd pop bp
+38fe pop si
+38ff pop cx
+3900 pop bx
+3901 ret 
+3902 push bx
+3903 push cx
+3904 push bp
+3905 mov bp, sp
+3907 sub sp, 2
+390a mov cx, ax
+390c mov bx, dx
+390e cmp word ptr [0x562], 0
+3913 je 0x392b
+3915 dec bx
+3916 cmp bx, -1
+3919 je 0x3927
+391b lea dx, [bp - 2]
+391e call 0x3cab
+3921 cmp word ptr [bp - 2], 0
+3925 jne 0x3915
+3927 sub ax, cx
+3929 jmp 0x392d
+392b mov ax, dx
+392d mov sp, bp
+392f pop bp
+3930 pop cx
+3931 pop bx
+3932 ret 
+3933 push bx
+3934 mov bx, ax
+3936 cmp word ptr [0x562], 0
+393b je 0x3944
+393d call 0x3902
+3940 add ax, bx
+3942 pop bx
+3943 ret 
+3944 add ax, dx
+3946 pop bx
+3947 ret 
+3948 push bx
+3949 push cx
+394a push si
+394b mov cx, word ptr [0x562]
+394f mov bx, ax
+3951 test cx, cx
+3953 je 0x3982
+3955 test dx, dx
+3957 jle 0x397e
+3959 test cx, cx
+395b je 0x396b
+395d mov al, byte ptr [bx]
+395f xor ah, ah
+3961 mov si, ax
+3963 mov al, byte ptr [si + 0x565]
+3967 and al, 1
+3969 jmp 0x396d
+396b xor ax, ax
+396d test ax, ax
+396f je 0x3976
+3971 mov ax, 2
+3974 jmp 0x3979
+3976 mov ax, 1
+3979 dec dx
+397a add bx, ax
+397c jmp 0x3955
+397e mov dx, bx
+3980 jmp 0x3984
+3982 add dx, ax
+3984 mov ax, dx
+3986 mov word ptr [0x562], cx
+398a jmp 0x38fe
+398d push bx
+398e push cx
+398f push si
+3990 push di
+3991 push es
+3992 mov bx, ax
+3994 mov di, dx
+3996 mov ax, ds
+3998 mov es, ax
+399a mov cx, 0xffff
+399d xor ax, ax
+399f repne scasb al, byte ptr es:[di]
+39a1 not cx
+39a3 dec cx
+39a4 mov di, bx
+39a6 mov si, cx
+39a8 mov ax, ds
+39aa mov es, ax
+39ac mov cx, 0xffff
+39af xor ax, ax
+39b1 repne scasb al, byte ptr es:[di]
+39b3 not cx
+39b5 dec cx
+39b6 mov di, bx
+39b8 inc si
+39b9 add di, cx
+39bb mov cx, si
+39bd mov si, dx
+39bf push di
+39c0 mov ax, ds
+39c2 mov es, ax
+39c4 shr cx, 1
+39c6 rep movsw word ptr es:[di], word ptr [si]
+39c8 adc cx, cx
+39ca rep movsb byte ptr es:[di], byte ptr [si]
+39cc pop di
+39cd mov ax, di
+39cf pop es
+39d0 pop di
+39d1 pop si
+39d2 pop cx
+39d3 pop bx
+39d4 ret 
+39d5 push bx
+39d6 push cx
+39d7 push si
+39d8 push di
+39d9 push es
+39da mov bx, ax
+39dc mov di, dx
+39de mov ax, ds
+39e0 mov es, ax
+39e2 mov cx, 0xffff
+39e5 xor ax, ax
+39e7 repne scasb al, byte ptr es:[di]
+39e9 not cx
+39eb dec cx
+39ec mov si, dx
+39ee inc cx
+39ef mov di, bx
+39f1 jmp 0x39bf
+39f3 push cx
+39f4 push si
+39f5 push di
+39f6 push es
+39f7 mov si, ax
+39f9 mov di, ax
+39fb mov ax, ds
+39fd mov es, ax
+39ff mov cx, 0xffff
+3a02 xor ax, ax
+3a04 repne scasb al, byte ptr es:[di]
+3a06 not cx
+3a08 dec cx
+3a09 inc cx
+3a0a mov ax, cx
+3a0c call 0x1638
+3a0f mov di, ax
+3a11 test ax, ax
+3a13 je 0x3a23
+3a15 push di
+3a16 mov ax, ds
+3a18 mov es, ax
+3a1a shr cx, 1
+3a1c rep movsw word ptr es:[di], word ptr [si]
+3a1e adc cx, cx
+3a20 rep movsb byte ptr es:[di], byte ptr [si]
+3a22 pop di
+3a23 mov ax, di
+3a25 jmp 0x3a77
+3a27 push cx
+3a28 push si
+3a29 push di
+3a2a push es
+3a2b push bp
+3a2c mov bp, sp
+3a2e push ax
+3a2f mov si, dx
+3a31 cmp word ptr [0x562], 0
+3a36 je 0x3a6e
+3a38 mov di, ax
+3a3a mov ax, ds
+3a3c mov es, ax
+3a3e mov cx, 0xffff
+3a41 xor ax, ax
+3a43 repne scasb al, byte ptr es:[di]
+3a45 not cx
+3a47 dec cx
+3a48 mov dx, bx
+3a4a mov ax, word ptr [bp - 2]
+3a4d mov di, word ptr [bp - 2]
+3a50 call 0x3902
+3a53 add di, cx
+3a55 mov cx, ax
+3a57 mov bx, ax
+3a59 push di
+3a5a mov ax, ds
+3a5c mov es, ax
+3a5e shr cx, 1
+3a60 rep movsw word ptr es:[di], word ptr [si]
+3a62 adc cx, cx
+3a64 rep movsb byte ptr es:[di], byte ptr [si]
+3a66 pop di
+3a67 add bx, di
+3a69 mov byte ptr [bx], 0
+3a6c jmp 0x3a71
+3a6e call 0x3df7
+3a71 mov ax, word ptr [bp - 2]
+3a74 mov sp, bp
+3a76 pop bp
+3a77 pop es
+3a78 pop di
+3a79 pop si
+3a7a pop cx
+3a7b ret 
+3a7c push cx
+3a7d push si
+3a7e push di
+3a7f push es
+3a80 push bp
+3a81 mov bp, sp
+3a83 push ax
+3a84 push dx
+3a85 push bx
+3a86 cmp word ptr [0x562], 0
+3a8b je 0x3a6e
+3a8d mov bx, ax
+3a8f cmp byte ptr [bx], 0
+3a92 je 0x3af7
+3a94 mov si, ax
+3a96 xor dl, dl
+3a98 mov al, byte ptr [si]
+3a9a cmp al, dl
+3a9c je 0x3ab0
+3a9e cmp al, 0
+3aa0 je 0x3aae
+3aa2 inc si
+3aa3 mov al, byte ptr [si]
+3aa5 cmp al, dl
+3aa7 je 0x3ab0
+3aa9 inc si
+3aaa cmp al, 0
+3aac jne 0x3a98
+3aae sub si, si
+3ab0 lea di, [si - 1]
+3ab3 xor cx, cx
+3ab5 cmp cl, byte ptr [bx]
+3ab7 je 0x3af9
+3ab9 cmp bx, di
+3abb jne 0x3adc
+3abd cmp cx, word ptr [0x562]
+3ac1 je 0x3ad1
+3ac3 mov al, byte ptr [di]
+3ac5 xor ah, ah
+3ac7 mov si, ax
+3ac9 mov al, byte ptr [si + 0x565]
+3acd and al, 1
+3acf jmp 0x3ad3
+3ad1 mov ax, cx
+3ad3 test ax, ax
+3ad5 je 0x3adc
+3ad7 mov word ptr [bp - 2], di
+3ada jmp 0x3af9
+3adc cmp cx, word ptr [0x562]
+3ae0 je 0x3af0
+3ae2 mov al, byte ptr [bx]
+3ae4 xor ah, ah
+3ae6 mov si, ax
+3ae8 mov al, byte ptr [si + 0x565]
+3aec and al, 1
+3aee jmp 0x3af2
+3af0 mov ax, cx
+3af2 inc bx
+3af3 add bx, ax
+3af5 jmp 0x3ab5
+3af7 jmp 0x3b02
+3af9 cmp di, word ptr [bp - 2]
+3afc je 0x3b02
+3afe inc di
+3aff mov word ptr [bp - 2], di
+3b02 mov di, word ptr [bp - 2]
+3b05 mov ax, ds
+3b07 mov es, ax
+3b09 mov cx, 0xffff
+3b0c xor ax, ax
+3b0e repne scasb al, byte ptr es:[di]
+3b10 not cx
+3b12 dec cx
+3b13 mov di, word ptr [bp - 2]
+3b16 mov si, word ptr [bp - 4]
+3b19 add di, cx
+3b1b mov cx, word ptr [bp - 6]
+3b1e push di
+3b1f mov ax, ds
+3b21 mov es, ax
+3b23 shr cx, 1
+3b25 rep movsw word ptr es:[di], word ptr [si]
+3b27 adc cx, cx
+3b29 rep movsb byte ptr es:[di], byte ptr [si]
+3b2b pop di
+3b2c add di, word ptr [bp - 6]
+3b2f mov byte ptr [di], 0
+3b32 jmp 0x3a71
+3b35 push cx
+3b36 push si
+3b37 mov cx, ax
+3b39 mov si, dx
+3b3b mov dx, bx
+3b3d mov ax, si
+3b3f call 0x3902
+3b42 mov bx, ax
+3b44 mov dx, si
+3b46 mov ax, cx
+3b48 call 0x3b50
+3b4b mov ax, cx
+3b4d pop si
+3b4e pop cx
+3b4f ret 
+3b50 push cx
+3b51 push si
+3b52 push di
+3b53 push es
+3b54 push bp
+3b55 mov bp, sp
+3b57 sub sp, 2
+3b5a push ax
+3b5b cmp word ptr [0x562], 0
+3b60 je 0x3bc4
+3b62 mov di, dx
+3b64 mov ax, ds
+3b66 mov es, ax
+3b68 mov cx, 0xffff
+3b6b xor ax, ax
+3b6d repne scasb al, byte ptr es:[di]
+3b6f not cx
+3b71 dec cx
+3b72 cmp word ptr [0x562], 0
+3b77 je 0x3b9b
+3b79 mov di, dx
+3b7b add di, bx
+3b7d mov al, byte ptr [di]
+3b7f mov byte ptr [bp - 1], 0
+3b83 mov byte ptr [bp - 2], al
+3b86 mov di, word ptr [bp - 2]
+3b89 mov al, byte ptr [di + 0x565]
+3b8d and al, 1
+3b8f mov byte ptr [bp - 1], 0
+3b93 mov byte ptr [bp - 2], al
+3b96 mov di, word ptr [bp - 2]
+3b99 jmp 0x3b9d
+3b9b xor di, di
+3b9d test di, di
+3b9f je 0x3ba6
+3ba1 cmp bx, cx
+3ba3 jge 0x3ba6
+3ba5 dec bx
+3ba6 mov di, cx
+3ba8 inc di
+3ba9 cmp di, bx
+3bab jge 0x3bc6
+3bad mov cx, di
+3baf mov si, dx
+3bb1 mov di, word ptr [bp - 4]
+3bb4 push di
+3bb5 mov ax, ds
+3bb7 mov es, ax
+3bb9 shr cx, 1
+3bbb rep movsw word ptr es:[di], word ptr [si]
+3bbd adc cx, cx
+3bbf rep movsb byte ptr es:[di], byte ptr [si]
+3bc1 pop di
+3bc2 jmp 0x3c06
+3bc4 jmp 0x3c03
+3bc6 mov di, word ptr [bp - 4]
+3bc9 mov si, dx
+3bcb push di
+3bcc mov al, byte ptr [si]
+3bce mov byte ptr [di], al
+3bd0 cmp al, 0
+3bd2 je 0x3be4
+3bd4 mov al, byte ptr [si + 1]
+3bd7 add si, 2
+3bda mov byte ptr [di + 1], al
+3bdd add di, 2
+3be0 cmp al, 0
+3be2 jne 0x3bcc
+3be4 pop di
+3be5 cmp cx, bx
+3be7 je 0x3c06
+3be9 mov dx, cx
+3beb add di, cx
+3bed sub dx, bx
+3bef xor al, al
+3bf1 mov cx, dx
+3bf3 push di
+3bf4 push ds
+3bf5 pop es
+3bf6 mov ah, al
+3bf8 shr cx, 1
+3bfa rep stosw word ptr es:[di], ax
+3bfc adc cx, cx
+3bfe rep stosb byte ptr es:[di], al
+3c00 pop di
+3c01 jmp 0x3c06
+3c03 call 0x1dc5
+3c06 mov ax, word ptr [bp - 4]
+3c09 jmp 0x3a74
+3c0c push bx
+3c0d push si
+3c0e mov bx, ax
+3c10 cmp word ptr [0x562], 0
+3c15 je 0x3c25
+3c17 mov al, byte ptr [bx]
+3c19 xor ah, ah
+3c1b mov si, ax
+3c1d mov al, byte ptr [si + 0x565]
+3c21 and al, 1
+3c23 jmp 0x3c27
+3c25 xor ax, ax
+3c27 test ax, ax
+3c29 je 0x3c35
+3c2b mov ah, byte ptr [bx]
+3c2d mov bl, byte ptr [bx + 1]
+3c30 mov al, bl
+3c32 pop si
+3c33 pop bx
+3c34 ret 
+3c35 mov al, byte ptr [bx]
+3c37 xor ah, ah
+3c39 pop si
+3c3a pop bx
+3c3b ret 
+3c3c push bx
+3c3d mov bx, dx
+3c3f test ah, 0xff
+3c42 je 0x3c4b
+3c44 mov byte ptr [bx], ah
+3c46 mov byte ptr [bx + 1], al
+3c49 jmp 0x3c4d
+3c4b mov byte ptr [bx], al
+3c4d mov ax, bx
+3c4f pop bx
+3c50 ret 
+3c51 test ah, 0xff
+3c54 je 0x3c64
+3c56 mov byte ptr [0x72e], 0
+3c5b mov byte ptr [0x72c], ah
+3c5f mov byte ptr [0x72d], al
+3c62 jmp 0x3c6c
+3c64 mov byte ptr [0x72d], 0
+3c69 mov byte ptr [0x72c], al
+3c6c mov ax, 0x72c
+3c6f ret 
+3c70 push bx
+3c71 push cx
+3c72 push dx
+3c73 push si
+3c74 push di
+3c75 push es
+3c76 push ds
+3c77 mov ax, 0x6300
+3c7a int 0x21
+3c7c jae 0x3c84
+3c7e xor si, si
+3c80 xor ax, ax
+3c82 mov ds, ax
+3c84 mov di, ds
+3c86 pop ds
+3c87 test di, di
+3c89 jne 0x3c8f
+3c8b test si, si
+3c8d je 0x3ca4
+3c8f mov es, di
+3c91 cmp word ptr es:[si], 0
+3c95 jne 0x3c9e
+3c97 cmp word ptr es:[si + 2], 0
+3c9c je 0x3ca4
+3c9e mov word ptr [0x562], 1
+3ca4 pop es
+3ca5 pop di
+3ca6 pop si
+3ca7 pop dx
+3ca8 pop cx
+3ca9 pop bx
+3caa ret 
+3cab push bx
+3cac push si
+3cad push di
+3cae mov bx, ax
+3cb0 mov si, dx
+3cb2 lea dx, [bx + 1]
+3cb5 cmp word ptr [0x562], 0
+3cba je 0x3cf5
+3cbc mov al, byte ptr [bx]
+3cbe xor ah, ah
+3cc0 mov word ptr [si], ax
+3cc2 test ax, ax
+3cc4 je 0x3cfd
+3cc6 mov bx, dx
+3cc8 cmp word ptr [0x562], 0
+3ccd je 0x3cdb
+3ccf mov al, byte ptr [si]
+3cd1 mov di, ax
+3cd3 mov al, byte ptr [di + 0x565]
+3cd7 and al, 1
+3cd9 jmp 0x3cdd
+3cdb xor al, al
+3cdd test ax, ax
+3cdf je 0x3cfd
+3ce1 cmp byte ptr [bx], 0
+3ce4 je 0x3cef
+3ce6 mov dh, byte ptr [si]
+3ce8 mov dl, byte ptr [bx]
+3cea inc bx
+3ceb mov word ptr [si], dx
+3ced jmp 0x3cfd
+3cef dec bx
+3cf0 mov byte ptr [bx], 0
+3cf3 jmp 0x3cfd
+3cf5 mov al, byte ptr [bx]
+3cf7 xor ah, ah
+3cf9 mov bx, dx
+3cfb mov word ptr [si], ax
+3cfd mov ax, bx
+3cff pop di
+3d00 pop si
+3d01 pop bx
+3d02 ret 
+3d03 push bx
+3d04 push dx
+3d05 push si
+3d06 mov bx, ax
+3d08 cmp word ptr [0x562], 0
+3d0d je 0x3d3d
+3d0f mov al, byte ptr [bx]
+3d11 xor ah, ah
+3d13 test ax, ax
+3d15 je 0x3d41
+3d17 inc bx
+3d18 cmp word ptr [0x562], 0
+3d1d je 0x3d2c
+3d1f mov si, ax
+3d21 xor dh, dh
+3d23 mov dl, byte ptr [si + 0x565]
+3d27 and dl, 1
+3d2a jmp 0x3d2e
+3d2c xor dx, dx
+3d2e test dx, dx
+3d30 je 0x3d41
+3d32 cmp byte ptr [bx], 0
+3d35 je 0x3d41
+3d37 mov ah, al
+3d39 mov al, byte ptr [bx]
+3d3b jmp 0x3d41
+3d3d mov al, byte ptr [bx]
+3d3f xor ah, ah
+3d41 pop si
+3d42 pop dx
+3d43 pop bx
+3d44 ret 
+3d45 push bx
+3d46 push dx
+3d47 push si
+3d48 mov bx, ax
+3d4a lea dx, [bx + 1]
+3d4d cmp word ptr [0x562], 0
+3d52 je 0x3d78
+3d54 mov al, byte ptr [bx]
+3d56 xor ah, ah
+3d58 test ax, ax
+3d5a je 0x3d7a
+3d5c mov bx, dx
+3d5e cmp word ptr [0x562], 0
+3d63 je 0x3d6f
+3d65 mov si, ax
+3d67 mov al, byte ptr [si + 0x565]
+3d6b and al, 1
+3d6d jmp 0x3d71
+3d6f xor al, al
+3d71 test ax, ax
+3d73 je 0x3d7a
+3d75 inc bx
+3d76 jmp 0x3d7a
+3d78 mov bx, dx
+3d7a mov ax, bx
+3d7c jmp 0x3d41
+3d7e push bx
+3d7f push cx
+3d80 push si
+3d81 push di
+3d82 push bp
+3d83 mov bp, sp
+3d85 sub sp, 2
+3d88 mov di, word ptr [0x562]
+3d8c mov cx, ax
+3d8e mov word ptr [bp - 2], dx
+3d91 cmp ax, dx
+3d93 jb 0x3d99
+3d95 xor ax, ax
+3d97 jmp 0x3deb
+3d99 mov ax, dx
+3d9b dec ax
+3d9c test di, di
+3d9e je 0x3deb
+3da0 mov bx, ax
+3da2 je 0x3db2
+3da4 mov al, byte ptr [bx]
+3da6 xor ah, ah
+3da8 mov si, ax
+3daa mov al, byte ptr [si + 0x565]
+3dae and al, 1
+3db0 jmp 0x3db4
+3db2 xor ax, ax
+3db4 test ax, ax
+3db6 je 0x3dbd
+3db8 lea ax, [bx - 1]
+3dbb jmp 0x3deb
+3dbd dec bx
+3dbe cmp cx, bx
+3dc0 ja 0x3dda
+3dc2 test di, di
+3dc4 je 0x3dd4
+3dc6 mov al, byte ptr [bx]
+3dc8 xor ah, ah
+3dca mov si, ax
+3dcc mov al, byte ptr [si + 0x565]
+3dd0 and al, 1
+3dd2 jmp 0x3dd6
+3dd4 xor ax, ax
+3dd6 test ax, ax
+3dd8 jne 0x3dbd
+3dda mov ax, word ptr [bp - 2]
+3ddd sub ax, bx
+3ddf mov bx, 2
+3de2 cdq 
+3de3 idiv bx
+3de5 mov ax, word ptr [bp - 2]
+3de8 dec ax
+3de9 sub ax, dx
+3deb mov word ptr [0x562], di
+3def mov sp, bp
+3df1 pop bp
+3df2 pop di
+3df3 pop si
+3df4 pop cx
+3df5 pop bx
+3df6 ret 
+3df7 push cx
+3df8 push si
+3df9 push di
+3dfa push es
+3dfb mov si, dx
+3dfd mov dx, bx
+3dff test bx, bx
+3e01 je 0x3e20
+3e03 mov bx, ds
+3e05 mov di, ax
+3e07 mov es, bx
+3e09 push di
+3e0a mov cx, 0xffff
+3e0d xor ax, ax
+3e0f repne scasb al, byte ptr es:[di]
+3e11 dec di
+3e12 mov cx, dx
+3e14 lodsb al, byte ptr [si]
+3e15 stosb byte ptr es:[di], al
+3e16 test al, al
+3e18 loopne 0x3e14
+3e1a je 0x3e1f
+3e1c mov byte ptr es:[di], ah
+3e1f pop ax
+3e20 pop es
+3e21 pop di
+3e22 pop si
+3e23 pop cx
+3e24 ret 
+3e25 add byte ptr [bx + si], al
+3e27 add byte ptr [bx + si], al
+3e29 add byte ptr [bx + si], al
+3e2b add byte ptr [bx + si], al
+3e2d add byte ptr [bx + si], al
+3e2f add byte ptr [bx + di], al
+3e31 add word ptr [bx + di], ax
+3e33 add word ptr [bx + di], ax
+3e35 add word ptr [bx + di], ax
+3e37 add word ptr [bx + di], ax
+3e39 add word ptr [bx + di], ax
+3e3b add word ptr [bx + di], ax
+3e3d add word ptr [bx + di], ax
+3e3f add word ptr [bx + di], ax
+3e41 add word ptr [bx + di], ax
+3e43 add word ptr [bx + di], ax
+3e45 add word ptr [bx + di], ax
+3e47 add word ptr [bx + di], ax
+3e49 add word ptr [bx + di], ax
+3e4b add word ptr [bx + di], ax
+3e4d add word ptr [bx + di], ax
+3e4f add word ptr [bx + si], ax
+3e51 add byte ptr [si + 0x4f], al
+3e54 push bx
+3e55 xor al, 0x47
+3e57 push ax
+3e58 inc cx
+3e59 push sp
+3e5a dec ax
+3e5b add byte ptr [bx + si + 0x41], dl
+3e5e push sp
+3e5f dec ax
+3e60 add byte ptr [bp + si + 0x62], dh
+3e63 add byte ptr [si + 0x6f], ah
+3e66 jae 0x3e9c
+3e68 ja 0x3e99
+3e6b js 0x3ed3
+3e6e add dl, bl

@@ -1,0 +1,7468 @@
+hdr 0x40 cs:ip 0x0 0xfa2 ss 0x4b6
+['0x0', '0x40d'] 6
+intro.exe at img 0x4546
+0000 int3 
+0001 jmp 0
+0003 nop 
+0004 nop 
+0005 nop 
+0006 nop 
+0007 add byte ptr [bx + si - 0x48], dl
+000a or al, byte ptr [bx + si]
+000c call 0x535
+000f pop ax
+0010 push bx
+0011 push cx
+0012 push dx
+0013 push di
+0014 xor ah, ah
+0016 call 0x569
+0019 mov dl, al
+001b xor dh, dh
+001d mov ax, dx
+001f call 0x577
+0022 test ax, ax
+0024 je 0x4f
+0026 mov di, dx
+0028 sub di, 0x41 ; '-ROM station ( %c: ) is niet correct!\n'
+002b mov ax, 0x1500
+002e xor bx, bx
+0030 int 0x2f
+0032 mov ax, bx
+0034 or ax, ax
+0036 je 0x41
+0038 mov ax, 0x150b
+003b mov cx, di
+003d int 0x2f
+003f jmp 0x44
+0041 mov ax, 0xffff
+0044 test ax, ax
+0046 jg 0x4c
+0048 xor ax, ax
+004a jmp 0x4f
+004c mov ax, 1
+004f pop di
+0050 pop dx
+0051 pop cx
+0052 pop bx
+0053 ret 
+0054 mov ax, 0x1c
+0057 call 0x535
+005a push dx
+005b push si
+005c push di
+005d push bp
+005e mov bp, sp
+0060 sub sp, 0xe
+0063 mov ax, ds
+0065 mov es, ax
+0067 lea di, [bp - 0xe]
+006a mov si, 0x63b ; 'D:\\INTRO.IMG'
+006d movsw word ptr es:[di], word ptr [si]
+006e movsw word ptr es:[di], word ptr [si]
+006f movsw word ptr es:[di], word ptr [si]
+0070 movsw word ptr es:[di], word ptr [si]
+0071 movsw word ptr es:[di], word ptr [si]
+0072 movsw word ptr es:[di], word ptr [si]
+0073 movsb byte ptr es:[di], byte ptr [si]
+0074 mov dl, 0x41 ; '-ROM station ( %c: ) is niet correct!\n'
+0076 jmp 0xb8
+0078 mov al, dl
+007a xor ah, ah
+007c call 8
+007f cmp ax, 1
+0082 jne 0xb6
+0084 mov byte ptr [0x9ea], dl
+0088 mov byte ptr [bp - 0xe], dl
+008b mov ax, 0x31 ; 'NOCD'
+008e call 0x587
+0091 test ax, ax
+0093 jne 0xcd
+0095 xor dx, dx
+0097 lea ax, [bp - 0xe]
+009a call 0x5e8
+009d test ax, ax
+009f je 0xcd
+00a1 mov al, byte ptr [0x9ea]
+00a4 xor ah, ah
+00a6 call 0x569
+00a9 push ax
+00aa mov ax, 0x36 ; 'Gevonden CD-ROM station ( %c: ) is niet correct!\n'
+00ad push ax
+00ae call 0x60b
+00b1 add sp, 4
+00b4 jmp 0xc7
+00b6 inc dl
+00b8 cmp dl, 0x5a ; 'iet correct!\n'
+00bb jb 0x78
+00bd mov ax, 0x68 ; 'Geen CD-ROM drive gevonden!\n'
+00c0 push ax
+00c1 call 0x60b
+00c4 add sp, 2
+00c7 mov ax, 1
+00ca call 0x62c
+00cd mov sp, bp
+00cf pop bp
+00d0 pop di
+00d1 pop si
+00d2 pop dx
+00d3 ret 
+00d4 push ax
+00d5 mov ax, 0xa2 ; '────────────────────────────────────────────────────────────'
+00d8 call 0x535
+00db pop ax
+00dc push bx
+00dd push cx
+00de push si
+00df push bp
+00e0 mov bp, sp
+00e2 sub sp, 0x96 ; '┌───────────────────────────────────────────────────────────'
+00e6 sub bp, 0x82
+00ea mov si, ax
+00ec mov ax, dx
+00ee lea dx, [bp + 0x78]
+00f1 push dx
+00f2 lea cx, [bp + 0x6e]
+00f5 lea bx, [bp - 0x14]
+00f8 lea dx, [bp + 0x7e]
+00fb call 0x67f
+00fe lea ax, [bp + 0x78]
+0101 push ax
+0102 lea cx, [bp + 0x6e]
+0105 lea bx, [bp - 0x14]
+0108 mov dx, 0x85
+010b mov ax, si
+010d call 0x75a
+0110 mov dx, 0x86
+0113 mov ax, si
+0115 call 0xad3
+0118 test ax, ax
+011a jne 0x130
+011c lea ax, [bp + 0x78]
+011f push ax
+0120 lea cx, [bp + 0x6e]
+0123 mov bx, 0x85
+0126 mov dx, 0x9ea
+0129 mov ax, si
+012b call 0x75a
+012e jmp 0x135
+0130 je 0x135
+0132 call 0xb75
+0135 mov ax, si
+0137 lea sp, [bp + 0x82]
+013b pop bp
+013c pop si
+013d pop cx
+013e pop bx
+013f ret 
+0140 push ax
+0141 mov ax, 4
+0144 call 0x535
+0147 pop ax
+0148 push dx
+0149 mov dx, 0x88
+014c call 0xad3
+014f test ax, ax
+0151 je 0x159
+0153 call 0xb75
+0156 mov ax, 1
+0159 pop dx
+015a ret 
+015b mov ax, 0xa
+015e call 0x535
+0161 push bx
+0162 push cx
+0163 push dx
+0164 push si
+0165 mov si, 2
+0168 xor cx, cx
+016a jmp 0x18a
+016c mov bx, cx
+016e shl bx, 1
+0170 mov dx, word ptr [bx + 0x648]
+0174 mov bx, 0x9eb
+0177 mov ax, 0x8b ; 'dos4gw.exe'
+017a call 0xca3
+017d cmp byte ptr [0x9eb], 0
+0182 je 0x189
+0184 mov ax, 0x9eb
+0187 jmp 0x191
+0189 inc cx
+018a cmp cx, si
+018c jl 0x16c
+018e mov ax, 0x8b ; 'dos4gw.exe'
+0191 pop si
+0192 jmp 0x50
+0195 mov ax, 4
+0198 call 0x535
+019b call 0x1d9
+019e mov ax, 0x1da ; '\n \n U kunt het spel opstarten door RACE in te typen en op [E'
+01a1 push ax
+01a2 call 0x60b
+01a5 add sp, 2
+01a8 mov ax, 0x229 ; '\n \n Veel plezier !\n'
+01ab push ax
+01ac call 0x60b
+01af add sp, 2
+01b2 xor ax, ax
+01b4 jmp 0x62c
+01b7 push ax
+01b8 mov ax, 0xa
+01bb call 0x535
+01be pop ax
+01bf push bx
+01c0 mov bx, ax
+01c2 call 0x1d9
+01c5 push dx
+01c6 push bx
+01c7 mov dx, 0x23d ; '\nMotor error : onbekend argument van %s ( %d )\n'
+01ca push dx
+01cb call 0x60b
+01ce add sp, 6
+01d1 pop bx
+01d2 ret 
+01d3 mov ax, 2
+01d6 call 0x535
+01d9 mov ax, 4
+01dc call 0x535
+01df mov ax, 0x96 ; '┌───────────────────────────────────────────────────────────'
+01e2 push ax
+01e3 call 0x60b
+01e6 add sp, 2
+01e9 mov ax, 0xe7 ; '│                                  Redcats Razende Reken Rac'
+01ec push ax
+01ed call 0x60b
+01f0 add sp, 2
+01f3 mov ax, 0x138 ; '│                                 (c) 1996 Davilex Software '
+01f6 push ax
+01f7 call 0x60b
+01fa add sp, 2
+01fd mov ax, 0x189 ; '╘═══════════════════════════════════════════════════════════'
+0200 push ax
+0201 call 0x60b
+0204 add sp, 2
+0207 ret 
+0208 push ax
+0209 mov ax, 8
+020c call 0x535
+020f pop ax
+0210 push dx
+0211 mov dx, ax
+0213 call 0x1d9
+0216 push dx
+0217 mov dx, 0x26d ; '\n\n %s bevindt zich niet in de geïnstalleerde directory.\n'
+021a push dx
+021b call 0x60b
+021e add sp, 4
+0221 mov dx, 0x2a6 ; "\n Probeer Redcat's Razende Rekenrace opnieuw te installeren."
+0224 push dx
+0225 call 0x60b
+0228 add sp, 2
+022b pop dx
+022c ret 
+022d push ax
+022e mov ax, 8
+0231 call 0x535
+0234 pop ax
+0235 push dx
+0236 mov dx, ax
+0238 call 0x1d9
+023b push dx
+023c mov dx, 0x2e5 ; '\n\n Het programma %s mag niet vanuit de CD-ROM uitgevoerd wor'
+023f push dx
+0240 call 0x60b
+0243 add sp, 4
+0246 mov dx, 0x327 ; " De installatie van Redcat's Razende Rekenrace is waarschijn"
+0249 push dx
+024a call 0x60b
+024d add sp, 2
+0250 mov dx, 0x378 ; " Probeer Redcat's Razende Rekenrace opnieuw te installeren.\n"
+0253 jmp 0x224
+0255 push ax
+0256 mov ax, 8
+0259 call 0x535
+025c pop ax
+025d push dx
+025e mov dx, ax
+0260 call 0x1d9
+0263 push dx
+0264 mov dx, 0x3b6 ; '\n\n Het programma %s kan niet uitgevoerd worden.\n'
+0267 push dx
+0268 call 0x60b
+026b add sp, 4
+026e mov dx, 0x3e7 ; " De installatie van Redcat's Razende Rekenrace is waarschijn"
+0271 push dx
+0272 call 0x60b
+0275 add sp, 2
+0278 mov dx, 0x438 ; " Probeer Redcat's Razende Rekenrace opnieuw te installeren.\n"
+027b jmp 0x224
+027d push ax
+027e mov ax, 0xc6 ; '──────────────────────────────╖\n'
+0281 call 0x535
+0284 pop ax
+0285 push bx
+0286 push cx
+0287 push si
+0288 push di
+0289 push bp
+028a mov bp, sp
+028c sub sp, 0xba ; '──────────────────────────────────────────╖\n'
+0290 sub bp, 0x80 ; 'en!\n'
+0294 mov di, ax
+0296 mov word ptr [bp + 0x7e], dx
+0299 mov ax, 0x476 ; 'intro.exe'
+029c call 0x140
+029f test ax, ax
+02a1 je 0x2f6
+02a3 call 0x15b
+02a6 mov word ptr [bp + 0x56], ax
+02a9 mov dx, 0x476 ; 'intro.exe'
+02ac lea ax, [bp - 0x3a]
+02af call 0xd4
+02b2 mov word ptr [bp + 0x58], ax
+02b5 mov ax, 1
+02b8 mov dx, 2
+02bb jmp 0x2cc
+02bd mov bx, ax
+02bf shl bx, 1
+02c1 add bx, word ptr [bp + 0x7e]
+02c4 mov dx, word ptr [bx]
+02c6 mov word ptr [bp + si + 0x56], dx
+02c9 mov dx, cx
+02cb inc ax
+02cc mov cx, dx
+02ce inc cx
+02cf mov si, dx
+02d1 shl si, 1
+02d3 cmp ax, di
+02d5 jl 0x2bd
+02d7 mov word ptr [bp + si + 0x56], 0
+02dc lea bx, [bp + 0x56]
+02df mov dx, word ptr [bp + 0x56]
+02e2 xor ax, ax
+02e4 call 0xd87
+02e7 test ax, ax
+02e9 jge 0x2f6
+02eb mov ax, 0x476 ; 'intro.exe'
+02ee call 0x255
+02f1 xor ax, ax
+02f3 call 0x62c
+02f6 lea sp, [bp + 0x80]
+02fa pop bp
+02fb pop di
+02fc jmp 0x13c
+02ff push ax
+0300 mov ax, 0x34
+0303 call 0x535
+0306 pop ax
+0307 push cx
+0308 push si
+0309 push di
+030a push bp
+030b mov bp, sp
+030d sub sp, 0x2a
+0310 mov si, ax
+0312 mov cx, dx
+0314 cmp ax, 0x2b
+0317 jb 0x332
+0319 jbe 0x37f
+031b cmp ax, 0x65
+031e jb 0x32a
+0320 jbe 0x37c
+0322 cmp ax, 0xff ; '           Redcats Razende Reken Race                 ║\n'
+0325 je 0x392
+0327 jmp 0x408
+032a cmp ax, 0x64 ; 't!\n'
+032d je 0x394
+032f jmp 0x408
+0332 cmp ax, 0x28 ; 'ATH'
+0335 jb 0x33e
+0337 jbe 0x341
+0339 cmp ax, 0x2a
+033c je 0x3ae
+033e jmp 0x408
+0341 call 0x15b
+0344 mov word ptr [bp - 0x2a], ax
+0347 mov word ptr [bp - 0x28], 0x480 ; 'rrr.exe'
+034c mov ax, 1
+034f mov dx, 2
+0352 jmp 0x361
+0354 mov si, ax
+0356 shl si, 1
+0358 add si, bx
+035a mov si, word ptr [si]
+035c mov word ptr [bp + di - 0x2a], si
+035f inc dx
+0360 inc ax
+0361 mov di, dx
+0363 shl di, 1
+0365 cmp ax, cx
+0367 jl 0x354
+0369 mov word ptr [bp + di - 0x2a], 0
+036e lea bx, [bp - 0x2a]
+0371 mov dx, word ptr [bp - 0x2a]
+0374 xor ax, ax
+0376 call 0xd87
+0379 jmp 0x418
+037c jmp 0x403
+037f call 0x15b
+0382 mov word ptr [bp - 0x2a], ax
+0385 mov word ptr [bp - 0x28], 0x488 ; 'reken.exe'
+038a mov ax, 1
+038d mov dx, 2
+0390 jmp 0x3a4
+0392 jmp 0x3fe
+0394 jmp 0x415
+0397 mov si, ax
+0399 shl si, 1
+039b add si, bx
+039d mov si, word ptr [si]
+039f mov word ptr [bp + di - 0x2a], si
+03a2 inc dx
+03a3 inc ax
+03a4 mov di, dx
+03a6 shl di, 1
+03a8 cmp ax, cx
+03aa jl 0x397
+03ac jmp 0x369
+03ae call 0x15b
+03b1 mov word ptr [bp - 0x2a], ax
+03b4 mov word ptr [bp - 0x28], 0x492 ; 'rrrmenu.exe'
+03b9 mov ax, 1
+03bc mov dx, 2
+03bf jmp 0x3d0
+03c1 mov di, ax
+03c3 shl di, 1
+03c5 add di, bx
+03c7 mov dx, word ptr [di]
+03c9 mov word ptr [bp + si - 0x2a], dx
+03cc mov dx, word ptr [bp - 2]
+03cf inc ax
+03d0 mov si, dx
+03d2 inc si
+03d3 mov word ptr [bp - 2], si
+03d6 mov si, dx
+03d8 shl si, 1
+03da cmp ax, cx
+03dc jl 0x3c1
+03de cmp byte ptr [0x63a], 0
+03e3 je 0x3f2
+03e5 mov word ptr [bp + si - 0x2a], 0x49e
+03ea mov byte ptr [0x63a], 0
+03ef mov dx, word ptr [bp - 2]
+03f2 mov si, dx
+03f4 shl si, 1
+03f6 mov word ptr [bp + si - 0x2a], 0
+03fb jmp 0x36e
+03fe xor ax, ax
+0400 call 0x62c
+0403 xor ax, ax
+0405 call 0x62c
+0408 mov dx, si
+040a mov ax, 0x492 ; 'rrrmenu.exe'
+040d call 0x1b7
+0410 xor ax, ax
+0412 call 0x62c
+0415 mov ax, 0x64 ; 't!\n'
+0418 mov sp, bp
+041a pop bp
+041b pop di
+041c pop si
+041d pop cx
+041e ret 
+041f push ax
+0420 mov ax, 0x136
+0423 call 0x535
+0426 pop ax
+0427 push bx
+0428 push cx
+0429 push si
+042a push di
+042b push bp
+042c mov bp, sp
+042e sub sp, 0x126 ; '               ║\n'
+0432 push ax
+0433 sub bp, 0x114 ; 'zende Reken Race                 ║\n'
+0437 mov di, dx
+0439 mov si, 0x2a
+043c call 0x4e2
+043f cmp word ptr [0x654], 0
+0444 jne 0x449
+0446 call 0x195
+0449 call 0x54
+044c mov dx, 0x4a1 ; 'motor.exe'
+044f lea ax, [bp - 0x12]
+0452 call 0xd4
+0455 lea ax, [bp + 0x10a]
+0459 push ax
+045a lea cx, [bp + 0x100]
+045e lea bx, [bp + 0x7e]
+0461 lea dx, [bp + 0x110]
+0465 lea ax, [bp - 0x12]
+0468 call 0x67f
+046b mov al, byte ptr [0x9ea]
+046e cmp al, byte ptr [bp + 0x110]
+0472 jne 0x47a
+0474 lea ax, [bp - 0x12]
+0477 call 0x22d
+047a mov ax, 0x4ab ; 'DOS4G=QUIET'
+047d call 0xd91
+0480 cmp word ptr [0x69a], 0
+0485 jne 0x48f
+0487 mov dx, di
+0489 mov ax, word ptr [bp - 0x14]
+048c call 0x27d
+048f mov bx, di
+0491 mov dx, word ptr [bp - 0x14]
+0494 mov ax, si
+0496 call 0x2ff
+0499 mov si, ax
+049b jmp 0x48f
+049d push ax
+049e mov ax, 0xc
+04a1 call 0x535
+04a4 pop ax
+04a5 push cx
+04a6 push si
+04a7 push di
+04a8 push bp
+04a9 mov bp, sp
+04ab sub sp, 2
+04ae mov cx, ax
+04b0 mov di, dx
+04b2 mov word ptr [bp - 2], bx
+04b5 test dx, dx
+04b7 je 0x4d9
+04b9 mov bx, 1
+04bc jmp 0x4d5
+04be mov si, bx
+04c0 shl si, 1
+04c2 add si, word ptr [bp - 2]
+04c5 mov ax, word ptr [si]
+04c7 mov dx, cx
+04c9 call 0x1202
+04cc test ax, ax
+04ce jne 0x4d4
+04d0 mov ax, bx
+04d2 jmp 0x4db
+04d4 inc bx
+04d5 cmp bx, di
+04d7 jl 0x4be
+04d9 xor ax, ax
+04db mov sp, bp
+04dd pop bp
+04de pop di
+04df pop si
+04e0 pop cx
+04e1 ret 
+04e2 push ax
+04e3 mov ax, 0xc
+04e6 call 0x535
+04e9 pop ax
+04ea push bx
+04eb push cx
+04ec push si
+04ed push bp
+04ee mov bp, sp
+04f0 push ax
+04f1 mov si, dx
+04f3 xor cx, cx
+04f5 mov ax, cx
+04f7 shl ax, 1
+04f9 shl ax, 1
+04fb add ax, cx
+04fd shl ax, 1
+04ff add ax, 0x64c ; '/DAVILEX'
+0502 mov bx, si
+0504 mov dx, word ptr [bp - 2]
+0507 call 0x49d
+050a test ax, ax
+050c jle 0x513
+050e mov ax, 1
+0511 jmp 0x515
+0513 xor ax, ax
+0515 mov bx, cx
+0517 shl bx, 1
+0519 shl bx, 1
+051b add bx, cx
+051d shl bx, 1
+051f mov word ptr [bx + 0x654], ax
+0523 inc cx
+0524 cmp cx, 0xe
+0527 jl 0x4f5
+0529 mov sp, bp
+052b pop bp
+052c pop si
+052d pop cx
+052e pop bx
+052f ret 
+0530 mov word ptr [0x6d8], ss
+0534 ret 
+0535 cmp ax, sp
+0537 jae 0x54c
+0539 sub ax, sp
+053b neg ax
+053d cmp ax, word ptr [0x6ee]
+0541 ja 0x54b
+0543 mov ax, ss
+0545 cmp ax, word ptr [0x6d8]
+0549 je 0x54c
+054b ret 
+054c push cs
+054d pop dx
+054e mov ax, 0x557
+0551 mov bx, 1
+0554 call 0x124b
+0557 push bx
+0558 je 0x5bb
+055a arpl word ptr [bp + di + 0x20], bp
+055d dec di
+055e jbe 0x5c5
+0560 jb 0x5c8
+0562 insb byte ptr es:[di], dx
+0563 outsw dx, word ptr [si]
+0564 ja 0x587
+0566 or ax, 0xa
+0569 cmp ax, 0x61 ; 'rect!\n'
+056c jl 0x576
+056e cmp ax, 0x7a ; 'gevonden!\n'
+0571 jg 0x576
+0573 sub ax, 0x20
+0576 ret 
+0577 push bx
+0578 mov bx, ax
+057a mov bl, byte ptr [bx + 0x539]
+057e and bl, 0xc0 ; '────────────────────────────────────╖\n'
+0581 xor bh, ah
+0583 mov ax, bx
+0585 pop bx
+0586 ret 
+0587 push bx
+0588 push cx
+0589 push dx
+058a push si
+058b push di
+058c push es
+058d push bp
+058e mov bp, sp
+0590 push ax
+0591 mov si, word ptr [0x710]
+0595 test si, si
+0597 je 0x5dc
+0599 test ax, ax
+059b je 0x5dc
+059d mov di, ax
+059f mov ax, ds
+05a1 mov es, ax
+05a3 mov cx, 0xffff
+05a6 xor ax, ax
+05a8 repne scasb al, byte ptr es:[di]
+05aa not cx
+05ac dec cx
+05ad mov di, cx
+05af jmp 0x5d6
+05b1 mov dx, word ptr [bp - 2]
+05b4 mov bx, di
+05b6 mov ax, cx
+05b8 call 0x1262
+05bb test ax, ax
+05bd jne 0x5d3
+05bf mov bx, cx
+05c1 add bx, di
+05c3 mov al, byte ptr [bx]
+05c5 xor ah, ah
+05c7 cmp ax, 0x3d ; 'n CD-ROM station ( %c: ) is niet correct!\n'
+05ca jne 0x5d3
+05cc lea ax, [di + 1]
+05cf add ax, cx
+05d1 jmp 0x5de
+05d3 add si, 2
+05d6 mov cx, word ptr [si]
+05d8 test cx, cx
+05da jne 0x5b1
+05dc xor ax, ax
+05de mov sp, bp
+05e0 pop bp
+05e1 pop es
+05e2 pop di
+05e3 pop si
+05e4 pop dx
+05e5 pop cx
+05e6 pop bx
+05e7 ret 
+05e8 push bx
+05e9 push cx
+05ea mov bx, dx
+05ec mov dx, ax
+05ee mov ax, 0x4300
+05f1 int 0x21
+05f3 jb 0x603
+05f5 test bl, 2
+05f8 je 0x603
+05fa test cl, 1
+05fd je 0x603
+05ff mov ax, 0x600
+0602 stc 
+0603 sbb dx, dx
+0605 call 0x12b5
+0608 pop cx
+0609 pop bx
+060a ret 
+060b push bx
+060c push dx
+060d push bp
+060e mov bp, sp
+0610 sub sp, 2
+0613 lea ax, [bp + 0xa]
+0616 lea bx, [bp - 2]
+0619 mov dx, word ptr [bp + 8]
+061c mov word ptr [bp - 2], ax
+061f mov ax, 0x736
+0622 call 0x1328
+0625 mov sp, bp
+0627 pop bp
+0628 pop dx
+0629 pop bx
+062a ret 
+062b ret 
+062c push dx
+062d mov dx, ax
+062f call word ptr [0x6da]
+0633 call word ptr [0x6dc]
+0637 mov ax, dx
+0639 call 0x63e
+063c pop dx
+063d ret 
+063e push dx
+063f mov dx, ax
+0641 call word ptr [0x6dc]
+0645 call word ptr [0x6de]
+0649 mov ax, dx
+064b jmp 0x11a0
+064e push si
+064f push di
+0650 mov si, ax
+0652 mov di, dx
+0654 mov dx, bx
+0656 test ax, ax
+0658 je 0x67c
+065a cmp bx, cx
+065c jle 0x660
+065e mov dx, cx
+0660 mov ax, di
+0662 call 0x138f
+0665 mov cx, ax
+0667 mov bx, ax
+0669 mov dx, di
+066b mov ax, si
+066d call 0x15fc
+0670 mov dx, cx
+0672 mov ax, si
+0674 call 0x13c9
+0677 add si, ax
+0679 mov byte ptr [si], 0
+067c pop di
+067d pop si
+067e ret 
+067f push si
+0680 push di
+0681 push bp
+0682 mov bp, sp
+0684 sub sp, 8
+0687 mov si, ax
+0689 mov di, dx
+068b mov word ptr [bp - 8], bx
+068e mov word ptr [bp - 6], cx
+0691 cmp byte ptr [si], 0
+0694 je 0x6b4
+0696 mov al, byte ptr [si + 1]
+0699 xor ah, ah
+069b cmp ax, 0x3a ; 'nden CD-ROM station ( %c: ) is niet correct!\n'
+069e jne 0x6b4
+06a0 test dx, dx
+06a2 je 0x6af
+06a4 mov al, byte ptr [si]
+06a6 mov byte ptr [di + 1], 0x3a ; 'nden CD-ROM station ( %c: ) is niet correct!\n'
+06aa mov byte ptr [di], al
+06ac mov byte ptr [di + 2], ah
+06af add si, 2
+06b2 jmp 0x6bb
+06b4 test di, di
+06b6 je 0x6bb
+06b8 mov byte ptr [di], 0
+06bb mov word ptr [bp - 2], si
+06be mov word ptr [bp - 4], si
+06c1 xor di, di
+06c3 cmp byte ptr [si], 0
+06c6 je 0x702
+06c8 mov ax, si
+06ca call 0x16d3
+06cd mov dx, ax
+06cf cmp ax, 0x2e
+06d2 jne 0x6d9
+06d4 mov di, si
+06d6 inc si
+06d7 jmp 0x6c3
+06d9 cmp word ptr [0x846], 0
+06de je 0x6ee
+06e0 mov bl, byte ptr [si]
+06e2 xor bh, bh
+06e4 mov al, byte ptr [bx + 0x849]
+06e8 and al, 1
+06ea xor ah, ah
+06ec jmp 0x6f0
+06ee xor ax, ax
+06f0 inc si
+06f1 add si, ax
+06f3 cmp dx, 0x5c ; 't correct!\n'
+06f6 je 0x6fd
+06f8 cmp dx, 0x2f
+06fb jne 0x6c3
+06fd mov word ptr [bp - 2], si
+0700 jmp 0x6c1
+0702 mov bx, word ptr [bp - 2]
+0705 mov cx, 0x81 ; 'n!\n'
+0708 mov dx, word ptr [bp - 4]
+070b mov ax, word ptr [bp - 8]
+070e sub bx, word ptr [bp - 4]
+0711 call 0x64e
+0714 test di, di
+0716 jne 0x71a
+0718 mov di, si
+071a mov cx, 8
+071d mov dx, word ptr [bp - 2]
+0720 mov bx, di
+0722 mov ax, word ptr [bp - 6]
+0725 sub bx, word ptr [bp - 2]
+0728 call 0x64e
+072b mov cx, 4
+072e mov ax, word ptr [bp + 8]
+0731 mov bx, si
+0733 mov dx, di
+0735 sub bx, di
+0737 call 0x64e
+073a mov sp, bp
+073c pop bp
+073d pop di
+073e pop si
+073f ret 2
+0742 push bx
+0743 mov bx, dx
+0745 cmp ax, 0x5c ; 't correct!\n'
+0748 je 0x74f
+074a cmp ax, 0x2f
+074d jne 0x758
+074f cmp word ptr [bx], 0
+0752 jne 0x756
+0754 mov word ptr [bx], ax
+0756 mov ax, word ptr [bx]
+0758 pop bx
+0759 ret 
+075a push si
+075b push di
+075c push bp
+075d mov bp, sp
+075f sub sp, 4
+0762 push ax
+0763 mov si, dx
+0765 mov word ptr [bp - 2], bx
+0768 mov bx, cx
+076a mov word ptr [bp - 4], 0
+076f mov cx, ax
+0771 test dx, dx
+0773 je 0x78c
+0775 cmp byte ptr [si], 0
+0778 je 0x78c
+077a mov al, byte ptr [si]
+077c mov si, cx
+077e inc word ptr [bp - 6]
+0781 mov byte ptr [si], al
+0783 mov si, word ptr [bp - 6]
+0786 inc word ptr [bp - 6]
+0789 mov byte ptr [si], 0x3a ; 'nden CD-ROM station ( %c: ) is niet correct!\n'
+078c mov si, word ptr [bp - 6]
+078f mov byte ptr [si], 0
+0792 cmp word ptr [bp - 2], 0
+0796 je 0x806
+0798 mov si, word ptr [bp - 2]
+079b cmp byte ptr [si], 0
+079e je 0x806
+07a0 mov ax, word ptr [bp - 2]
+07a3 lea dx, [bp - 4]
+07a6 mov di, word ptr [bp - 6]
+07a9 call 0x16d3
+07ac call 0x742
+07af call 0x1718
+07b2 mov si, ax
+07b4 push di
+07b5 mov al, byte ptr [si]
+07b7 mov byte ptr [di], al
+07b9 cmp al, 0
+07bb je 0x7cd
+07bd mov al, byte ptr [si + 1]
+07c0 add si, 2
+07c3 mov byte ptr [di + 1], al
+07c6 add di, 2
+07c9 cmp al, 0
+07cb jne 0x7b5
+07cd pop di
+07ce cmp word ptr [0x846], 0
+07d3 je 0x7e3
+07d5 mov al, byte ptr [di]
+07d7 xor ah, ah
+07d9 mov si, ax
+07db mov al, byte ptr [si + 0x849]
+07df and al, 1
+07e1 jmp 0x7e5
+07e3 xor ax, ax
+07e5 mov dx, word ptr [bp - 6]
+07e8 inc dx
+07e9 add dx, ax
+07eb mov word ptr [bp - 6], dx
+07ee cmp word ptr [0x846], 0
+07f3 je 0x808
+07f5 mov si, word ptr [bp - 2]
+07f8 mov al, byte ptr [si]
+07fa xor ah, ah
+07fc mov si, ax
+07fe mov al, byte ptr [si + 0x849]
+0802 and al, 1
+0804 jmp 0x80a
+0806 jmp 0x845
+0808 xor ax, ax
+080a mov dx, word ptr [bp - 2]
+080d inc dx
+080e add dx, ax
+0810 mov si, dx
+0812 mov word ptr [bp - 2], dx
+0815 cmp byte ptr [si], 0
+0818 jne 0x7a0
+081a cmp word ptr [bp - 4], 0
+081e jne 0x825
+0820 mov word ptr [bp - 4], 0x5c ; 't correct!\n'
+0825 mov dx, word ptr [bp - 6]
+0828 mov ax, cx
+082a call 0x1845
+082d mov si, ax
+082f mov al, byte ptr [si]
+0831 xor ah, ah
+0833 cmp ax, word ptr [bp - 4]
+0836 jne 0x83d
+0838 dec word ptr [bp - 6]
+083b jmp 0x845
+083d mov si, word ptr [bp - 6]
+0840 mov al, byte ptr [bp - 4]
+0843 mov byte ptr [si], al
+0845 cmp word ptr [bp - 4], 0
+0849 jne 0x850
+084b mov word ptr [bp - 4], 0x5c ; 't correct!\n'
+0850 mov si, word ptr [bp - 6]
+0853 inc si
+0854 test bx, bx
+0856 je 0x8ba
+0858 mov ax, bx
+085a lea dx, [bp - 4]
+085d call 0x16d3
+0860 call 0x742
+0863 cmp ax, word ptr [bp - 4]
+0866 je 0x877
+0868 mov di, word ptr [bp - 6]
+086b mov al, byte ptr [di]
+086d xor ah, ah
+086f cmp ax, word ptr [bp - 4]
+0872 jne 0x877
+0874 mov word ptr [bp - 6], si
+0877 xor cx, cx
+0879 lea dx, [bp - 4]
+087c mov ax, bx
+087e mov di, word ptr [bp - 6]
+0881 call 0x16d3
+0884 call 0x742
+0887 call 0x1718
+088a mov si, ax
+088c push di
+088d mov al, byte ptr [si]
+088f mov byte ptr [di], al
+0891 cmp al, 0
+0893 je 0x8a5
+0895 mov al, byte ptr [si + 1]
+0898 add si, 2
+089b mov byte ptr [di + 1], al
+089e add di, 2
+08a1 cmp al, 0
+08a3 jne 0x88d
+08a5 pop di
+08a6 cmp cx, word ptr [0x846]
+08aa je 0x8bc
+08ac mov al, byte ptr [di]
+08ae xor ah, ah
+08b0 mov si, ax
+08b2 mov al, byte ptr [si + 0x849]
+08b6 and al, 1
+08b8 jmp 0x8be
+08ba jmp 0x8e6
+08bc mov ax, cx
+08be mov dx, word ptr [bp - 6]
+08c1 inc dx
+08c2 add dx, ax
+08c4 mov word ptr [bp - 6], dx
+08c7 cmp cx, word ptr [0x846]
+08cb je 0x8db
+08cd mov al, byte ptr [bx]
+08cf xor ah, ah
+08d1 mov si, ax
+08d3 mov al, byte ptr [si + 0x849]
+08d7 and al, 1
+08d9 jmp 0x8dd
+08db mov ax, cx
+08dd inc bx
+08de add bx, ax
+08e0 cmp cl, byte ptr [bx]
+08e2 jne 0x879
+08e4 jmp 0x8f5
+08e6 mov bx, word ptr [bp - 6]
+08e9 mov al, byte ptr [bx]
+08eb xor ah, ah
+08ed cmp ax, word ptr [bp - 4]
+08f0 jne 0x8f5
+08f2 mov word ptr [bp - 6], si
+08f5 cmp word ptr [bp + 8], 0
+08f9 je 0x92c
+08fb mov bx, word ptr [bp + 8]
+08fe cmp byte ptr [bx], 0
+0901 je 0x92c
+0903 mov al, byte ptr [bx]
+0905 xor ah, ah
+0907 cmp ax, 0x2e
+090a je 0x915
+090c mov bx, word ptr [bp - 6]
+090f inc word ptr [bp - 6]
+0912 mov byte ptr [bx], 0x2e
+0915 mov bx, word ptr [bp + 8]
+0918 cmp byte ptr [bx], 0
+091b je 0x92c
+091d inc word ptr [bp + 8]
+0920 mov al, byte ptr [bx]
+0922 mov bx, word ptr [bp - 6]
+0925 inc word ptr [bp - 6]
+0928 mov byte ptr [bx], al
+092a jmp 0x915
+092c mov bx, word ptr [bp - 6]
+092f mov byte ptr [bx], 0
+0932 mov sp, bp
+0934 pop bp
+0935 pop di
+0936 pop si
+0937 ret 2
+093a push bx
+093b push cx
+093c push dx
+093d push si
+093e push bp
+093f mov bp, sp
+0941 sub sp, 2
+0944 mov bx, ax
+0946 mov al, byte ptr [bx]
+0948 xor ah, ah
+094a call 0x18be
+094d mov byte ptr [bp - 2], al
+0950 xor ah, ah
+0952 xor dx, dx
+0954 cmp ax, 0x72 ; 'M drive gevonden!\n'
+0957 je 0x96e
+0959 cmp ax, 0x77 ; 've gevonden!\n'
+095c je 0x96e
+095e cmp ax, 0x61 ; 'rect!\n'
+0961 je 0x96e
+0963 mov ax, 9
+0966 call 0x18cf
+0969 xor ax, ax
+096b jmp 0x9ed
+096e mov cl, byte ptr [bx + 1]
+0971 mov ax, dx
+0973 xor ch, ch
+0975 or al, 3
+0977 cmp cx, 0x2b
+097a jne 0x99b
+097c mov bl, byte ptr [bx + 2]
+097f mov dx, ax
+0981 xor bh, bh
+0983 or al, 0x40 ; 'D-ROM station ( %c: ) is niet correct!\n'
+0985 cmp bx, 0x62 ; 'ect!\n'
+0988 je 0x997
+098a cmp bx, 0x74 ; 'drive gevonden!\n'
+098d je 0x9cf
+098f cmp word ptr [0x841], 0x200 ; 'E in te typen en op [Enter] te drukken.\n'
+0995 jne 0x9cf
+0997 mov dx, ax
+0999 jmp 0x9cf
+099b mov si, dx
+099d or si, 0x40 ; 'D-ROM station ( %c: ) is niet correct!\n'
+09a0 cmp cx, 0x62 ; 'ect!\n'
+09a3 jne 0x9b6
+09a5 mov al, byte ptr [bx + 2]
+09a8 xor ah, ah
+09aa mov dx, si
+09ac cmp ax, 0x2b
+09af jne 0x9cf
+09b1 or si, 3
+09b4 jmp 0x9cd
+09b6 cmp cx, 0x74 ; 'drive gevonden!\n'
+09b9 jne 0x9c5
+09bb mov bl, byte ptr [bx + 2]
+09be xor bh, bh
+09c0 cmp bx, 0x2b
+09c3 jmp 0x995
+09c5 cmp word ptr [0x841], 0x200 ; 'E in te typen en op [Enter] te drukken.\n'
+09cb jne 0x9cf
+09cd mov dx, si
+09cf mov al, byte ptr [bp - 2]
+09d2 xor ah, ah
+09d4 cmp ax, 0x77 ; 've gevonden!\n'
+09d7 jne 0x9de
+09d9 or dl, 2
+09dc jmp 0x9eb
+09de cmp ax, 0x61 ; 'rect!\n'
+09e1 jne 0x9e8
+09e3 or dl, 0x82
+09e6 jmp 0x9eb
+09e8 or dl, 1
+09eb mov ax, dx
+09ed mov sp, bp
+09ef pop bp
+09f0 pop si
+09f1 pop dx
+09f2 pop cx
+09f3 pop bx
+09f4 ret 
+09f5 push si
+09f6 push di
+09f7 push bp
+09f8 mov bp, sp
+09fa mov si, word ptr [bp + 8]
+09fd mov di, ax
+09ff mov al, dl
+0a01 and byte ptr [si + 6], 0xfc ; '              Redcats Razende Reken Race                 ║\n'
+0a05 xor ah, ah
+0a07 or word ptr [si + 6], bx
+0a0a call 0x18be
+0a0d xor ah, ah
+0a0f cmp ax, 0x72 ; 'M drive gevonden!\n'
+0a12 jne 0xa2f
+0a14 xor al, al
+0a16 test bl, 2
+0a19 je 0xa1e
+0a1b mov ax, 2
+0a1e test bl, 0x40 ; 'D-ROM station ( %c: ) is niet correct!\n'
+0a21 je 0xa28
+0a23 or ah, 2
+0a26 jmp 0xa2b
+0a28 or ah, 1
+0a2b xor dx, dx
+0a2d jmp 0xa57
+0a2f test bl, 1
+0a32 je 0xa39
+0a34 mov ax, 0x22 ; 'DOS4GPATH'
+0a37 jmp 0xa3c
+0a39 mov ax, 0x21
+0a3c test bl, 0x80 ; 'en!\n'
+0a3f je 0xa45
+0a41 or al, 0x10
+0a43 jmp 0xa47
+0a45 or al, 0x40 ; 'D-ROM station ( %c: ) is niet correct!\n'
+0a47 test bl, 0x40 ; 'D-ROM station ( %c: ) is niet correct!\n'
+0a4a je 0xa51
+0a4c or ah, 2
+0a4f jmp 0xa54
+0a51 or ah, 1
+0a54 mov dx, 0x180 ; '      ║\n'
+0a57 push dx
+0a58 push cx
+0a59 push ax
+0a5a push di
+0a5b call 0x1914
+0a5e add sp, 8
+0a61 mov word ptr [si + 8], ax
+0a64 cmp word ptr [si + 8], -1
+0a68 jne 0xa73
+0a6a mov ax, si
+0a6c call 0x1b62
+0a6f xor ax, ax
+0a71 jmp 0xa9a
+0a73 mov word ptr [si + 2], 0
+0a78 mov word ptr [si + 4], 0
+0a7d mov word ptr [si + 0xa], 0
+0a82 test bl, 0x80 ; 'en!\n'
+0a85 je 0xa93
+0a87 mov dx, 2
+0a8a mov ax, si
+0a8c xor bx, bx
+0a8e xor cx, cx
+0a90 call 0x1bf3
+0a93 mov ax, si
+0a95 call 0x1cf2
+0a98 mov ax, si
+0a9a pop bp
+0a9b pop di
+0a9c pop si
+0a9d ret 2
+0aa0 push cx
+0aa1 push si
+0aa2 push di
+0aa3 mov di, ax
+0aa5 mov si, dx
+0aa7 mov cx, bx
+0aa9 mov ax, dx
+0aab call 0x93a
+0aae mov bx, ax
+0ab0 test ax, ax
+0ab2 je 0xacf
+0ab4 xor ax, ax
+0ab6 call 0x1ad2
+0ab9 mov dx, ax
+0abb test ax, ax
+0abd je 0xacd
+0abf push ax
+0ac0 mov al, byte ptr [si]
+0ac2 xor ah, ah
+0ac4 mov dx, ax
+0ac6 mov ax, di
+0ac8 call 0x9f5
+0acb mov dx, ax
+0acd mov ax, dx
+0acf pop di
+0ad0 pop si
+0ad1 pop cx
+0ad2 ret 
+0ad3 push bx
+0ad4 xor bx, bx
+0ad6 call 0xaa0
+0ad9 pop bx
+0ada ret 
+0adb push bx
+0adc push dx
+0add push si
+0ade push di
+0adf mov si, ax
+0ae1 mov bx, word ptr [0xa82]
+0ae5 test bx, bx
+0ae7 je 0xb02
+0ae9 cmp si, word ptr [bx + 2]
+0aec jne 0xafe
+0aee test byte ptr [si + 6], 3
+0af2 je 0xb2c
+0af4 mov dx, 1
+0af7 mov ax, si
+0af9 call 0xc20
+0afc jmp 0xb2c
+0afe mov bx, word ptr [bx]
+0b00 jmp 0xae5
+0b02 mov di, 0xa7c
+0b05 mov bx, word ptr [di]
+0b07 test bx, bx
+0b09 je 0xb24
+0b0b cmp si, word ptr [bx + 2]
+0b0e jne 0xb20
+0b10 mov ax, word ptr [bx]
+0b12 mov word ptr [di], ax
+0b14 mov di, word ptr [0xa82]
+0b18 mov word ptr [bx], di
+0b1a mov word ptr [0xa82], bx
+0b1e jmp 0xb2c
+0b20 mov di, bx
+0b22 jmp 0xb05
+0b24 mov ax, 4
+0b27 call 0x18cf
+0b2a xor si, si
+0b2c mov ax, si
+0b2e pop di
+0b2f pop si
+0b30 pop dx
+0b31 pop bx
+0b32 ret 
+0b33 push cx
+0b34 push si
+0b35 push di
+0b36 mov di, ax
+0b38 mov si, dx
+0b3a mov ax, dx
+0b3c call 0x93a
+0b3f mov dx, ax
+0b41 test ax, ax
+0b43 jne 0xb49
+0b45 xor bx, bx
+0b47 jmp 0xb70
+0b49 mov ax, bx
+0b4b call 0xadb
+0b4e mov bx, ax
+0b50 test ax, ax
+0b52 je 0xb70
+0b54 mov byte ptr [bx + 6], 0
+0b58 and byte ptr [bx + 7], 0x40 ; 'D-ROM station ( %c: ) is niet correct!\n'
+0b5c mov bl, byte ptr [si]
+0b5e push ax
+0b5f xor bh, ah
+0b61 xor cx, cx
+0b63 mov si, bx
+0b65 mov ax, di
+0b67 mov bx, dx
+0b69 mov dx, si
+0b6b call 0x9f5
+0b6e mov bx, ax
+0b70 mov ax, bx
+0b72 jmp 0xacf
+0b75 push bx
+0b76 push dx
+0b77 mov bx, word ptr [0xa82]
+0b7b test bx, bx
+0b7d jne 0xb85
+0b7f mov ax, 0xffff
+0b82 pop dx
+0b83 pop bx
+0b84 ret 
+0b85 cmp ax, word ptr [bx + 2]
+0b88 je 0xb8e
+0b8a mov bx, word ptr [bx]
+0b8c jmp 0xb7b
+0b8e mov dx, 1
+0b91 call 0xb97
+0b94 pop dx
+0b95 pop bx
+0b96 ret 
+0b97 push bx
+0b98 mov bx, ax
+0b9a call 0xc20
+0b9d mov dx, ax
+0b9f mov ax, bx
+0ba1 call 0x1b62
+0ba4 mov ax, dx
+0ba6 pop bx
+0ba7 ret 
+0ba8 add ax, 0x30
+0bab cmp ax, 0x39 ; 'onden CD-ROM station ( %c: ) is niet correct!\n'
+0bae jle 0xbb3
+0bb0 add ax, 0x27 ; 'PATH'
+0bb3 ret 
+0bb4 push bx
+0bb5 push cx
+0bb6 push si
+0bb7 push di
+0bb8 push bp
+0bb9 mov bp, sp
+0bbb sub sp, 2
+0bbe mov si, ax
+0bc0 mov word ptr [bp - 2], dx
+0bc3 call 0x1d16
+0bc6 mov cl, 4
+0bc8 mov dx, ax
+0bca lea bx, [si + 4]
+0bcd mov byte ptr [si], 0x74 ; 'drive gevonden!\n'
+0bd0 mov di, si
+0bd2 mov ax, dx
+0bd4 xor ah, dh
+0bd6 and al, 0xf
+0bd8 call 0xba8
+0bdb mov byte ptr [bx], al
+0bdd dec bx
+0bde shr dx, cl
+0be0 cmp bx, di
+0be2 jne 0xbd2
+0be4 mov ax, word ptr [bp - 2]
+0be7 sar ax, cl
+0be9 xor ah, ah
+0beb and al, 0xf
+0bed mov byte ptr [si + 5], 0x5f ; 'orrect!\n'
+0bf1 call 0xba8
+0bf4 mov byte ptr [si + 6], al
+0bf7 mov ax, word ptr [bp - 2]
+0bfa xor ah, ah
+0bfc and al, 0xf
+0bfe call 0xba8
+0c01 mov byte ptr [si + 8], 0x2e
+0c05 mov byte ptr [si + 9], 0x74 ; 'drive gevonden!\n'
+0c09 mov byte ptr [si + 0xa], 0x6d ; 'CD-ROM drive gevonden!\n'
+0c0d mov byte ptr [si + 0xb], 0x70 ; 'ROM drive gevonden!\n'
+0c11 mov byte ptr [si + 0xc], 0
+0c15 mov byte ptr [si + 7], al
+0c18 mov sp, bp
+0c1a pop bp
+0c1b pop di
+0c1c pop si
+0c1d pop cx
+0c1e pop bx
+0c1f ret 
+0c20 push bx
+0c21 push cx
+0c22 push si
+0c23 push di
+0c24 push bp
+0c25 mov bp, sp
+0c27 sub sp, 0x12
+0c2a mov si, ax
+0c2c mov word ptr [bp - 2], dx
+0c2f cmp word ptr [si + 6], 0
+0c33 jne 0xc3a
+0c35 mov ax, 0xffff
+0c38 jmp 0xc18
+0c3a xor di, di
+0c3c test byte ptr [si + 7], 0x10
+0c40 je 0xc47
+0c42 call 0x1d1a
+0c45 mov di, ax
+0c47 mov ax, si
+0c49 call 0x1dda
+0c4c mov cx, dx
+0c4e cmp dx, -1
+0c51 jne 0xc58
+0c53 cmp ax, 0xffff
+0c56 je 0xc68
+0c58 mov dx, word ptr [si + 8]
+0c5b mov word ptr [bp - 4], dx
+0c5e mov bx, ax
+0c60 mov ax, word ptr [bp - 4]
+0c63 xor dx, dx
+0c65 call 0x1e20
+0c68 cmp word ptr [bp - 2], 0
+0c6c je 0xc76
+0c6e mov ax, word ptr [si + 8]
+0c71 call 0x1e5c
+0c74 or di, ax
+0c76 test byte ptr [si + 6], 8
+0c7a je 0xc87
+0c7c mov ax, word ptr [si + 4]
+0c7f call 0x1e87
+0c82 mov word ptr [si + 4], 0
+0c87 test byte ptr [si + 7], 8
+0c8b je 0xc9e
+0c8d mov dl, byte ptr [si + 0xd]
+0c90 lea ax, [bp - 0x12]
+0c93 xor dh, dh
+0c95 call 0xbb4
+0c98 lea ax, [bp - 0x12]
+0c9b call 0x1edd
+0c9e mov ax, di
+0ca0 jmp 0xc18
+0ca3 push cx
+0ca4 push si
+0ca5 push di
+0ca6 push bp
+0ca7 mov bp, sp
+0ca9 push ax
+0caa mov di, ax
+0cac mov si, dx
+0cae mov word ptr [bp - 2], bx
+0cb1 call 0x1ee0
+0cb4 mov bx, ax
+0cb6 xor dx, dx
+0cb8 mov ax, di
+0cba mov cx, word ptr [bx]
+0cbc call 0x5e8
+0cbf test ax, ax
+0cc1 jne 0xd11
+0cc3 mov al, byte ptr [di]
+0cc5 xor ah, ah
+0cc7 mov bx, word ptr [bp - 2]
+0cca cmp ax, 0x5c ; 't correct!\n'
+0ccd je 0xd07
+0ccf cmp ax, 0x2e
+0cd2 je 0xd07
+0cd4 cmp ax, 0x2f
+0cd7 je 0xd07
+0cd9 test al, al
+0cdb je 0xce5
+0cdd mov al, byte ptr [di + 1]
+0ce0 cmp ax, 0x3a ; 'nden CD-ROM station ( %c: ) is niet correct!\n'
+0ce3 je 0xd07
+0ce5 mov dx, 0x50 ; '%c: ) is niet correct!\n'
+0ce8 mov ax, word ptr [bp - 2]
+0ceb call 0x1ee8
+0cee mov ax, word ptr [bp - 2]
+0cf1 mov bx, word ptr [bp - 2]
+0cf4 call 0x1f66
+0cf7 add bx, ax
+0cf9 mov al, byte ptr [bx - 1]
+0cfc xor ah, ah
+0cfe cmp ax, 0x5c ; 't correct!\n'
+0d01 je 0xd07
+0d03 mov byte ptr [bx], 0x5c ; 't correct!\n'
+0d06 inc bx
+0d07 mov dx, di
+0d09 mov ax, bx
+0d0b call 0x1f7f
+0d0e jmp 0xd80
+0d11 mov ax, si
+0d13 call 0x587
+0d16 mov si, ax
+0d18 test ax, ax
+0d1a je 0xd7a
+0d1c cmp byte ptr [si], 0
+0d1f je 0xd7a
+0d21 mov bx, word ptr [bp - 2]
+0d24 cmp byte ptr [si], 0
+0d27 je 0xd38
+0d29 mov al, byte ptr [si]
+0d2b xor ah, ah
+0d2d cmp ax, 0x3b ; 'den CD-ROM station ( %c: ) is niet correct!\n'
+0d30 je 0xd38
+0d32 inc si
+0d33 mov byte ptr [bx], al
+0d35 inc bx
+0d36 jmp 0xd24
+0d38 cmp bx, word ptr [bp - 2]
+0d3b je 0xd72
+0d3d mov al, byte ptr [bx - 1]
+0d40 xor ah, ah
+0d42 cmp ax, 0x5c ; 't correct!\n'
+0d45 je 0xd55
+0d47 cmp ax, 0x2f
+0d4a je 0xd55
+0d4c cmp ax, 0x3a ; 'nden CD-ROM station ( %c: ) is niet correct!\n'
+0d4f je 0xd55
+0d51 mov byte ptr [bx], 0x5c ; 't correct!\n'
+0d54 inc bx
+0d55 mov dx, di
+0d57 mov ax, bx
+0d59 mov byte ptr [bx], 0
+0d5c call 0x1fbe
+0d5f mov ax, word ptr [bp - 2]
+0d62 xor dx, dx
+0d64 call 0x5e8
+0d67 test ax, ax
+0d69 jne 0xd72
+0d6b mov ax, cx
+0d6d call 0x18cf
+0d70 jmp 0xd80
+0d72 cmp byte ptr [si], 0
+0d75 je 0xd7a
+0d77 inc si
+0d78 jmp 0xd1c
+0d7a mov bx, word ptr [bp - 2]
+0d7d mov byte ptr [bx], 0
+0d80 mov sp, bp
+0d82 pop bp
+0d83 pop di
+0d84 pop si
+0d85 pop cx
+0d86 ret 
+0d87 push cx
+0d88 mov cx, word ptr [0x710]
+0d8c call 0x1ff1
+0d8f pop cx
+0d90 ret 
+0d91 push bx
+0d92 push cx
+0d93 push dx
+0d94 push si
+0d95 push di
+0d96 push es
+0d97 push bp
+0d98 mov bp, sp
+0d9a sub sp, 6
+0d9d push ax
+0d9e test ax, ax
+0da0 jne 0xda8
+0da2 mov ax, 0xffff
+0da5 jmp 0xece
+0da8 mov bx, ax
+0daa jmp 0xdb6
+0dac mov al, byte ptr [bx]
+0dae xor ah, ah
+0db0 cmp ax, 0x3d ; 'n CD-ROM station ( %c: ) is niet correct!\n'
+0db3 je 0xdbb
+0db5 inc bx
+0db6 cmp byte ptr [bx], 0
+0db9 jne 0xdac
+0dbb cmp byte ptr [bx], 0
+0dbe je 0xda2
+0dc0 cmp byte ptr [bx + 1], 0
+0dc4 jne 0xdcb
+0dc6 mov bx, 1
+0dc9 jmp 0xdcd
+0dcb xor bx, bx
+0dcd mov si, word ptr [0x710]
+0dd1 mov word ptr [bp - 4], si
+0dd4 test si, si
+0dd6 jne 0xe05
+0dd8 test bx, bx
+0dda je 0xde1
+0ddc xor ax, ax
+0dde jmp 0xece
+0de1 mov ax, 5
+0de4 call 0x2109
+0de7 mov bx, ax
+0de9 mov word ptr [bp - 4], ax
+0dec test ax, ax
+0dee je 0xda2
+0df0 mov word ptr [bx], si
+0df2 mov word ptr [bp - 2], si
+0df5 mov word ptr [bx + 2], si
+0df8 add bx, 4
+0dfb mov word ptr [0x710], ax
+0dfe mov word ptr [0x712], bx
+0e02 jmp 0xeb5
+0e05 mov ax, word ptr [bp - 8]
+0e08 mov dx, bx
+0e0a call 0xed8
+0e0d test bx, bx
+0e0f jne 0xddc
+0e11 test ax, ax
+0e13 jg 0xe76
+0e15 mov word ptr [bp - 2], ax
+0e18 neg word ptr [bp - 2]
+0e1b mov cx, word ptr [bp - 2]
+0e1e shl cx, 1
+0e20 mov ax, cx
+0e22 mov dx, word ptr [bp - 2]
+0e25 add ax, 4
+0e28 inc dx
+0e29 mov word ptr [bp - 6], ax
+0e2c add ax, dx
+0e2e cmp word ptr [0x712], 0
+0e33 jne 0xe78
+0e35 call 0x2109
+0e38 mov bx, ax
+0e3a mov word ptr [bp - 4], ax
+0e3d test ax, ax
+0e3f jne 0xe44
+0e41 jmp 0xda2
+0e44 mov si, word ptr [0x710]
+0e48 mov di, ax
+0e4a push di
+0e4b mov ax, ds
+0e4d mov es, ax
+0e4f shr cx, 1
+0e51 rep movsw word ptr es:[di], word ptr [si]
+0e53 adc cx, cx
+0e55 rep movsb byte ptr es:[di], byte ptr [si]
+0e57 pop di
+0e58 mov ax, word ptr [bp - 6]
+0e5b add ax, bx
+0e5d mov cx, dx
+0e5f mov word ptr [0x712], ax
+0e62 mov di, ax
+0e64 xor al, al
+0e66 push di
+0e67 push ds
+0e68 pop es
+0e69 mov ah, al
+0e6b shr cx, 1
+0e6d rep stosw word ptr es:[di], ax
+0e6f adc cx, cx
+0e71 rep stosb byte ptr es:[di], al
+0e73 pop di
+0e74 jmp 0xe9b
+0e76 jmp 0xeb1
+0e78 mov dx, ax
+0e7a mov ax, si
+0e7c call 0x21b6
+0e7f mov word ptr [bp - 4], ax
+0e82 test ax, ax
+0e84 je 0xe41
+0e86 mov cx, word ptr [bp - 6]
+0e89 mov bx, word ptr [bp - 2]
+0e8c add cx, ax
+0e8e mov dx, word ptr [0x712]
+0e92 mov ax, cx
+0e94 call 0x2226
+0e97 mov word ptr [0x712], cx
+0e9b mov bx, word ptr [bp - 2]
+0e9e shl bx, 1
+0ea0 add bx, word ptr [bp - 4]
+0ea3 mov word ptr [bx + 2], 0
+0ea8 mov bx, word ptr [bp - 4]
+0eab mov word ptr [0x710], bx
+0eaf jmp 0xeb5
+0eb1 dec ax
+0eb2 mov word ptr [bp - 2], ax
+0eb5 mov bx, word ptr [bp - 2]
+0eb8 shl bx, 1
+0eba add bx, word ptr [bp - 4]
+0ebd mov ax, word ptr [bp - 8]
+0ec0 mov word ptr [bx], ax
+0ec2 mov bx, word ptr [0x712]
+0ec6 add bx, word ptr [bp - 2]
+0ec9 xor ax, ax
+0ecb mov byte ptr [bx], 0
+0ece mov sp, bp
+0ed0 pop bp
+0ed1 pop es
+0ed2 pop di
+0ed3 pop si
+0ed4 pop dx
+0ed5 pop cx
+0ed6 pop bx
+0ed7 ret 
+0ed8 push bx
+0ed9 push cx
+0eda push si
+0edb push di
+0edc push bp
+0edd mov bp, sp
+0edf sub sp, 2
+0ee2 mov cx, ax
+0ee4 mov word ptr [bp - 2], dx
+0ee7 mov di, word ptr [0x710]
+0eeb jmp 0xf8a
+0eee mov si, cx
+0ef0 jmp 0xf7f
+0ef3 mov al, byte ptr [bx]
+0ef5 xor ah, ah
+0ef7 call 0x569
+0efa mov dx, ax
+0efc mov al, byte ptr [si]
+0efe xor ah, ah
+0f00 call 0x569
+0f03 cmp dx, ax
+0f05 jne 0xf65
+0f07 mov al, byte ptr [bx]
+0f09 xor ah, ah
+0f0b cmp ax, 0x3d ; 'n CD-ROM station ( %c: ) is niet correct!\n'
+0f0e jne 0xf76
+0f10 mov cx, di
+0f12 sub cx, word ptr [0x710]
+0f16 sar cx, 1
+0f18 cmp word ptr [bp - 2], 0
+0f1c je 0xf78
+0f1e mov si, di
+0f20 mov bx, word ptr [di]
+0f22 jmp 0xf2c
+0f24 mov ax, word ptr [si + 2]
+0f27 mov word ptr [si], ax
+0f29 add si, 2
+0f2c cmp word ptr [si], 0
+0f2f jne 0xf24
+0f31 cmp word ptr [0x712], 0
+0f36 je 0xf72
+0f38 mov di, word ptr [0x712]
+0f3c add di, cx
+0f3e cmp byte ptr [di], 0
+0f41 je 0xf48
+0f43 mov ax, bx
+0f45 call 0x1e87
+0f48 mov di, si
+0f4a sub di, word ptr [0x710]
+0f4e mov dx, word ptr [0x712]
+0f52 sar di, 1
+0f54 mov ax, si
+0f56 mov bx, di
+0f58 call 0x2226
+0f5b mov bx, cx
+0f5d mov word ptr [0x712], si
+0f61 add bx, si
+0f63 jmp 0xf6e
+0f65 jmp 0xf87
+0f67 mov al, byte ptr [bx + 1]
+0f6a inc cx
+0f6b mov byte ptr [bx], al
+0f6d inc bx
+0f6e cmp cx, di
+0f70 jl 0xf67
+0f72 xor ax, ax
+0f74 jmp 0xf9a
+0f76 jmp 0xf7d
+0f78 mov ax, cx
+0f7a inc ax
+0f7b jmp 0xf9a
+0f7d inc bx
+0f7e inc si
+0f7f cmp byte ptr [si], 0
+0f82 je 0xf87
+0f84 jmp 0xef3
+0f87 add di, 2
+0f8a mov bx, word ptr [di]
+0f8c test bx, bx
+0f8e je 0xf93
+0f90 jmp 0xeee
+0f93 mov ax, word ptr [0x710]
+0f96 sub ax, di
+0f98 sar ax, 1
+0f9a mov sp, bp
+0f9c pop bp
+0f9d pop di
+0f9e pop si
+0f9f pop cx
+0fa0 pop bx
+0fa1 ret 
+0fa2 jmp 0x104b
+0fa5 push di
+0fa6 inc cx
+0fa7 push sp
+0fa8 inc bx
+0fa9 dec di
+0faa dec bp
+0fab and byte ptr [bp + di + 0x2f], al
+0fae inc bx
+0faf sub bp, word ptr [bp + di]
+0fb1 xor word ptr [0x5220], si
+0fb5 jne 0x1025
+0fb7 sub ax, 0x6954
+0fba insw word ptr es:[di], dx
+0fbb and byte ptr gs:[bp + di + 0x79], dh
+0fbf jae 0x1035
+0fc1 insw word ptr es:[di], dx
+0fc3 and byte ptr cs:[bx + si], ch
+0fc6 arpl word ptr [bx + di], bp
+0fc8 and byte ptr [bp + di + 0x6f], al
+0fcb jo 0x1046
+0fcd jb 0x1038
+0fcf push 0x2074
+0fd3 bound di, dword ptr [bx + di + 0x20]
+0fd6 push di
+0fd7 inc cx
+0fd8 push sp
+0fd9 inc bx
+0fda dec di
+0fdb dec bp
+0fdc and byte ptr [bx + di + 0x6e], cl
+0fdf je 0x1046
+0fe1 jb 0x1051
+0fe3 popaw 
+0fe4 je 0x104f
+0fe6 outsw dx, word ptr [si]
+0fe7 outsb dx, byte ptr [si]
+0fe8 popaw 
+0fe9 insb byte ptr es:[di], dx
+0fea and byte ptr [bp + di + 0x6f], al
+0fed jb 0x105f
+0fef and byte ptr cs:[bx + di], dh
+0ff2 cmp word ptr [bx + si], di
+0ff4 cmp byte ptr [di], ch
+0ff6 xor word ptr [bx + di], di
+0ff8 cmp word ptr [di], si
+0ffa and byte ptr cs:[bx + di + 0x6c], al
+0ffe insb byte ptr es:[di], dx
+0fff and byte ptr [bp + si + 0x69], dh
+1002 push 0x7374
+1006 and byte ptr [bp + si + 0x65], dh
+1009 jae 0x1070
+100b jb 0x1083
+100d or ax, 0x2a0a
+1013 sub ch, byte ptr [bp + si]
+1015 and byte ptr [bp + 0x55], cl
+1018 dec sp
+1019 dec sp
+101a and byte ptr [bx + di + 0x73], ah
+101d jae 0x1088
+101f outsb dx, byte ptr [esi]
+1021 insw word ptr es:[di], dx
+1022 outsb dx, byte ptr gs:[si]
+1024 je 0x1046
+1026 je 0x108f
+102a arpl word ptr [si + 0x65], si
+102d or ax, 0xa
+1031 dec si
+1032 outsw dx, word ptr [si]
+1033 je 0x1055
+1035 outsb dx, byte ptr gs:[si]
+1037 outsw dx, word ptr [si]
+1038 jne 0x10a1
+103a push 0x6d20
+103d insw word ptr es:[di], dx
+103f outsw dx, word ptr [si]
+1040 jb 0x10bb
+1042 or ax, 0xa
+1045 arpl word ptr [bx + 0x6e], bp
+1048 add byte ptr [bp + di], al
+104a add bl, bh
+104c mov cx, 0x40d ; 'ekenrace is waarschijnlijk niet compleet.\n'
+104f mov es, cx
+1051 mov bx, 0xa90
+1055 add bx, 0xf
+1058 and bl, 0xf0 ; '                          Redcats Razende Reken Race        '
+105b mov word ptr es:[0x6ee], bx
+1060 mov word ptr es:[0x6e8], ds
+1065 add bx, sp
+1067 add bx, 0xf
+106a and bl, 0xf0 ; '                          Redcats Razende Reken Race        '
+106d mov ss, cx
+106f mov sp, bx
+1071 mov word ptr es:[0x6f0], bx
+1076 mov dx, bx
+1078 shr dx, 1
+107a shr dx, 1
+107c shr dx, 1
+107e shr dx, 1
+1080 cmp byte ptr es:[0x6ec], 0
+1086 jne 0x10c5
+1088 mov cx, word ptr [2]
+108c mov ax, es
+108e sub cx, ax
+1090 cmp dx, cx
+1092 jb 0x109f
+1094 mov bx, 1
+1097 mov ax, 0x1031
+109a mov dx, cs
+109c call 0x124b
+109f mov ax, es
+10a1 mov bx, dx
+10a3 shl bx, 1
+10a5 shl bx, 1
+10a7 shl bx, 1
+10a9 shl bx, 1
+10ab jne 0x10b0
+10ad mov bx, 0xfffe
+10b0 mov word ptr es:[0x6e6], bx
+10b5 mov bx, dx
+10b7 add bx, ax
+10b9 mov ax, word ptr es:[0x6e8]
+10bd mov es, ax
+10bf sub bx, ax
+10c1 mov ah, 0x4a ; 'ion ( %c: ) is niet correct!\n'
+10c3 int 0x21
+10c5 mov di, ds
+10c7 mov es, di
+10c9 mov di, 0x81 ; 'n!\n'
+10cc mov cl, byte ptr [di - 1]
+10cf mov ch, 0
+10d1 cld 
+10d2 mov al, 0x20
+10d4 repe scasb al, byte ptr es:[di]
+10d6 lea si, [di - 1]
+10d9 mov dx, 0x40d ; 'ekenrace is waarschijnlijk niet compleet.\n'
+10dc mov es, dx
+10de mov di, word ptr es:[0x6ee]
+10e3 mov word ptr es:[0x708], di
+10e8 mov word ptr es:[0x70a], es
+10ed je 0x10f2
+10ef inc cx
+10f0 rep movsb byte ptr es:[di], byte ptr [si]
+10f2 sub al, al
+10f4 stosb byte ptr es:[di], al
+10f5 mov al, 0
+10f7 stosb byte ptr es:[di], al
+10f8 dec di
+10f9 mov ah, 0x30
+10fb int 0x21
+10fd mov byte ptr es:[0x6ea], al
+1101 mov byte ptr es:[0x6eb], ah
+1106 mov cx, di
+1108 cmp al, 3
+110a jb 0x113b
+110c mov ds, word ptr [0x2c]
+1110 sub si, si
+1112 xor bp, bp
+1114 mov ax, word ptr [si]
+1116 or ax, 0x2020
+1119 cmp ax, 0x6f6e
+111c jne 0x1127
+111e mov ax, word ptr [si + 2]
+1121 cmp ax, 0x3738
+1124 jne 0x1127
+1126 inc bp
+1127 cmp byte ptr [si], 0
+112a lodsb al, byte ptr [si]
+112b jne 0x1127
+112d cmp byte ptr [si], 0
+1130 jne 0x1114
+1132 lodsb al, byte ptr [si]
+1133 inc si
+1134 inc si
+1135 cmp byte ptr [si], 0
+1138 movsb byte ptr es:[di], byte ptr [si]
+1139 jne 0x1135
+113b mov si, cx
+113d mov word ptr es:[0x70c], si
+1142 mov word ptr es:[0x70e], es
+1147 mov ax, word ptr es:[0x6e8]
+114b mov es, ax
+114d mov bx, sp
+114f mov dx, 0x40d ; 'ekenrace is waarschijnlijk niet compleet.\n'
+1152 mov ds, dx
+1154 mov es, dx
+1156 mov word ptr [0x6f6], bp
+115a mov word ptr [0x6ee], di
+115e mov cx, 0xa90
+1162 mov di, 0x9ea
+1166 sub cx, di
+1168 mov al, 0
+116a rep stosb byte ptr es:[di], al
+116c cmp word ptr [0x6f8], 0
+1171 jne 0x118b
+1173 mov ax, 0x1201
+1176 mov word ptr [0x6f8], ax
+1179 mov word ptr [0x6fa], cs
+117d mov word ptr [0x6fc], ax
+1180 mov word ptr [0x6fe], cs
+1184 mov word ptr [0x700], ax
+1187 mov word ptr [0x702], cs
+118b xor bp, bp
+118d mov ax, 0x1200
+1190 mov word ptr [0x704], ax
+1193 mov word ptr [0x706], cs
+1197 mov ax, 0xff ; '           Redcats Razende Reken Race                 ║\n'
+119a call 0x22d8
+119d call 0x226b
+11a0 push ax
+11a1 mov dx, 0x40d ; 'ekenrace is waarschijnlijk niet compleet.\n'
+11a4 mov ds, dx
+11a6 cld 
+11a7 lea di, [0]
+11ab mov es, dx
+11ad mov cx, 0x10
+11b0 mov ax, 0x101 ; '         Redcats Razende Reken Race                 ║\n'
+11b3 repe scasw ax, word ptr es:[di]
+11b5 pop ax
+11b6 je 0x11e9
+11b8 mov bx, ax
+11ba mov ax, 0x1010
+11bd mov dx, cs
+11bf mov sp, 0xb10
+11c3 push bx
+11c4 push ax
+11c5 push dx
+11c6 mov dx, 0
+11c9 mov ds, dx
+11cb mov dx, 0x1045
+11ce mov ax, 0x3d01
+11d1 int 0x21
+11d3 mov bx, ax
+11d5 pop ds
+11d6 pop dx
+11d7 mov si, dx
+11d9 cld 
+11da lodsb al, byte ptr [si]
+11db cmp al, 0
+11dd jne 0x11da
+11df mov cx, si
+11e1 sub cx, dx
+11e3 dec cx
+11e4 mov ah, 0x40 ; 'D-ROM station ( %c: ) is niet correct!\n'
+11e6 int 0x21
+11e8 pop ax
+11e9 push ax
+11ea mov ax, 0
+11ed mov dx, 0xff ; '           Redcats Razende Reken Race                 ║\n'
+11f0 call 0x22f6
+11f3 pop ax
+11f4 mov ah, 0x4c ; 'n ( %c: ) is niet correct!\n'
+11f6 int 0x21
+11f8 push ax
+11f9 mov ax, 0x40d ; 'ekenrace is waarschijnlijk niet compleet.\n'
+11fc mov ds, ax
+11fe pop ax
+11ff ret 
+1200 retf 
+1201 retf 
+1202 push bx
+1203 push si
+1204 mov bx, ax
+1206 mov si, dx
+1208 mov al, byte ptr [bx]
+120a mov ah, byte ptr [si]
+120c mov dl, al
+120e xor dh, dh
+1210 cmp dx, 0x41 ; '-ROM station ( %c: ) is niet correct!\n'
+1213 jl 0x121c
+1215 cmp dx, 0x5a ; 'iet correct!\n'
+1218 jg 0x121c
+121a add al, 0x20
+121c mov dl, ah
+121e xor dh, dh
+1220 cmp dx, 0x41 ; '-ROM station ( %c: ) is niet correct!\n'
+1223 jl 0x122d
+1225 cmp dx, 0x5a ; 'iet correct!\n'
+1228 jg 0x122d
+122a add ah, 0x20
+122d cmp al, ah
+122f jne 0x1239
+1231 test ah, ah
+1233 je 0x1239
+1235 inc bx
+1236 inc si
+1237 jmp 0x1208
+1239 mov dl, al
+123b mov al, ah
+123d xor dh, dh
+123f xor ah, ah
+1241 sub dx, ax
+1243 mov ax, dx
+1245 pop si
+1246 pop bx
+1247 ret 
+1248 jmp 0x11bf
+124b push cx
+124c push si
+124d mov cx, ax
+124f mov si, dx
+1251 call 0x249f
+1254 test ax, ax
+1256 jne 0x125f
+1258 mov ax, cx
+125a mov dx, si
+125c call 0x11bf
+125f pop si
+1260 pop cx
+1261 ret 
+1262 push si
+1263 push di
+1264 mov di, ax
+1266 mov si, dx
+1268 test bx, bx
+126a jne 0x1271
+126c xor ax, ax
+126e pop di
+126f pop si
+1270 ret 
+1271 mov al, byte ptr [di]
+1273 mov ah, byte ptr [si]
+1275 mov dl, al
+1277 xor dh, dh
+1279 cmp dx, 0x41 ; '-ROM station ( %c: ) is niet correct!\n'
+127c jl 0x1285
+127e cmp dx, 0x5a ; 'iet correct!\n'
+1281 jg 0x1285
+1283 add al, 0x20
+1285 mov dl, ah
+1287 xor dh, dh
+1289 cmp dx, 0x41 ; '-ROM station ( %c: ) is niet correct!\n'
+128c jl 0x1296
+128e cmp dx, 0x5a ; 'iet correct!\n'
+1291 jg 0x1296
+1293 add ah, 0x20
+1296 cmp al, ah
+1298 je 0x12a9
+129a mov dl, al
+129c mov al, ah
+129e xor dh, dh
+12a0 xor ah, ah
+12a2 sub dx, ax
+12a4 mov ax, dx
+12a6 pop di
+12a7 pop si
+12a8 ret 
+12a9 test ah, ah
+12ab je 0x12b2
+12ad inc di
+12ae inc si
+12af dec bx
+12b0 jmp 0x1268
+12b2 pop di
+12b3 pop si
+12b4 ret 
+12b5 test dx, dx
+12b7 jne 0x12bc
+12b9 xor ax, ax
+12bb ret 
+12bc test dx, dx
+12be je 0x12bb
+12c0 push bx
+12c1 push dx
+12c2 mov bx, ax
+12c4 mov dl, al
+12c6 xor ah, ah
+12c8 call 0x18ec
+12cb cmp bx, 0x100 ; '          Redcats Razende Reken Race                 ║\n'
+12cf jae 0x130c
+12d1 mov al, byte ptr [0x6ea]
+12d4 xor ah, ah
+12d6 cmp ax, 3
+12d9 jl 0x12f6
+12db xor bh, bh
+12dd cmp bx, 0x50 ; '%c: ) is niet correct!\n'
+12e0 jne 0x12e6
+12e2 mov dl, 0xe
+12e4 jmp 0x12f6
+12e6 cmp bx, 0x22 ; 'DOS4GPATH'
+12e9 jl 0x12ef
+12eb mov dl, 0x13
+12ed jmp 0x12f6
+12ef cmp bx, 0x20
+12f2 jl 0x12f6
+12f4 mov dl, 5
+12f6 mov al, dl
+12f8 xor ah, ah
+12fa cmp ax, 0x13
+12fd jle 0x1301
+12ff mov dl, 0x13
+1301 mov bl, dl
+1303 xor bh, bh
+1305 mov al, byte ptr [bx + 0x714]
+1309 cwde 
+130a jmp 0x1310
+130c mov al, bh
+130e xor ah, ah
+1310 call 0x18cf
+1313 mov ax, 0xffff
+1316 pop dx
+1317 pop bx
+1318 ret 
+1319 push bx
+131a mov bx, ax
+131c mov ax, dx
+131e mov dx, word ptr [bx]
+1320 call 0x257b
+1323 inc word ptr [bx + 8]
+1326 pop bx
+1327 ret 
+1328 push cx
+1329 push si
+132a push di
+132b push bp
+132c mov bp, sp
+132e sub sp, 2
+1331 mov si, ax
+1333 mov di, word ptr [si + 6]
+1336 and di, 0x30
+1339 and byte ptr [si + 6], 0xcf ; '─────────────────────╖\n'
+133d mov word ptr [bp - 2], di
+1340 cmp word ptr [si + 4], 0
+1344 jne 0x1349
+1346 call 0x2603
+1349 xor di, di
+134b test byte ptr [si + 7], 4
+134f je 0x135c
+1351 and byte ptr [si + 7], 0xfa ; '                Redcats Razende Reken Race                 ║'
+1355 mov di, 1
+1358 or byte ptr [si + 7], 1
+135c mov cx, 0x1319
+135f mov ax, si
+1361 call 0x2660
+1364 mov dx, ax
+1366 test di, di
+1368 je 0x1377
+136a and byte ptr [si + 7], 0xfa ; '                Redcats Razende Reken Race                 ║'
+136e mov ax, si
+1370 or byte ptr [si + 7], 4
+1374 call 0x1d1a
+1377 test byte ptr [si + 6], 0x20
+137b je 0x1380
+137d mov dx, 0xffff
+1380 mov bx, word ptr [bp - 2]
+1383 mov ax, dx
+1385 or word ptr [si + 6], bx
+1388 mov sp, bp
+138a pop bp
+138b pop di
+138c pop si
+138d pop cx
+138e ret 
+138f push bx
+1390 push cx
+1391 push si
+1392 push bp
+1393 mov bp, sp
+1395 sub sp, 2
+1398 mov bx, ax
+139a mov ax, dx
+139c cmp word ptr [0x846], 0
+13a1 je 0x13c2
+13a3 mov si, bx
+13a5 xor cx, cx
+13a7 add si, dx
+13a9 lea dx, [bp - 2]
+13ac mov ax, bx
+13ae call 0x1772
+13b1 mov bx, ax
+13b3 cmp word ptr [bp - 2], 0
+13b7 je 0x13c0
+13b9 cmp ax, si
+13bb ja 0x13c0
+13bd inc cx
+13be jmp 0x13a9
+13c0 mov ax, cx
+13c2 mov sp, bp
+13c4 pop bp
+13c5 pop si
+13c6 pop cx
+13c7 pop bx
+13c8 ret 
+13c9 push bx
+13ca push cx
+13cb push bp
+13cc mov bp, sp
+13ce sub sp, 2
+13d1 mov cx, ax
+13d3 mov bx, dx
+13d5 cmp word ptr [0x846], 0
+13da je 0x13f2
+13dc dec bx
+13dd cmp bx, -1
+13e0 je 0x13ee
+13e2 lea dx, [bp - 2]
+13e5 call 0x1772
+13e8 cmp word ptr [bp - 2], 0
+13ec jne 0x13dc
+13ee sub ax, cx
+13f0 jmp 0x13f4
+13f2 mov ax, dx
+13f4 mov sp, bp
+13f6 pop bp
+13f7 pop cx
+13f8 pop bx
+13f9 ret 
+13fa push bx
+13fb mov bx, ax
+13fd cmp word ptr [0x846], 0
+1402 je 0x140b
+1404 call 0x13c9
+1407 add ax, bx
+1409 pop bx
+140a ret 
+140b add ax, dx
+140d pop bx
+140e ret 
+140f push bx
+1410 push cx
+1411 push si
+1412 mov cx, word ptr [0x846]
+1416 mov bx, ax
+1418 test cx, cx
+141a je 0x1449
+141c test dx, dx
+141e jle 0x1445
+1420 test cx, cx
+1422 je 0x1432
+1424 mov al, byte ptr [bx]
+1426 xor ah, ah
+1428 mov si, ax
+142a mov al, byte ptr [si + 0x849]
+142e and al, 1
+1430 jmp 0x1434
+1432 xor ax, ax
+1434 test ax, ax
+1436 je 0x143d
+1438 mov ax, 2
+143b jmp 0x1440
+143d mov ax, 1
+1440 dec dx
+1441 add bx, ax
+1443 jmp 0x141c
+1445 mov dx, bx
+1447 jmp 0x144b
+1449 add dx, ax
+144b mov ax, dx
+144d mov word ptr [0x846], cx
+1451 jmp 0x13c5
+1454 push bx
+1455 push cx
+1456 push si
+1457 push di
+1458 push es
+1459 mov bx, ax
+145b mov di, dx
+145d mov ax, ds
+145f mov es, ax
+1461 mov cx, 0xffff
+1464 xor ax, ax
+1466 repne scasb al, byte ptr es:[di]
+1468 not cx
+146a dec cx
+146b mov di, bx
+146d mov si, cx
+146f mov ax, ds
+1471 mov es, ax
+1473 mov cx, 0xffff
+1476 xor ax, ax
+1478 repne scasb al, byte ptr es:[di]
+147a not cx
+147c dec cx
+147d mov di, bx
+147f inc si
+1480 add di, cx
+1482 mov cx, si
+1484 mov si, dx
+1486 push di
+1487 mov ax, ds
+1489 mov es, ax
+148b shr cx, 1
+148d rep movsw word ptr es:[di], word ptr [si]
+148f adc cx, cx
+1491 rep movsb byte ptr es:[di], byte ptr [si]
+1493 pop di
+1494 mov ax, di
+1496 pop es
+1497 pop di
+1498 pop si
+1499 pop cx
+149a pop bx
+149b ret 
+149c push bx
+149d push cx
+149e push si
+149f push di
+14a0 push es
+14a1 mov bx, ax
+14a3 mov di, dx
+14a5 mov ax, ds
+14a7 mov es, ax
+14a9 mov cx, 0xffff
+14ac xor ax, ax
+14ae repne scasb al, byte ptr es:[di]
+14b0 not cx
+14b2 dec cx
+14b3 mov si, dx
+14b5 inc cx
+14b6 mov di, bx
+14b8 jmp 0x1486
+14ba push cx
+14bb push si
+14bc push di
+14bd push es
+14be mov si, ax
+14c0 mov di, ax
+14c2 mov ax, ds
+14c4 mov es, ax
+14c6 mov cx, 0xffff
+14c9 xor ax, ax
+14cb repne scasb al, byte ptr es:[di]
+14cd not cx
+14cf dec cx
+14d0 inc cx
+14d1 mov ax, cx
+14d3 call 0x2109
+14d6 mov di, ax
+14d8 test ax, ax
+14da je 0x14ea
+14dc push di
+14dd mov ax, ds
+14df mov es, ax
+14e1 shr cx, 1
+14e3 rep movsw word ptr es:[di], word ptr [si]
+14e5 adc cx, cx
+14e7 rep movsb byte ptr es:[di], byte ptr [si]
+14e9 pop di
+14ea mov ax, di
+14ec jmp 0x153e
+14ee push cx
+14ef push si
+14f0 push di
+14f1 push es
+14f2 push bp
+14f3 mov bp, sp
+14f5 push ax
+14f6 mov si, dx
+14f8 cmp word ptr [0x846], 0
+14fd je 0x1535
+14ff mov di, ax
+1501 mov ax, ds
+1503 mov es, ax
+1505 mov cx, 0xffff
+1508 xor ax, ax
+150a repne scasb al, byte ptr es:[di]
+150c not cx
+150e dec cx
+150f mov dx, bx
+1511 mov ax, word ptr [bp - 2]
+1514 mov di, word ptr [bp - 2]
+1517 call 0x13c9
+151a add di, cx
+151c mov cx, ax
+151e mov bx, ax
+1520 push di
+1521 mov ax, ds
+1523 mov es, ax
+1525 shr cx, 1
+1527 rep movsw word ptr es:[di], word ptr [si]
+1529 adc cx, cx
+152b rep movsb byte ptr es:[di], byte ptr [si]
+152d pop di
+152e add bx, di
+1530 mov byte ptr [bx], 0
+1533 jmp 0x1538
+1535 call 0x2fc4
+1538 mov ax, word ptr [bp - 2]
+153b mov sp, bp
+153d pop bp
+153e pop es
+153f pop di
+1540 pop si
+1541 pop cx
+1542 ret 
+1543 push cx
+1544 push si
+1545 push di
+1546 push es
+1547 push bp
+1548 mov bp, sp
+154a push ax
+154b push dx
+154c push bx
+154d cmp word ptr [0x846], 0
+1552 je 0x1535
+1554 mov bx, ax
+1556 cmp byte ptr [bx], 0
+1559 je 0x15be
+155b mov si, ax
+155d xor dl, dl
+155f mov al, byte ptr [si]
+1561 cmp al, dl
+1563 je 0x1577
+1565 cmp al, 0
+1567 je 0x1575
+1569 inc si
+156a mov al, byte ptr [si]
+156c cmp al, dl
+156e je 0x1577
+1570 inc si
+1571 cmp al, 0
+1573 jne 0x155f
+1575 sub si, si
+1577 lea di, [si - 1]
+157a xor cx, cx
+157c cmp cl, byte ptr [bx]
+157e je 0x15c0
+1580 cmp bx, di
+1582 jne 0x15a3
+1584 cmp cx, word ptr [0x846]
+1588 je 0x1598
+158a mov al, byte ptr [di]
+158c xor ah, ah
+158e mov si, ax
+1590 mov al, byte ptr [si + 0x849]
+1594 and al, 1
+1596 jmp 0x159a
+1598 mov ax, cx
+159a test ax, ax
+159c je 0x15a3
+159e mov word ptr [bp - 2], di
+15a1 jmp 0x15c0
+15a3 cmp cx, word ptr [0x846]
+15a7 je 0x15b7
+15a9 mov al, byte ptr [bx]
+15ab xor ah, ah
+15ad mov si, ax
+15af mov al, byte ptr [si + 0x849]
+15b3 and al, 1
+15b5 jmp 0x15b9
+15b7 mov ax, cx
+15b9 inc bx
+15ba add bx, ax
+15bc jmp 0x157c
+15be jmp 0x15c9
+15c0 cmp di, word ptr [bp - 2]
+15c3 je 0x15c9
+15c5 inc di
+15c6 mov word ptr [bp - 2], di
+15c9 mov di, word ptr [bp - 2]
+15cc mov ax, ds
+15ce mov es, ax
+15d0 mov cx, 0xffff
+15d3 xor ax, ax
+15d5 repne scasb al, byte ptr es:[di]
+15d7 not cx
+15d9 dec cx
+15da mov di, word ptr [bp - 2]
+15dd mov si, word ptr [bp - 4]
+15e0 add di, cx
+15e2 mov cx, word ptr [bp - 6]
+15e5 push di
+15e6 mov ax, ds
+15e8 mov es, ax
+15ea shr cx, 1
+15ec rep movsw word ptr es:[di], word ptr [si]
+15ee adc cx, cx
+15f0 rep movsb byte ptr es:[di], byte ptr [si]
+15f2 pop di
+15f3 add di, word ptr [bp - 6]
+15f6 mov byte ptr [di], 0
+15f9 jmp 0x1538
+15fc push cx
+15fd push si
+15fe mov cx, ax
+1600 mov si, dx
+1602 mov dx, bx
+1604 mov ax, si
+1606 call 0x13c9
+1609 mov bx, ax
+160b mov dx, si
+160d mov ax, cx
+160f call 0x1617
+1612 mov ax, cx
+1614 pop si
+1615 pop cx
+1616 ret 
+1617 push cx
+1618 push si
+1619 push di
+161a push es
+161b push bp
+161c mov bp, sp
+161e sub sp, 2
+1621 push ax
+1622 cmp word ptr [0x846], 0
+1627 je 0x168b
+1629 mov di, dx
+162b mov ax, ds
+162d mov es, ax
+162f mov cx, 0xffff
+1632 xor ax, ax
+1634 repne scasb al, byte ptr es:[di]
+1636 not cx
+1638 dec cx
+1639 cmp word ptr [0x846], 0
+163e je 0x1662
+1640 mov di, dx
+1642 add di, bx
+1644 mov al, byte ptr [di]
+1646 mov byte ptr [bp - 1], 0
+164a mov byte ptr [bp - 2], al
+164d mov di, word ptr [bp - 2]
+1650 mov al, byte ptr [di + 0x849]
+1654 and al, 1
+1656 mov byte ptr [bp - 1], 0
+165a mov byte ptr [bp - 2], al
+165d mov di, word ptr [bp - 2]
+1660 jmp 0x1664
+1662 xor di, di
+1664 test di, di
+1666 je 0x166d
+1668 cmp bx, cx
+166a jge 0x166d
+166c dec bx
+166d mov di, cx
+166f inc di
+1670 cmp di, bx
+1672 jge 0x168d
+1674 mov cx, di
+1676 mov si, dx
+1678 mov di, word ptr [bp - 4]
+167b push di
+167c mov ax, ds
+167e mov es, ax
+1680 shr cx, 1
+1682 rep movsw word ptr es:[di], word ptr [si]
+1684 adc cx, cx
+1686 rep movsb byte ptr es:[di], byte ptr [si]
+1688 pop di
+1689 jmp 0x16cd
+168b jmp 0x16ca
+168d mov di, word ptr [bp - 4]
+1690 mov si, dx
+1692 push di
+1693 mov al, byte ptr [si]
+1695 mov byte ptr [di], al
+1697 cmp al, 0
+1699 je 0x16ab
+169b mov al, byte ptr [si + 1]
+169e add si, 2
+16a1 mov byte ptr [di + 1], al
+16a4 add di, 2
+16a7 cmp al, 0
+16a9 jne 0x1693
+16ab pop di
+16ac cmp cx, bx
+16ae je 0x16cd
+16b0 mov dx, cx
+16b2 add di, cx
+16b4 sub dx, bx
+16b6 xor al, al
+16b8 mov cx, dx
+16ba push di
+16bb push ds
+16bc pop es
+16bd mov ah, al
+16bf shr cx, 1
+16c1 rep stosw word ptr es:[di], ax
+16c3 adc cx, cx
+16c5 rep stosb byte ptr es:[di], al
+16c7 pop di
+16c8 jmp 0x16cd
+16ca call 0x2ff2
+16cd mov ax, word ptr [bp - 4]
+16d0 jmp 0x153b
+16d3 push bx
+16d4 push si
+16d5 mov bx, ax
+16d7 cmp word ptr [0x846], 0
+16dc je 0x16ec
+16de mov al, byte ptr [bx]
+16e0 xor ah, ah
+16e2 mov si, ax
+16e4 mov al, byte ptr [si + 0x849]
+16e8 and al, 1
+16ea jmp 0x16ee
+16ec xor ax, ax
+16ee test ax, ax
+16f0 je 0x16fc
+16f2 mov ah, byte ptr [bx]
+16f4 mov bl, byte ptr [bx + 1]
+16f7 mov al, bl
+16f9 pop si
+16fa pop bx
+16fb ret 
+16fc mov al, byte ptr [bx]
+16fe xor ah, ah
+1700 pop si
+1701 pop bx
+1702 ret 
+1703 push bx
+1704 mov bx, dx
+1706 test ah, 0xff ; '           Redcats Razende Reken Race                 ║\n'
+1709 je 0x1712
+170b mov byte ptr [bx], ah
+170d mov byte ptr [bx + 1], al
+1710 jmp 0x1714
+1712 mov byte ptr [bx], al
+1714 mov ax, bx
+1716 pop bx
+1717 ret 
+1718 test ah, 0xff ; '           Redcats Razende Reken Race                 ║\n'
+171b je 0x172b
+171d mov byte ptr [0xa80], 0
+1722 mov byte ptr [0xa7e], ah
+1726 mov byte ptr [0xa7f], al
+1729 jmp 0x1733
+172b mov byte ptr [0xa7f], 0
+1730 mov byte ptr [0xa7e], al
+1733 mov ax, 0xa7e
+1736 ret 
+1737 push bx
+1738 push cx
+1739 push dx
+173a push si
+173b push di
+173c push es
+173d push ds
+173e mov ax, 0x6300
+1741 int 0x21
+1743 jae 0x174b
+1745 xor si, si
+1747 xor ax, ax
+1749 mov ds, ax
+174b mov di, ds
+174d pop ds
+174e test di, di
+1750 jne 0x1756
+1752 test si, si
+1754 je 0x176b
+1756 mov es, di
+1758 cmp word ptr es:[si], 0
+175c jne 0x1765
+175e cmp word ptr es:[si + 2], 0
+1763 je 0x176b
+1765 mov word ptr [0x846], 1
+176b pop es
+176c pop di
+176d pop si
+176e pop dx
+176f pop cx
+1770 pop bx
+1771 ret 
+1772 push bx
+1773 push si
+1774 push di
+1775 mov bx, ax
+1777 mov si, dx
+1779 lea dx, [bx + 1]
+177c cmp word ptr [0x846], 0
+1781 je 0x17bc
+1783 mov al, byte ptr [bx]
+1785 xor ah, ah
+1787 mov word ptr [si], ax
+1789 test ax, ax
+178b je 0x17c4
+178d mov bx, dx
+178f cmp word ptr [0x846], 0
+1794 je 0x17a2
+1796 mov al, byte ptr [si]
+1798 mov di, ax
+179a mov al, byte ptr [di + 0x849]
+179e and al, 1
+17a0 jmp 0x17a4
+17a2 xor al, al
+17a4 test ax, ax
+17a6 je 0x17c4
+17a8 cmp byte ptr [bx], 0
+17ab je 0x17b6
+17ad mov dh, byte ptr [si]
+17af mov dl, byte ptr [bx]
+17b1 inc bx
+17b2 mov word ptr [si], dx
+17b4 jmp 0x17c4
+17b6 dec bx
+17b7 mov byte ptr [bx], 0
+17ba jmp 0x17c4
+17bc mov al, byte ptr [bx]
+17be xor ah, ah
+17c0 mov bx, dx
+17c2 mov word ptr [si], ax
+17c4 mov ax, bx
+17c6 pop di
+17c7 pop si
+17c8 pop bx
+17c9 ret 
+17ca push bx
+17cb push dx
+17cc push si
+17cd mov bx, ax
+17cf cmp word ptr [0x846], 0
+17d4 je 0x1804
+17d6 mov al, byte ptr [bx]
+17d8 xor ah, ah
+17da test ax, ax
+17dc je 0x1808
+17de inc bx
+17df cmp word ptr [0x846], 0
+17e4 je 0x17f3
+17e6 mov si, ax
+17e8 xor dh, dh
+17ea mov dl, byte ptr [si + 0x849]
+17ee and dl, 1
+17f1 jmp 0x17f5
+17f3 xor dx, dx
+17f5 test dx, dx
+17f7 je 0x1808
+17f9 cmp byte ptr [bx], 0
+17fc je 0x1808
+17fe mov ah, al
+1800 mov al, byte ptr [bx]
+1802 jmp 0x1808
+1804 mov al, byte ptr [bx]
+1806 xor ah, ah
+1808 pop si
+1809 pop dx
+180a pop bx
+180b ret 
+180c push bx
+180d push dx
+180e push si
+180f mov bx, ax
+1811 lea dx, [bx + 1]
+1814 cmp word ptr [0x846], 0
+1819 je 0x183f
+181b mov al, byte ptr [bx]
+181d xor ah, ah
+181f test ax, ax
+1821 je 0x1841
+1823 mov bx, dx
+1825 cmp word ptr [0x846], 0
+182a je 0x1836
+182c mov si, ax
+182e mov al, byte ptr [si + 0x849]
+1832 and al, 1
+1834 jmp 0x1838
+1836 xor al, al
+1838 test ax, ax
+183a je 0x1841
+183c inc bx
+183d jmp 0x1841
+183f mov bx, dx
+1841 mov ax, bx
+1843 jmp 0x1808
+1845 push bx
+1846 push cx
+1847 push si
+1848 push di
+1849 push bp
+184a mov bp, sp
+184c sub sp, 2
+184f mov di, word ptr [0x846]
+1853 mov cx, ax
+1855 mov word ptr [bp - 2], dx
+1858 cmp ax, dx
+185a jb 0x1860
+185c xor ax, ax
+185e jmp 0x18b2
+1860 mov ax, dx
+1862 dec ax
+1863 test di, di
+1865 je 0x18b2
+1867 mov bx, ax
+1869 je 0x1879
+186b mov al, byte ptr [bx]
+186d xor ah, ah
+186f mov si, ax
+1871 mov al, byte ptr [si + 0x849]
+1875 and al, 1
+1877 jmp 0x187b
+1879 xor ax, ax
+187b test ax, ax
+187d je 0x1884
+187f lea ax, [bx - 1]
+1882 jmp 0x18b2
+1884 dec bx
+1885 cmp cx, bx
+1887 ja 0x18a1
+1889 test di, di
+188b je 0x189b
+188d mov al, byte ptr [bx]
+188f xor ah, ah
+1891 mov si, ax
+1893 mov al, byte ptr [si + 0x849]
+1897 and al, 1
+1899 jmp 0x189d
+189b xor ax, ax
+189d test ax, ax
+189f jne 0x1884
+18a1 mov ax, word ptr [bp - 2]
+18a4 sub ax, bx
+18a6 mov bx, 2
+18a9 cdq 
+18aa idiv bx
+18ac mov ax, word ptr [bp - 2]
+18af dec ax
+18b0 sub ax, dx
+18b2 mov word ptr [0x846], di
+18b6 mov sp, bp
+18b8 pop bp
+18b9 pop di
+18ba pop si
+18bb pop cx
+18bc pop bx
+18bd ret 
+18be cmp ax, 0x41 ; '-ROM station ( %c: ) is niet correct!\n'
+18c1 jl 0x18cb
+18c3 cmp ax, 0x5a ; 'iet correct!\n'
+18c6 jg 0x18cb
+18c8 add ax, 0x20
+18cb ret 
+18cc mov ax, 0xd
+18cf push bx
+18d0 push dx
+18d1 mov dx, ax
+18d3 call 0x1ee0
+18d6 mov bx, ax
+18d8 mov word ptr [bx], dx
+18da pop dx
+18db pop bx
+18dc ret 
+18dd mov ax, 0xe
+18e0 jmp 0x18cf
+18e2 mov ax, 9
+18e5 call 0x18cf
+18e8 mov ax, 0xffff
+18eb ret 
+18ec push bx
+18ed push dx
+18ee mov dx, ax
+18f0 call 0x1ee4
+18f3 jmp 0x18d6
+18f5 push bx
+18f6 push bp
+18f7 mov bp, sp
+18f9 lea bx, [bp + 0xa]
+18fc mov ax, word ptr [bx]
+18fe push ax
+18ff xor ax, ax
+1901 push ax
+1902 push word ptr [bp + 8]
+1905 push word ptr [bp + 6]
+1908 add bx, 2
+190b call 0x1914
+190e add sp, 8
+1911 pop bp
+1912 pop bx
+1913 ret 
+1914 push bx
+1915 push cx
+1916 push dx
+1917 push si
+1918 push di
+1919 push bp
+191a mov bp, sp
+191c sub sp, 4
+191f mov si, word ptr [bp + 0xe]
+1922 mov al, byte ptr [si]
+1924 xor ah, ah
+1926 cmp ax, 0x20
+1929 jne 0x192e
+192b inc si
+192c jmp 0x1922
+192e mov ax, word ptr [bp + 0x10]
+1931 xor ah, ah
+1933 and al, 0x83
+1935 mov word ptr [bp - 4], ax
+1938 mov al, byte ptr [bp - 4]
+193b mov dx, si
+193d or al, byte ptr [bp + 0x12]
+1940 mov di, 0xffff
+1943 mov ah, 0x3d ; 'n CD-ROM station ( %c: ) is niet correct!\n'
+1945 int 0x21
+1947 sbb dx, dx
+1949 mov cx, dx
+194b mov dx, ax
+194d test cx, cx
+194f jg 0x1953
+1951 jne 0x1955
+1953 mov di, ax
+1955 test byte ptr [bp + 0x10], 3
+1959 je 0x19b6
+195b cmp di, -1
+195e je 0x19b6
+1960 mov ax, di
+1962 call 0x301b
+1965 test ax, ax
+1967 jne 0x19b6
+1969 test byte ptr [bp + 0x11], 4
+196d je 0x1989
+196f test byte ptr [bp + 0x10], 0x20
+1973 je 0x1989
+1975 mov bx, di
+1977 mov ah, 0x3e ; ' CD-ROM station ( %c: ) is niet correct!\n'
+1979 int 0x21
+197b sbb dx, dx
+197d mov ax, 7
+1980 call 0x18cf
+1983 mov ax, 0xffff
+1986 jmp 0x1a82
+1989 test byte ptr [bp + 0x10], 0x40 ; 'D-ROM station ( %c: ) is niet correct!\n'
+198d je 0x19b6
+198f lea dx, [bp - 2]
+1992 mov bx, di
+1994 xor cx, cx
+1996 mov ah, 0x40 ; 'D-ROM station ( %c: ) is niet correct!\n'
+1998 int 0x21
+199a sbb dx, dx
+199c mov cx, ax
+199e mov ax, dx
+19a0 mov dx, cx
+19a2 test ax, ax
+19a4 jge 0x19b6
+19a6 mov bx, di
+19a8 mov ah, 0x3e ; ' CD-ROM station ( %c: ) is niet correct!\n'
+19aa int 0x21
+19ac sbb dx, dx
+19ae mov ax, cx
+19b0 call 0x12c0
+19b3 jmp 0x1a82
+19b6 cmp di, -1
+19b9 jne 0x19ca
+19bb test byte ptr [bp + 0x10], 0x20
+19bf je 0x19c6
+19c1 cmp dx, 2
+19c4 je 0x19cc
+19c6 mov ax, dx
+19c8 jmp 0x19b0
+19ca jmp 0x1a22
+19cc lea di, [bp + 0x14]
+19cf add di, dx
+19d1 mov ax, word ptr [di - 2]
+19d4 test ax, ax
+19d6 jne 0x19db
+19d8 mov ax, 0x180 ; '      ║\n'
+19db mov dx, word ptr [0x952]
+19df not dx
+19e1 and ax, dx
+19e3 xor cx, cx
+19e5 test al, 0x80 ; 'en!\n'
+19e7 jne 0x19ec
+19e9 mov cx, 1
+19ec mov dx, si
+19ee xor ch, ch
+19f0 mov ah, 0x3c ; 'en CD-ROM station ( %c: ) is niet correct!\n'
+19f2 int 0x21
+19f4 sbb dx, dx
+19f6 test dx, dx
+19f8 jl 0x19b0
+19fa mov di, ax
+19fc cmp word ptr [bp + 0x12], 0
+1a00 je 0x1a22
+1a02 mov bx, ax
+1a04 mov ah, 0x3e ; ' CD-ROM station ( %c: ) is niet correct!\n'
+1a06 int 0x21
+1a08 sbb dx, dx
+1a0a test dx, dx
+1a0c jl 0x19b0
+1a0e mov al, byte ptr [bp - 4]
+1a11 mov dx, si
+1a13 or al, byte ptr [bp + 0x12]
+1a16 mov ah, 0x3d ; 'n CD-ROM station ( %c: ) is niet correct!\n'
+1a18 int 0x21
+1a1a sbb dx, dx
+1a1c test dx, dx
+1a1e jl 0x19b0
+1a20 mov di, ax
+1a22 mov ax, di
+1a24 call 0x3037
+1a27 and al, 0x3c ; 'en CD-ROM station ( %c: ) is niet correct!\n'
+1a29 mov dx, ax
+1a2b mov ax, di
+1a2d call 0x301b
+1a30 test ax, ax
+1a32 je 0x1a37
+1a34 or dh, 0x20
+1a37 and byte ptr [bp - 4], 0x7f ; 'den!\n'
+1a3b cmp word ptr [bp - 4], 2
+1a3f jne 0x1a44
+1a41 or dl, 3
+1a44 cmp word ptr [bp - 4], 0
+1a48 jne 0x1a4d
+1a4a or dl, 1
+1a4d cmp word ptr [bp - 4], 1
+1a51 jne 0x1a56
+1a53 or dl, 2
+1a56 test byte ptr [bp + 0x10], 0x10
+1a5a je 0x1a5f
+1a5c or dl, 0x80 ; 'en!\n'
+1a5f mov ax, dx
+1a61 or al, 0x40 ; 'D-ROM station ( %c: ) is niet correct!\n'
+1a63 test byte ptr [bp + 0x11], 3
+1a67 je 0x1a71
+1a69 test byte ptr [bp + 0x11], 2
+1a6d je 0x1a7b
+1a6f jmp 0x1a79
+1a71 cmp word ptr [0x841], 0x200 ; 'E in te typen en op [Enter] te drukken.\n'
+1a77 jne 0x1a7b
+1a79 mov dx, ax
+1a7b mov ax, di
+1a7d call 0x307e
+1a80 mov ax, di
+1a82 mov sp, bp
+1a84 pop bp
+1a85 pop di
+1a86 pop si
+1a87 pop dx
+1a88 pop cx
+1a89 pop bx
+1a8a ret 
+1a8b push bx
+1a8c push cx
+1a8d push dx
+1a8e push si
+1a8f mov si, ax
+1a91 call 0x3037
+1a94 or al, 0x40 ; 'D-ROM station ( %c: ) is niet correct!\n'
+1a96 mov bx, ax
+1a98 mov dx, ax
+1a9a mov ax, si
+1a9c call 0x307e
+1a9f test bh, 0x20
+1aa2 je 0x1ace
+1aa4 mov bx, si
+1aa6 mov ax, 0x4400
+1aa9 int 0x21
+1aab sbb cx, cx
+1aad mov ax, dx
+1aaf mov bx, dx
+1ab1 test cx, cx
+1ab3 jge 0x1aba
+1ab5 call 0x12c0
+1ab8 jmp 0x1a86
+1aba or dl, 0x20
+1abd mov bx, si
+1abf xor dh, dh
+1ac1 mov ax, 0x4401
+1ac4 int 0x21
+1ac6 sbb cx, cx
+1ac8 mov ax, dx
+1aca test cx, cx
+1acc jl 0x1ab5
+1ace xor ax, ax
+1ad0 jmp 0x1a86
+1ad2 push bx
+1ad3 push cx
+1ad4 push dx
+1ad5 push si
+1ad6 push di
+1ad7 push es
+1ad8 mov si, word ptr [0xa7c]
+1adc test si, si
+1ade je 0x1af4
+1ae0 mov ax, word ptr [si]
+1ae2 mov word ptr [0xa7c], ax
+1ae5 mov bx, word ptr [si + 2]
+1ae8 mov dx, word ptr [bx + 6]
+1aeb and dx, 0x4003
+1aef or dl, 3
+1af2 jmp 0x1b2b
+1af4 mov bx, 0x728
+1af7 jmp 0x1b13
+1af9 test byte ptr [bx + 6], 3
+1afd jne 0x1b10
+1aff mov ax, 4
+1b02 call 0x2109
+1b05 mov si, ax
+1b07 test ax, ax
+1b09 je 0x1b53
+1b0b mov dx, 3
+1b0e jmp 0x1b2b
+1b10 add bx, 0xe
+1b13 cmp bx, 0x840
+1b17 jb 0x1af9
+1b19 mov ax, 0x12
+1b1c mov dx, 0x4003
+1b1f call 0x2109
+1b22 mov si, ax
+1b24 test ax, ax
+1b26 je 0x1b53
+1b28 lea bx, [si + 4]
+1b2b mov cx, 0xe
+1b2e mov di, bx
+1b30 xor al, al
+1b32 push di
+1b33 push ds
+1b34 pop es
+1b35 mov ah, al
+1b37 shr cx, 1
+1b39 rep stosw word ptr es:[di], ax
+1b3b adc cx, cx
+1b3d rep stosb byte ptr es:[di], al
+1b3f pop di
+1b40 mov word ptr [bx + 6], dx
+1b43 mov ax, word ptr [0xa82]
+1b46 mov word ptr [si + 2], bx
+1b49 mov word ptr [si], ax
+1b4b mov word ptr [0xa82], si
+1b4f mov ax, bx
+1b51 jmp 0x1b5b
+1b53 mov ax, 5
+1b56 call 0x18cf
+1b59 xor ax, ax
+1b5b pop es
+1b5c pop di
+1b5d pop si
+1b5e pop dx
+1b5f pop cx
+1b60 pop bx
+1b61 ret 
+1b62 push bx
+1b63 push si
+1b64 push di
+1b65 mov di, ax
+1b67 mov si, 0xa82
+1b6a mov bx, word ptr [si]
+1b6c test bx, bx
+1b6e je 0x1b8b
+1b70 cmp di, word ptr [bx + 2]
+1b73 je 0x1b79
+1b75 mov si, bx
+1b77 jmp 0x1b6a
+1b79 or byte ptr [di + 6], 3
+1b7d mov di, word ptr [bx]
+1b7f mov word ptr [si], di
+1b81 mov si, word ptr [0xa7c]
+1b85 mov word ptr [bx], si
+1b87 mov word ptr [0xa7c], bx
+1b8b pop di
+1b8c pop si
+1b8d pop bx
+1b8e ret 
+1b8f push bx
+1b90 push cx
+1b91 push dx
+1b92 mov cx, word ptr [0xa7c]
+1b96 test cx, cx
+1b98 je 0x1bab
+1b9a mov bx, cx
+1b9c mov ax, cx
+1b9e mov word ptr [0xa7c], cx
+1ba2 mov dx, word ptr [bx]
+1ba4 call 0x1e87
+1ba7 mov cx, dx
+1ba9 jmp 0x1b96
+1bab mov word ptr [0xa7c], cx
+1baf jmp 0x1b5e
+1bb1 push cx
+1bb2 push si
+1bb3 mov cx, ax
+1bb5 mov si, dx
+1bb7 mov ax, word ptr [bx + 2]
+1bba cdq 
+1bbb and byte ptr [bx + 6], 0xef ; '                           Redcats Razende Reken Race       '
+1bbf cmp si, dx
+1bc1 jl 0x1bc9
+1bc3 jne 0x1be3
+1bc5 cmp cx, ax
+1bc7 ja 0x1be3
+1bc9 mov ax, word ptr [bx + 4]
+1bcc sub ax, word ptr [bx]
+1bce cdq 
+1bcf cmp si, dx
+1bd1 jg 0x1bd9
+1bd3 jne 0x1be3
+1bd5 cmp cx, ax
+1bd7 jb 0x1be3
+1bd9 add word ptr [bx], cx
+1bdb xor ax, ax
+1bdd sub word ptr [bx + 2], cx
+1be0 pop si
+1be1 pop cx
+1be2 ret 
+1be3 mov ax, word ptr [bx + 4]
+1be6 mov word ptr [bx + 2], 0
+1beb mov word ptr [bx], ax
+1bed mov ax, 1
+1bf0 pop si
+1bf1 pop cx
+1bf2 ret 
+1bf3 push si
+1bf4 push di
+1bf5 push bp
+1bf6 mov bp, sp
+1bf8 sub sp, 0xa
+1bfb mov si, ax
+1bfd mov di, bx
+1bff mov word ptr [bp - 2], dx
+1c02 test byte ptr [si + 6], 6
+1c06 je 0x1c5b
+1c08 test byte ptr [si + 7], 0x10
+1c0c je 0x1c25
+1c0e call 0x1d1a
+1c11 test ax, ax
+1c13 je 0x1c3c
+1c15 test dx, dx
+1c17 jne 0x1c55
+1c19 test cx, cx
+1c1b jge 0x1c55
+1c1d mov ax, 9
+1c20 call 0x18cf
+1c23 jmp 0x1c55
+1c25 cmp dx, 1
+1c28 jne 0x1c32
+1c2a mov ax, word ptr [si + 2]
+1c2d cdq 
+1c2e sub di, ax
+1c30 sbb cx, dx
+1c32 mov ax, word ptr [si + 4]
+1c35 mov word ptr [si + 2], 0
+1c3a mov word ptr [si], ax
+1c3c mov dx, word ptr [bp - 2]
+1c3f mov bx, di
+1c41 mov ax, word ptr [si + 8]
+1c44 and byte ptr [si + 6], 0xeb ; '                               Redcats Razende Reken Race   '
+1c48 call 0x1e20
+1c4b cmp dx, -1
+1c4e jne 0x1c96
+1c50 cmp ax, 0xffff
+1c53 jne 0x1c96
+1c55 mov ax, 0xffff
+1c58 jmp 0x1cec
+1c5b cmp dx, 1
+1c5e jb 0x1c69
+1c60 jbe 0x1c6f
+1c62 cmp dx, 2
+1c65 je 0x1cd6
+1c67 jmp 0x1c1d
+1c69 test dx, dx
+1c6b je 0x1c98
+1c6d jmp 0x1c1d
+1c6f mov ax, word ptr [si + 2]
+1c72 cdq 
+1c73 mov bx, si
+1c75 mov word ptr [bp - 6], ax
+1c78 mov word ptr [bp - 4], dx
+1c7b mov ax, di
+1c7d mov dx, cx
+1c7f call 0x1bb1
+1c82 test ax, ax
+1c84 je 0x1cea
+1c86 mov dx, word ptr [bp - 2]
+1c89 mov bx, di
+1c8b mov ax, word ptr [si + 8]
+1c8e sub bx, word ptr [bp - 6]
+1c91 sbb cx, word ptr [bp - 4]
+1c94 jmp 0x1c48
+1c96 jmp 0x1cea
+1c98 mov ax, word ptr [si + 8]
+1c9b call 0x308e
+1c9e mov word ptr [bp - 0xa], ax
+1ca1 mov word ptr [bp - 8], dx
+1ca4 mov ax, word ptr [si + 2]
+1ca7 mov bx, word ptr [bp - 0xa]
+1caa cdq 
+1cab sub bx, ax
+1cad mov ax, bx
+1caf mov bx, word ptr [bp - 8]
+1cb2 sbb bx, dx
+1cb4 mov dx, bx
+1cb6 mov bx, di
+1cb8 sub bx, ax
+1cba mov ax, bx
+1cbc mov bx, cx
+1cbe sbb bx, dx
+1cc0 mov dx, bx
+1cc2 mov bx, si
+1cc4 call 0x1bb1
+1cc7 test ax, ax
+1cc9 je 0x1cea
+1ccb mov dx, word ptr [bp - 2]
+1cce mov bx, di
+1cd0 mov ax, word ptr [si + 8]
+1cd3 jmp 0x1c48
+1cd6 mov ax, word ptr [si + 4]
+1cd9 mov word ptr [si + 2], 0
+1cde mov word ptr [si], ax
+1ce0 mov ax, word ptr [si + 8]
+1ce3 and byte ptr [si + 6], 0xef ; '                           Redcats Razende Reken Race       '
+1ce7 jmp 0x1c48
+1cea xor ax, ax
+1cec mov sp, bp
+1cee pop bp
+1cef pop di
+1cf0 pop si
+1cf1 ret 
+1cf2 push bx
+1cf3 mov bx, ax
+1cf5 test byte ptr [bx + 7], 0x20
+1cf9 jne 0x1d13
+1cfb mov ax, word ptr [bx + 8]
+1cfe call 0x301b
+1d01 test ax, ax
+1d03 je 0x1d13
+1d05 or byte ptr [bx + 7], 0x20
+1d09 test byte ptr [bx + 7], 7
+1d0d jne 0x1d13
+1d0f or byte ptr [bx + 7], 2
+1d13 pop bx
+1d14 ret 
+1d15 add byte ptr [bx + di + 0x6e8], ah
+1d19 ret 
+1d1a push bx
+1d1b push cx
+1d1c push dx
+1d1d push si
+1d1e push di
+1d1f push bp
+1d20 mov bp, sp
+1d22 sub sp, 2
+1d25 mov si, ax
+1d27 mov word ptr [bp - 2], 0
+1d2c test byte ptr [si + 7], 0x10
+1d30 je 0x1d83
+1d32 and byte ptr [si + 7], 0xef ; '                           Redcats Razende Reken Race       '
+1d36 test byte ptr [si + 6], 2
+1d3a je 0x1d81
+1d3c cmp word ptr [si + 4], 0
+1d40 je 0x1d81
+1d42 mov di, word ptr [si + 4]
+1d45 mov cx, word ptr [si + 2]
+1d48 test cx, cx
+1d4a je 0x1d81
+1d4c cmp word ptr [bp - 2], 0
+1d50 jne 0x1d81
+1d52 mov bx, cx
+1d54 mov dx, di
+1d56 mov ax, word ptr [si + 8]
+1d59 call 0x3150
+1d5c mov dx, ax
+1d5e cmp ax, 0xffff
+1d61 jne 0x1d68
+1d63 mov word ptr [bp - 2], ax
+1d66 jmp 0x1d77
+1d68 test ax, ax
+1d6a jne 0x1d7b
+1d6c mov ax, 0xc
+1d6f mov word ptr [bp - 2], 0xffff
+1d74 call 0x18cf
+1d77 or byte ptr [si + 6], 0x20
+1d7b add di, dx
+1d7d sub cx, dx
+1d7f jmp 0x1d48
+1d81 jmp 0x1dc4
+1d83 cmp word ptr [si + 4], 0
+1d87 je 0x1dc4
+1d89 and byte ptr [si + 6], 0xef ; '                           Redcats Razende Reken Race       '
+1d8d test byte ptr [si + 7], 0x20
+1d91 jne 0x1dc4
+1d93 mov ax, word ptr [si + 2]
+1d96 cdq 
+1d97 mov bx, dx
+1d99 or bx, ax
+1d9b je 0x1db1
+1d9d mov cx, dx
+1d9f mov bx, ax
+1da1 mov dx, 1
+1da4 neg cx
+1da6 mov ax, word ptr [si + 8]
+1da9 neg bx
+1dab sbb cx, 0
+1dae call 0x1e20
+1db1 cmp dx, -1
+1db4 jne 0x1dc4
+1db6 cmp ax, 0xffff
+1db9 jne 0x1dc4
+1dbb mov word ptr [bp - 2], 0xffff
+1dc0 or byte ptr [si + 6], 0x20
+1dc4 mov ax, word ptr [si + 4]
+1dc7 mov word ptr [si + 2], 0
+1dcc mov word ptr [si], ax
+1dce mov ax, word ptr [bp - 2]
+1dd1 mov sp, bp
+1dd3 pop bp
+1dd4 pop di
+1dd5 pop si
+1dd6 pop dx
+1dd7 pop cx
+1dd8 pop bx
+1dd9 ret 
+1dda push bx
+1ddb push cx
+1ddc push si
+1ddd mov bx, ax
+1ddf mov ax, word ptr [bx + 8]
+1de2 call 0x308e
+1de5 mov cx, ax
+1de7 mov si, dx
+1de9 cmp dx, -1
+1dec jne 0x1dfa
+1dee cmp ax, 0xffff
+1df1 jne 0x1dfa
+1df3 mov ax, 0xffff
+1df6 mov dx, ax
+1df8 jmp 0x1e1c
+1dfa cmp word ptr [bx + 2], 0
+1dfe je 0x1e1c
+1e00 test byte ptr [bx + 7], 0x10
+1e04 je 0x1e10
+1e06 mov ax, word ptr [bx + 2]
+1e09 cdq 
+1e0a add ax, cx
+1e0c adc dx, si
+1e0e jmp 0x1e1c
+1e10 mov ax, word ptr [bx + 2]
+1e13 cdq 
+1e14 sub cx, ax
+1e16 sbb si, dx
+1e18 mov ax, cx
+1e1a mov dx, si
+1e1c pop si
+1e1d pop cx
+1e1e pop bx
+1e1f ret 
+1e20 push si
+1e21 push di
+1e22 push bp
+1e23 mov bp, sp
+1e25 sub sp, 4
+1e28 mov si, ax
+1e2a lea di, [bp - 4]
+1e2d mov al, dl
+1e2f mov dx, bx
+1e31 mov bx, si
+1e33 mov ah, 0x42 ; 'ROM station ( %c: ) is niet correct!\n'
+1e35 int 0x21
+1e37 mov word ptr ss:[di], ax
+1e3a mov word ptr ss:[di + 2], dx
+1e3e rcl dx, 1
+1e40 ror dx, 1
+1e42 test dx, dx
+1e44 jge 0x1e50
+1e46 call 0x12c0
+1e49 mov ax, 0xffff
+1e4c mov dx, ax
+1e4e jmp 0x1e56
+1e50 mov ax, word ptr [bp - 4]
+1e53 mov dx, word ptr [bp - 2]
+1e56 mov sp, bp
+1e58 pop bp
+1e59 pop di
+1e5a pop si
+1e5b ret 
+1e5c push bx
+1e5d push cx
+1e5e push dx
+1e5f mov cx, ax
+1e61 mov bx, ax
+1e63 mov ah, 0x3e ; ' CD-ROM station ( %c: ) is niet correct!\n'
+1e65 int 0x21
+1e67 sbb dx, dx
+1e69 test dx, dx
+1e6b jg 0x1e6f
+1e6d jne 0x1e7a
+1e6f mov ax, cx
+1e71 xor dx, dx
+1e73 call 0x307e
+1e76 xor ax, ax
+1e78 jmp 0x1e83
+1e7a mov ax, 4
+1e7d call 0x18cf
+1e80 mov ax, 0xffff
+1e83 pop dx
+1e84 pop cx
+1e85 pop bx
+1e86 ret 
+1e87 push bx
+1e88 push dx
+1e89 push si
+1e8a test ax, ax
+1e8c je 0x1ed9
+1e8e mov si, word ptr [0xa84]
+1e92 test si, si
+1e94 je 0x1e9f
+1e96 cmp si, ax
+1e98 ja 0x1e9f
+1e9a cmp ax, word ptr [si + 4]
+1e9d jb 0x1eb7
+1e9f mov si, word ptr [0x94a]
+1ea3 jmp 0x1eb1
+1ea5 cmp si, ax
+1ea7 ja 0x1eae
+1ea9 cmp ax, word ptr [si + 4]
+1eac jb 0x1eb7
+1eae mov si, word ptr [si + 4]
+1eb1 cmp word ptr [si + 4], 0
+1eb5 jne 0x1ea5
+1eb7 mov dx, ds
+1eb9 mov bx, si
+1ebb call 0x324a
+1ebe mov word ptr [0xa84], si
+1ec2 cmp si, word ptr [0x94c]
+1ec6 jae 0x1ed4
+1ec8 mov ax, word ptr [si + 0xa]
+1ecb cmp ax, word ptr [0x94e]
+1ecf jbe 0x1ed4
+1ed1 mov word ptr [0x94e], ax
+1ed4 mov byte ptr [0xa8a], 0
+1ed9 pop si
+1eda pop dx
+1edb pop bx
+1edc ret 
+1edd jmp 0x3353
+1ee0 mov ax, 0xa86
+1ee3 ret 
+1ee4 mov ax, 0xa88
+1ee7 ret 
+1ee8 push bx
+1ee9 push cx
+1eea push si
+1eeb push di
+1eec push es
+1eed push bp
+1eee mov bp, sp
+1ef0 sub sp, 0x90 ; 'w.exe'
+1ef4 push ax
+1ef5 sub bp, 0x10c ; 'dcats Razende Reken Race                 ║\n'
+1ef9 mov bx, dx
+1efb lea si, [bp + 0x7f]
+1efe xor dl, dl
+1f00 mov ah, 0x47 ; 'tation ( %c: ) is niet correct!\n'
+1f02 int 0x21
+1f04 sbb dx, dx
+1f06 test dx, dx
+1f08 jge 0x1f14
+1f0a mov ax, 1
+1f0d call 0x18cf
+1f10 xor ax, ax
+1f12 jmp 0x1f5b
+1f14 mov ah, 0x19
+1f16 int 0x21
+1f18 mov byte ptr [bp + 0x7d], 0x3a ; 'nden CD-ROM station ( %c: ) is niet correct!\n'
+1f1c mov byte ptr [bp + 0x7e], 0x5c ; 't correct!\n'
+1f20 add al, 0x41 ; '-ROM station ( %c: ) is niet correct!\n'
+1f22 lea di, [bp + 0x7c]
+1f25 mov byte ptr [bp + 0x7c], al
+1f28 mov ax, ds
+1f2a mov es, ax
+1f2c mov cx, 0xffff
+1f2f xor ax, ax
+1f31 repne scasb al, byte ptr es:[di]
+1f33 not cx
+1f35 dec cx
+1f36 mov dx, cx
+1f38 inc dx
+1f39 cmp word ptr [bp + 0x7a], 0
+1f3d jne 0x1f52
+1f3f mov ax, dx
+1f41 call 0x2109
+1f44 mov word ptr [bp + 0x7a], ax
+1f47 test ax, ax
+1f49 jne 0x1f50
+1f4b mov ax, 5
+1f4e jmp 0x1f0d
+1f50 mov bx, dx
+1f52 lea dx, [bp + 0x7c]
+1f55 mov ax, word ptr [bp + 0x7a]
+1f58 call 0x2ff2
+1f5b lea sp, [bp + 0x10c]
+1f5f pop bp
+1f60 pop es
+1f61 pop di
+1f62 pop si
+1f63 pop cx
+1f64 pop bx
+1f65 ret 
+1f66 push cx
+1f67 push di
+1f68 push es
+1f69 mov di, ax
+1f6b mov ax, ds
+1f6d mov es, ax
+1f6f mov cx, 0xffff
+1f72 xor ax, ax
+1f74 repne scasb al, byte ptr es:[di]
+1f76 not cx
+1f78 dec cx
+1f79 mov ax, cx
+1f7b pop es
+1f7c pop di
+1f7d pop cx
+1f7e ret 
+1f7f push si
+1f80 push di
+1f81 mov di, ax
+1f83 mov si, dx
+1f85 push di
+1f86 test si, 1
+1f8a je 0x1f94
+1f8c lodsb al, byte ptr [si]
+1f8d mov byte ptr [di], al
+1f8f inc di
+1f90 cmp al, 0
+1f92 je 0x1fba
+1f94 mov ax, word ptr [si]
+1f96 test al, al
+1f98 je 0x1fb8
+1f9a mov word ptr [di], ax
+1f9c add di, 2
+1f9f test ah, ah
+1fa1 je 0x1fba
+1fa3 mov ax, word ptr [si + 2]
+1fa6 test al, al
+1fa8 je 0x1fb8
+1faa mov word ptr [di], ax
+1fac add si, 4
+1faf add di, 2
+1fb2 test ah, ah
+1fb4 jne 0x1f94
+1fb6 je 0x1fba
+1fb8 mov byte ptr [di], al
+1fba pop ax
+1fbb pop di
+1fbc pop si
+1fbd ret 
+1fbe push cx
+1fbf push si
+1fc0 push di
+1fc1 push es
+1fc2 mov si, dx
+1fc4 mov di, ax
+1fc6 push ds
+1fc7 pop es
+1fc8 push di
+1fc9 mov cx, 0xffff
+1fcc mov al, 0
+1fce repne scasb al, byte ptr es:[di]
+1fd0 dec di
+1fd1 mov al, byte ptr [si]
+1fd3 mov byte ptr [di], al
+1fd5 cmp al, 0
+1fd7 je 0x1fe9
+1fd9 mov al, byte ptr [si + 1]
+1fdc add si, 2
+1fdf mov byte ptr [di + 1], al
+1fe2 add di, 2
+1fe5 cmp al, 0
+1fe7 jne 0x1fd1
+1fe9 pop di
+1fea mov ax, di
+1fec pop es
+1fed pop di
+1fee pop si
+1fef pop cx
+1ff0 ret 
+1ff1 push ax
+1ff2 mov ax, 0xa4 ; '────────────────────────────────────────────────────────────'
+1ff5 call 0x535
+1ff8 pop ax
+1ff9 push si
+1ffa push di
+1ffb push bp
+1ffc mov bp, sp
+1ffe sub sp, 0x9a ; '────────────────────────────────────────────────────────────'
+2002 push ax
+2003 sub bp, 0x80 ; 'en!\n'
+2007 mov si, dx
+2009 mov word ptr [bp + 0x7c], bx
+200c mov word ptr [bp + 0x7e], cx
+200f call 0x33e2
+2012 mov dx, ax
+2014 cmp ax, 0xffff
+2017 je 0x201c
+2019 jmp 0x20ff
+201c call 0x1ee0
+201f mov di, ax
+2021 cmp word ptr [di], 1
+2024 je 0x2030
+2026 call 0x1ee0
+2029 mov di, ax
+202b cmp word ptr [di], 9
+202e jne 0x2019
+2030 mov al, byte ptr [si]
+2032 xor ah, ah
+2034 cmp ax, 0x5c ; 't correct!\n'
+2037 je 0x2019
+2039 test al, al
+203b je 0x2019
+203d mov al, byte ptr [si + 1]
+2040 cmp ax, 0x3a ; 'nden CD-ROM station ( %c: ) is niet correct!\n'
+2043 je 0x2019
+2045 mov ax, 0x4b8 ; 'PATH'
+2048 call 0x587
+204b mov di, ax
+204d test ax, ax
+204f je 0x2019
+2051 mov ax, si
+2053 call 0x1f66
+2056 inc ax
+2057 mov word ptr [bp + 0x76], ax
+205a mov ax, 0x90 ; 'w.exe'
+205d sub ax, word ptr [bp + 0x76]
+2060 mov word ptr [bp + 0x7a], ax
+2063 cmp byte ptr [di], 0
+2066 je 0x2019
+2068 mov dx, 0x3b ; 'den CD-ROM station ( %c: ) is niet correct!\n'
+206b mov ax, di
+206d call 0x36cb
+2070 mov word ptr [bp + 0x78], ax
+2073 test ax, ax
+2075 jne 0x2083
+2077 mov ax, di
+2079 mov bx, di
+207b call 0x1f66
+207e add bx, ax
+2080 mov word ptr [bp + 0x78], bx
+2083 mov cx, word ptr [bp + 0x78]
+2086 sub cx, di
+2088 cmp cx, word ptr [bp + 0x7a]
+208b jbe 0x209e
+208d mov ax, 2
+2090 call 0x18cf
+2093 mov ax, 0xa
+2096 call 0x18ec
+2099 mov ax, 0xffff
+209c jmp 0x2101
+209e lea ax, [bp - 0x1a]
+20a1 mov dx, di
+20a3 lea di, [bp - 0x1a]
+20a6 mov bx, cx
+20a8 add di, cx
+20aa call 0x36f9
+20ad mov al, byte ptr [di - 1]
+20b0 xor ah, ah
+20b2 cmp ax, 0x5c ; 't correct!\n'
+20b5 je 0x20bb
+20b7 mov byte ptr [di], 0x5c ; 't correct!\n'
+20ba inc di
+20bb mov bx, word ptr [bp + 0x76]
+20be mov dx, si
+20c0 mov ax, di
+20c2 mov cx, word ptr [bp + 0x7e]
+20c5 call 0x36f9
+20c8 mov bx, word ptr [bp + 0x7c]
+20cb lea dx, [bp - 0x1a]
+20ce mov ax, word ptr [bp - 0x1c]
+20d1 call 0x33e2
+20d4 mov dx, ax
+20d6 cmp ax, 0xffff
+20d9 jne 0x20ff
+20db call 0x1ee0
+20de mov di, ax
+20e0 cmp word ptr [di], 1
+20e3 je 0x20ef
+20e5 call 0x1ee0
+20e8 mov di, ax
+20ea cmp word ptr [di], 9
+20ed jne 0x20ff
+20ef mov di, word ptr [bp + 0x78]
+20f2 mov al, byte ptr [di]
+20f4 xor ah, ah
+20f6 cmp ax, 0x3b ; 'den CD-ROM station ( %c: ) is niet correct!\n'
+20f9 jne 0x20ff
+20fb inc di
+20fc jmp 0x2063
+20ff mov ax, dx
+2101 lea sp, [bp + 0x80]
+2105 pop bp
+2106 pop di
+2107 pop si
+2108 ret 
+2109 push bx
+210a push cx
+210b push dx
+210c push si
+210d push di
+210e push es
+210f push bp
+2110 mov bp, sp
+2112 sub sp, 2
+2115 mov cx, ax
+2117 test ax, ax
+2119 je 0x2120
+211b cmp ax, 0xffea
+211e jbe 0x2125
+2120 xor ax, ax
+2122 jmp 0x21ac
+2125 mov di, ax
+2127 mov byte ptr [bp - 2], 0
+212b inc di
+212c xor dx, dx
+212e and di, 0xfffe
+2131 mov ax, di
+2133 cmp di, 6
+2136 jae 0x213b
+2138 mov ax, 6
+213b cmp ax, word ptr [0x94e]
+213f jbe 0x2153
+2141 mov si, word ptr [0x94c]
+2145 test si, si
+2147 jne 0x217d
+2149 mov word ptr [0x94e], si
+214d mov si, word ptr [0x94a]
+2151 jmp 0x217d
+2153 mov word ptr [0x94e], 0
+2159 jmp 0x214d
+215b mov dx, ds
+215d mov bx, si
+215f mov ax, cx
+2161 mov word ptr [0x94c], si
+2165 call 0x31a6
+2168 mov dx, ax
+216a test ax, ax
+216c jne 0x21a5
+216e mov ax, word ptr [si + 0xa]
+2171 cmp ax, word ptr [0x94e]
+2175 jbe 0x217a
+2177 mov word ptr [0x94e], ax
+217a mov si, word ptr [si + 4]
+217d test si, si
+217f jne 0x215b
+2181 cmp byte ptr [bp - 2], 0
+2185 jne 0x2190
+2187 mov ax, cx
+2189 call 0x37a6
+218c test ax, ax
+218e jne 0x219f
+2190 mov ax, cx
+2192 call 0x38b6
+2195 test ax, ax
+2197 je 0x21a5
+2199 mov byte ptr [bp - 2], 0
+219d jmp 0x2131
+219f mov byte ptr [bp - 2], 1
+21a3 jmp 0x2131
+21a5 mov byte ptr [0xa8a], 0
+21aa mov ax, dx
+21ac mov sp, bp
+21ae pop bp
+21af pop es
+21b0 pop di
+21b1 pop si
+21b2 pop dx
+21b3 pop cx
+21b4 pop bx
+21b5 ret 
+21b6 push bx
+21b7 push cx
+21b8 push si
+21b9 push di
+21ba push es
+21bb push bp
+21bc mov bp, sp
+21be sub sp, 2
+21c1 mov bx, ax
+21c3 mov cx, dx
+21c5 test ax, ax
+21c7 jne 0x21d0
+21c9 mov ax, dx
+21cb call 0x2109
+21ce jmp 0x221d
+21d0 test dx, dx
+21d2 jne 0x21db
+21d4 call 0x1e87
+21d7 xor ax, ax
+21d9 jmp 0x221d
+21db call 0x38b9
+21de mov si, ax
+21e0 mov ax, bx
+21e2 call 0x38c6
+21e5 mov word ptr [bp - 2], ax
+21e8 test ax, ax
+21ea jne 0x221a
+21ec mov ax, cx
+21ee call 0x2109
+21f1 mov word ptr [bp - 2], ax
+21f4 test ax, ax
+21f6 je 0x2213
+21f8 mov cx, si
+21fa mov di, ax
+21fc mov si, bx
+21fe push di
+21ff mov ax, ds
+2201 mov es, ax
+2203 shr cx, 1
+2205 rep movsw word ptr es:[di], word ptr [si]
+2207 adc cx, cx
+2209 rep movsb byte ptr es:[di], byte ptr [si]
+220b pop di
+220c mov ax, bx
+220e call 0x1e87
+2211 jmp 0x221a
+2213 mov dx, si
+2215 mov ax, bx
+2217 call 0x38c6
+221a mov ax, word ptr [bp - 2]
+221d mov sp, bp
+221f pop bp
+2220 pop es
+2221 pop di
+2222 pop si
+2223 pop cx
+2224 pop bx
+2225 ret 
+2226 push cx
+2227 push si
+2228 push di
+2229 push es
+222a mov cx, bx
+222c cmp dx, ax
+222e je 0x2266
+2230 jae 0x2256
+2232 mov bx, dx
+2234 add bx, cx
+2236 cmp bx, ax
+2238 jbe 0x2256
+223a lea si, [bx - 1]
+223d mov di, ax
+223f mov dx, ds
+2241 add di, cx
+2243 mov es, dx
+2245 dec di
+2246 std 
+2247 dec si
+2248 dec di
+2249 shr cx, 1
+224b rep movsw word ptr es:[di], word ptr [si]
+224d adc cx, cx
+224f inc si
+2250 inc di
+2251 rep movsb byte ptr es:[di], byte ptr [si]
+2253 cld 
+2254 jmp 0x2266
+2256 mov bx, ds
+2258 mov si, dx
+225a mov di, ax
+225c mov es, bx
+225e shr cx, 1
+2260 rep movsw word ptr es:[di], word ptr [si]
+2262 adc cx, cx
+2264 rep movsb byte ptr es:[di], byte ptr [si]
+2266 pop es
+2267 pop di
+2268 pop si
+2269 pop cx
+226a ret 
+226b push dx
+226c mov dx, word ptr [0xa8e]
+2270 mov ax, word ptr [0xa8c]
+2273 mov word ptr [0x980], 0x2000
+2279 call 0x41f
+227c call 0x62c
+227f pop dx
+2280 ret 
+2281 add byte ptr [0xe853], bl
+2285 jno 0x2276
+2287 mov bx, di
+2289 push si
+228a mov al, dl
+228c cmp si, di
+228e jae 0x22a5
+2290 cmp byte ptr [si], 2
+2293 je 0x22a0
+2295 mov ah, byte ptr [si + 1]
+2298 call cx
+229a ja 0x22a0
+229c mov bx, si
+229e mov al, ah
+22a0 add si, 6
+22a3 jmp 0x228c
+22a5 pop si
+22a6 cmp bx, di
+22a8 je 0x22d2
+22aa mov ah, dh
+22ac call cx
+22ae ja 0x22cd
+22b0 mov ax, word ptr [bx + 2]
+22b3 push dx
+22b4 push ds
+22b5 cmp byte ptr [bx], 1
+22b8 jne 0x22c4
+22ba or ax, word ptr [bx + 4]
+22bd je 0x22c2
+22bf lcall [bx + 2]
+22c2 jmp 0x22cb
+22c4 or ax, ax
+22c6 je 0x22cb
+22c8 call word ptr [bx + 2]
+22cb pop ds
+22cc pop dx
+22cd mov byte ptr [bx], 2
+22d0 jmp 0x2287
+22d2 pop bx
+22d3 pop ds
+22d4 ret 
+22d5 cmp ah, al
+22d7 ret 
+22d8 push di
+22d9 push si
+22da push dx
+22db push cx
+22dc mov si, 0x9c6
+22e0 mov di, 0x9e4
+22e4 mov cx, 0x22d5
+22e7 mov dh, 0
+22e9 mov dl, al
+22eb call 0x2282
+22ee pop cx
+22ef pop dx
+22f0 pop si
+22f1 pop di
+22f2 ret 
+22f3 cmp al, ah
+22f5 ret 
+22f6 push di
+22f7 push si
+22f8 push cx
+22f9 mov si, 0x9e4
+22fd mov di, 0x9ea
+2301 mov cx, 0x22f3
+2304 mov dh, dl
+2306 mov dl, al
+2308 call 0x2282
+230b pop cx
+230c pop si
+230d pop di
+230e ret 
+230f call 0x22d8
+2312 retf 
+2313 call 0x22f6
+2316 retf 
+2317 add bl, al
+2319 push bp
+231a mov bp, sp
+231c push bx
+231d push cx
+231e push dx
+231f push si
+2320 push di
+2321 push es
+2322 sub sp, 8
+2325 lea bx, [bp - 0x14]
+2328 mov ax, word ptr [0x708]
+232b xor dx, dx
+232d call 0x23ab
+2330 inc ax
+2331 mov cx, word ptr [bp - 0x14]
+2334 mov word ptr [bp - 0x10], ax
+2337 sub cx, word ptr [0x708]
+233b shl ax, 1
+233d inc cx
+233e mov word ptr [bp - 0x12], ax
+2341 add ax, 2
+2344 add ax, cx
+2346 call 0x2109
+2349 mov word ptr [bp - 0xe], ax
+234c test ax, ax
+234e je 0x238e
+2350 mov di, word ptr [bp - 0xe]
+2353 add ax, cx
+2355 mov si, word ptr [0x708]
+2359 mov word ptr [0x6e2], ax
+235c push di
+235d mov ax, ds
+235f mov es, ax
+2361 shr cx, 1
+2363 rep movsw word ptr es:[di], word ptr [si]
+2365 adc cx, cx
+2367 rep movsb byte ptr es:[di], byte ptr [si]
+2369 pop di
+236a mov bx, word ptr [0x6e2]
+236e mov ax, word ptr [0x70c]
+2371 lea dx, [bx + 2]
+2374 mov word ptr [bx], ax
+2376 lea bx, [bp - 0x14]
+2379 mov ax, di
+237b call 0x23ab
+237e mov bx, word ptr [0x6e2]
+2382 add bx, word ptr [bp - 0x12]
+2385 mov ax, word ptr [bp - 0x10]
+2388 mov word ptr [bx], 0
+238c jmp 0x2391
+238e mov word ptr [0x6e2], ax
+2391 mov word ptr [0x6e0], ax
+2394 mov ax, word ptr [bp - 0x10]
+2397 mov word ptr [0xa8c], ax
+239a mov ax, word ptr [0x6e2]
+239d mov word ptr [0xa8e], ax
+23a0 lea sp, [bp - 0xc]
+23a3 pop es
+23a4 pop di
+23a5 pop si
+23a6 pop dx
+23a7 pop cx
+23a8 pop bx
+23a9 pop bp
+23aa ret 
+23ab push cx
+23ac push si
+23ad push di
+23ae push bp
+23af mov bp, sp
+23b1 sub sp, 8
+23b4 mov si, ax
+23b6 mov word ptr [bp - 8], bx
+23b9 mov word ptr [bp - 2], 0
+23be mov al, byte ptr [si]
+23c0 xor ah, ah
+23c2 cmp ax, 0x20
+23c5 je 0x23cc
+23c7 cmp ax, 9
+23ca jne 0x23cf
+23cc inc si
+23cd jmp 0x23be
+23cf test al, al
+23d1 je 0x2412
+23d3 cmp ax, 0x22 ; 'DOS4GPATH'
+23d6 jne 0x2417
+23d8 inc si
+23d9 mov word ptr [bp - 6], si
+23dc mov bx, si
+23de mov al, byte ptr [si]
+23e0 xor ah, ah
+23e2 cmp ax, 0x22 ; 'DOS4GPATH'
+23e5 je 0x2415
+23e7 test al, al
+23e9 je 0x2415
+23eb cmp ax, 0x5c ; 't correct!\n'
+23ee jne 0x23fe
+23f0 mov al, byte ptr [si + 1]
+23f3 cmp ax, 0x22 ; 'DOS4GPATH'
+23f6 je 0x23fd
+23f8 cmp ax, 0x5c ; 't correct!\n'
+23fb jne 0x23fe
+23fd inc si
+23fe lea ax, [si + 1]
+2401 test dx, dx
+2403 je 0x240e
+2405 mov cl, byte ptr [si]
+2407 mov si, ax
+2409 mov byte ptr [bx], cl
+240b inc bx
+240c jmp 0x23de
+240e mov si, ax
+2410 jmp 0x23de
+2412 jmp 0x2490
+2415 jmp 0x2451
+2417 mov word ptr [bp - 6], si
+241a mov bx, si
+241c cmp byte ptr [si], 0
+241f je 0x2451
+2421 mov al, byte ptr [si]
+2423 xor ah, ah
+2425 cmp ax, 0x20
+2428 je 0x2451
+242a cmp ax, 9
+242d je 0x2451
+242f cmp ax, 0x5c ; 't correct!\n'
+2432 jne 0x243d
+2434 mov al, byte ptr [si + 1]
+2437 cmp ax, 0x22 ; 'DOS4GPATH'
+243a jne 0x243d
+243c inc si
+243d lea ax, [si + 1]
+2440 test dx, dx
+2442 je 0x244d
+2444 mov cl, byte ptr [si]
+2446 mov si, ax
+2448 mov byte ptr [bx], cl
+244a inc bx
+244b jmp 0x241c
+244d mov si, ax
+244f jmp 0x241c
+2451 mov di, word ptr [bp - 2]
+2454 inc di
+2455 lea ax, [si + 1]
+2458 mov word ptr [bp - 4], di
+245b test dx, dx
+245d je 0x2483
+245f mov di, word ptr [bp - 2]
+2462 shl di, 1
+2464 add di, dx
+2466 mov cx, word ptr [bp - 6]
+2469 mov word ptr [di], cx
+246b mov cx, word ptr [bp - 4]
+246e mov word ptr [bp - 2], cx
+2471 cmp byte ptr [si], 0
+2474 jne 0x247b
+2476 mov byte ptr [bx], 0
+2479 jmp 0x2490
+247b mov si, ax
+247d mov byte ptr [bx], 0
+2480 jmp 0x23be
+2483 mov word ptr [bp - 2], di
+2486 cmp byte ptr [si], 0
+2489 je 0x2490
+248b mov si, ax
+248d jmp 0x23be
+2490 mov bx, word ptr [bp - 8]
+2493 mov ax, word ptr [bp - 2]
+2496 mov word ptr [bx], si
+2498 mov sp, bp
+249a pop bp
+249b pop di
+249c pop si
+249d pop cx
+249e ret 
+249f cmp byte ptr [0x950], 0
+24a4 je 0x24b8
+24a6 push dx
+24a7 push ax
+24a8 int3 
+24a9 jmp 0x24b1
+24ab push di
+24ac push si
+24ad dec cx
+24ae inc sp
+24af inc bp
+24b0 dec di
+24b1 mov ax, 1
+24b4 add sp, 4
+24b7 ret 
+24b8 xor ax, ax
+24ba ret 
+24bb push bx
+24bc push cx
+24bd push dx
+24be push si
+24bf push di
+24c0 push es
+24c1 cmp word ptr [0x710], 0
+24c6 jne 0x24f4
+24c8 mov bx, 0x2c ; 'PATH'
+24cb mov es, word ptr [0x6e8]
+24cf xor cx, cx
+24d1 xor dx, dx
+24d3 mov ax, word ptr es:[bx]
+24d6 xor di, di
+24d8 mov si, ax
+24da mov es, ax
+24dc xor al, al
+24de cmp al, byte ptr es:[di]
+24e1 je 0x24f7
+24e3 lea bx, [di + 1]
+24e6 cmp al, byte ptr es:[di]
+24e9 je 0x24ef
+24eb mov di, bx
+24ed jmp 0x24e3
+24ef inc dx
+24f0 mov di, bx
+24f2 jmp 0x24de
+24f4 jmp 0x2574
+24f7 mov ax, di
+24f9 sub ax, cx
+24fb jne 0x2500
+24fd mov ax, 1
+2500 call 0x2109
+2503 mov bx, ax
+2505 mov di, ax
+2507 test ax, ax
+2509 je 0x2574
+250b mov ax, dx
+250d shl ax, 1
+250f add ax, 2
+2512 add ax, dx
+2514 call 0x2109
+2517 test ax, ax
+2519 je 0x256f
+251b mov word ptr [0x710], ax
+251e mov bx, cx
+2520 xor dx, dx
+2522 mov es, si
+2524 xor cx, cx
+2526 xor ah, ah
+2528 cmp ah, byte ptr es:[bx]
+252b je 0x2546
+252d mov si, word ptr [0x710]
+2531 add si, cx
+2533 mov word ptr [si], di
+2535 mov al, byte ptr es:[bx]
+2538 inc bx
+2539 mov byte ptr [di], al
+253b inc di
+253c test al, al
+253e jne 0x2535
+2540 add cx, 2
+2543 inc dx
+2544 jmp 0x2528
+2546 mov ax, word ptr [0x710]
+2549 mov bx, ax
+254b add bx, cx
+254d add cx, 2
+2550 add ax, cx
+2552 mov word ptr [bx], 0
+2556 mov word ptr [0x712], ax
+2559 mov di, ax
+255b mov cx, dx
+255d xor al, al
+255f push di
+2560 push ds
+2561 pop es
+2562 mov ah, al
+2564 shr cx, 1
+2566 rep stosw word ptr es:[di], ax
+2568 adc cx, cx
+256a rep stosb byte ptr es:[di], al
+256c pop di
+256d jmp 0x2574
+256f mov ax, bx
+2571 call 0x1e87
+2574 pop es
+2575 pop di
+2576 pop si
+2577 pop dx
+2578 pop cx
+2579 pop bx
+257a ret 
+257b push bx
+257c push cx
+257d push si
+257e mov cx, ax
+2580 mov bx, dx
+2582 test byte ptr [bx + 6], 2
+2586 jne 0x2598
+2588 mov ax, 4
+258b call 0x18cf
+258e mov ax, 0xffff
+2591 or byte ptr [bx + 6], 0x20
+2595 jmp 0x25ff
+2598 cmp word ptr [bx + 4], 0
+259c jne 0x25a3
+259e mov ax, dx
+25a0 call 0x2603
+25a3 mov dx, 0x400 ; "t's Razende Rekenrace is waarschijnlijk niet compleet.\n"
+25a6 cmp cx, 0xa
+25a9 jne 0x25d8
+25ab mov dx, 0x600
+25ae test byte ptr [bx + 6], 0x40 ; 'D-ROM station ( %c: ) is niet correct!\n'
+25b2 jne 0x25d8
+25b4 mov si, word ptr [bx]
+25b6 or byte ptr [bx + 7], 0x10
+25ba mov byte ptr [si], 0xd
+25bd inc word ptr [bx]
+25bf inc word ptr [bx + 2]
+25c2 mov ax, word ptr [bx + 2]
+25c5 cmp ax, word ptr [bx + 0xa]
+25c8 jne 0x25d8
+25ca mov ax, bx
+25cc call 0x1d1a
+25cf test ax, ax
+25d1 je 0x25d8
+25d3 mov ax, 0xffff
+25d6 jmp 0x25ff
+25d8 mov si, word ptr [bx]
+25da or byte ptr [bx + 7], 0x10
+25de mov byte ptr [si], cl
+25e0 inc word ptr [bx]
+25e2 inc word ptr [bx + 2]
+25e5 test word ptr [bx + 6], dx
+25e8 jne 0x25f2
+25ea mov ax, word ptr [bx + 2]
+25ed cmp ax, word ptr [bx + 0xa]
+25f0 jne 0x25fb
+25f2 mov ax, bx
+25f4 call 0x1d1a
+25f7 test ax, ax
+25f9 jne 0x25d3
+25fb mov al, cl
+25fd xor ah, ah
+25ff pop si
+2600 pop cx
+2601 pop bx
+2602 ret 
+2603 push bx
+2604 mov bx, ax
+2606 call 0x1cf2
+2609 cmp word ptr [bx + 0xa], 0
+260d jne 0x262e
+260f test byte ptr [bx + 7], 2
+2613 je 0x261c
+2615 mov word ptr [bx + 0xa], 0x86
+261a jmp 0x262e
+261c test byte ptr [bx + 7], 4
+2620 je 0x2629
+2622 mov word ptr [bx + 0xa], 1
+2627 jmp 0x262e
+2629 mov word ptr [bx + 0xa], 0x200 ; 'E in te typen en op [Enter] te drukken.\n'
+262e mov ax, word ptr [bx + 0xa]
+2631 call 0x2109
+2634 mov word ptr [bx + 4], ax
+2637 test ax, ax
+2639 jne 0x2650
+263b mov word ptr [bx + 0xa], 1
+2640 lea ax, [bx + 0xc]
+2643 and byte ptr [bx + 7], 0xf8 ; '                  Redcats Razende Reken Race                '
+2647 mov word ptr [bx + 4], ax
+264a or byte ptr [bx + 7], 4
+264e jmp 0x2654
+2650 or byte ptr [bx + 6], 8
+2654 mov ax, word ptr [bx + 4]
+2657 mov word ptr [bx + 2], 0
+265c mov word ptr [bx], ax
+265e pop bx
+265f ret 
+2660 push si
+2661 push di
+2662 push es
+2663 push bp
+2664 mov bp, sp
+2666 sub sp, 0x3e ; ' CD-ROM station ( %c: ) is niet correct!\n'
+2669 mov si, bx
+266b mov byte ptr [bp - 2], 0
+266f mov byte ptr [bp - 0xc], 0
+2673 mov word ptr [bp - 0xe], 0
+2678 mov word ptr [bp - 6], cx
+267b mov word ptr [bp - 0x16], ax
+267e mov word ptr [bp - 4], dx
+2681 jmp 0x272f
+2684 lea bx, [bp - 0x16]
+2687 mov dx, si
+2689 mov ax, di
+268b call 0x288a
+268e mov bx, ax
+2690 mov al, byte ptr [bx]
+2692 inc bx
+2693 mov byte ptr [bp - 0xb], al
+2696 mov word ptr [bp - 4], bx
+2699 test al, al
+269b je 0x26f9
+269d xor ah, ah
+269f cmp ax, 0x6e ; 'D-ROM drive gevonden!\n'
+26a2 jne 0x26fc
+26a4 mov al, byte ptr [bp - 0xc]
+26a7 mov dl, byte ptr [bp - 0xc]
+26aa and al, 0x40 ; 'D-ROM station ( %c: ) is niet correct!\n'
+26ac and dl, 0x20
+26af mov ah, byte ptr [bp - 0xc]
+26b2 xor dh, dh
+26b4 and ah, 0x80 ; 'en!\n'
+26b7 test dx, dx
+26b9 je 0x26fe
+26bb mov dl, ah
+26bd test dx, dx
+26bf je 0x26d6
+26c1 mov ax, word ptr [bp - 0xe]
+26c4 add word ptr [si], 4
+26c7 mov bx, word ptr [si]
+26c9 les di, ptr [bx - 4]
+26cc cdq 
+26cd mov word ptr es:[di], ax
+26d0 mov word ptr es:[di + 2], dx
+26d4 jmp 0x272f
+26d6 xor ah, ah
+26d8 test ax, ax
+26da je 0x26ef
+26dc add word ptr [si], 2
+26df mov bx, word ptr [si]
+26e1 mov ax, word ptr [bp - 0xe]
+26e4 mov bx, word ptr [bx - 2]
+26e7 cdq 
+26e8 mov word ptr [bx], ax
+26ea mov word ptr [bx + 2], dx
+26ed jmp 0x272f
+26ef mov ax, word ptr [bp - 0xe]
+26f2 add word ptr [si], 2
+26f5 mov bx, word ptr [si]
+26f7 jmp 0x26e4
+26f9 jmp 0x2880
+26fc jmp 0x275f
+26fe mov dl, byte ptr [bp - 0xc]
+2701 and dl, 0x10
+2704 test dx, dx
+2706 je 0x2753
+2708 mov dl, ah
+270a test dx, dx
+270c je 0x271e
+270e add word ptr [si], 4
+2711 mov bx, word ptr [si]
+2713 les di, ptr [bx - 4]
+2716 mov ax, word ptr [bp - 0xe]
+2719 mov word ptr es:[di], ax
+271c jmp 0x272f
+271e xor ah, ah
+2720 test ax, ax
+2722 add word ptr [si], 2
+2725 mov bx, word ptr [si]
+2727 mov bx, word ptr [bx - 2]
+272a mov ax, word ptr [bp - 0xe]
+272d mov word ptr [bx], ax
+272f mov bx, word ptr [bp - 4]
+2732 cmp byte ptr [bx], 0
+2735 je 0x26f9
+2737 mov al, byte ptr [bx]
+2739 xor ah, ah
+273b lea di, [bx + 1]
+273e cmp ax, 0x25 ; '4GPATH'
+2741 jne 0x2746
+2743 jmp 0x2684
+2746 mov dx, ax
+2748 lea ax, [bp - 0x16]
+274b mov word ptr [bp - 4], di
+274e call word ptr [bp - 6]
+2751 jmp 0x272f
+2753 mov dl, ah
+2755 test dx, dx
+2757 jne 0x270e
+2759 xor ah, ah
+275b test ax, ax
+275d jmp 0x2722
+275f lea cx, [bp - 2]
+2762 lea bx, [bp - 0x16]
+2765 lea ax, [bp - 0x3e]
+2768 mov dx, si
+276a call 0x2b9b
+276d mov bx, ax
+276f mov al, byte ptr [bp - 0xc]
+2772 and al, 8
+2774 xor ah, ah
+2776 mov cx, dx
+2778 test ax, ax
+277a jne 0x279a
+277c mov al, byte ptr [bp - 0xa]
+277f cmp ax, 0x20
+2782 jne 0x279a
+2784 dec word ptr [bp - 0x14]
+2787 cmp word ptr [bp - 0x14], 0
+278b jl 0x279a
+278d mov dl, byte ptr [bp - 0xa]
+2790 lea ax, [bp - 0x16]
+2793 xor dh, dh
+2795 call word ptr [bp - 6]
+2798 jmp 0x2784
+279a lea di, [bp - 9]
+279d cmp byte ptr [di], 0
+27a0 je 0x27af
+27a2 mov dl, byte ptr [di]
+27a4 lea ax, [bp - 0x16]
+27a7 xor dh, dh
+27a9 call word ptr [bp - 6]
+27ac inc di
+27ad jmp 0x279d
+27af mov ax, word ptr [bp - 0x10]
+27b2 dec word ptr [bp - 0x10]
+27b5 test ax, ax
+27b7 je 0x27c4
+27b9 mov dx, 0x30
+27bc lea ax, [bp - 0x16]
+27bf call word ptr [bp - 6]
+27c2 jmp 0x27af
+27c4 mov al, byte ptr [bp - 0xc]
+27c7 and al, 8
+27c9 xor ah, ah
+27cb test ax, ax
+27cd jne 0x27ed
+27cf mov al, byte ptr [bp - 0xa]
+27d2 cmp ax, 0x20
+27d5 je 0x27ed
+27d7 dec word ptr [bp - 0x14]
+27da cmp word ptr [bp - 0x14], 0
+27de jl 0x27ed
+27e0 mov dl, byte ptr [bp - 0xa]
+27e3 lea ax, [bp - 0x16]
+27e6 xor dh, dh
+27e8 call word ptr [bp - 6]
+27eb jmp 0x27d7
+27ed mov al, byte ptr [bp - 0xb]
+27f0 xor ah, ah
+27f2 cmp ax, 0x73 ; ' drive gevonden!\n'
+27f5 je 0x27fc
+27f7 cmp ax, 0x53 ; ' ) is niet correct!\n'
+27fa jne 0x283d
+27fc mov al, byte ptr [bp - 0xc]
+27ff and al, 0x20
+2801 xor ah, ah
+2803 test ax, ax
+2805 je 0x2823
+2807 mov es, cx
+2809 mov ax, word ptr [bp - 0x12]
+280c dec word ptr [bp - 0x12]
+280f test ax, ax
+2811 je 0x2857
+2813 mov dl, byte ptr es:[bx]
+2816 lea ax, [bp - 0x16]
+2819 xor dh, dh
+281b call word ptr [bp - 6]
+281e add bx, 2
+2821 jmp 0x2809
+2823 mov es, cx
+2825 mov ax, word ptr [bp - 0x12]
+2828 dec word ptr [bp - 0x12]
+282b test ax, ax
+282d je 0x2857
+282f mov dl, byte ptr es:[bx]
+2832 lea ax, [bp - 0x16]
+2835 xor dh, dh
+2837 inc bx
+2838 call word ptr [bp - 6]
+283b jmp 0x2825
+283d mov es, cx
+283f mov ax, word ptr [bp - 0x12]
+2842 dec word ptr [bp - 0x12]
+2845 test ax, ax
+2847 je 0x2857
+2849 mov dl, byte ptr es:[bx]
+284c lea ax, [bp - 0x16]
+284f xor dh, dh
+2851 inc bx
+2852 call word ptr [bp - 6]
+2855 jmp 0x283f
+2857 mov al, byte ptr [bp - 0xc]
+285a and al, 8
+285c xor ah, ah
+285e test ax, ax
+2860 jne 0x2865
+2862 jmp 0x272f
+2865 cmp word ptr [bp - 0x14], 0
+2869 jle 0x2862
+286b mov ax, word ptr [bp - 0x14]
+286e dec word ptr [bp - 0x14]
+2871 test ax, ax
+2873 je 0x2862
+2875 mov dx, 0x20
+2878 lea ax, [bp - 0x16]
+287b call word ptr [bp - 6]
+287e jmp 0x286b
+2880 mov ax, word ptr [bp - 0xe]
+2883 mov sp, bp
+2885 pop bp
+2886 pop es
+2887 pop di
+2888 pop si
+2889 ret 
+288a push cx
+288b push si
+288c push di
+288d push bp
+288e mov bp, sp
+2890 sub sp, 2
+2893 mov si, ax
+2895 mov word ptr [bp - 2], dx
+2898 mov byte ptr [bx + 0xd], 0
+289c mov dx, bx
+289e mov byte ptr [bx + 0xc], 0x20
+28a2 call 0x29a9
+28a5 mov di, ax
+28a7 mov word ptr [bx + 2], 0
+28ac mov si, ax
+28ae mov al, byte ptr [di]
+28b0 xor ah, ah
+28b2 cmp ax, 0x30
+28b5 jl 0x28e1
+28b7 cmp ax, 0x39 ; 'onden CD-ROM station ( %c: ) is niet correct!\n'
+28ba jg 0x28e1
+28bc mov dx, 0xa
+28bf mov ax, word ptr [bx + 2]
+28c2 imul dx
+28c4 mov cl, byte ptr [si]
+28c6 xor ch, ch
+28c8 sub cx, 0x30
+28cb add ax, cx
+28cd inc si
+28ce mov word ptr [bx + 2], ax
+28d1 mov cl, byte ptr [si]
+28d3 xor ch, ch
+28d5 cmp cx, 0x30
+28d8 jl 0x2904
+28da cmp cx, 0x39 ; 'onden CD-ROM station ( %c: ) is niet correct!\n'
+28dd jle 0x28bc
+28df jmp 0x2904
+28e1 mov al, byte ptr [si]
+28e3 xor ah, ah
+28e5 cmp ax, 0x2a
+28e8 jne 0x2904
+28ea mov di, word ptr [bp - 2]
+28ed add word ptr [di], 2
+28f0 mov di, word ptr [di]
+28f2 mov ax, word ptr [di - 2]
+28f5 mov word ptr [bx + 2], ax
+28f8 test ax, ax
+28fa jge 0x2903
+28fc neg word ptr [bx + 2]
+28ff or byte ptr [bx + 0xa], 8
+2903 inc si
+2904 mov word ptr [bx + 4], 0xffff
+2909 mov al, byte ptr [si]
+290b xor ah, ah
+290d cmp ax, 0x2e
+2910 jne 0x295a
+2912 inc si
+2913 mov word ptr [bx + 4], 0
+2918 mov al, byte ptr [si]
+291a cmp ax, 0x2a
+291d jne 0x2939
+291f mov di, word ptr [bp - 2]
+2922 add word ptr [di], 2
+2925 mov di, word ptr [di]
+2927 mov ax, word ptr [di - 2]
+292a mov word ptr [bx + 4], ax
+292d test ax, ax
+292f jge 0x2936
+2931 mov word ptr [bx + 4], 0xffff
+2936 inc si
+2937 jmp 0x295a
+2939 mov cl, byte ptr [si]
+293b xor ch, ch
+293d cmp cx, 0x30
+2940 jl 0x295a
+2942 cmp cx, 0x39 ; 'onden CD-ROM station ( %c: ) is niet correct!\n'
+2945 jg 0x295a
+2947 mov dx, 0xa
+294a mov ax, word ptr [bx + 4]
+294d imul dx
+294f sub cx, 0x30
+2952 add ax, cx
+2954 inc si
+2955 mov word ptr [bx + 4], ax
+2958 jmp 0x2939
+295a mov al, byte ptr [si]
+295c lea dx, [si + 1]
+295f cmp al, 0x4e ; '( %c: ) is niet correct!\n'
+2961 jb 0x2977
+2963 jbe 0x299a
+2965 cmp al, 0x6c ; ' CD-ROM drive gevonden!\n'
+2967 jb 0x2971
+2969 jbe 0x2983
+296b cmp al, 0x77 ; 've gevonden!\n'
+296d je 0x2983
+296f jmp 0x29a0
+2971 cmp al, 0x68 ; 'Geen CD-ROM drive gevonden!\n'
+2973 je 0x298a
+2975 jmp 0x29a0
+2977 cmp al, 0x46 ; 'station ( %c: ) is niet correct!\n'
+2979 jb 0x29a0
+297b jbe 0x2992
+297d cmp al, 0x4c ; 'n ( %c: ) is niet correct!\n'
+297f je 0x299a
+2981 jmp 0x29a0
+2983 inc si
+2984 or byte ptr [bx + 0xa], 0x20
+2988 jmp 0x29a0
+298a mov si, dx
+298c or byte ptr [bx + 0xa], 0x10
+2990 jmp 0x29a0
+2992 mov si, dx
+2994 or byte ptr [bx + 0xa], 0x80 ; 'en!\n'
+2998 jmp 0x29a0
+299a mov si, dx
+299c or byte ptr [bx + 0xa], 0x40 ; 'D-ROM station ( %c: ) is niet correct!\n'
+29a0 mov ax, si
+29a2 mov sp, bp
+29a4 pop bp
+29a5 pop di
+29a6 pop si
+29a7 pop cx
+29a8 ret 
+29a9 push bx
+29aa push si
+29ab mov si, ax
+29ad mov bx, dx
+29af mov byte ptr [bx + 0xa], 0
+29b3 mov al, byte ptr [si]
+29b5 xor ah, ah
+29b7 cmp ax, 0x2d ; 'ATH'
+29ba jne 0x29c2
+29bc or byte ptr [bx + 0xa], 8
+29c0 jmp 0x29f9
+29c2 cmp ax, 0x23 ; 'OS4GPATH'
+29c5 jne 0x29cd
+29c7 or byte ptr [bx + 0xa], 1
+29cb jmp 0x29f9
+29cd cmp ax, 0x2b
+29d0 jne 0x29dc
+29d2 or byte ptr [bx + 0xa], 4
+29d6 and byte ptr [bx + 0xa], 0xfd ; '             Redcats Razende Reken Race                 ║\n'
+29da jmp 0x29f9
+29dc cmp ax, 0x20
+29df jne 0x29f0
+29e1 mov al, byte ptr [bx + 0xa]
+29e4 and al, 4
+29e6 test ax, ax
+29e8 jne 0x29f9
+29ea or byte ptr [bx + 0xa], 2
+29ee jmp 0x29f9
+29f0 cmp ax, 0x30
+29f3 jne 0x29fc
+29f5 mov byte ptr [bx + 0xc], 0x30
+29f9 inc si
+29fa jmp 0x29b3
+29fc mov ax, si
+29fe pop si
+29ff pop bx
+2a00 ret 
+2a01 push si
+2a02 push di
+2a03 push es
+2a04 mov si, ax
+2a06 mov di, dx
+2a08 mov dx, bx
+2a0a mov es, di
+2a0c xor ax, ax
+2a0e mov bx, si
+2a10 inc si
+2a11 cmp byte ptr es:[bx], 0
+2a15 jne 0x2a1a
+2a17 jmp 0x2886
+2a1a cmp ax, dx
+2a1c je 0x2a17
+2a1e inc ax
+2a1f jmp 0x2a0e
+2a21 push cx
+2a22 push si
+2a23 push es
+2a24 mov si, ax
+2a26 mov cx, dx
+2a28 mov dx, bx
+2a2a mov bx, si
+2a2c mov es, cx
+2a2e xor ax, ax
+2a30 mov si, bx
+2a32 add bx, 2
+2a35 cmp word ptr es:[si], 0
+2a39 je 0x2a42
+2a3b cmp ax, dx
+2a3d je 0x2a42
+2a3f inc ax
+2a40 jmp 0x2a30
+2a42 pop es
+2a43 pop si
+2a44 pop cx
+2a45 ret 
+2a46 push cx
+2a47 push si
+2a48 push di
+2a49 push es
+2a4a push bp
+2a4b mov bp, sp
+2a4d push dx
+2a4e push bx
+2a4f mov bx, 0x10
+2a52 mov di, word ptr [bp - 2]
+2a55 mov si, word ptr [bp - 2]
+2a58 call 0x3b0f
+2a5b mov ax, ds
+2a5d mov es, ax
+2a5f mov cx, 0xffff
+2a62 xor ax, ax
+2a64 repne scasb al, byte ptr es:[di]
+2a66 not cx
+2a68 dec cx
+2a69 mov ax, word ptr [bp - 4]
+2a6c mov bx, word ptr [bp - 2]
+2a6f mov di, word ptr [bp - 2]
+2a72 dec ax
+2a73 add bx, cx
+2a75 add si, ax
+2a77 jmp 0x2a80
+2a79 dec bx
+2a7a mov dl, byte ptr [bx]
+2a7c dec ax
+2a7d mov byte ptr [si], dl
+2a7f dec si
+2a80 cmp bx, di
+2a82 jne 0x2a79
+2a84 mov bx, word ptr [bp - 2]
+2a87 add bx, ax
+2a89 test ax, ax
+2a8b jl 0x2a94
+2a8d dec ax
+2a8e mov byte ptr [bx], 0x30
+2a91 dec bx
+2a92 jmp 0x2a89
+2a94 mov bx, word ptr [bp - 2]
+2a97 add bx, word ptr [bp - 4]
+2a9a mov byte ptr [bx], 0
+2a9d mov sp, bp
+2a9f pop bp
+2aa0 pop es
+2aa1 jmp 0x29a5
+2aa4 push si
+2aa5 push di
+2aa6 push bp
+2aa7 mov bp, sp
+2aa9 sub sp, 8
+2aac mov si, ax
+2aae mov word ptr [bp - 6], dx
+2ab1 mov word ptr [bp - 4], bx
+2ab4 mov word ptr [bp - 2], cx
+2ab7 test cx, cx
+2ab9 jge 0x2ac9
+2abb neg word ptr [bp - 2]
+2abe mov byte ptr [si], 0x2d ; 'ATH'
+2ac1 neg word ptr [bp - 4]
+2ac4 sbb word ptr [bp - 2], 0
+2ac8 inc si
+2ac9 mov bx, word ptr [bp - 6]
+2acc cmp word ptr [bx + 4], -1
+2ad0 jne 0x2ad7
+2ad2 mov word ptr [bx + 4], 4
+2ad7 mov bx, 0xa
+2ada mov ax, word ptr [bp - 2]
+2add mov dx, si
+2adf call 0x3b0f
+2ae2 mov word ptr [bp - 8], si
+2ae5 lea ax, [si + 1]
+2ae8 cmp byte ptr [si], 0
+2aeb je 0x2af1
+2aed mov si, ax
+2aef jmp 0x2ae5
+2af1 mov bx, word ptr [bp - 6]
+2af4 cmp word ptr [bx + 4], 0
+2af8 je 0x2b2f
+2afa mov byte ptr [si], 0x2e
+2afd xor di, di
+2aff mov si, ax
+2b01 jmp 0x2b24
+2b03 mov ax, word ptr [bp - 4]
+2b06 mov bx, 0xa
+2b09 xor dx, dx
+2b0b xor cx, cx
+2b0d mov word ptr [bp - 2], 0
+2b12 call 0x3b28
+2b15 mov word ptr [bp - 2], dx
+2b18 mov word ptr [bp - 4], ax
+2b1b mov al, byte ptr [bp - 2]
+2b1e add al, 0x30
+2b20 inc di
+2b21 mov byte ptr [si], al
+2b23 inc si
+2b24 mov bx, word ptr [bp - 6]
+2b27 cmp di, word ptr [bx + 4]
+2b2a jl 0x2b03
+2b2c mov byte ptr [si], 0
+2b2f test byte ptr [bp - 3], 0x80 ; 'en!\n'
+2b33 je 0x2b90
+2b35 cmp si, word ptr [bp - 8]
+2b38 jne 0x2b71
+2b3a mov byte ptr [si], 0x31 ; 'NOCD'
+2b3d inc si
+2b3e mov al, byte ptr [si]
+2b40 xor ah, ah
+2b42 lea di, [si + 1]
+2b45 cmp ax, 0x30
+2b48 jne 0x2b4e
+2b4a mov si, di
+2b4c jmp 0x2b3e
+2b4e cmp ax, 0x2e
+2b51 jne 0x2b68
+2b53 mov byte ptr [si], 0x30
+2b56 lea si, [di + 1]
+2b59 mov byte ptr [di], 0x2e
+2b5c mov al, byte ptr [si]
+2b5e xor ah, ah
+2b60 cmp ax, 0x30
+2b63 jne 0x2b68
+2b65 inc si
+2b66 jmp 0x2b5c
+2b68 mov byte ptr [si], 0x30
+2b6b inc si
+2b6c mov byte ptr [si], 0
+2b6f jmp 0x2b90
+2b71 dec si
+2b72 mov al, byte ptr [si]
+2b74 xor ah, ah
+2b76 cmp ax, 0x2e
+2b79 jne 0x2b7c
+2b7b dec si
+2b7c mov al, byte ptr [si]
+2b7e xor ah, ah
+2b80 cmp ax, 0x39 ; 'onden CD-ROM station ( %c: ) is niet correct!\n'
+2b83 je 0x2b8b
+2b85 inc al
+2b87 mov byte ptr [si], al
+2b89 jmp 0x2b90
+2b8b mov byte ptr [si], 0x30
+2b8e jmp 0x2b35
+2b90 mov sp, bp
+2b92 pop bp
+2b93 pop di
+2b94 pop si
+2b95 ret 
+2b96 call word ptr [0x982]
+2b9a ret 
+2b9b push si
+2b9c push di
+2b9d push es
+2b9e push bp
+2b9f mov bp, sp
+2ba1 sub sp, 8
+2ba4 push ax
+2ba5 mov di, dx
+2ba7 mov si, bx
+2ba9 mov dx, cx
+2bab mov word ptr [bp - 8], 1
+2bb0 mov ax, ds
+2bb2 mov bx, word ptr [bp - 0xa]
+2bb5 mov es, ax
+2bb7 mov word ptr [bp - 2], bx
+2bba mov al, byte ptr [si + 0xb]
+2bbd mov word ptr [si + 6], 0
+2bc2 cmp al, 0x69 ; 'een CD-ROM drive gevonden!\n'
+2bc4 jb 0x2bd8
+2bc6 jbe 0x2c1d
+2bc8 cmp al, 0x75 ; 'rive gevonden!\n'
+2bca jb 0x2bd4
+2bcc jbe 0x2be4
+2bce cmp al, 0x78 ; 'e gevonden!\n'
+2bd0 je 0x2be4
+2bd2 jmp 0x2c27
+2bd4 cmp al, 0x6f ; '-ROM drive gevonden!\n'
+2bd6 jmp 0x2bd0
+2bd8 cmp al, 0x58 ; ' niet correct!\n'
+2bda jb 0x2c27
+2bdc jbe 0x2be4
+2bde cmp al, 0x64 ; 't!\n'
+2be0 je 0x2c1d
+2be2 jmp 0x2c27
+2be4 mov al, byte ptr [si + 0xa]
+2be7 and al, 0x20
+2be9 xor ah, ah
+2beb test ax, ax
+2bed je 0x2c02
+2bef add word ptr [di], 4
+2bf2 mov bx, word ptr [di]
+2bf4 mov ax, word ptr [bx - 4]
+2bf7 mov word ptr [bp - 4], ax
+2bfa mov ax, word ptr [bx - 2]
+2bfd mov word ptr [bp - 6], ax
+2c00 jmp 0x2c19
+2c02 mov al, byte ptr [si + 0xa]
+2c05 and al, 0x10
+2c07 test ax, ax
+2c09 add word ptr [di], 2
+2c0c mov bx, word ptr [di]
+2c0e mov ax, word ptr [bx - 2]
+2c11 mov word ptr [bp - 6], 0
+2c16 mov word ptr [bp - 4], ax
+2c19 and byte ptr [si + 0xa], 0xf9 ; '                 Redcats Razende Reken Race                 '
+2c1d cmp word ptr [si + 4], -1
+2c21 je 0x2c27
+2c23 mov byte ptr [si + 0xc], 0x20
+2c27 mov al, byte ptr [si + 0xb]
+2c2a mov bx, 0xa
+2c2d cmp al, 0x65
+2c2f jb 0x2c60
+2c31 jbe 0x2c75
+2c33 cmp al, 0x6f ; '-ROM drive gevonden!\n'
+2c35 jb 0x2c53
+2c37 jbe 0x2c7e
+2c39 cmp al, 0x73 ; ' drive gevonden!\n'
+2c3b jb 0x2c4c
+2c3d jbe 0x2c80
+2c3f cmp al, 0x75 ; 'rive gevonden!\n'
+2c41 jb 0x2c7b
+2c43 jbe 0x2c90
+2c45 cmp al, 0x78 ; 'e gevonden!\n'
+2c47 je 0x2c97
+2c49 jmp 0x2ef6
+2c4c cmp al, 0x70 ; 'ROM drive gevonden!\n'
+2c4e je 0x2c9a
+2c50 jmp 0x2ef6
+2c53 cmp al, 0x67
+2c55 jb 0x2c9d
+2c57 jbe 0x2c75
+2c59 cmp al, 0x69 ; 'een CD-ROM drive gevonden!\n'
+2c5b je 0x2c72
+2c5d jmp 0x2ef6
+2c60 cmp al, 0x50 ; '%c: ) is niet correct!\n'
+2c62 jb 0x2c83
+2c64 jbe 0x2c9a
+2c66 cmp al, 0x58 ; ' niet correct!\n'
+2c68 jb 0x2c77
+2c6a jbe 0x2c97
+2c6c cmp al, 0x63 ; 'ct!\n'
+2c6e jb 0x2c8d
+2c70 jbe 0x2cd1
+2c72 jmp 0x2d31
+2c75 jmp 0x2cd4
+2c77 cmp al, 0x53 ; ' ) is niet correct!\n'
+2c79 je 0x2c80
+2c7b jmp 0x2ef6
+2c7e jmp 0x2ce8
+2c80 jmp 0x2d7a
+2c83 cmp al, 0x46 ; 'station ( %c: ) is niet correct!\n'
+2c85 jb 0x2c93
+2c87 jbe 0x2c9d
+2c89 cmp al, 0x47 ; 'tation ( %c: ) is niet correct!\n'
+2c8b je 0x2cd4
+2c8d jmp 0x2ef6
+2c90 jmp 0x2e4e
+2c93 cmp al, 0x45 ; ' station ( %c: ) is niet correct!\n'
+2c95 jmp 0x2c8b
+2c97 jmp 0x2e2a
+2c9a jmp 0x2e72
+2c9d mov al, byte ptr [si + 0xa]
+2ca0 and al, 0x10
+2ca2 xor ah, ah
+2ca4 test ax, ax
+2ca6 je 0x2cd4
+2ca8 add word ptr [di], 4
+2cab mov bx, word ptr [di]
+2cad mov dx, si
+2caf mov ax, word ptr [bx - 4]
+2cb2 mov cx, word ptr [bx - 2]
+2cb5 mov bx, ax
+2cb7 mov ax, word ptr [bp - 0xa]
+2cba call 0x2aa4
+2cbd mov bx, word ptr [bp - 0xa]
+2cc0 mov ax, ds
+2cc2 mov dx, ds
+2cc4 mov es, ax
+2cc6 mov word ptr [bp - 2], bx
+2cc9 mov bx, 0xffff
+2ccc mov ax, word ptr [bp - 0xa]
+2ccf jmp 0x2d2b
+2cd1 jmp 0x2ee9
+2cd4 mov ax, word ptr [bp - 0xa]
+2cd7 mov bx, si
+2cd9 mov dx, di
+2cdb call 0x2b96
+2cde mov bx, 0xffff
+2ce1 mov word ptr [bp - 2], ax
+2ce4 mov es, dx
+2ce6 jmp 0x2d2b
+2ce8 mov al, byte ptr [si + 0xa]
+2ceb and al, 1
+2ced xor ah, ah
+2cef mov cx, 8
+2cf2 test ax, ax
+2cf4 je 0x2cff
+2cf6 mov bx, word ptr [bp - 0xa]
+2cf9 inc word ptr [bp - 0xa]
+2cfc mov byte ptr [bx], 0x30
+2cff mov bx, word ptr [bp - 0xa]
+2d02 mov ax, word ptr [bp - 4]
+2d05 mov dx, word ptr [bp - 6]
+2d08 call 0x3bc9
+2d0b cmp word ptr [si + 4], 0
+2d0f jne 0x2d23
+2d11 mov bx, word ptr [bp - 0xa]
+2d14 mov al, byte ptr [bx]
+2d16 xor ah, ah
+2d18 cmp ax, 0x30
+2d1b jne 0x2d23
+2d1d mov bx, word ptr [bp - 2]
+2d20 mov byte ptr es:[bx], ah
+2d23 mov bx, 0xffff
+2d26 mov ax, word ptr [bp - 2]
+2d29 mov dx, es
+2d2b call 0x2a01
+2d2e jmp 0x2f18
+2d31 mov al, byte ptr [si + 0xa]
+2d34 and al, 0x20
+2d36 xor ah, ah
+2d38 test ax, ax
+2d3a je 0x2d51
+2d3c add word ptr [di], 4
+2d3f mov cx, bx
+2d41 mov di, word ptr [di]
+2d43 mov bx, word ptr [bp - 0xa]
+2d46 mov ax, word ptr [di - 4]
+2d49 mov dx, word ptr [di - 2]
+2d4c call 0x3bc9
+2d4f jmp 0x2d0b
+2d51 mov al, byte ptr [si + 0xa]
+2d54 and al, 0x10
+2d56 test ax, ax
+2d58 je 0x2d6a
+2d5a add word ptr [di], 2
+2d5d mov di, word ptr [di]
+2d5f mov cx, bx
+2d61 mov ax, word ptr [di - 2]
+2d64 mov bx, word ptr [bp - 0xa]
+2d67 cdq 
+2d68 jmp 0x2d4c
+2d6a add word ptr [di], 2
+2d6d mov di, word ptr [di]
+2d6f mov dx, word ptr [bp - 0xa]
+2d72 mov ax, word ptr [di - 2]
+2d75 call 0x3b0f
+2d78 jmp 0x2d0b
+2d7a mov al, byte ptr [si + 0xa]
+2d7d and al, 0x80 ; 'en!\n'
+2d7f xor ah, ah
+2d81 test ax, ax
+2d83 je 0x2da4
+2d85 add word ptr [di], 4
+2d88 mov bx, word ptr [di]
+2d8a mov ax, word ptr [bx - 2]
+2d8d mov di, word ptr [bx - 4]
+2d90 test ax, ax
+2d92 jne 0x2d98
+2d94 test di, di
+2d96 je 0x2d9d
+2d98 mov word ptr [bp - 2], di
+2d9b jmp 0x2dd1
+2d9d mov ax, ds
+2d9f mov word ptr [bp - 2], dx
+2da2 jmp 0x2dd1
+2da4 mov al, byte ptr [si + 0xa]
+2da7 and al, 0x40 ; 'D-ROM station ( %c: ) is niet correct!\n'
+2da9 test ax, ax
+2dab je 0x2dc0
+2dad add word ptr [di], 2
+2db0 mov bx, word ptr [di]
+2db2 mov bx, word ptr [bx - 2]
+2db5 test bx, bx
+2db7 je 0x2d9d
+2db9 mov ax, ds
+2dbb mov word ptr [bp - 2], bx
+2dbe jmp 0x2dd1
+2dc0 add word ptr [di], 2
+2dc3 mov bx, word ptr [di]
+2dc5 mov bx, word ptr [bx - 2]
+2dc8 test bx, bx
+2dca jne 0x2db9
+2dcc mov ax, ds
+2dce mov word ptr [bp - 2], dx
+2dd1 mov es, ax
+2dd3 mov al, byte ptr [si + 0xb]
+2dd6 mov word ptr [bp - 8], 0
+2ddb xor ah, ah
+2ddd and byte ptr [si + 0xa], 0xf9 ; '                 Redcats Razende Reken Race                 '
+2de1 cmp ax, 0x53 ; ' ) is niet correct!\n'
+2de4 jne 0x2e08
+2de6 mov al, byte ptr [si + 0xa]
+2de9 and al, 0x20
+2deb test ax, ax
+2ded je 0x2dfc
+2def mov bx, word ptr [bp - 2]
+2df2 add word ptr [bp - 2], 2
+2df6 mov ax, word ptr es:[bx]
+2df9 jmp 0x2f18
+2dfc mov bx, word ptr [bp - 2]
+2dff inc word ptr [bp - 2]
+2e02 mov al, byte ptr es:[bx]
+2e05 jmp 0x2f18
+2e08 mov al, byte ptr [si + 0xa]
+2e0b and al, 0x20
+2e0d test ax, ax
+2e0f je 0x2e1f
+2e11 mov ax, word ptr [bp - 2]
+2e14 mov dx, es
+2e16 mov bx, word ptr [si + 4]
+2e19 call 0x2a21
+2e1c jmp 0x2f18
+2e1f mov ax, word ptr [bp - 2]
+2e22 mov dx, es
+2e24 mov bx, word ptr [si + 4]
+2e27 jmp 0x2d2b
+2e2a mov al, byte ptr [si + 0xa]
+2e2d and al, 1
+2e2f xor ah, ah
+2e31 test ax, ax
+2e33 je 0x2e4b
+2e35 mov ax, word ptr [bp - 6]
+2e38 or ax, word ptr [bp - 4]
+2e3b je 0x2e4b
+2e3d mov byte ptr [si + 0xd], 0x30
+2e41 mov al, byte ptr [si + 0xb]
+2e44 mov byte ptr [si + 0xf], 0
+2e48 mov byte ptr [si + 0xe], al
+2e4b mov bx, 0x10
+2e4e mov ax, word ptr [bp - 4]
+2e51 mov dx, word ptr [bp - 6]
+2e54 mov cx, bx
+2e56 mov bx, word ptr [bp - 0xa]
+2e59 call 0x3b75
+2e5c mov al, byte ptr [si + 0xb]
+2e5f xor ah, ah
+2e61 cmp ax, 0x58 ; ' niet correct!\n'
+2e64 je 0x2e69
+2e66 jmp 0x2d0b
+2e69 mov ax, word ptr [bp - 0xa]
+2e6c call 0x2fad
+2e6f jmp 0x2d0b
+2e72 cmp word ptr [si + 2], 0
+2e76 jne 0x2e8f
+2e78 mov al, byte ptr [si + 0xa]
+2e7b and al, 0x80 ; 'en!\n'
+2e7d xor ah, ah
+2e7f test ax, ax
+2e81 je 0x2e8a
+2e83 mov word ptr [si + 2], 9
+2e88 jmp 0x2e8f
+2e8a mov word ptr [si + 2], 4
+2e8f and byte ptr [si + 0xa], 0xf9 ; '                 Redcats Razende Reken Race                 '
+2e93 add word ptr [di], 2
+2e96 mov al, byte ptr [si + 0xa]
+2e99 and al, 0x80 ; 'en!\n'
+2e9b mov bx, word ptr [di]
+2e9d xor ah, ah
+2e9f mov cx, word ptr [bx - 2]
+2ea2 test ax, ax
+2ea4 je 0x2ec8
+2ea6 add bx, 2
+2ea9 mov word ptr [di], bx
+2eab mov dx, word ptr [bp - 0xa]
+2eae mov ax, word ptr [bx - 2]
+2eb1 mov bx, 4
+2eb4 call 0x2a46
+2eb7 mov bx, word ptr [bp - 0xa]
+2eba mov ax, cx
+2ebc lea dx, [bx + 5]
+2ebf mov byte ptr [bx + 4], 0x3a ; 'nden CD-ROM station ( %c: ) is niet correct!\n'
+2ec3 mov bx, 4
+2ec6 jmp 0x2ed0
+2ec8 mov bx, 4
+2ecb mov dx, word ptr [bp - 0xa]
+2ece mov ax, cx
+2ed0 call 0x2a46
+2ed3 mov al, byte ptr [si + 0xb]
+2ed6 xor ah, ah
+2ed8 cmp ax, 0x50 ; '%c: ) is niet correct!\n'
+2edb je 0x2ee0
+2edd jmp 0x2d23
+2ee0 mov ax, word ptr [bp - 0xa]
+2ee3 call 0x2fad
+2ee6 jmp 0x2d23
+2ee9 add word ptr [di], 2
+2eec mov bx, word ptr [di]
+2eee mov al, byte ptr [bx - 2]
+2ef1 mov bx, word ptr [bp - 0xa]
+2ef4 jmp 0x2f01
+2ef6 mov word ptr [si + 2], 0
+2efb mov bx, word ptr [bp - 0xa]
+2efe mov al, byte ptr [si + 0xb]
+2f01 mov byte ptr [bx + 1], 0
+2f05 mov byte ptr [bx], al
+2f07 mov word ptr [bp - 8], 0
+2f0c mov word ptr [si + 4], 1
+2f11 mov ax, 1
+2f14 and byte ptr [si + 0xa], 0xf9 ; '                 Redcats Razende Reken Race                 '
+2f18 cmp word ptr [bp - 8], 0
+2f1c je 0x2f68
+2f1e mov bx, word ptr [bp - 2]
+2f21 mov dl, byte ptr es:[bx]
+2f24 xor dh, dh
+2f26 cmp dx, 0x2d ; 'ATH'
+2f29 jne 0x2f35
+2f2b inc word ptr [bp - 2]
+2f2e mov byte ptr [si + 0xd], 0x2d ; 'ATH'
+2f32 dec ax
+2f33 jmp 0x2f53
+2f35 mov dl, byte ptr [si + 0xa]
+2f38 and dl, 2
+2f3b test dx, dx
+2f3d je 0x2f45
+2f3f mov byte ptr [si + 0xd], 0x20
+2f43 jmp 0x2f53
+2f45 mov dl, byte ptr [si + 0xa]
+2f48 and dl, 4
+2f4b test dx, dx
+2f4d je 0x2f56
+2f4f mov byte ptr [si + 0xd], 0x2b
+2f53 mov byte ptr [si + 0xe], dh
+2f56 cmp ax, word ptr [si + 4]
+2f59 jle 0x2f60
+2f5b mov word ptr [si + 4], ax
+2f5e jmp 0x2f68
+2f60 mov dx, word ptr [si + 4]
+2f63 sub dx, ax
+2f65 mov word ptr [si + 6], dx
+2f68 mov dl, byte ptr [si + 0xc]
+2f6b xor dh, dh
+2f6d cmp dx, 0x2a
+2f70 jne 0x2f79
+2f72 mov byte ptr [si + 0xd], dh
+2f75 and byte ptr [si + 0xa], 0xf9 ; '                 Redcats Razende Reken Race                 '
+2f79 cmp word ptr [si + 4], -1
+2f7d je 0x2f84
+2f7f cmp ax, word ptr [si + 4]
+2f82 jge 0x2f91
+2f84 mov dl, byte ptr [si + 0xb]
+2f87 xor dh, dh
+2f89 cmp dx, 0x63 ; 'ct!\n'
+2f8c je 0x2f91
+2f8e mov word ptr [si + 4], ax
+2f91 mov bx, 0xffff
+2f94 lea ax, [si + 0xd]
+2f97 mov dx, ds
+2f99 call 0x2a01
+2f9c add ax, word ptr [si + 4]
+2f9f add ax, word ptr [si + 6]
+2fa2 mov dx, es
+2fa4 sub word ptr [si + 2], ax
+2fa7 mov ax, word ptr [bp - 2]
+2faa jmp 0x2883
+2fad push bx
+2fae mov bx, ax
+2fb0 cmp byte ptr [bx], 0
+2fb3 jne 0x2fb8
+2fb5 jmp 0x29ff
+2fb8 mov al, byte ptr [bx]
+2fba xor ah, ah
+2fbc call 0x569
+2fbf mov byte ptr [bx], al
+2fc1 inc bx
+2fc2 jmp 0x2fb0
+2fc4 push cx
+2fc5 push si
+2fc6 push di
+2fc7 push es
+2fc8 mov si, dx
+2fca mov dx, bx
+2fcc test bx, bx
+2fce je 0x2fed
+2fd0 mov bx, ds
+2fd2 mov di, ax
+2fd4 mov es, bx
+2fd6 push di
+2fd7 mov cx, 0xffff
+2fda xor ax, ax
+2fdc repne scasb al, byte ptr es:[di]
+2fde dec di
+2fdf mov cx, dx
+2fe1 lodsb al, byte ptr [si]
+2fe2 stosb byte ptr es:[di], al
+2fe3 test al, al
+2fe5 loopne 0x2fe1
+2fe7 je 0x2fec
+2fe9 mov byte ptr es:[di], ah
+2fec pop ax
+2fed pop es
+2fee pop di
+2fef pop si
+2ff0 pop cx
+2ff1 ret 
+2ff2 push cx
+2ff3 push si
+2ff4 push di
+2ff5 push es
+2ff6 mov si, dx
+2ff8 test bx, bx
+2ffa je 0x3016
+2ffc mov dx, ds
+2ffe mov cx, bx
+3000 mov di, ax
+3002 mov es, dx
+3004 push di
+3005 lodsb al, byte ptr [si]
+3006 stosb byte ptr es:[di], al
+3007 test al, al
+3009 loopne 0x3005
+300b xor ax, ax
+300d shr cx, 1
+300f rep stosw word ptr es:[di], ax
+3011 adc cx, cx
+3013 rep stosb byte ptr es:[di], al
+3015 pop ax
+3016 pop es
+3017 pop di
+3018 pop si
+3019 pop cx
+301a ret 
+301b push bx
+301c push cx
+301d push dx
+301e mov bx, ax
+3020 mov ax, 0x4400
+3023 int 0x21
+3025 sbb cx, cx
+3027 test dl, 0x80 ; 'en!\n'
+302a je 0x3031
+302c mov ax, 1
+302f jmp 0x3033
+3031 xor ax, ax
+3033 pop dx
+3034 pop cx
+3035 pop bx
+3036 ret 
+3037 push bx
+3038 push cx
+3039 push dx
+303a mov dx, ax
+303c cmp ax, word ptr [0x954]
+3040 jb 0x3046
+3042 xor ax, ax
+3044 jmp 0x307a
+3046 cmp ax, 5
+3049 jg 0x3070
+304b mov cx, ax
+304d mov bx, word ptr [0x97e]
+3051 shl cx, 1
+3053 add bx, cx
+3055 test byte ptr [bx + 1], 0x40 ; 'D-ROM station ( %c: ) is niet correct!\n'
+3059 jne 0x3070
+305b or byte ptr [bx + 1], 0x40 ; 'D-ROM station ( %c: ) is niet correct!\n'
+305f call 0x301b
+3062 test ax, ax
+3064 je 0x3070
+3066 mov bx, word ptr [0x97e]
+306a add bx, cx
+306c or byte ptr [bx + 1], 0x20
+3070 mov bx, word ptr [0x97e]
+3074 shl dx, 1
+3076 add bx, dx
+3078 mov ax, word ptr [bx]
+307a pop dx
+307b pop cx
+307c pop bx
+307d ret 
+307e push bx
+307f mov bx, word ptr [0x97e]
+3083 shl ax, 1
+3085 add bx, ax
+3087 or dh, 0x40 ; 'D-ROM station ( %c: ) is niet correct!\n'
+308a mov word ptr [bx], dx
+308c pop bx
+308d ret 
+308e push bx
+308f push cx
+3090 mov dx, 1
+3093 xor bx, bx
+3095 xor cx, cx
+3097 call 0x1e20
+309a pop cx
+309b pop bx
+309c ret 
+309d push bx
+309e push dx
+309f push si
+30a0 push di
+30a1 and byte ptr [0x74b], 0xf8 ; '                  Redcats Razende Reken Race                '
+30a6 mov di, 0x728
+30a9 or byte ptr [0x74b], 4
+30ae jmp 0x30e2
+30b0 mov ax, 4
+30b3 call 0x2109
+30b6 mov si, ax
+30b8 test ax, ax
+30ba jne 0x30d3
+30bc mov ax, 4
+30bf call 0x2109
+30c2 mov si, ax
+30c4 test ax, ax
+30c6 jne 0x30d3
+30c8 mov bx, 1
+30cb mov ax, 0x4be ; 'Not enough memory to allocate file structures\r\n'
+30ce mov dx, ds
+30d0 call 0x124b
+30d3 mov ax, word ptr [0xa82]
+30d6 mov word ptr [si + 2], di
+30d9 add di, 0xe
+30dc mov word ptr [si], ax
+30de mov word ptr [0xa82], si
+30e2 cmp word ptr [di + 6], 0
+30e6 jne 0x30b0
+30e8 mov word ptr [0xa7c], 0
+30ee pop di
+30ef pop si
+30f0 pop dx
+30f1 pop bx
+30f2 ret 
+30f3 xor ax, ax
+30f5 call 0x30fe
+30f8 jmp 0x1b8f
+30fb mov ax, 5
+30fe push bx
+30ff push cx
+3100 push dx
+3101 push si
+3102 push di
+3103 mov bx, ax
+3105 mov cl, 3
+3107 mov dx, ax
+3109 shl dx, cl
+310b mov di, 0x728
+310e sub dx, ax
+3110 mov bx, word ptr [0xa82]
+3114 shl dx, 1
+3116 xor cx, cx
+3118 add di, dx
+311a jmp 0x3144
+311c mov si, word ptr [bx]
+311e mov bx, word ptr [bx + 2]
+3121 mov dx, 1
+3124 test byte ptr [bx + 7], 0x40 ; 'D-ROM station ( %c: ) is niet correct!\n'
+3128 jne 0x313c
+312a test byte ptr [bx + 7], 8
+312e jne 0x313c
+3130 cmp bx, di
+3132 jb 0x3142
+3134 cmp bx, 0x76e
+3138 jae 0x313c
+313a xor dx, dx
+313c mov ax, bx
+313e call 0xb97
+3141 inc cx
+3142 mov bx, si
+3144 test bx, bx
+3146 jne 0x311c
+3148 mov ax, cx
+314a pop di
+314b pop si
+314c pop dx
+314d pop cx
+314e pop bx
+314f ret 
+3150 push cx
+3151 push si
+3152 push di
+3153 push bp
+3154 mov bp, sp
+3156 sub sp, 2
+3159 mov si, ax
+315b mov word ptr [bp - 2], dx
+315e mov di, bx
+3160 call 0x3037
+3163 test al, 0x80 ; 'en!\n'
+3165 je 0x3180
+3167 mov al, 2
+3169 mov bx, si
+316b xor dx, dx
+316d xor cx, cx
+316f mov ah, 0x42 ; 'ROM station ( %c: ) is niet correct!\n'
+3171 int 0x21
+3173 rcl dx, 1
+3175 ror dx, 1
+3177 test dx, dx
+3179 jge 0x3180
+317b call 0x12c0
+317e jmp 0x319f
+3180 mov dx, word ptr [bp - 2]
+3183 mov cx, di
+3185 mov bx, si
+3187 mov ah, 0x40 ; 'D-ROM station ( %c: ) is niet correct!\n'
+3189 int 0x21
+318b sbb dx, dx
+318d mov si, ax
+318f test dx, dx
+3191 jl 0x317b
+3193 cmp ax, di
+3195 je 0x319d
+3197 mov ax, 0xc
+319a call 0x18cf
+319d mov ax, si
+319f mov sp, bp
+31a1 pop bp
+31a2 pop di
+31a3 pop si
+31a4 pop cx
+31a5 ret 
+31a6 push si
+31a7 push di
+31a8 push cx
+31a9 push ds
+31aa mov ds, dx
+31ac or ax, ax
+31ae je 0x31f3
+31b0 add ax, 3
+31b3 jb 0x31f3
+31b5 and al, 0xfe ; '            Redcats Razende Reken Race                 ║\n'
+31b7 mov dx, 6
+31ba sub ax, dx
+31bc cmc 
+31bd sbb cx, cx
+31bf and ax, cx
+31c1 add ax, dx
+31c3 cmp ax, word ptr [bx + 0xa]
+31c6 ja 0x31f3
+31c8 mov si, word ptr [bx + 6]
+31cb mov di, word ptr [bx + 8]
+31ce cmp ax, di
+31d0 ja 0x31d7
+31d2 mov si, word ptr [bx + 0x14]
+31d5 sub di, di
+31d7 mov dx, word ptr [si]
+31d9 cmp ax, dx
+31db jbe 0x31f7
+31dd sub di, dx
+31df cmc 
+31e0 sbb cx, cx
+31e2 and di, cx
+31e4 add di, dx
+31e6 lea dx, [bx + 0x10]
+31e9 mov si, word ptr [si + 4]
+31ec cmp si, dx
+31ee jne 0x31d7
+31f0 mov word ptr [bx + 0xa], di
+31f3 sub ax, ax
+31f5 jmp 0x3242
+31f7 sub dx, ax
+31f9 mov word ptr [bx + 8], di
+31fc inc word ptr [bx + 0xc]
+31ff mov cx, word ptr [si + 4]
+3202 cmp dx, 6
+3205 jb 0x3225
+3207 mov di, si
+3209 add di, ax
+320b mov word ptr [bx + 6], di
+320e mov word ptr [di], dx
+3210 mov word ptr [si], ax
+3212 mov bx, word ptr [si + 2]
+3215 mov word ptr [di + 2], bx
+3218 mov word ptr [di + 4], cx
+321b mov word ptr [bx + 4], di
+321e mov bx, cx
+3220 mov word ptr [bx + 2], di
+3223 jmp 0x323a
+3225 dec word ptr [bx + 0xe]
+3228 mov ax, si
+322a mov di, cx
+322c mov si, word ptr [si + 2]
+322f mov word ptr [si + 4], di
+3232 mov word ptr [di + 2], si
+3235 mov word ptr [bx + 6], si
+3238 mov si, ax
+323a or word ptr [si], 1
+323d mov ax, si
+323f add ax, 2
+3242 pop ds
+3243 pop cx
+3244 pop di
+3245 pop si
+3246 ret 
+3247 jmp 0x334e
+324a push si
+324b push di
+324c push cx
+324d push ds
+324e mov ds, dx
+3250 or ax, ax
+3252 je 0x3247
+3254 mov si, ax
+3256 sub si, 2
+3259 mov ax, word ptr [si]
+325b test al, 1
+325d je 0x3247
+325f and al, 0xfe ; '            Redcats Razende Reken Race                 ║\n'
+3261 mov di, si
+3263 add di, ax
+3265 test word ptr [di], 1
+3269 jne 0x328a
+326b cmp di, word ptr [bx + 6]
+326e jne 0x3273
+3270 mov word ptr [bx + 6], si
+3273 add ax, word ptr [di]
+3275 mov word ptr [si], ax
+3277 push bx
+3278 mov bx, word ptr [di + 2]
+327b mov di, word ptr [di + 4]
+327e mov word ptr [bx + 4], di
+3281 mov word ptr [di + 2], bx
+3284 pop bx
+3285 dec word ptr [bx + 0xe]
+3288 jmp 0x3306
+328a mov word ptr [si], ax
+328c mov di, word ptr [bx + 6]
+328f cmp si, di
+3291 jae 0x32a1
+3293 cmp si, word ptr [di + 2]
+3296 ja 0x3306
+3298 mov di, word ptr [bx + 0x14]
+329b cmp si, di
+329d jb 0x3306
+329f jmp 0x32b0
+32a1 mov di, word ptr [di + 4]
+32a4 cmp si, di
+32a6 jb 0x3306
+32a8 lea di, [bx + 0x10]
+32ab cmp si, word ptr [bx + 0x12]
+32ae ja 0x3306
+32b0 sub dx, dx
+32b2 mov ax, word ptr [bx + 0xc]
+32b5 mov cx, word ptr [bx + 0xe]
+32b8 inc cx
+32b9 div cx
+32bb dec cx
+32bc cmp ax, cx
+32be jae 0x32e5
+32c0 mov dx, word ptr [bx + 0xc]
+32c3 sub dx, cx
+32c5 add ax, ax
+32c7 cmp dx, cx
+32c9 ja 0x32cd
+32cb sub ax, ax
+32cd mov di, si
+32cf add di, word ptr [si]
+32d1 mov dx, word ptr [di]
+32d3 test dl, 1
+32d6 je 0x3306
+32d8 cmp dx, -1
+32db je 0x32e5
+32dd and dl, 0xfe ; '            Redcats Razende Reken Race                 ║\n'
+32e0 add di, dx
+32e2 dec ax
+32e3 jne 0x32d1
+32e5 mov di, word ptr [bx + 6]
+32e8 cmp si, di
+32ea jae 0x32ef
+32ec mov di, word ptr [bx + 0x14]
+32ef cmp si, di
+32f1 jb 0x3306
+32f3 mov di, word ptr [di + 4]
+32f6 cmp si, di
+32f8 jb 0x3306
+32fa mov di, word ptr [di + 4]
+32fd cmp si, di
+32ff jb 0x3306
+3301 mov di, word ptr [di + 4]
+3304 jmp 0x32ef
+3306 mov dx, word ptr [di + 2]
+3309 mov cx, word ptr [si]
+330b xchg dx, di
+330d mov ax, di
+330f add ax, word ptr [di]
+3311 cmp ax, si
+3313 jne 0x3325
+3315 add cx, word ptr [di]
+3317 mov word ptr [di], cx
+3319 cmp si, word ptr [bx + 6]
+331c jne 0x3321
+331e mov word ptr [bx + 6], di
+3321 mov si, di
+3323 jmp 0x3336
+3325 inc word ptr [bx + 0xe]
+3328 mov word ptr [si + 4], dx
+332b mov word ptr [si + 2], di
+332e mov word ptr [di + 4], si
+3331 mov di, dx
+3333 mov word ptr [di + 2], si
+3336 dec word ptr [bx + 0xc]
+3339 cmp si, word ptr [bx + 6]
+333c jae 0x3346
+333e cmp cx, word ptr [bx + 8]
+3341 jbe 0x3346
+3343 mov word ptr [bx + 8], cx
+3346 cmp cx, word ptr [bx + 0xa]
+3349 jbe 0x334e
+334b mov word ptr [bx + 0xa], cx
+334e pop ds
+334f pop cx
+3350 pop di
+3351 pop si
+3352 ret 
+3353 push dx
+3354 mov dx, ax
+3356 mov ah, 0x41 ; '-ROM station ( %c: ) is niet correct!\n'
+3358 int 0x21
+335a sbb dx, dx
+335c test dx, dx
+335e jge 0x3365
+3360 call 0x12c0
+3363 pop dx
+3364 ret 
+3365 xor ax, ax
+3367 pop dx
+3368 ret 
+3369 push bx
+336a mov bx, ax
+336c test dl, dl
+336e je 0x3375
+3370 mov byte ptr [bx], 0x2f
+3373 jmp 0x3383
+3375 push dx
+3376 mov ah, 0x37 ; 'evonden CD-ROM station ( %c: ) is niet correct!\n'
+3378 mov al, 0
+337a int 0x21
+337c mov al, dl
+337e mov ah, 0
+3380 pop dx
+3381 mov byte ptr [bx], al
+3383 mov byte ptr [bx + 1], 0x63 ; 'ct!\n'
+3387 mov ax, bx
+3389 mov byte ptr [bx + 2], 0
+338d pop bx
+338e ret 
+338f push bx
+3390 push dx
+3391 push bp
+3392 mov bp, sp
+3394 sub sp, 0x2c ; 'PATH'
+3397 lea bx, [bp - 0x2c]
+339a mov dx, 7
+339d call 0x3be8
+33a0 test ax, ax
+33a2 jne 0x33a9
+33a4 mov ax, 1
+33a7 jmp 0x33ab
+33a9 xor ax, ax
+33ab mov sp, bp
+33ad pop bp
+33ae pop dx
+33af pop bx
+33b0 ret 
+33b1 push si
+33b2 push di
+33b3 push bp
+33b4 mov bp, sp
+33b6 push ax
+33b7 push ax
+33b8 mov si, dx
+33ba mov di, bx
+33bc mov word ptr [bp - 2], cx
+33bf mov dx, word ptr [bp + 8]
+33c2 mov ax, si
+33c4 xor cx, cx
+33c6 call 0x3d5a
+33c9 push word ptr [bp + 8]
+33cc push word ptr [bp - 2]
+33cf push di
+33d0 push si
+33d1 push word ptr [bp - 4]
+33d4 call 0x3dae
+33d7 add sp, 0xa
+33da mov sp, bp
+33dc pop bp
+33dd pop di
+33de pop si
+33df ret 2
+33e2 push ax
+33e3 mov ax, 0x9e ; '────────────────────────────────────────────────────────────'
+33e6 call 0x535
+33e9 pop ax
+33ea push si
+33eb push di
+33ec push es
+33ed push bp
+33ee mov bp, sp
+33f0 sub sp, 0x84
+33f4 push ax
+33f5 sub bp, 0x80 ; 'en!\n'
+33f9 mov si, dx
+33fb mov word ptr [bp + 0x70], bx
+33fe mov dx, cx
+3400 mov byte ptr [bp + 0x7e], 0
+3404 cmp ax, 2
+3407 jne 0x3426
+3409 call 0x3e95
+340c mov cx, ax
+340e test ax, ax
+3410 je 0x341e
+3412 mov bx, dx
+3414 mov ax, si
+3416 mov dx, word ptr [bp + 0x70]
+3419 call cx
+341b jmp 0x36c2
+341e mov ax, 9
+3421 call 0x18cf
+3424 jmp 0x347f
+3426 xor ax, ax
+3428 push ax
+3429 lea ax, [bp + 0x6e]
+342c lea cx, [bp + 0x66]
+342f push ax
+3430 lea ax, [bp + 0x64]
+3433 lea bx, [bp + 0x68]
+3436 push ax
+3437 mov ax, word ptr [bp + 0x70]
+343a call 0x3c30
+343d mov word ptr [bp + 0x7c], ax
+3440 cmp ax, 0xffff
+3443 je 0x3482
+3445 mov di, ax
+3447 mov ax, si
+3449 call 0x1f66
+344c add ax, 0x9a ; '────────────────────────────────────────────────────────────'
+344f mov dx, ax
+3451 call 0x2109
+3454 mov word ptr [bp + 0x76], ax
+3457 test ax, ax
+3459 jne 0x3485
+345b mov bx, dx
+345d inc bx
+345e and bl, 0xfe ; '            Redcats Razende Reken Race                 ║\n'
+3461 call 0x3e99
+3464 cmp bx, ax
+3466 jae 0x3470
+3468 mov ax, bx
+346a sub sp, ax
+346c mov bx, sp
+346e jmp 0x3472
+3470 xor bx, bx
+3472 mov word ptr [bp + 0x7a], bx
+3475 test bx, bx
+3477 jne 0x3488
+3479 mov ax, word ptr [bp + 0x68]
+347c call 0x1e87
+347f mov ax, 0xffff
+3482 jmp 0x36c2
+3485 mov word ptr [bp + 0x7a], ax
+3488 lea ax, [bp + 0x62]
+348b lea cx, [bp + 0x60]
+348e lea bx, [bp + 0x6a]
+3491 sub dx, 0x93
+3495 push ax
+3496 lea ax, [bp + 0x5e]
+3499 add dx, word ptr [bp + 0x7a]
+349c push ax
+349d mov ax, si
+349f call 0x3ee8
+34a2 lea ax, [bp - 4]
+34a5 call word ptr [0x9c0]
+34a9 cmp byte ptr [0x6ec], 0
+34ae je 0x34dc
+34b0 lea dx, [bp + 0x6c]
+34b3 mov ax, di
+34b5 call 0x3fba
+34b8 test ax, ax
+34ba je 0x34c4
+34bc mov ax, word ptr [bp + 0x76]
+34bf call 0x1e87
+34c2 jmp 0x3479
+34c4 mov ax, word ptr [bp + 0x6c]
+34c7 mov cl, 4
+34c9 mov bx, word ptr [bp + 0x66]
+34cc mov dx, word ptr [bp + 0x6c]
+34cf shl di, cl
+34d1 mov word ptr [bp + 0x64], ax
+34d4 push di
+34d5 mov cx, ds
+34d7 xor ax, ax
+34d9 call 0x3ff6
+34dc mov ax, word ptr [bp + 0x6e]
+34df call 0x2109
+34e2 mov word ptr [bp + 0x74], ax
+34e5 test ax, ax
+34e7 jne 0x3521
+34e9 mov ax, word ptr [bp + 0x6e]
+34ec inc ax
+34ed and al, 0xfe ; '            Redcats Razende Reken Race                 ║\n'
+34ef mov dx, ax
+34f1 call 0x3e99
+34f4 cmp dx, ax
+34f6 jae 0x3504
+34f8 mov ax, word ptr [bp + 0x6e]
+34fb inc ax
+34fc and al, 0xfe ; '            Redcats Razende Reken Race                 ║\n'
+34fe sub sp, ax
+3500 mov ax, sp
+3502 jmp 0x3506
+3504 xor ax, ax
+3506 mov word ptr [bp + 0x72], ax
+3509 test ax, ax
+350b jne 0x3524
+350d mov ax, 2
+3510 call 0x18cf
+3513 mov ax, 0xa
+3516 mov word ptr [bp + 0x7c], 0xffff
+351b call 0x18ec
+351e jmp 0x3699
+3521 mov word ptr [bp + 0x72], ax
+3524 mov al, byte ptr [0x6ea]
+3527 xor ah, ah
+3529 cmp ax, 3
+352c jl 0x3543
+352e mov si, word ptr [bp + 0x6a]
+3531 cmp byte ptr [si], 0
+3534 jne 0x3543
+3536 mov si, word ptr [bp + 0x60]
+3539 cmp byte ptr [si], 0
+353c jne 0x3543
+353e mov word ptr [bp + 0x60], 0x4ee
+3543 push word ptr [bp + 0x62]
+3546 mov cx, word ptr [bp + 0x5e]
+3549 mov bx, word ptr [bp + 0x60]
+354c mov dx, word ptr [bp + 0x6a]
+354f mov ax, word ptr [bp + 0x7a]
+3552 call 0x75a
+3555 mov ax, 1
+3558 call 0x18cf
+355b mov bx, word ptr [bp + 0x62]
+355e cmp byte ptr [bx], 0
+3561 je 0x359b
+3563 mov dx, 0x4f1 ; '.bat'
+3566 mov ax, bx
+3568 call 0x1202
+356b test ax, ax
+356d jne 0x3581
+356f mov ax, word ptr [bp + 0x7a]
+3572 mov word ptr [bp + 0x7c], 0xffff
+3577 call 0x338f
+357a test ax, ax
+357c jne 0x35b7
+357e jmp 0x3699
+3581 mov bx, word ptr [bp + 0x72]
+3584 xor ax, ax
+3586 mov dx, word ptr [bp + 0x7a]
+3589 call 0x18cf
+358c push word ptr [bp + 0x70]
+358f mov cx, word ptr [bp + 0x64]
+3592 mov ax, word ptr [bp - 6]
+3595 call 0x33b1
+3598 jmp 0x3696
+359b mov ax, word ptr [bp + 0x7a]
+359e mov bx, word ptr [bp + 0x7a]
+35a1 call 0x1f66
+35a4 add bx, ax
+35a6 mov word ptr [bp + 0x78], bx
+35a9 cmp byte ptr [bp + 0x7e], 0
+35ad je 0x35ba
+35af mov ax, 1
+35b2 call 0x18cf
+35b5 jmp 0x35de
+35b7 jmp 0x3648
+35ba mov dx, word ptr [bp + 0x7a]
+35bd push ds
+35be pop es
+35bf mov di, bx
+35c1 xor ax, ax
+35c3 mov si, 0x4f6 ; '.com'
+35c6 mov bx, word ptr [bp + 0x72]
+35c9 movsw word ptr es:[di], word ptr [si]
+35ca movsw word ptr es:[di], word ptr [si]
+35cb movsb byte ptr es:[di], byte ptr [si]
+35cc call 0x18cf
+35cf push word ptr [bp + 0x70]
+35d2 mov cx, word ptr [bp + 0x64]
+35d5 mov ax, word ptr [bp - 6]
+35d8 call 0x33b1
+35db mov word ptr [bp + 0x7c], ax
+35de call 0x1ee0
+35e1 mov si, ax
+35e3 cmp word ptr [si], 1
+35e6 je 0x35f5
+35e8 call 0x1ee0
+35eb mov si, ax
+35ed cmp word ptr [si], 9
+35f0 je 0x35f5
+35f2 jmp 0x3699
+35f5 mov di, word ptr [bp + 0x78]
+35f8 mov bx, word ptr [bp + 0x72]
+35fb xor ax, ax
+35fd mov dx, word ptr [bp + 0x7a]
+3600 call 0x18cf
+3603 push ds
+3604 pop es
+3605 mov si, 0x4fb ; '.exe'
+3608 push word ptr [bp + 0x70]
+360b movsw word ptr es:[di], word ptr [si]
+360c movsw word ptr es:[di], word ptr [si]
+360d movsb byte ptr es:[di], byte ptr [si]
+360e mov ax, word ptr [bp - 6]
+3611 mov cx, word ptr [bp + 0x64]
+3614 call 0x33b1
+3617 mov word ptr [bp + 0x7c], ax
+361a call 0x1ee0
+361d mov si, ax
+361f cmp word ptr [si], 1
+3622 je 0x362e
+3624 call 0x1ee0
+3627 mov si, ax
+3629 cmp word ptr [si], 9
+362c jne 0x3699
+362e xor ax, ax
+3630 mov di, word ptr [bp + 0x78]
+3633 call 0x18cf
+3636 push ds
+3637 pop es
+3638 mov si, 0x4f1 ; '.bat'
+363b mov ax, word ptr [bp + 0x7a]
+363e movsw word ptr es:[di], word ptr [si]
+363f movsw word ptr es:[di], word ptr [si]
+3640 movsb byte ptr es:[di], byte ptr [si]
+3641 call 0x338f
+3644 test ax, ax
+3646 je 0x3699
+3648 mov ax, word ptr [bp + 0x68]
+364b mov cx, 1
+364e mov bx, word ptr [bp + 0x72]
+3651 mov dx, word ptr [bp + 0x70]
+3654 call 0x1e87
+3657 mov ax, word ptr [bp + 0x7a]
+365a mov word ptr [bp + 0x68], 0
+365f call 0x3d5a
+3662 xor ax, ax
+3664 push ax
+3665 mov dl, byte ptr [bp + 0x7e]
+3668 push word ptr [bp + 0x72]
+366b xor dh, dh
+366d push word ptr [bp + 0x7a]
+3670 lea ax, [bp + 0x5a]
+3673 call 0x3369
+3676 push ax
+3677 cmp byte ptr [bp + 0x7e], 0
+367b je 0x3682
+367d mov ax, 0x508 ; 'CMD'
+3680 jmp 0x3685
+3682 mov ax, 0x50c ; 'COMMAND'
+3685 push ax
+3686 mov ax, 0x500 ; 'COMSPEC'
+3689 call 0x587
+368c push ax
+368d push word ptr [bp - 6]
+3690 call 0x401d
+3693 add sp, 0xe
+3696 mov word ptr [bp + 0x7c], ax
+3699 mov ax, word ptr [bp + 0x74]
+369c call 0x1e87
+369f mov ax, word ptr [bp + 0x76]
+36a2 call 0x1e87
+36a5 mov ax, word ptr [bp + 0x68]
+36a8 call 0x1e87
+36ab cmp byte ptr [0x6ec], 0
+36b0 je 0x36b8
+36b2 mov ax, word ptr [bp + 0x64]
+36b5 call 0x3fd4
+36b8 lea ax, [bp - 4]
+36bb call word ptr [0x9c2]
+36bf mov ax, word ptr [bp + 0x7c]
+36c2 lea sp, [bp + 0x80]
+36c6 pop bp
+36c7 pop es
+36c8 pop di
+36c9 pop si
+36ca ret 
+36cb push si
+36cc mov si, ax
+36ce lodsw ax, word ptr [si]
+36cf cmp al, dl
+36d1 je 0x36f3
+36d3 test al, al
+36d5 je 0x36f0
+36d7 cmp ah, dl
+36d9 je 0x36f4
+36db test ah, ah
+36dd je 0x36f0
+36df lodsw ax, word ptr [si]
+36e0 cmp al, dl
+36e2 je 0x36f3
+36e4 test al, al
+36e6 je 0x36f0
+36e8 cmp ah, dl
+36ea je 0x36f4
+36ec test ah, ah
+36ee jne 0x36ce
+36f0 xor si, si
+36f2 test ax, 0x4e4e
+36f5 mov ax, si
+36f7 pop si
+36f8 ret 
+36f9 push cx
+36fa push si
+36fb push di
+36fc push es
+36fd mov cx, bx
+36ff mov si, dx
+3701 mov di, ax
+3703 push di
+3704 mov ax, ds
+3706 mov es, ax
+3708 shr cx, 1
+370a rep movsw word ptr es:[di], word ptr [si]
+370c adc cx, cx
+370e rep movsb byte ptr es:[di], byte ptr [si]
+3710 pop di
+3711 mov ax, di
+3713 pop es
+3714 pop di
+3715 pop si
+3716 pop cx
+3717 ret 
+3718 push bx
+3719 push si
+371a push di
+371b mov si, ax
+371d mov bx, word ptr [0x94a]
+3721 xor di, di
+3723 jmp 0x372e
+3725 cmp si, bx
+3727 jb 0x3732
+3729 mov di, bx
+372b mov bx, word ptr [bx + 4]
+372e test bx, bx
+3730 jne 0x3725
+3732 mov word ptr [si + 2], di
+3735 mov word ptr [si + 4], bx
+3738 test di, di
+373a je 0x3741
+373c mov word ptr [di + 4], si
+373f jmp 0x3745
+3741 mov word ptr [0x94a], si
+3745 test bx, bx
+3747 je 0x374c
+3749 mov word ptr [bx + 2], si
+374c lea di, [si + 0x10]
+374f mov bx, word ptr [si]
+3751 add si, 0x16
+3754 mov word ptr [si - 6], 0
+3759 mov word ptr [si - 0xe], 0
+375e mov word ptr [si - 0xa], 0
+3763 mov word ptr [si - 8], 0
+3768 mov word ptr [si - 4], di
+376b mov word ptr [si - 2], di
+376e sub bx, 0x16
+3771 mov word ptr [si - 0x10], di
+3774 mov word ptr [si], bx
+3776 add bx, si
+3778 mov ax, si
+377a mov word ptr [bx], 0xffff
+377e pop di
+377f pop si
+3780 pop bx
+3781 ret 
+3782 push bx
+3783 cmp word ptr [0x94a], 0
+3788 je 0x37a2
+378a mov bx, word ptr [0x94a]
+378e mov bx, word ptr [bx + 0x12]
+3791 mov ax, word ptr [bx]
+3793 add ax, bx
+3795 add ax, 2
+3798 cmp ax, word ptr [0x6e6]
+379c jne 0x37a2
+379e mov ax, word ptr [bx]
+37a0 pop bx
+37a1 ret 
+37a2 xor ax, ax
+37a4 pop bx
+37a5 ret 
+37a6 push bx
+37a7 push si
+37a8 push di
+37a9 push bp
+37aa mov bp, sp
+37ac push ax
+37ad cmp word ptr [0x9c4], 0
+37b2 jne 0x37b9
+37b4 xor ax, ax
+37b6 jmp 0x3876
+37b9 cmp word ptr [0x6e6], -2
+37be je 0x37b4
+37c0 lea ax, [bp - 2]
+37c3 call 0x387c
+37c6 test ax, ax
+37c8 je 0x3804
+37ca mov bx, word ptr [bp - 2]
+37cd add bx, word ptr [0x6e6]
+37d1 cmp bx, word ptr [0x6e6]
+37d5 jae 0x37da
+37d7 mov bx, 0xfffe
+37da mov ax, bx
+37dc call 0x4048
+37df cmp ax, 0xffff
+37e2 je 0x37b4
+37e4 mov si, ax
+37e6 cmp ax, 0xfff8
+37e9 ja 0x37b4
+37eb cmp bx, ax
+37ed jbe 0x37b4
+37ef sub bx, ax
+37f1 mov word ptr [bp - 2], bx
+37f4 lea ax, [bx - 2]
+37f7 cmp ax, bx
+37f9 ja 0x37b4
+37fb mov bx, word ptr [0x94a]
+37ff mov word ptr [bp - 2], ax
+3802 jmp 0x3819
+3804 jmp 0x3876
+3807 cmp word ptr [bx + 4], 0
+380b je 0x381d
+380d cmp bx, si
+380f ja 0x3816
+3811 cmp si, word ptr [bx + 4]
+3814 jb 0x381d
+3816 mov bx, word ptr [bx + 4]
+3819 test bx, bx
+381b jne 0x3807
+381d test bx, bx
+381f je 0x3840
+3821 mov ax, word ptr [bx]
+3823 lea di, [si - 2]
+3826 add ax, bx
+3828 cmp di, ax
+382a jne 0x3840
+382c add word ptr [bp - 2], 2
+3830 mov si, ax
+3832 mov ax, word ptr [bp - 2]
+3835 add word ptr [bx], ax
+3837 add di, word ptr [bp - 2]
+383a mov word ptr [di], 0xffff
+383e jmp 0x385e
+3840 cmp word ptr [bp - 2], 0x1c
+3844 jae 0x3849
+3846 jmp 0x37b4
+3849 mov ax, word ptr [bp - 2]
+384c mov word ptr [si], ax
+384e mov ax, si
+3850 mov bx, si
+3852 call 0x3718
+3855 mov di, ax
+3857 mov si, ax
+3859 mov ax, word ptr [di]
+385b mov word ptr [bp - 2], ax
+385e mov ax, word ptr [bp - 2]
+3861 or al, 1
+3863 mov word ptr [si], ax
+3865 mov word ptr [bx + 0xa], 0xffff
+386a lea ax, [si + 2]
+386d inc word ptr [bx + 0xc]
+3870 call 0x1e87
+3873 mov ax, 1
+3876 mov sp, bp
+3878 pop bp
+3879 jmp 0x377e
+387c push bx
+387d push dx
+387e mov bx, ax
+3880 mov dx, word ptr [bx]
+3882 inc dx
+3883 and dl, 0xfe ; '            Redcats Razende Reken Race                 ║\n'
+3886 test dx, dx
+3888 je 0x38b1
+388a call 0x3782
+388d sub dx, ax
+388f mov word ptr [bx], dx
+3891 add dx, 0x1e
+3894 cmp dx, word ptr [bx]
+3896 jb 0x38b1
+3898 cmp dx, word ptr [0x980]
+389c jae 0x38a5
+389e mov dx, word ptr [0x980]
+38a2 and dl, 0xfe ; '            Redcats Razende Reken Race                 ║\n'
+38a5 mov word ptr [bx], dx
+38a7 test dx, dx
+38a9 je 0x38b1
+38ab mov ax, 1
+38ae pop dx
+38af pop bx
+38b0 ret 
+38b1 xor ax, ax
+38b3 pop dx
+38b4 pop bx
+38b5 ret 
+38b6 xor ax, ax
+38b8 ret 
+38b9 push bx
+38ba mov bx, ax
+38bc mov ax, word ptr [bx - 2]
+38bf and al, 0xfe ; '            Redcats Razende Reken Race                 ║\n'
+38c1 sub ax, 2
+38c4 pop bx
+38c5 ret 
+38c6 push bx
+38c7 push cx
+38c8 push si
+38c9 push di
+38ca push bp
+38cb mov bp, sp
+38cd sub sp, 4
+38d0 mov si, ax
+38d2 mov di, dx
+38d4 and byte ptr [bp - 2], 0xfe ; '            Redcats Razende Reken Race                 ║\n'
+38d8 lea cx, [bp - 4]
+38db mov ax, ds
+38dd mov bx, di
+38df mov dx, si
+38e1 call 0x38ed
+38e4 test ax, ax
+38e6 jne 0x3940
+38e8 mov ax, si
+38ea jmp 0x3a9c
+38ed push si
+38ee push di
+38ef push es
+38f0 push bp
+38f1 mov bp, sp
+38f3 sub sp, 0xa
+38f6 mov si, bx
+38f8 mov word ptr [bp - 4], cx
+38fb add bx, 3
+38fe and bl, 0xfe ; '            Redcats Razende Reken Race                 ║\n'
+3901 cmp bx, si
+3903 jae 0x3908
+3905 mov bx, 0xffff
+3908 cmp bx, 6
+390b jae 0x3910
+390d mov bx, 6
+3910 mov si, dx
+3912 mov es, ax
+3914 sub si, 2
+3917 mov cx, word ptr es:[si]
+391a and cl, 0xfe ; '            Redcats Razende Reken Race                 ║\n'
+391d mov word ptr [bp - 0xa], si
+3920 cmp bx, cx
+3922 jbe 0x397e
+3924 mov di, word ptr [bp - 4]
+3927 sub bx, cx
+3929 add si, cx
+392b mov word ptr [di], bx
+392d mov es, ax
+392f mov bx, word ptr es:[si]
+3932 mov word ptr [bp - 2], bx
+3935 cmp bx, -1
+3938 jne 0x3943
+393a mov bx, 2
+393d jmp 0x3a6d
+3940 jmp 0x3a76
+3943 test byte ptr [bp - 2], 1
+3947 jne 0x3981
+3949 mov bx, word ptr es:[si + 4]
+394d mov word ptr [bp - 8], bx
+3950 mov bx, word ptr es:[si + 2]
+3954 mov word ptr [bp - 6], bx
+3957 mov bx, ds
+3959 cmp ax, bx
+395b jne 0x3984
+395d mov bx, word ptr [0x94a]
+3961 jmp 0x3973
+3963 cmp bx, dx
+3965 ja 0x396d
+3967 cmp dx, word ptr es:[bx + 4]
+396b jb 0x3986
+396d mov es, ax
+396f mov bx, word ptr es:[bx + 4]
+3973 mov es, ax
+3975 cmp word ptr es:[bx + 4], 0
+397a jne 0x3963
+397c jmp 0x3986
+397e jmp 0x3a16
+3981 jmp 0x3a11
+3984 xor bx, bx
+3986 mov es, ax
+3988 cmp si, word ptr es:[bx + 6]
+398c jne 0x3996
+398e mov cx, word ptr es:[si + 2]
+3992 mov word ptr es:[bx + 6], cx
+3996 mov di, word ptr [bp - 4]
+3999 mov cx, word ptr [bp - 2]
+399c cmp cx, word ptr [di]
+399e jb 0x39a7
+39a0 sub cx, word ptr [di]
+39a2 cmp cx, 6
+39a5 jae 0x39d8
+39a7 mov di, word ptr [bp - 6]
+39aa mov es, ax
+39ac mov cx, word ptr [bp - 8]
+39af mov word ptr es:[di + 4], cx
+39b3 mov di, cx
+39b5 mov cx, word ptr [bp - 6]
+39b8 mov word ptr es:[di + 2], cx
+39bc mov di, word ptr [bp - 0xa]
+39bf mov cx, word ptr [bp - 2]
+39c2 add word ptr es:[di], cx
+39c5 mov byte ptr [0xa8b], 0
+39ca mov di, word ptr [bp - 4]
+39cd dec word ptr es:[bx + 0xe]
+39d1 cmp cx, word ptr [di]
+39d3 jb 0x3a0a
+39d5 jmp 0x3a6b
+39d8 add si, word ptr [di]
+39da mov es, ax
+39dc mov bx, word ptr [bp - 6]
+39df mov word ptr es:[si + 2], bx
+39e3 mov bx, word ptr [bp - 8]
+39e6 mov word ptr es:[si + 4], bx
+39ea mov bx, word ptr [bp - 6]
+39ed mov word ptr es:[si], cx
+39f0 mov word ptr es:[bx + 4], si
+39f4 mov bx, word ptr [bp - 8]
+39f7 mov word ptr es:[bx + 2], si
+39fb mov bx, word ptr [bp - 0xa]
+39fe mov ax, word ptr [di]
+3a00 add word ptr es:[bx], ax
+3a03 mov byte ptr [0xa8b], 0
+3a08 jmp 0x3a6b
+3a0a add si, cx
+3a0c sub word ptr [di], cx
+3a0e jmp 0x392d
+3a11 mov bx, 1
+3a14 jmp 0x3a6d
+3a16 sub cx, bx
+3a18 cmp cx, 6
+3a1b jb 0x3a6b
+3a1d mov di, word ptr [bp - 0xa]
+3a20 mov si, bx
+3a22 or cl, 1
+3a25 or si, 1
+3a28 add bx, di
+3a2a mov word ptr es:[di], si
+3a2d mov word ptr [bp - 0xa], bx
+3a30 mov word ptr es:[bx], cx
+3a33 mov bx, ds
+3a35 cmp ax, bx
+3a37 jne 0x3a5a
+3a39 mov si, word ptr [0x94a]
+3a3d jmp 0x3a4f
+3a3f cmp si, dx
+3a41 ja 0x3a49
+3a43 cmp dx, word ptr es:[si + 4]
+3a47 jb 0x3a5c
+3a49 mov es, ax
+3a4b mov si, word ptr es:[si + 4]
+3a4f mov es, ax
+3a51 cmp word ptr es:[si + 4], 0
+3a56 jne 0x3a3f
+3a58 jmp 0x3a5c
+3a5a xor si, si
+3a5c mov dx, word ptr [bp - 0xa]
+3a5f mov es, ax
+3a61 add dx, 2
+3a64 inc word ptr es:[si + 0xc]
+3a68 call 0x409e
+3a6b xor bx, bx
+3a6d mov ax, bx
+3a6f mov sp, bp
+3a71 pop bp
+3a72 pop es
+3a73 pop di
+3a74 pop si
+3a75 ret 
+3a76 cmp ax, 1
+3a79 je 0x3a9a
+3a7b cmp ax, 2
+3a7e je 0x3a83
+3a80 jmp 0x38d8
+3a83 test byte ptr [bp - 2], 1
+3a87 jne 0x3a9a
+3a89 mov ax, word ptr [bp - 4]
+3a8c call 0x37a6
+3a8f test ax, ax
+3a91 je 0x3a9a
+3a93 or byte ptr [bp - 2], 1
+3a97 jmp 0x38d8
+3a9a xor ax, ax
+3a9c mov sp, bp
+3a9e pop bp
+3a9f pop di
+3aa0 pop si
+3aa1 pop cx
+3aa2 pop bx
+3aa3 ret 
+3aa4 xor byte ptr [bx + di], dh
+3aa6 xor dh, byte ptr [bp + di]
+3aa8 xor al, 0x35
+3aaa aaa 
+3aac cmp byte ptr [bx + di], bh
+3aae popaw 
+3aaf bound sp, dword ptr [bp + di + 0x64]
+3ab2 push 0x6c6b6a69
+3aba insw word ptr es:[di], dx
+3abb outsb dx, byte ptr [si]
+3abc outsw dx, word ptr [si]
+3abd jo 0x3b30
+3abf jb 0x3b34
+3ac1 je 0x3b38
+3ac3 jbe 0x3b3c
+3ac5 js 0x3b40
+3ac7 jp 0x3ac9
+3ac9 push cx
+3aca push si
+3acb push di
+3acc push bp
+3acd mov bp, sp
+3acf sub sp, 0x24 ; 'S4GPATH'
+3ad2 push dx
+3ad3 mov cx, bx
+3ad5 mov byte ptr [bp - 0x24], 0
+3ad9 lea si, [bp - 0x23]
+3adc mov di, dx
+3ade lea bx, [bp - 2]
+3ae1 mov word ptr [bp - 2], cx
+3ae4 xor dx, dx
+3ae6 div word ptr [bx]
+3ae8 mov word ptr [bx], ax
+3aea mov bx, dx
+3aec mov al, byte ptr cs:[bx + 0x3aa4]
+3af1 mov byte ptr [si], al
+3af3 mov ax, word ptr [bp - 2]
+3af6 inc si
+3af7 test ax, ax
+3af9 jne 0x3ade
+3afb dec si
+3afc mov al, byte ptr [si]
+3afe mov byte ptr [di], al
+3b00 inc di
+3b01 test al, al
+3b03 jne 0x3afb
+3b05 mov ax, word ptr [bp - 0x26]
+3b08 mov sp, bp
+3b0a pop bp
+3b0b pop di
+3b0c pop si
+3b0d pop cx
+3b0e ret 
+3b0f push si
+3b10 mov si, dx
+3b12 cmp bx, 0xa
+3b15 jne 0x3b21
+3b17 test ax, ax
+3b19 jge 0x3b21
+3b1b neg ax
+3b1d inc dx
+3b1e mov byte ptr [si], 0x2d ; 'ATH'
+3b21 call 0x3ac9
+3b24 mov ax, si
+3b26 pop si
+3b27 ret 
+3b28 xchg bx, ax
+3b29 push ax
+3b2a xchg dx, ax
+3b2b or ax, ax
+3b2d je 0x3b31
+3b2f mul dx
+3b31 xchg cx, ax
+3b32 or ax, ax
+3b34 je 0x3b3a
+3b36 mul bx
+3b38 add cx, ax
+3b3a pop ax
+3b3b mul bx
+3b3d add dx, cx
+3b3f ret 
+3b40 push bx
+3b41 push dx
+3b42 mov bx, 1
+3b45 mov ax, 0x514 ; 'Floating-point support not loaded\r\n'
+3b48 mov dx, ds
+3b4a call 0x124b
+3b4d pop dx
+3b4e pop bx
+3b4f ret 
+3b50 xor byte ptr [bx + di], dh
+3b52 xor dh, byte ptr [bp + di]
+3b54 xor al, 0x35
+3b56 aaa 
+3b58 cmp byte ptr [bx + di], bh
+3b5a popaw 
+3b5b bound sp, dword ptr [bp + di + 0x64]
+3b5e push 0x6c6b6a69
+3b66 insw word ptr es:[di], dx
+3b67 outsb dx, byte ptr [si]
+3b68 outsw dx, word ptr [si]
+3b69 jo 0x3bdc
+3b6b jb 0x3be0
+3b6d je 0x3be4
+3b6f jbe 0x3be8
+3b71 js 0x3bec
+3b73 jp 0x3b75
+3b75 push si
+3b76 push di
+3b77 push bp
+3b78 mov bp, sp
+3b7a sub sp, 0x24 ; 'S4GPATH'
+3b7d push bx
+3b7e push cx
+3b7f mov byte ptr [bp - 0x24], 0
+3b83 lea si, [bp - 0x23]
+3b86 mov di, bx
+3b88 mov bx, word ptr [bp - 0x28]
+3b8b mov word ptr [bp - 2], bx
+3b8e lea bx, [bp - 2]
+3b91 xor cx, cx
+3b93 cmp dx, word ptr [bx]
+3b95 jb 0x3b9d
+3b97 xchg dx, ax
+3b98 xchg cx, dx
+3b9a div word ptr [bx]
+3b9c xchg cx, ax
+3b9d div word ptr [bx]
+3b9f mov word ptr [bx], dx
+3ba1 mov dx, cx
+3ba3 mov bx, word ptr [bp - 2]
+3ba6 mov bl, byte ptr cs:[bx + 0x3b50]
+3bab mov byte ptr [si], bl
+3bad inc si
+3bae test dx, dx
+3bb0 jne 0x3b88
+3bb2 test ax, ax
+3bb4 jne 0x3b88
+3bb6 dec si
+3bb7 mov al, byte ptr [si]
+3bb9 mov byte ptr [di], al
+3bbb inc di
+3bbc test al, al
+3bbe jne 0x3bb6
+3bc0 mov ax, word ptr [bp - 0x26]
+3bc3 mov sp, bp
+3bc5 pop bp
+3bc6 pop di
+3bc7 pop si
+3bc8 ret 
+3bc9 push si
+3bca mov si, bx
+3bcc cmp cx, 0xa
+3bcf jne 0x3be0
+3bd1 test dx, dx
+3bd3 jge 0x3be0
+3bd5 neg dx
+3bd7 mov byte ptr [bx], 0x2d ; 'ATH'
+3bda neg ax
+3bdc sbb dx, 0
+3bdf inc bx
+3be0 call 0x3b75
+3be3 mov ax, si
+3be5 pop si
+3be6 ret 
+3be7 add byte ptr [di - 0x77], dl
+3bea in ax, 0x53 ; ' ) is niet correct!\n'
+3bec push cx
+3bed push dx
+3bee push ds
+3bef push ax
+3bf0 mov cx, dx
+3bf2 mov dx, bx
+3bf4 mov ah, 0x1a
+3bf6 int 0x21
+3bf8 pop dx
+3bf9 pop ds
+3bfa mov ah, 0x4e ; '( %c: ) is niet correct!\n'
+3bfc int 0x21
+3bfe call 0x40c0
+3c01 pop dx
+3c02 pop cx
+3c03 pop bx
+3c04 pop bp
+3c05 ret 
+3c06 push dx
+3c07 mov dx, ax
+3c09 mov ah, 0x1a
+3c0b int 0x21
+3c0d mov ah, 0x4f ; ' %c: ) is niet correct!\n'
+3c0f int 0x21
+3c11 call 0x40c0
+3c14 pop dx
+3c15 ret 
+3c16 xor ax, ax
+3c18 ret 
+3c19 push bx
+3c1a push si
+3c1b mov bx, ax
+3c1d mov si, dx
+3c1f mov al, byte ptr [si]
+3c21 mov byte ptr [bx], al
+3c23 test al, al
+3c25 je 0x3c2b
+3c27 inc bx
+3c28 inc si
+3c29 jmp 0x3c1f
+3c2b mov ax, bx
+3c2d pop si
+3c2e pop bx
+3c2f ret 
+3c30 push si
+3c31 push di
+3c32 push bp
+3c33 mov bp, sp
+3c35 sub sp, 8
+3c38 mov si, ax
+3c3a mov word ptr [bp - 4], bx
+3c3d mov word ptr [bp - 8], cx
+3c40 test dx, dx
+3c42 jne 0x3c48
+3c44 mov dx, word ptr [0x710]
+3c48 mov word ptr [bp - 2], 0
+3c4d test dx, dx
+3c4f je 0x3c65
+3c51 mov bx, dx
+3c53 jmp 0x3c60
+3c55 mov ax, word ptr [bx]
+3c57 call 0x1f66
+3c5a inc ax
+3c5b inc bx
+3c5c inc bx
+3c5d add word ptr [bp - 2], ax
+3c60 cmp word ptr [bx], 0
+3c63 jne 0x3c55
+3c65 inc word ptr [bp - 2]
+3c68 cmp word ptr [bp + 0xc], 0
+3c6c je 0x3c79
+3c6e mov ax, word ptr [si]
+3c70 call 0x1f66
+3c73 add ax, 3
+3c76 add word ptr [bp - 2], ax
+3c79 mov ax, word ptr [0x980]
+3c7c add word ptr [bp - 2], 0xf
+3c80 mov word ptr [bp - 6], ax
+3c83 mov ax, word ptr [bp - 2]
+3c86 mov word ptr [0x980], 0x10
+3c8c call 0x2109
+3c8f test ax, ax
+3c91 jne 0x3cb7
+3c93 mov ax, word ptr [bp - 2]
+3c96 call 0x2109
+3c99 mov bx, ax
+3c9b test ax, ax
+3c9d jne 0x3cb9
+3c9f mov ax, 5
+3ca2 call 0x18cf
+3ca5 mov ax, 8
+3ca8 call 0x18ec
+3cab mov ax, word ptr [bp - 6]
+3cae mov word ptr [0x980], ax
+3cb1 mov ax, 0xffff
+3cb4 jmp 0x3d52
+3cb7 mov bx, ax
+3cb9 mov ax, word ptr [bp - 6]
+3cbc mov di, word ptr [bp - 4]
+3cbf mov word ptr [0x980], ax
+3cc2 mov word ptr [di], bx
+3cc4 add bx, 0xf
+3cc7 and bl, 0xf0 ; '                          Redcats Razende Reken Race        '
+3cca mov cl, 4
+3ccc mov di, bx
+3cce shr di, cl
+3cd0 mov ax, ds
+3cd2 mov cx, di
+3cd4 mov di, word ptr [bp + 8]
+3cd7 add cx, ax
+3cd9 mov word ptr [di], cx
+3cdb mov di, word ptr [bp - 8]
+3cde mov word ptr [di], bx
+3ce0 test dx, dx
+3ce2 je 0x3cf9
+3ce4 mov di, dx
+3ce6 jmp 0x3cf4
+3ce8 mov ax, bx
+3cea mov dx, word ptr [di]
+3cec call 0x3c19
+3cef mov bx, ax
+3cf1 inc di
+3cf2 inc di
+3cf3 inc bx
+3cf4 cmp word ptr [di], 0
+3cf7 jne 0x3ce8
+3cf9 mov byte ptr [bx], 0
+3cfc inc bx
+3cfd cmp word ptr [bp + 0xc], 0
+3d01 je 0x3d0b
+3d03 lea ax, [bx + 2]
+3d06 mov dx, word ptr [si]
+3d08 call 0x1f7f
+3d0b xor dx, dx
+3d0d cmp word ptr [si], 0
+3d10 je 0x3d28
+3d12 inc si
+3d13 inc si
+3d14 jmp 0x3d22
+3d16 test dx, dx
+3d18 je 0x3d1b
+3d1a inc dx
+3d1b call 0x1f66
+3d1e inc si
+3d1f inc si
+3d20 add dx, ax
+3d22 mov ax, word ptr [si]
+3d24 test ax, ax
+3d26 jne 0x3d16
+3d28 cmp dx, 0x7e ; 'nden!\n'
+3d2b jbe 0x3d44
+3d2d mov ax, 2
+3d30 call 0x18cf
+3d33 mov ax, 0xa
+3d36 mov bx, word ptr [bp - 4]
+3d39 call 0x18ec
+3d3c mov ax, word ptr [bx]
+3d3e call 0x1e87
+3d41 jmp 0x3cb1
+3d44 mov bx, word ptr [bp + 0xa]
+3d47 mov cl, 4
+3d49 mov ax, word ptr [bp - 2]
+3d4c mov word ptr [bx], 0x90 ; 'w.exe'
+3d50 shr ax, cl
+3d52 mov sp, bp
+3d54 pop bp
+3d55 pop di
+3d56 pop si
+3d57 ret 6
+3d5a push si
+3d5b push di
+3d5c push bp
+3d5d mov bp, sp
+3d5f push ax
+3d60 mov si, dx
+3d62 mov word ptr [bp - 2], bx
+3d65 test cx, cx
+3d67 jne 0x3d6a
+3d69 inc bx
+3d6a cmp word ptr [si], 0
+3d6d je 0x3d90
+3d6f inc si
+3d70 inc si
+3d71 cmp word ptr [si], 0
+3d74 je 0x3d90
+3d76 mov ax, bx
+3d78 mov dx, word ptr [si]
+3d7a call 0x3c19
+3d7d mov di, ax
+3d7f inc si
+3d80 inc si
+3d81 mov bx, ax
+3d83 cmp word ptr [si], 0
+3d86 je 0x3d90
+3d88 lea bx, [di + 1]
+3d8b mov byte ptr [di], 0x20
+3d8e jmp 0x3d76
+3d90 test cx, cx
+3d92 je 0x3d99
+3d94 mov byte ptr [bx], 0
+3d97 jmp 0x3da8
+3d99 mov dl, bl
+3d9b mov byte ptr [bx], 0xd
+3d9e sub dl, byte ptr [bp - 2]
+3da1 mov bx, word ptr [bp - 2]
+3da4 dec dl
+3da6 mov byte ptr [bx], dl
+3da8 mov sp, bp
+3daa pop bp
+3dab pop di
+3dac pop si
+3dad ret 
+3dae push bp
+3daf mov bp, sp
+3db1 push si
+3db2 push di
+3db3 push dx
+3db4 push cx
+3db5 push bx
+3db6 push es
+3db7 push ds
+3db8 mov ax, ss
+3dba mov ds, ax
+3dbc mov ax, word ptr [bp + 0xa]
+3dbf mov word ptr [0x9a6], ax
+3dc2 mov ax, word ptr [bp + 8]
+3dc5 mov word ptr [0x9a8], ax
+3dc8 mov word ptr [0x9aa], ds
+3dcc mov word ptr [0x9b2], ds
+3dd0 push ds
+3dd1 pop es
+3dd2 mov si, ax
+3dd4 inc si
+3dd5 mov di, 0x986
+3dd9 mov word ptr [0x9ac], di
+3ddd mov word ptr [0x9ae], ds
+3de1 mov al, 1
+3de3 mov ah, 0x29
+3de5 int 0x21
+3de7 mov di, 0x996
+3deb mov word ptr [0x9b0], di
+3def mov word ptr [0x9b2], ds
+3df3 mov al, 1
+3df5 mov ah, 0x29
+3df7 int 0x21
+3df9 push bp
+3dfa push es
+3dfb push ds
+3dfc mov word ptr [0x9b6], ss
+3e00 mov word ptr [0x9b4], sp
+3e04 mov word ptr [0x9bc], ds
+3e08 cmp byte ptr [0x6ea], 2
+3e0d jne 0x3e1f
+3e0f mov di, 0x2e
+3e12 mov si, word ptr [di]
+3e14 mov word ptr [0x9b8], si
+3e18 mov si, word ptr [di + 2]
+3e1b mov word ptr [0x9ba], si
+3e1f mov bx, 0x9a6
+3e23 cmp word ptr [bp + 4], 1
+3e27 jne 0x3e2f
+3e29 mov al, 4
+3e2b xor cx, cx
+3e2d jmp 0x3e31
+3e2f xor al, al
+3e31 clc 
+3e32 push ax
+3e33 mov ah, 0xb
+3e35 int 0x21
+3e37 pop ax
+3e38 mov word ptr [0x6f4], 1
+3e3e mov dx, word ptr [bp + 6]
+3e41 push ax
+3e42 lcall [0x700]
+3e46 pop ax
+3e47 mov ah, 0x4b ; 'on ( %c: ) is niet correct!\n'
+3e49 int 0x21
+3e4b push ax
+3e4c lahf 
+3e4d pop bx
+3e4e push ax
+3e4f call 0x11f8
+3e52 pop ax
+3e53 mov ss, word ptr [0x9b6]
+3e57 mov sp, word ptr [0x9b4]
+3e5b mov ds, word ptr [0x9bc]
+3e5f cmp byte ptr [0x6ea], 2
+3e64 jne 0x3e76
+3e66 mov di, 0x2e
+3e69 mov si, word ptr [0x9ba]
+3e6d mov word ptr [di + 2], si
+3e70 mov si, word ptr [0x9b8]
+3e74 mov word ptr [di], si
+3e76 sahf 
+3e77 xchg bx, ax
+3e78 pop ds
+3e79 mov word ptr [0x6f4], 0
+3e7f pop es
+3e80 pop bp
+3e81 jb 0x3e87
+3e83 mov ah, 0x4d ; ' ( %c: ) is niet correct!\n'
+3e85 int 0x21
+3e87 sbb dx, dx
+3e89 call 0x12bc
+3e8c pop ds
+3e8d pop es
+3e8e pop bx
+3e8f pop cx
+3e90 pop dx
+3e91 pop di
+3e92 pop si
+3e93 pop bp
+3e94 ret 
+3e95 mov ax, word ptr [0x9be]
+3e98 ret 
+3e99 mov ax, sp
+3e9b sub ax, word ptr [0x6ee]
+3e9f ret 
+3ea0 push si
+3ea1 push di
+3ea2 mov si, dx
+3ea4 mov di, bx
+3ea6 test ax, ax
+3ea8 je 0x3ee3
+3eaa mov bx, ax
+3eac mov word ptr [bx], dx
+3eae mov dx, cx
+3eb0 sub dx, di
+3eb2 cmp dx, 0x93
+3eb6 jb 0x3ebb
+3eb8 mov dx, 0x92 ; 'exe'
+3ebb mov ax, di
+3ebd call 0x138f
+3ec0 mov cx, ax
+3ec2 mov bx, ax
+3ec4 mov dx, di
+3ec6 mov ax, si
+3ec8 call 0x15fc
+3ecb mov dx, cx
+3ecd mov ax, si
+3ecf mov di, si
+3ed1 call 0x13c9
+3ed4 mov dx, cx
+3ed6 add di, ax
+3ed8 mov ax, si
+3eda mov byte ptr [di], 0
+3edd call 0x13c9
+3ee0 add si, ax
+3ee2 inc si
+3ee3 mov ax, si
+3ee5 pop di
+3ee6 pop si
+3ee7 ret 
+3ee8 push si
+3ee9 push di
+3eea push bp
+3eeb mov bp, sp
+3eed sub sp, 8
+3ef0 mov si, ax
+3ef2 mov word ptr [bp - 2], dx
+3ef5 mov word ptr [bp - 8], cx
+3ef8 cmp byte ptr [si], 0
+3efb je 0x3f2a
+3efd mov al, byte ptr [si + 1]
+3f00 xor ah, ah
+3f02 cmp ax, 0x3a ; 'nden CD-ROM station ( %c: ) is niet correct!\n'
+3f05 jne 0x3f2a
+3f07 test bx, bx
+3f09 je 0x3f1e
+3f0b mov word ptr [bx], dx
+3f0d mov di, dx
+3f0f mov al, byte ptr [si]
+3f11 mov byte ptr [di + 1], 0x3a ; 'nden CD-ROM station ( %c: ) is niet correct!\n'
+3f15 mov byte ptr [di], al
+3f17 add word ptr [bp - 2], 3
+3f1b mov byte ptr [di + 2], ah
+3f1e mov dx, 2
+3f21 mov ax, si
+3f23 call 0x13fa
+3f26 mov si, ax
+3f28 jmp 0x3f39
+3f2a test bx, bx
+3f2c je 0x3f39
+3f2e mov di, word ptr [bp - 2]
+3f31 mov word ptr [bx], di
+3f33 inc word ptr [bp - 2]
+3f36 mov byte ptr [di], 0
+3f39 mov word ptr [bp - 4], si
+3f3c mov word ptr [bp - 6], si
+3f3f xor di, di
+3f41 mov ax, si
+3f43 call 0x16d3
+3f46 mov dx, ax
+3f48 test ax, ax
+3f4a je 0x3f7f
+3f4c cmp ax, 0x2e
+3f4f jne 0x3f56
+3f51 mov di, si
+3f53 inc si
+3f54 jmp 0x3f41
+3f56 cmp word ptr [0x846], 0
+3f5b je 0x3f6b
+3f5d mov bl, byte ptr [si]
+3f5f xor bh, bh
+3f61 mov al, byte ptr [bx + 0x849]
+3f65 and al, 1
+3f67 xor ah, ah
+3f69 jmp 0x3f6d
+3f6b xor ax, ax
+3f6d inc si
+3f6e add si, ax
+3f70 cmp dx, 0x5c ; 't correct!\n'
+3f73 je 0x3f7a
+3f75 cmp dx, 0x2f
+3f78 jne 0x3f41
+3f7a mov word ptr [bp - 4], si
+3f7d jmp 0x3f3f
+3f7f mov cx, word ptr [bp - 4]
+3f82 mov bx, word ptr [bp - 6]
+3f85 mov dx, word ptr [bp - 2]
+3f88 mov ax, word ptr [bp - 8]
+3f8b call 0x3ea0
+3f8e mov word ptr [bp - 2], ax
+3f91 test di, di
+3f93 jne 0x3f97
+3f95 mov di, si
+3f97 mov bx, word ptr [bp - 4]
+3f9a mov dx, word ptr [bp - 2]
+3f9d mov ax, word ptr [bp + 8]
+3fa0 mov cx, di
+3fa2 call 0x3ea0
+3fa5 mov cx, si
+3fa7 mov bx, di
+3fa9 mov dx, ax
+3fab mov ax, word ptr [bp + 0xa]
+3fae call 0x3ea0
+3fb1 mov sp, bp
+3fb3 pop bp
+3fb4 pop di
+3fb5 pop si
+3fb6 ret 4
+3fb9 ret 
+3fba push bx
+3fbb push dx
+3fbc mov bx, ax
+3fbe mov ah, 0x48 ; 'ation ( %c: ) is niet correct!\n'
+3fc0 int 0x21
+3fc2 xchg bx, dx
+3fc4 jb 0x3fcc
+3fc6 mov dx, ax
+3fc8 sub ax, ax
+3fca jmp 0x3fcf
+3fcc call 0x40c0
+3fcf mov word ptr [bx], dx
+3fd1 pop dx
+3fd2 pop bx
+3fd3 ret 
+3fd4 push es
+3fd5 mov es, ax
+3fd7 mov ah, 0x49 ; 'tion ( %c: ) is niet correct!\n'
+3fd9 int 0x21
+3fdb call 0x40c0
+3fde pop es
+3fdf ret 
+3fe0 push es
+3fe1 push bx
+3fe2 mov es, dx
+3fe4 mov bx, ax
+3fe6 mov ah, 0x4a ; 'ion ( %c: ) is niet correct!\n'
+3fe8 int 0x21
+3fea mov dx, bx
+3fec pop bx
+3fed jae 0x3ff1
+3fef mov word ptr [bx], dx
+3ff1 call 0x40c0
+3ff4 pop es
+3ff5 ret 
+3ff6 push si
+3ff7 push di
+3ff8 push es
+3ff9 push bp
+3ffa mov bp, sp
+3ffc mov di, ax
+3ffe mov ax, word ptr [bp + 0xa]
+4001 mov si, bx
+4003 mov es, dx
+4005 push ds
+4006 push di
+4007 xchg cx, ax
+4008 mov ds, ax
+400a shr cx, 1
+400c rep movsw word ptr es:[di], word ptr [si]
+400e adc cx, cx
+4010 rep movsb byte ptr es:[di], byte ptr [si]
+4012 pop di
+4013 pop ds
+4014 mov ax, di
+4016 pop bp
+4017 pop es
+4018 pop di
+4019 pop si
+401a ret 2
+401d push bx
+401e push cx
+401f push dx
+4020 push bp
+4021 mov bp, sp
+4023 mov ax, word ptr [bp + 0xa]
+4026 lea bx, [bp + 0xe]
+4029 mov dx, word ptr [bp + 0xc]
+402c mov cx, word ptr [0x710]
+4030 call 0x33e2
+4033 pop bp
+4034 pop dx
+4035 pop cx
+4036 pop bx
+4037 ret 
+4038 push dx
+4039 mov dx, ax
+403b mov ax, word ptr [0x9c4]
+403e mov word ptr [0x9c4], dx
+4042 pop dx
+4043 ret 
+4044 add ax, word ptr [0x6e6]
+4048 push bx
+4049 push cx
+404a push dx
+404b push es
+404c mov dx, ax
+404e cmp ax, word ptr [0x6f0]
+4052 jae 0x4062
+4054 call 0x1ee0
+4057 mov bx, ax
+4059 mov ax, 0xffff
+405c mov word ptr [bx], 5
+4060 jmp 0x4099
+4062 mov bx, ax
+4064 mov cl, 4
+4066 add bx, 0xf
+4069 shr bx, cl
+406b test bx, bx
+406d jne 0x4072
+406f mov bx, 0x1000
+4072 mov ax, ds
+4074 cmp byte ptr [0x6ec], 0
+4079 jne 0x4086
+407b mov ax, ss
+407d sub ax, word ptr [0x6e8]
+4081 add bx, ax
+4083 mov ax, word ptr [0x6e8]
+4086 mov es, ax
+4088 mov ah, 0x4a ; 'ion ( %c: ) is niet correct!\n'
+408a int 0x21
+408c sbb ax, ax
+408e test ax, ax
+4090 jne 0x4054
+4092 mov ax, word ptr [0x6e6]
+4095 mov word ptr [0x6e6], dx
+4099 pop es
+409a pop dx
+409b pop cx
+409c pop bx
+409d ret 
+409e push bx
+409f push cx
+40a0 mov cx, ax
+40a2 mov ax, dx
+40a4 cmp dx, -1
+40a7 je 0x40bc
+40a9 mov dx, ds
+40ab cmp cx, dx
+40ad jne 0x40b5
+40af call 0x1e87
+40b2 pop cx
+40b3 pop bx
+40b4 ret 
+40b5 mov dx, cx
+40b7 xor bx, bx
+40b9 call 0x324a
+40bc pop cx
+40bd pop bx
+40be ret 
+40bf add byte ptr [bp + di + 0xb], dh
+40c2 push dx
+40c3 push ax
+40c4 mov dx, ax
+40c6 call 0x12c0
+40c9 pop ax
+40ca pop dx
+40cb jmp 0x40cf
+40cd sub ax, ax
+40cf ret 

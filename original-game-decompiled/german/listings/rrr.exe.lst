@@ -1,0 +1,4060 @@
+; rrr.exe: functions that differ from the Dutch programs. Addresses are those of the LE objects.
+
+; ==== 0x10003 f_10003 (38 bytes, new, nearest Dutch function rrr:0x10010:make_filename 0.52)
+10003  nop 
+10004  nop 
+10005  nop 
+10006  nop 
+10007  nop 
+10008  nop 
+10009  nop 
+1000a  nop 
+1000b  nop 
+1000c  nop 
+1000d  nop 
+1000e  nop 
+1000f  nop 
+10010  push eax
+10011  push 0x5022c ; 0x5022c  '%s'
+10016  push 0x6cb08 ; 0x6cb08 
+1001b  call 0x1b951 ; sprintf
+10020  mov eax, 0x6cb08 ; 0x6cb08 
+10025  add esp, 0xc
+10028  ret 
+
+; ==== 0x10817 init_game (1808 bytes, near, nearest Dutch function rrr:0x10817:init_game 1.00)
+10817  push esi
+10818  push edi
+10819  sub esp, 4
+1081c  mov esi, dword ptr [esp + 0x10]
+10820  mov edi, dword ptr [esp + 0x14]
+10824  mov dword ptr [0x6013c], 0x505c3 ; 0x6013c  ; 0x505c3  'CD-ROM nicht gefunden!'
+1082e  mov dword ptr [0x60140], 0x505da ; 0x60140  ; 0x505da  'Falsche CD-ROM gefunden!'
+10838  mov dword ptr [0x5ff05], 0x505f3 ; 0x5ff05  ; 0x505f3 
+10842  mov dword ptr [0x5ff09], 0x50608 ; 0x5ff09  ; 0x50608  'Das Program konnte nicht weitermachen wegen dem folgenden Fehler:\n'
+1084c  mov eax, 0x5064b ; 0x5064b  '/DAVILEX'
+10851  movsx edx, di
+10854  mov ebx, esi
+10856  mov dword ptr [0x560b8], 0 ; 0x560b8 
+10860  call 0x1bca7 ; check_arg_strs
+10865  test ax, ax
+10868  jne 0x1086f
+1086a  call 0x107f6 ; goodbye
+1086f  mov eax, 0x50654 ; 0x50654  '/M'
+10874  movsx edx, di
+10877  mov ebx, esi
+10879  call 0x1bca7 ; check_arg_strs
+1087e  test ax, ax
+10881  jne 0x1088a
+10883  xor eax, eax
+10885  call 0x1f230 ; set_mixer_frequency__1f230
+1088a  mov eax, 0x50657 ; 0x50657  '/DEBUG'
+1088f  movsx edx, di
+10892  mov ebx, esi
+10894  call 0x1bca7 ; check_arg_strs
+10899  test ax, ax
+1089c  setne al
+1089f  movzx eax, al
+108a2  mov edx, 0x5065e ; 0x5065e  'intro.img'
+108a7  mov dword ptr [0x6003c], eax ; 0x6003c 
+108ac  xor eax, eax
+108ae  mov ebx, esi
+108b0  call 0x21835 ; locate_cd_rom
+108b5  mov dword ptr [0x60144], 0x13 ; 0x60144 
+108bf  mov eax, 0x50668 ; 0x50668  '/V'
+108c4  movsx edx, di
+108c7  mov dword ptr [0x60148], 0xa ; 0x60148 
+108d1  call 0x1bca7 ; check_arg_strs
+108d6  test ax, ax
+108d9  je 0x108e5
+108db  mov eax, 1
+108e0  call 0x1f21e ; set_mixer_frequency__1f21e
+108e5  mov eax, 0x19
+108ea  call 0x1f224 ; set_mixer_frequency__1f224
+108ef  push 0x280
+108f4  push 0x1e0
+108f9  call 0x1f242 ; INIT_XVGA_LIB
+108fe  call 0x21b19 ; init_smack
+10903  mov edx, 0x50673 ; 0x50673  'rcs.img'
+10908  mov eax, 0x6cc60 ; 0x6cc60 
+1090d  call 0x21904 ; file_path
+10912  mov edx, 0x5066b ; 0x5066b  'rcs.ind'
+10917  mov ebx, eax
+10919  mov eax, 0x6cbd0 ; 0x6cbd0 
+1091e  call 0x21904 ; file_path
+10923  mov edx, ebx
+10925  call 0x22ad5 ; init_fileio
+1092a  mov edx, 0x50686 ; 0x50686  'sndrcs.img'
+1092f  mov eax, 0x6cc60 ; 0x6cc60 
+10934  call 0x21904 ; file_path
+10939  mov edx, 0x5067b ; 0x5067b  'sndrcs.ind'
+1093e  mov ebx, eax
+10940  mov eax, 0x6cbd0 ; 0x6cbd0 
+10945  call 0x21904 ; file_path
+1094a  mov edx, ebx
+1094c  call 0x22ee9 ; init_fileio__22ee9
+10951  mov eax, esp
+10953  call 0x23247 ; time
+10958  mov eax, dword ptr [esp]
+1095b  call 0x232a0 ; srand
+10960  xor eax, eax
+10962  call 0x1f349 ; xvga_clear_screen
+10967  push 0x50691 ; 0x50691  'Loading palette.\n'
+1096c  call 0x1f083 ; debugmsg
+10971  add esp, 4
+10974  mov edx, 0xf
+10979  mov eax, 0x506a3 ; 0x506a3  'wacht.pcx'
+1097e  call 0x236bf ; load_pcx_file
+10983  call 0x1f3fc ; xvga_store_screen
+10988  push 0x506ad ; 0x506ad  'Palette loaded and stored ok.\n'
+1098d  call 0x1f083 ; debugmsg
+10992  add esp, 4
+10995  push 0x506cc ; 0x506cc  'Loading trans-tables.\n'
+1099a  call 0x1f083 ; debugmsg
+1099f  add esp, 4
+109a2  mov eax, 0x506e3 ; 0x506e3  'trans.dat'
+109a7  call 0x11e52 ; load_shade_tables
+109ac  test ax, ax
+109af  je 0x109d4
+109b1  push 0x506ed ; 0x506ed  'Load trans-tables failed, generating tables.\n'
+109b6  call 0x1f083 ; debugmsg
+109bb  add esp, 4
+109be  call 0x11cca ; init_trans_tables
+109c3  mov eax, 0x506e3 ; 0x506e3  'trans.dat'
+109c8  call 0x11de0 ; save_shade_tables
+109cd  push 0x5071b ; 0x5071b  'Trans-tables generated & saved ok.\n'
+109d2  jmp 0x109d9
+109d4  push 0x5073f ; 0x5073f  'Trans-tables loaded ok.\n'
+109d9  call 0x1f083 ; debugmsg
+109de  add esp, 4
+109e1  push 0x50758 ; 0x50758  'Loading ascii sets.\n'
+109e6  call 0x1f083 ; debugmsg
+109eb  add esp, 4
+109ee  mov eax, 0x55500 ; 0x55500  'ascii12.img'
+109f3  call 0x24aba ; load_ascii_set
+109f8  test ax, ax
+109fb  je 0x10a0a
+109fd  push 0x5076d ; 0x5076d  'unable to create ascii set1'
+10a02  call 0x1bea0 ; fatal_exit
+10a07  add esp, 4
+10a0a  mov eax, 0x55a1d ; 0x55a1d  'ascii20.img'
+10a0f  call 0x24aba ; load_ascii_set
+10a14  test ax, ax
+10a17  je 0x10a26
+10a19  push 0x50789 ; 0x50789  'unable to create ascii set2'
+10a1e  call 0x1bea0 ; fatal_exit
+10a23  add esp, 4
+10a26  push 0x55500 ; 0x55500  'ascii12.img'
+10a2b  call 0x246d5 ; SET_CURRENT_ASCII_SET
+10a30  push 0xf
+10a32  call 0x24899 ; SET_ASCII_FG_COLOR
+10a37  push 0
+10a39  call 0x24962 ; SET_ASCII_BK_COLOR
+10a3e  push 0x507a5 ; 0x507a5  'Ascii sets loaded ok.\n'
+10a43  call 0x1f083 ; debugmsg
+10a48  add esp, 4
+10a4b  call 0x1abde ; load_overdracht
+10a50  call 0x1b491 ; set_keys
+10a55  push 0x507bc ; 0x507bc  'Init sound manager.\n'
+10a5a  call 0x1f083 ; debugmsg
+10a5f  add esp, 4
+10a62  test byte ptr [0x752a8], 1 ; 0x752a8 
+10a69  je 0x10a89
+10a6b  mov edx, esi
+10a6d  mov eax, edi
+10a6f  call 0x1043a ; install_sound_manager
+10a74  test eax, eax
+10a76  jne 0x10a89
+10a78  push 0x507d1 ; 0x507d1  'Init sound manager ok.\n'
+10a7d  mov dword ptr [0x6fd54], 1 ; 0x6fd54 
+10a87  jmp 0x10a98
+10a89  push 0x507e9 ; 0x507e9  'Sound off.\n'
+10a8e  mov dword ptr [0x6fd54], 0 ; 0x6fd54 
+10a98  call 0x1f083 ; debugmsg
+10a9d  add esp, 4
+10aa0  push 0x507f5 ; 0x507f5  'Alloc sprites.\n'
+10aa5  call 0x1f083 ; debugmsg
+10aaa  add esp, 4
+10aad  mov eax, 0x132
+10ab2  call 0x1f85f ; alloc_xvga_sprites
+10ab7  test ax, ax
+10aba  je 0x10ac9
+10abc  push 0x50805 ; 0x50805  'not enough memory for xvga sprites'
+10ac1  call 0x1bea0 ; fatal_exit
+10ac6  add esp, 4
+10ac9  push 0x50828 ; 0x50828  "Sprites alloc'd ok.\n"
+10ace  call 0x1f083 ; debugmsg
+10ad3  add esp, 4
+10ad6  push 0x5083d ; 0x5083d  'Alloc objects.\n'
+10adb  call 0x1f083 ; debugmsg
+10ae0  add esp, 4
+10ae3  mov eax, 0x132
+10ae8  call 0x25bdd ; alloc_objects
+10aed  test ax, ax
+10af0  je 0x10aff
+10af2  push 0x5084d ; 0x5084d  'not enough memory for objects'
+10af7  call 0x1bea0 ; fatal_exit
+10afc  add esp, 4
+10aff  push 0x5086b ; 0x5086b  "Objects alloc'd ok.\n"
+10b04  call 0x1f083 ; debugmsg
+10b09  add esp, 4
+10b0c  call 0x1ae6c ; get_current_track
+10b11  mov dword ptr [0x6fd5c], eax ; 0x6fd5c 
+10b16  test eax, eax
+10b18  jl 0x10b1f
+10b1a  cmp eax, 0x16
+10b1d  jle 0x10b5b
+10b1f  call 0x2327c ; rand
+10b24  mov edx, eax
+10b26  mov ebx, 0x16
+10b2b  sar edx, 0x1f
+10b2e  idiv ebx
+10b30  mov dword ptr [0x6fd5c], edx ; 0x6fd5c 
+10b36  test edx, edx
+10b38  jl 0x10b3e
+10b3a  cmp ebx, edx
+10b3c  jge 0x10b5b
+10b3e  push dword ptr [0x6fd5c] ; 0x6fd5c 
+10b44  push 0x10e
+10b49  push 0x50880 ; 0x50880  'main.c'
+10b4e  push 0x50887 ; 0x50887  '%s(%d) : Illegal ammount of maps in rrrio.inf: %d'
+10b53  call 0x1bea0 ; fatal_exit
+10b58  add esp, 0x10
+10b5b  mov eax, dword ptr [0x6fd5c] ; 0x6fd5c 
+10b60  push dword ptr [eax*4 + 0x57bbc] ; 0x57bbc 
+10b67  push dword ptr [eax*4 + 0x57b60] ; 0x57b60 
+10b6e  push 0x508b9 ; 0x508b9  'Loading bakground map : %s and images track : %s\n'
+10b73  mov word ptr [0x5ffba], 1 ; 0x5ffba 
+10b7c  call 0x1f083 ; debugmsg
+10b81  mov eax, dword ptr [0x6fd5c] ; 0x6fd5c 
+10b86  add esp, 0xc
+10b89  mov eax, dword ptr [eax*4 + 0x57b60] ; 0x57b60 
+10b90  call 0x1fc6c ; load_xvga_map
+10b95  test ax, ax
+10b98  je 0x10bb3
+10b9a  mov eax, dword ptr [0x752a4] ; 0x752a4 
+10b9f  push dword ptr [eax*4 + 0x57b60] ; 0x57b60 
+10ba6  push 0x508eb ; 0x508eb  'not enough memory for foreground map file <%s>'
+10bab  call 0x1bea0 ; fatal_exit
+10bb0  add esp, 8
+10bb3  mov eax, dword ptr [0x6fd5c] ; 0x6fd5c 
+10bb8  mov eax, dword ptr [eax*4 + 0x57bbc] ; 0x57bbc 
+10bbf  call 0x1faf6 ; load_xvga_map_images_mem
+10bc4  test ax, ax
+10bc7  je 0x10bd6
+10bc9  push 0x5091a ; 0x5091a  "not enough memory for foreground map file <'dirt.img'>"
+10bce  call 0x1bea0 ; fatal_exit
+10bd3  add esp, 4
+10bd6  push 0x50951 ; 0x50951  'Map and images loaded ok.\n'
+10bdb  call 0x1f083 ; debugmsg
+10be0  add esp, 4
+10be3  push 0x5096c ; 0x5096c  'Searching waypoints in map\n'
+10be8  call 0x1f083 ; debugmsg
+10bed  add esp, 4
+10bf0  call 0x151a2 ; find_waypoints
+10bf5  test eax, eax
+10bf7  je 0x10c05
+10bf9  push 0x50988 ; 0x50988  'Waypoint-search found missing waypoint!'
+10bfe  call 0x1bea0 ; fatal_exit
+10c03  jmp 0x10c0f
+10c05  push 0x509b0 ; 0x509b0  'Waypoints search returned ok.\n'
+10c0a  call 0x1f083 ; debugmsg
+10c0f  add esp, 4
+10c12  push 0x509cf ; 0x509cf  'Init anims.\n'
+10c17  call 0x1f083 ; debugmsg
+10c1c  add esp, 4
+10c1f  call 0x15c2a ; init_anims
+10c24  push 0x509dc ; 0x509dc  'use config.\n'
+10c29  call 0x1f083 ; debugmsg
+10c2e  add esp, 4
+10c31  call 0x15c8e ; load_object_anims
+10c36  test eax, eax
+10c38  je 0x10c47
+10c3a  push 0x509e9 ; 0x509e9  'memory overflow initialising anims.'
+10c3f  call 0x1bea0 ; fatal_exit
+10c44  add esp, 4
+10c47  call 0x1bcdf ; RESET_ANIM_BASE
+10c4c  call 0x15e2a ; load_rc_drive_anims
+10c51  test eax, eax
+10c53  je 0x10c62
+10c55  push 0x50a0d ; 0x50a0d  'memory overflow initialising anims.'
+10c5a  call 0x1bea0 ; fatal_exit
+10c5f  add esp, 4
+10c62  call 0x1bcdf ; RESET_ANIM_BASE
+10c67  push dword ptr [0x601d6] ; 0x601d6 
+10c6d  push 0x50a31 ; 0x50a31  'RC Drive Anims initialised ok using %ld bytes. \n'
+10c72  call 0x1f083 ; debugmsg
+10c77  add esp, 8
+10c7a  call 0x15fc6 ; load_bull_drive_anims
+10c7f  test eax, eax
+10c81  je 0x10c90
+10c83  push 0x50a62 ; 0x50a62  'memory overflow initialising anims.'
+10c88  call 0x1bea0 ; fatal_exit
+10c8d  add esp, 4
+10c90  call 0x1bcdf ; RESET_ANIM_BASE
+10c95  push dword ptr [0x601d6] ; 0x601d6 
+10c9b  push 0x50a86 ; 0x50a86  'BULL Drive Anims initialised ok using %ld bytes. \n'
+10ca0  call 0x1f083 ; debugmsg
+10ca5  add esp, 8
+10ca8  call 0x16162 ; load_muis_drive_anims
+10cad  test eax, eax
+10caf  je 0x10cbe
+10cb1  push 0x50ab9 ; 0x50ab9  'memory overflow initialising anims.'
+10cb6  call 0x1bea0 ; fatal_exit
+10cbb  add esp, 4
+10cbe  call 0x1bcdf ; RESET_ANIM_BASE
+10cc3  push dword ptr [0x601d6] ; 0x601d6 
+10cc9  push 0x50add ; 0x50add  'MUIS Drive Anims initialised ok using %ld bytes. \n'
+10cce  call 0x1f083 ; debugmsg
+10cd3  add esp, 8
+10cd6  push 0x50b10 ; 0x50b10  'Direction tables initialised ok.\n'
+10cdb  call 0x1f083 ; debugmsg
+10ce0  add esp, 4
+10ce3  mov dword ptr [0x7fa80], 0 ; 0x7fa80 
+10ced  mov dword ptr [0x7fa84], 0 ; 0x7fa84 
+10cf7  push 0x50b32 ; 0x50b32  'Init direction tables.\n'
+10cfc  mov dword ptr [0x7fa78], 0 ; 0x7fa78 
+10d06  mov dword ptr [0x7fa7c], 0 ; 0x7fa7c 
+10d10  call 0x1f083 ; debugmsg
+10d15  add esp, 4
+10d18  call 0x13c5c ; cos_sin_init
+10d1d  call 0x13ce2 ; create_dir_table
+10d22  call 0x13f28 ; turn_tbl_init
+10d27  call 0x13fb9 ; merge_tbl_init
+10d2c  push 0x50b4a ; 0x50b4a  'Init objects.\n'
+10d31  call 0x1f083 ; debugmsg
+10d36  add esp, 4
+10d39  call 0x14889 ; clear_objects
+10d3e  call 0x14903 ; init_objects
+10d43  push 0x50b59 ; 0x50b59  'Objects initialised ok.\n'
+10d48  call 0x1f083 ; debugmsg
+10d4d  add esp, 4
+10d50  xor eax, eax
+10d52  call 0x14787 ; center_camera
+10d57  push 0x50b72 ; 0x50b72  'Searching bonus objects in map\n'
+10d5c  call 0x1f083 ; debugmsg
+10d61  add esp, 4
+10d64  call 0x155bf ; find_bonus_objects
+10d69  push 0x50b92 ; 0x50b92  'Bonus search returned.\n'
+10d6e  movsx edx, di
+10d71  call 0x1f083 ; debugmsg
+10d76  add esp, 4
+10d79  mov ebx, esi
+10d7b  mov eax, 0x50baa ; 0x50baa  '/NOMUSIC'
+10d80  call 0x1bca7 ; check_arg_strs
+10d85  test ax, ax
+10d88  jne 0x10d9a
+10d8a  test byte ptr [0x752a8], 2 ; 0x752a8 
+10d91  je 0x10d9a
+10d93  mov eax, 1
+10d98  jmp 0x10d9c
+10d9a  xor eax, eax
+10d9c  mov dword ptr [0x6fd58], eax ; 0x6fd58 
+10da1  movsx edx, di
+10da4  mov ebx, esi
+10da6  mov eax, 0x50343 ; 0x50343  '/STEREO'
+10dab  call 0x1bca7 ; check_arg_strs
+10db0  cwde 
+10db1  mov dword ptr [0x6fd50], eax ; 0x6fd50 
+10db6  cmp dword ptr [0x6fd54], 0 ; 0x6fd54 
+10dbd  je 0x10e5c
+10dc3  call 0x1aecd ; first_track
+10dc8  test eax, eax
+10dca  je 0x10e5c
+10dd0  push 0x50bb3 ; 0x50bb3  'Starting music.\n'
+10dd5  mov ebx, 0x40
+10dda  call 0x1f083 ; debugmsg
+10ddf  add esp, 4
+10de2  mov edx, 0x1f
+10de7  xor eax, eax
+10de9  call 0x10350 ; play_track
+10dee  push 0x1f
+10df0  call 0x26abe ; KEYISPRESSED
+10df5  test eax, eax
+10df7  je 0x10e0b
+10df9  push 0x1f
+10dfb  call 0x26abe ; KEYISPRESSED
+10e00  test eax, eax
+10e02  jne 0x10df9
+10e04  call 0x1ce2a ; stop_track_fx
+10e09  jmp 0x10e5c
+10e0b  push 1
+10e0d  call 0x26abe ; KEYISPRESSED
+10e12  test eax, eax
+10e14  je 0x10e23
+10e16  push 1
+10e18  call 0x26abe ; KEYISPRESSED
+10e1d  test eax, eax
+10e1f  jne 0x10e16
+10e21  jmp 0x10e04
+10e23  push 0x1c
+10e25  call 0x26abe ; KEYISPRESSED
+10e2a  test eax, eax
+10e2c  je 0x10e3b
+10e2e  push 0x1c
+10e30  call 0x26abe ; KEYISPRESSED
+10e35  test eax, eax
+10e37  jne 0x10e2e
+10e39  jmp 0x10e04
+10e3b  push 0x39
+10e3d  call 0x26abe ; KEYISPRESSED
+10e42  test eax, eax
+10e44  je 0x10e53
+10e46  push 0x39
+10e48  call 0x26abe ; KEYISPRESSED
+10e4d  test eax, eax
+10e4f  jne 0x10e46
+10e51  jmp 0x10e04
+10e53  call 0x1cd67 ; track_busyp
+10e58  test eax, eax
+10e5a  jne 0x10dee
+10e5c  mov edx, 0xf
+10e61  mov eax, 0x50bc4 ; 0x50bc4  'racescr3.pcx'
+10e66  call 0x236bf ; load_pcx_file
+10e6b  push 0x50bd1 ; 0x50bd1  'Initialising dashboard.\n'
+10e70  call 0x1f083 ; debugmsg
+10e75  add esp, 4
+10e78  call 0x1518e ; draw_hud_counts
+10e7d  cmp dword ptr [0x6fd54], 0 ; 0x6fd54 
+10e84  je 0x10f06
+10e8a  cmp dword ptr [0x6fd58], 0 ; 0x6fd58 
+10e91  je 0x10f06
+10e97  push 0x50bb3 ; 0x50bb3  'Starting music.\n'
+10e9c  call 0x1f083 ; debugmsg
+10ea1  add esp, 4
+10ea4  cmp dword ptr [0x6fd50], 0 ; 0x6fd50 
+10eab  je 0x10ed8
+10ead  push 0x50bea ; 0x50bea  'playing stereo music\n'
+10eb2  mov ebx, 0x40
+10eb7  call 0x1f083 ; debugmsg
+10ebc  add esp, 4
+10ebf  mov edx, 0xb
+10ec4  xor eax, eax
+10ec6  call 0x10350 ; play_track
+10ecb  xor eax, eax
+10ecd  call 0x1cd67 ; track_busyp
+10ed2  test eax, eax
+10ed4  jne 0x10f06
+10ed6  jmp 0x10f01
+10ed8  push 0x50c00 ; 0x50c00  'playing mono music\n'
+10edd  mov ebx, 0x40
+10ee2  call 0x1f083 ; debugmsg
+10ee7  add esp, 4
+10eea  mov edx, 0xc
+10eef  xor eax, eax
+10ef1  call 0x10350 ; play_track
+10ef6  xor eax, eax
+10ef8  call 0x1cd67 ; track_busyp
+10efd  test eax, eax
+10eff  jne 0x10f06
+10f01  mov dword ptr [0x6fd58], eax ; 0x6fd58 
+10f06  push dword ptr [0x60148] ; 0x60148 
+10f0c  push dword ptr [0x60144] ; 0x60144 
+10f12  push 0x50c14 ; 0x50c14  'exit init_game : %d,%d\n'
+10f17  call 0x1f083 ; debugmsg
+10f1c  add esp, 0xc
+10f1f  add esp, 4
+10f22  pop edi
+10f23  pop esi
+10f24  ret 8
+
+; ==== 0x11536 f_11536 (26 bytes, new, nearest Dutch function reken:0x11786:? 0.50)
+11536  jb 0x1154f ; 0x11772 
+11538  add dword ptr [eax], eax
+1153a  jb 0x11553 ; 0x11772 
+1153c  add dword ptr [eax], eax
+1153e  mov dh, 0x18 ; 0x118b6 
+11540  add dword ptr [eax], eax
+11542  mov esi, 0xa000117 ; 0x117be  ; 0x1180a 
+11547  sbb byte ptr [ecx], al
+11549  add byte ptr [eax + ebx + 1], ah ; 0x11864 
+1154d  add byte ptr [esi + 0x57], dl
+
+; ==== 0x12686 rrr_1265d (164 bytes, near, nearest Dutch function rrr:0x1265d:? 0.95)
+12686  add byte ptr [eax], al
+12688  mov eax, ebx
+1268a  call 0x1455c ; racer_bounce
+1268f  mov eax, dword ptr [ecx + 0x6cd08] ; 0x6cd08 
+12695  cdq 
+12696  xor eax, edx
+12698  sub eax, edx
+1269a  sar eax, 0x10
+1269d  movsx edx, ax
+126a0  imul edx, edx, 0xa
+126a3  mov eax, 0xd
+126a8  call 0x103d1 ; play_fx
+126ad  call 0x2327c ; rand
+126b2  mov edx, eax
+126b4  mov ebx, 0x64
+126b9  sar edx, 0x1f
+126bc  idiv ebx
+126be  cmp edx, 0x14
+126c1  jmp 0x12650
+126c3  mov dword ptr [0x560c4], eax ; 0x560c4 
+126c8  movsx edx, si
+126cb  mov eax, edx
+126cd  call 0x18b0d ; cell_checks
+126d2  mov eax, edx
+126d4  shl eax, 2
+126d7  add eax, edx
+126d9  shl eax, 3
+126dc  cmp dword ptr [eax + 0x6ccf0], 0x18e00000 ; 0x6ccf0 
+126e6  jle 0x126f4
+126e8  mov dword ptr [eax + 0x6ccf0], 0x18e00000 ; 0x6ccf0 
+126f2  jmp 0x12707
+126f4  cmp dword ptr [eax + 0x6ccf0], 0 ; 0x6ccf0 
+126fb  jge 0x12707
+126fd  mov dword ptr [eax + 0x6ccf0], 0 ; 0x6ccf0 
+12707  movsx eax, si
+1270a  mov ecx, eax
+1270c  shl ecx, 2
+1270f  add ecx, eax
+12711  shl ecx, 3
+12714  cmp dword ptr [ecx + 0x6ccf4], 0x1f180000 ; 0x6ccf4 
+1271e  jle 0x1272c
+12720  mov dword ptr [ecx + 0x6ccf4], 0x1f180000 ; 0x6ccf4 
+
+; ==== 0x12725 rrr_126fc (297 bytes, near, nearest Dutch function rrr:0x126fc:? 0.99)
+12725  add byte ptr [eax], al
+12727  add byte ptr [eax], bl
+12729  pop ds
+1272a  jmp 0x1273f
+1272c  cmp dword ptr [ecx + 0x6ccf4], 0 ; 0x6ccf4 
+12733  jge 0x1273f
+12735  mov dword ptr [ecx + 0x6ccf4], 0 ; 0x6ccf4 
+1273f  movsx eax, si
+12742  mov ecx, eax
+12744  shl ecx, 2
+12747  add ecx, eax
+12749  shl ecx, 3
+1274c  cmp dword ptr [ecx + 0x6cd04], 0x30000 ; 0x6cd04 
+12756  jle 0x12772
+12758  cmp dword ptr [ecx + 0x6cd04], 0x40000 ; 0x6cd04 
+12762  jle 0x1276b
+12764  mov eax, 0x40
+12769  jmp 0x1279a
+1276b  mov eax, 0x20
+12770  jmp 0x1279a
+12772  cmp dword ptr [ecx + 0x6cd04], 0xfffb0000 ; 0x6cd04 
+1277c  jge 0x12798
+1277e  cmp dword ptr [ecx + 0x6cd04], 0xfff90000 ; 0x6cd04 
+12788  jge 0x12791
+1278a  mov eax, 0x80
+1278f  jmp 0x1279a
+12791  mov eax, 0x60
+12796  jmp 0x1279a
+12798  xor eax, eax
+1279a  movsx ebx, si
+1279d  mov ecx, ebx
+1279f  shl ecx, 2
+127a2  add ecx, ebx
+127a4  mov esi, dword ptr [ecx*8 + 0x6cd10] ; 0x6cd10 
+127ab  mov edx, esi
+127ad  shl edx, 2
+127b0  sub edx, esi
+127b2  shl edx, 4
+127b5  mov si, word ptr [edx + 0x6fcc4] ; 0x6fcc4 
+127bc  mov edx, ebx
+127be  add esi, eax
+127c0  mov eax, dword ptr [0x805b8] ; 0x805b8 
+127c5  shl edx, 4
+127c8  mov word ptr [edx + eax + 0xa], si
+127cd  mov eax, dword ptr [0x805b8] ; 0x805b8 
+127d2  mov ebx, dword ptr [0x805bc] ; 0x805bc 
+127d8  movsx esi, word ptr [edx + eax + 8]
+127dd  movsx edi, word ptr [edx + eax + 0xa]
+127e2  mov ebx, dword ptr [ebx + esi*8 + 4]
+127e6  mov bx, word ptr [ebx + edi*4 + 2]
+127eb  movsx edi, bx
+127ee  imul edi, edi, 0xc
+127f1  mov esi, dword ptr [ecx*8 + 0x6ccf0] ; 0x6ccf0 
+127f8  sar esi, 0x10
+127fb  mov ebx, dword ptr [0x601d0] ; 0x601d0 
+12801  movsx ebp, si
+12804  movsx ebx, word ptr [edi + ebx + 8]
+12809  sub ebp, ebx
+1280b  lea ebx, [ebp - 0x10]
+1280e  mov word ptr [edx + eax + 4], bx
+12813  mov ebx, dword ptr [ecx*8 + 0x6ccf4] ; 0x6ccf4 
+1281a  mov eax, dword ptr [ecx*8 + 0x6ccf8] ; 0x6ccf8 
+12821  sar ebx, 0x10
+12824  sar eax, 0x10
+12827  sub ebx, eax
+12829  mov eax, dword ptr [0x601d0] ; 0x601d0 
+1282e  movsx ebx, bx
+12831  movsx eax, word ptr [edi + eax + 0xa]
+12836  sub ebx, eax
+12838  mov eax, dword ptr [0x805b8] ; 0x805b8 
+1283d  mov word ptr [edx + eax + 6], bx
+12842  xor eax, eax
+12844  add esp, 0x10
+12847  pop ebp
+12848  pop edi
+12849  pop esi
+1284a  pop edx
+1284b  pop ecx
+1284c  pop ebx
+1284d  ret 
+
+; ==== 0x12fc7 rrr_12f9e (345 bytes, near, nearest Dutch function rrr:0x12f9e:? 0.98)
+12fc7  add byte ptr [ebp + 0xa], bh
+12fca  mov dword ptr [ecx + 0x6ccf0], 0 ; 0x6ccf0 
+12fd4  movsx eax, si
+12fd7  mov ecx, eax
+12fd9  shl ecx, 2
+12fdc  add ecx, eax
+12fde  shl ecx, 3
+12fe1  cmp dword ptr [ecx + 0x6ccf4], 0x1f180000 ; 0x6ccf4 
+12feb  jle 0x12ff9
+12fed  mov dword ptr [ecx + 0x6ccf4], 0x1f180000 ; 0x6ccf4 
+12ff7  jmp 0x1300c
+12ff9  cmp dword ptr [ecx + 0x6ccf4], 0 ; 0x6ccf4 
+13000  jge 0x1300c
+13002  mov dword ptr [ecx + 0x6ccf4], 0 ; 0x6ccf4 
+1300c  movsx eax, si
+1300f  mov ecx, eax
+13011  shl ecx, 2
+13014  add ecx, eax
+13016  shl ecx, 3
+13019  cmp dword ptr [ecx + 0x6cd04], 0x30000 ; 0x6cd04 
+13023  jle 0x1303f
+13025  cmp dword ptr [ecx + 0x6cd04], 0x40000 ; 0x6cd04 
+1302f  jle 0x13038
+13031  mov eax, 0x40
+13036  jmp 0x13067
+13038  mov eax, 0x20
+1303d  jmp 0x13067
+1303f  cmp dword ptr [ecx + 0x6cd04], 0xfffb0000 ; 0x6cd04 
+13049  jge 0x13065
+1304b  cmp dword ptr [ecx + 0x6cd04], 0xfff90000 ; 0x6cd04 
+13055  jge 0x1305e
+13057  mov eax, 0x80
+1305c  jmp 0x13067
+1305e  mov eax, 0x60
+13063  jmp 0x13067
+13065  xor eax, eax
+13067  movsx edi, si
+1306a  mov ecx, edi
+1306c  shl ecx, 2
+1306f  add ecx, edi
+13071  mov ebx, dword ptr [ecx*8 + 0x6cd10] ; 0x6cd10 
+13078  mov edx, ebx
+1307a  shl edx, 2
+1307d  sub edx, ebx
+1307f  shl edx, 4
+13082  mov dx, word ptr [edx + 0x6fcc4] ; 0x6fcc4 
+13089  shl edi, 4
+1308c  add edx, eax
+1308e  mov eax, dword ptr [0x805b8] ; 0x805b8 
+13093  mov word ptr [edi + eax + 0xa], dx
+13098  mov eax, dword ptr [0x805b8] ; 0x805b8 
+1309d  movsx edx, word ptr [edi + eax + 8]
+130a2  mov ebx, dword ptr [0x805bc] ; 0x805bc 
+130a8  shl edx, 3
+130ab  add ebx, edx
+130ad  movsx edx, word ptr [edi + eax + 0xa]
+130b2  mov ebx, dword ptr [ebx + 4]
+130b5  mov dx, word ptr [ebx + edx*4 + 2]
+130ba  movsx edx, dx
+130bd  imul edx, edx, 0xc
+130c0  mov ebx, dword ptr [ecx*8 + 0x6ccf0] ; 0x6ccf0 
+130c7  sar ebx, 0x10
+130ca  movsx ebp, bx
+130cd  mov ebx, dword ptr [0x601d0] ; 0x601d0 
+130d3  movsx ebx, word ptr [edx + ebx + 8]
+130d8  sub ebp, ebx
+130da  lea ebx, [ebp - 0x10]
+130dd  mov word ptr [edi + eax + 4], bx
+130e2  mov ebx, dword ptr [ecx*8 + 0x6ccf4] ; 0x6ccf4 
+130e9  mov eax, dword ptr [ecx*8 + 0x6ccf8] ; 0x6ccf8 
+130f0  sar ebx, 0x10
+130f3  sar eax, 0x10
+130f6  sub ebx, eax
+130f8  mov eax, dword ptr [0x601d0] ; 0x601d0 
+130fd  movsx ebx, bx
+13100  movsx eax, word ptr [edx + eax + 0xa]
+13105  sub ebx, eax
+13107  mov edx, dword ptr [0x805b8] ; 0x805b8 
+1310d  mov eax, ebx
+1310f  mov word ptr [edx + edi + 6], bx
+13114  xor eax, ebx
+13116  add esp, 0x10
+13119  pop ebp
+1311a  pop edi
+1311b  pop esi
+1311c  pop edx
+1311d  pop ecx
+1311e  pop ebx
+1311f  ret 
+
+; ==== 0x13899 rrr_13870 (124 bytes, near, nearest Dutch function rrr:0x13870:? 0.99)
+13899  or byte ptr [ebx + 0x805bc15], cl ; 0x805bc 
+1389f  add cl, al
+138a1  jecxz 0x138a6
+138a3  add edx, ebx
+138a5  movsx ebx, word ptr [edi + eax + 0xa]
+138aa  mov edx, dword ptr [edx + 4]
+138ad  mov dx, word ptr [edx + ebx*4 + 2]
+138b2  movsx ebp, dx
+138b5  imul ebp, ebp, 0xc
+138b8  mov ebx, dword ptr [ecx*8 + 0x6ccf0] ; 0x6ccf0 
+138bf  sar ebx, 0x10
+138c2  mov edx, dword ptr [0x601d0] ; 0x601d0 
+138c8  movsx ebx, bx
+138cb  movsx edx, word ptr [edx + ebp + 8]
+138d0  sub ebx, edx
+138d2  lea edx, [ebx - 0x10]
+138d5  mov word ptr [edi + eax + 4], dx
+138da  mov edx, dword ptr [ecx*8 + 0x6ccf4] ; 0x6ccf4 
+138e1  mov eax, dword ptr [ecx*8 + 0x6ccf8] ; 0x6ccf8 
+138e8  sar edx, 0x10
+138eb  sar eax, 0x10
+138ee  sub edx, eax
+138f0  mov eax, dword ptr [0x601d0] ; 0x601d0 
+138f5  movsx edx, dx
+138f8  movsx eax, word ptr [eax + ebp + 0xa]
+138fd  sub edx, eax
+138ff  mov eax, dword ptr [0x805b8] ; 0x805b8 
+13904  mov word ptr [edi + eax + 6], dx
+13909  xor eax, eax
+1390b  add esp, 0xc
+1390e  pop ebp
+1390f  pop edi
+13910  pop esi
+13911  pop edx
+13912  pop ecx
+13913  pop ebx
+13914  ret 
+
+; ==== 0x152e4 rrr_152bb (688 bytes, near, nearest Dutch function rrr:0x152bb:? 1.00)
+152e4  add dword ptr [eax], eax
+152e6  add byte ptr [ecx - 0x3e0f762b], cl
+152ec  in eax, 5
+152ee  mov edx, 0x50eae ; 0x50eae  'init.c'
+152f3  add ebp, 0x10
+152f6  call 0x1b6c5 ; check_waypoint_nr
+152fb  shl ebp, 0x10
+152fe  xor edx, edx
+15300  mov dword ptr [eax*8 + 0x71568], ebp ; 0x71568 
+15307  mov eax, ecx
+15309  div dword ptr [0x7fa44] ; 0x7fa44 
+1530f  imul ebp, eax, 0x28
+15312  mov ebx, 0x196
+15317  mov edx, 0x50eae ; 0x50eae  'init.c'
+1531c  add ebp, 0x14
+1531f  mov eax, esi
+15321  shl ebp, 0x10
+15324  call 0x1b6c5 ; check_waypoint_nr
+15329  mov dword ptr [eax*8 + 0x7156c], ebp ; 0x7156c 
+15330  mov edx, dword ptr [esi*8 + 0x7156c] ; 0x7156c 
+15337  push ecx
+15338  sar edx, 0x10
+1533b  mov eax, dword ptr [esi*8 + 0x71568] ; 0x71568 
+15342  movsx edx, dx
+15345  sar eax, 0x10
+15348  push edx
+15349  cwde 
+1534a  push eax
+1534b  push esi
+1534c  push 0x50ee4 ; 0x50ee4  'BULL wayp.nr %d found at (%d,%d) in tile %d\n'
+15351  call 0x1f083 ; debugmsg
+15356  inc dword ptr [0x71a1c] ; 0x71a1c 
+1535c  jmp 0x153e8
+15361  mov eax, ecx
+15363  xor edx, edx
+15365  div dword ptr [0x7fa44] ; 0x7fa44 
+1536b  movzx esi, bx
+1536e  mov ebx, 0x19c
+15373  mov ebp, edx
+15375  mov eax, esi
+15377  shl ebp, 5
+1537a  mov edx, 0x50eae ; 0x50eae  'init.c'
+1537f  add ebp, 0x10
+15382  call 0x1b6c5 ; check_waypoint_nr
+15387  shl ebp, 0x10
+1538a  xor edx, edx
+1538c  mov dword ptr [eax*8 + 0x71a24], ebp ; 0x71a24 
+15393  mov eax, ecx
+15395  div dword ptr [0x7fa44] ; 0x7fa44 
+1539b  imul ebp, eax, 0x28
+1539e  mov ebx, 0x19d
+153a3  mov edx, 0x50eae ; 0x50eae  'init.c'
+153a8  add ebp, 0x10
+153ab  mov eax, esi
+153ad  shl ebp, 0x10
+153b0  call 0x1b6c5 ; check_waypoint_nr
+153b5  mov dword ptr [eax*8 + 0x71a28], ebp ; 0x71a28 
+153bc  mov edx, dword ptr [esi*8 + 0x71a28] ; 0x71a28 
+153c3  push ecx
+153c4  sar edx, 0x10
+153c7  mov eax, dword ptr [esi*8 + 0x71a24] ; 0x71a24 
+153ce  movsx edx, dx
+153d1  sar eax, 0x10
+153d4  push edx
+153d5  cwde 
+153d6  push eax
+153d7  push esi
+153d8  push 0x50f11 ; 0x50f11  'MUIS wayp.nr %d found at (%d,%d) in tile %d\n'
+153dd  call 0x1f083 ; debugmsg
+153e2  inc dword ptr [0x71ed4] ; 0x71ed4 
+153e8  add esp, 0x14
+153eb  add edi, 6
+153ee  inc ecx
+153ef  mov eax, dword ptr [0x7fa44] ; 0x7fa44 
+153f4  imul eax, dword ptr [0x7fa48] ; 0x7fa48 
+153fb  cmp ecx, eax
+153fd  jb 0x15217
+15403  push dword ptr [0x71548] ; 0x71548 
+15409  push 0x50f3e ; 0x50f3e  '%d waypoints found for REDCAT\n'
+1540e  call 0x1f083 ; debugmsg
+15413  add esp, 8
+15416  push dword ptr [0x71a1c] ; 0x71a1c 
+1541c  push 0x50f5d ; 0x50f5d  '%d waypoints found for BULL\n'
+15421  call 0x1f083 ; debugmsg
+15426  add esp, 8
+15429  push dword ptr [0x71ed4] ; 0x71ed4 
+1542f  push 0x50f7a ; 0x50f7a  '%d waypoints found for MUIS\n'
+15434  call 0x1f083 ; debugmsg
+15439  add esp, 8
+1543c  cmp dword ptr [0x71a1c], 0x96 ; 0x71a1c 
+15446  jg 0x15460
+15448  cmp dword ptr [0x71ed4], 0x96 ; 0x71ed4 
+15452  jg 0x15460
+15454  cmp dword ptr [0x71548], 0x96 ; 0x71548 
+1545e  jle 0x15489
+15460  push dword ptr [0x71ed4] ; 0x71ed4 
+15466  push dword ptr [0x71a1c] ; 0x71a1c 
+1546c  push dword ptr [0x71548] ; 0x71548 
+15472  push 0x1a9
+15477  push 0x50eae ; 0x50eae  'init.c'
+1547c  push 0x50f97 ; 0x50f97  '%s(%d): To many waypoints in map-file! RC:%d BULL:%d SNITCH:%d'
+15481  call 0x1bea0 ; fatal_exit
+15486  add esp, 0x18
+15489  cmp dword ptr [0x71a1c], 0 ; 0x71a1c 
+15490  jle 0x154a4
+15492  cmp dword ptr [0x71ed4], 0 ; 0x71ed4 
+15499  jle 0x154a4
+1549b  cmp dword ptr [0x71548], 0 ; 0x71548 
+154a2  jg 0x154cd
+154a4  push dword ptr [0x71ed4] ; 0x71ed4 
+154aa  push dword ptr [0x71a1c] ; 0x71a1c 
+154b0  push dword ptr [0x71548] ; 0x71548 
+154b6  push 0x1ad
+154bb  push 0x50eae ; 0x50eae  'init.c'
+154c0  push 0x50fd6 ; 0x50fd6  '%s(%d): No waypoints in map-file for object: RC:%d BULL:%d SNITCH:%d'
+154c5  call 0x1bea0 ; fatal_exit
+154ca  add esp, 0x18
+154cd  xor edx, edx
+154cf  xor eax, eax
+154d1  mov ebx, 0xffffffff
+154d6  cmp ebx, dword ptr [eax + 0x71094] ; 0x71094 
+154dc  je 0x154e6
+154de  cmp ebx, dword ptr [eax + 0x71098] ; 0x71098 
+154e4  jne 0x15518
+154e6  cmp ebx, dword ptr [eax + 0x7109c] ; 0x7109c 
+154ec  jne 0x154f6
+154ee  cmp ebx, dword ptr [eax + 0x710a0] ; 0x710a0 
+154f4  je 0x15518
+154f6  push edx
+154f7  push 0x1b4
+154fc  push 0x50eae ; 0x50eae  'init.c'
+15501  push 0x5101b ; 0x5101b  '%s(%d) Missing waypoint for REDCAT: %d\n'
+15506  call 0x1bea0 ; fatal_exit
+1550b  mov eax, 0xffffffff
+15510  add esp, 0x10
+15513  jmp 0x1558d
+15518  cmp ebx, dword ptr [eax + 0x71568] ; 0x71568 
+1551e  je 0x15528
+15520  cmp ebx, dword ptr [eax + 0x7156c] ; 0x7156c 
+15526  jne 0x1554a
+15528  cmp ebx, dword ptr [eax + 0x71570] ; 0x71570 
+1552e  jne 0x15538
+15530  cmp ebx, dword ptr [eax + 0x71574] ; 0x71574 
+15536  je 0x1554a
+15538  push edx
+15539  push 0x1ba
+1553e  push 0x50eae ; 0x50eae  'init.c'
+15543  push 0x51043 ; 0x51043  '%s(%d) Missing waypoint for BULL: %d\n'
+15548  jmp 0x15506
+1554a  cmp ebx, dword ptr [eax + 0x71a24] ; 0x71a24 
+15550  je 0x1555a
+15552  cmp ebx, dword ptr [eax + 0x71a28] ; 0x71a28 
+15558  jne 0x1557c
+1555a  cmp ebx, dword ptr [eax + 0x71a2c] ; 0x71a2c 
+15560  jne 0x1556a
+15562  cmp ebx, dword ptr [eax + 0x71a30] ; 0x71a30 
+15568  je 0x1557c
+1556a  push edx
+1556b  push 0x1c0
+15570  push 0x50eae ; 0x50eae  'init.c'
+15575  push 0x51069 ; 0x51069  '%s(%d) Missing waypoint for MUIS: %d\n'
+1557a  jmp 0x15506
+1557c  add eax, 8
+1557f  inc edx
+15580  cmp eax, 0x4a8
+15585  jl 0x154d6
+1558b  xor eax, eax
+1558d  pop ebp
+1558e  pop edi
+1558f  pop esi
+15590  pop edx
+15591  pop ecx
+15592  pop ebx
+15593  ret 
+
+; ==== 0x15597 f_15597 (40 bytes, near, nearest Dutch function reken:0x198af:? 0.61)
+15597  in eax, 0x56 ; 0x156e5 
+15599  add dword ptr [eax], eax
+1559b  jne 0x155f3 ; 0x15675 
+1559d  add dword ptr [eax], eax
+1559f  xchg edx, eax ; 0x15692 
+155a0  push esi
+155a1  add dword ptr [eax], eax
+155a3  adc edx, dword ptr [esi + 1] ; 0x15613 
+155a6  add byte ptr [ebp + 0x56], dh ; 0x15675 
+155a9  add dword ptr [eax], eax
+155ab  in al, 0x57 ; 0x157e4 
+155ad  add dword ptr [eax], eax
+155af  xor eax, 0x75000158 ; 0x15835  ; 0x15675 
+155b4  push esi
+155b5  add dword ptr [eax], eax
+155b7  mov word ptr [edi + 1], ss ; 0x1578c 
+155ba  add byte ptr [esi], dh ; 0x15736 
+155bc  push edi
+155bd  add dword ptr [eax], eax
+
+; ==== 0x16006 rrr_15fdd (75 bytes, near, nearest Dutch function rrr:0x15fdd:? 0.94)
+16006  add byte ptr [edx + 0x51366], bh ; 0x51366  'rc.ind'
+1600c  mov eax, 0x750e4 ; 0x750e4 
+16011  call 0x21904 ; file_path
+16016  mov edx, 0x51305 ; 0x51305  'rc.img'
+1601b  mov ecx, eax
+1601d  mov eax, 0x751ac ; 0x751ac 
+16022  mov ebx, 0x7562c ; 0x7562c 
+16027  call 0x21904 ; file_path
+1602c  mov edx, ecx
+1602e  call 0x2645f ; use_mem_images
+16033  test ax, ax
+16036  je 0x1604b
+16038  mov eax, 0x7562c ; 0x7562c 
+1603d  call 0x2672e ; disable_mem_images
+16042  mov eax, 0x7d0
+16047  pop edx
+16048  pop ecx
+16049  pop ebx
+1604a  ret 
+1604b  xor eax, eax
+1604d  pop edx
+1604e  pop ecx
+1604f  pop ebx
+16050  ret 
+
+; ==== 0x1696d f_1696d (169 bytes, near, nearest Dutch function rrr:0x1696c:still_smoke_tick 0.67)
+1696d  push edx
+1696e  sub esp, 4
+16971  cwde 
+16972  shl eax, 4
+16975  mov dword ptr [esp], eax
+16978  mov eax, dword ptr [0x805b8] ; 0x805b8 
+1697d  add eax, dword ptr [esp]
+16980  movsx edx, word ptr [eax]
+16983  cmp edx, -1
+16986  je 0x1698d
+16988  mov word ptr [eax], 0xffff
+1698d  xor eax, eax
+1698f  add esp, 4
+16992  pop edx
+16993  ret 
+16994  push ebx
+16995  push ecx
+16996  push edx
+16997  push esi
+16998  sub esp, 4
+1699b  mov edx, eax
+1699d  movsx ecx, ax
+169a0  mov ebx, ecx
+169a2  mov eax, dword ptr [0x805b8] ; 0x805b8 
+169a7  shl ebx, 4
+169aa  movsx eax, word ptr [ebx + eax + 2]
+169af  mov esi, dword ptr [0x5ffc0] ; 0x5ffc0 
+169b5  shl eax, 4
+169b8  mov word ptr [esi + eax + 8], 2
+169bf  mov eax, dword ptr [0x805b8] ; 0x805b8 
+169c4  movsx eax, word ptr [ebx + eax]
+169c8  cmp eax, -1
+169cb  je 0x16a81
+169d1  test dx, dx
+169d4  jge 0x169e4
+169d6  push ecx
+169d7  push 0x51810 ; 0x51810  'illegal object : %d '
+169dc  call 0x1bea0 ; fatal_exit
+169e1  add esp, 8
+169e4  movsx ebx, dx
+169e7  mov eax, ebx
+169e9  shl eax, 2
+169ec  mov edx, dword ptr [0x805b8] ; 0x805b8 
+169f2  add eax, ebx
+169f4  shl ebx, 4
+169f7  mov dword ptr [eax*8 + 0x6cd0c], 0 ; 0x6cd0c 
+16a02  mov word ptr [edx + ebx + 8], 7
+16a09  mov edx, dword ptr [0x805b8] ; 0x805b8 
+16a0f  movsx ecx, word ptr [edx + ebx + 8]
+16a14  mov esi, dword ptr [0x805bc] ; 0x805bc 
+
+; ==== 0x16fa4 f_16fa4 (288 bytes, near, nearest Dutch function rrr:0x16f7b:? 0.92)
+16fa4  add ch, cl ; 0x6cd00 
+16fa6  push es
+16fa7  add byte ptr [ebx + 0xe666], bh
+16fad  mov eax, dword ptr [ecx + 0x6cd04] ; 0x6cd04 
+16fb3  imul ebx
+16fb5  shrd eax, edx, 0x10
+16fb9  mov edx, dword ptr [ecx + 0x6ccf0] ; 0x6ccf0 
+16fbf  sar edx, 0x10
+16fc2  mov dword ptr [ecx + 0x6cd04], eax ; 0x6cd04 
+16fc8  mov eax, edx
+16fca  sar edx, 0x1f
+16fcd  shl edx, 5
+16fd0  sbb eax, edx
+16fd2  sar eax, 5
+16fd5  mov edx, dword ptr [ecx + 0x6ccf4] ; 0x6ccf4 
+16fdb  mov dword ptr [esp], 0x28
+16fe2  sar edx, 0x10
+16fe5  mov ebx, eax
+16fe7  mov eax, edx
+16fe9  sar edx, 0x1f
+16fec  idiv dword ptr [esp]
+16fef  imul eax, dword ptr [0x7fa44] ; 0x7fa44 
+16ff6  add eax, ebx
+16ff8  imul eax, eax, 6
+16ffb  mov edx, dword ptr [0x5ffc4] ; 0x5ffc4 
+17001  movzx eax, byte ptr [edx + eax + 5]
+17006  imul eax, eax, 0x3e8
+1700c  cmp eax, dword ptr [ecx + 0x6ccf8] ; 0x6ccf8 
+17012  jle 0x17054
+17014  mov eax, dword ptr [ecx + 0x6ccfc] ; 0x6ccfc 
+1701a  sar eax, 1
+1701c  sub dword ptr [ecx + 0x6ccf0], eax ; 0x6ccf0 
+17022  mov eax, dword ptr [ecx + 0x6cd00] ; 0x6cd00 
+17028  sar eax, 1
+1702a  sub dword ptr [ecx + 0x6ccf4], eax ; 0x6ccf4 
+17030  mov eax, dword ptr [ecx + 0x6cd08] ; 0x6cd08 
+17036  mov dword ptr [ecx + 0x6ccfc], 0 ; 0x6ccfc 
+17040  neg eax
+17042  mov dword ptr [ecx + 0x6cd00], 0 ; 0x6cd00 
+1704c  sar eax, 1
+1704e  mov dword ptr [ecx + 0x6cd08], eax ; 0x6cd08 
+17054  movsx ecx, di
+17057  imul ecx, ecx, 0xc
+1705a  movsx edx, si
+1705d  mov ebx, edx
+1705f  shl ebx, 2
+17062  mov eax, dword ptr [0x601d0] ; 0x601d0 
+17067  add ebx, edx
+17069  movsx edi, word ptr [ecx + eax + 8]
+1706e  mov eax, dword ptr [ebx*8 + 0x6ccf0] ; 0x6ccf0 
+17075  sar eax, 0x10
+17078  sub eax, edi
+1707a  sub eax, 0x10
+1707d  shl edx, 4
+17080  mov esi, eax
+17082  mov eax, dword ptr [0x805b8] ; 0x805b8 
+17087  mov word ptr [edx + eax + 4], si
+1708c  mov eax, dword ptr [ebx*8 + 0x6ccf4] ; 0x6ccf4 
+17093  mov ebx, dword ptr [ebx*8 + 0x6ccf8] ; 0x6ccf8 
+1709a  sar eax, 0x10
+1709d  sar ebx, 0x10
+170a0  sub eax, ebx
+170a2  mov ebx, eax
+170a4  mov eax, dword ptr [0x601d0] ; 0x601d0 
+170a9  movsx eax, word ptr [ecx + eax + 0xa]
+170ae  sub ebx, eax
+170b0  mov eax, dword ptr [0x805b8] ; 0x805b8 
+170b5  mov word ptr [edx + eax + 6], bx
+170ba  xor eax, eax
+170bc  add esp, 4
+170bf  jmp 0x17b83
+
+; ==== 0x194bf player_crash_tick_DE (429 bytes, near, nearest Dutch function rrr:0x19497:player_crash_tick 0.83)
+194bf  push ebx
+194c0  push ecx
+194c1  push edx
+194c2  push esi
+194c3  push edi
+194c4  push ebp
+194c5  sub esp, 0x10
+194c8  mov esi, eax
+194ca  mov dword ptr [0x560d0], 0 ; 0x560d0 
+194d4  mov dword ptr [0x560d4], 0 ; 0x560d4 
+194de  mov dword ptr [0x560d8], 0 ; 0x560d8 
+194e8  mov dword ptr [0x560dc], 0 ; 0x560dc 
+194f2  mov dword ptr [0x560e0], 0 ; 0x560e0 
+194fc  cwde 
+194fd  mov dword ptr [0x560e4], 0 ; 0x560e4 
+19507  mov ebx, eax
+19509  mov dword ptr [0x560e8], 0 ; 0x560e8 
+19513  shl ebx, 2
+19516  mov edx, eax
+19518  add ebx, eax
+1951a  mov eax, dword ptr [0x805b8] ; 0x805b8 
+1951f  shl ebx, 3
+19522  shl edx, 4
+19525  mov dword ptr [ebx + 0x6cd0c], 0 ; 0x6cd0c 
+1952f  movsx eax, word ptr [edx + eax + 2]
+19534  mov ecx, eax
+19536  mov eax, dword ptr [0x5ffc0] ; 0x5ffc0 
+1953b  shl ecx, 4
+1953e  mov dword ptr [esp + 4], 0
+19546  mov word ptr [ecx + eax + 8], 1
+1954d  mov dword ptr [esp], 0
+19554  mov eax, dword ptr [0x805b8] ; 0x805b8 
+19559  mov dword ptr [esp + 8], 0x1f
+19561  mov ebp, 1
+19566  movsx eax, word ptr [edx + eax]
+1956a  mov dword ptr [esp + 0xc], ebp
+1956e  cmp eax, -1
+19571  je 0x19ca8
+19577  mov eax, dword ptr [ebx + 0x6cd10] ; 0x6cd10 
+1957d  mov ebx, eax
+1957f  shl ebx, 2
+19582  sub ebx, eax
+19584  shl ebx, 4
+19587  mov eax, 0x410000
+1958c  mov ebx, dword ptr [ebx + 0x6fcc0] ; 0x6fcc0 
+19592  cdq 
+19593  shld edx, eax, 0x10
+19597  shl eax, 0x10
+1959a  idiv ebx
+1959c  mov edi, eax
+1959e  cmp dword ptr [0x5608b], 0 ; 0x5608b 
+195a5  je 0x19607
+195a7  push dword ptr [0x71560] ; 0x71560 
+195ad  call 0x26abe ; KEYISPRESSED
+195b2  push dword ptr [0x7155c] ; 0x7155c 
+195b8  mov dword ptr [0x560d0], eax ; 0x560d0 
+195bd  call 0x26abe ; KEYISPRESSED
+195c2  push dword ptr [0x71564] ; 0x71564 
+195c8  mov dword ptr [0x560d4], eax ; 0x560d4 
+195cd  call 0x26abe ; KEYISPRESSED
+195d2  push dword ptr [0x71558] ; 0x71558 
+195d8  mov dword ptr [0x560d8], eax ; 0x560d8 
+195dd  call 0x26abe ; KEYISPRESSED
+195e2  push dword ptr [0x71550] ; 0x71550 
+195e8  mov dword ptr [0x560dc], eax ; 0x560dc 
+195ed  call 0x26abe ; KEYISPRESSED
+195f2  push dword ptr [0x7154c] ; 0x7154c 
+195f8  mov dword ptr [0x560e8], eax ; 0x560e8 
+195fd  call 0x26abe ; KEYISPRESSED
+19602  mov dword ptr [0x560e4], eax ; 0x560e4 
+19607  mov eax, dword ptr [0x71544] ; 0x71544 
+1960c  mov edx, dword ptr [eax*8 + 0x71094] ; 0x71094 
+19613  mov eax, dword ptr [0x6ccf0] ; 0x6ccf0 
+19618  sar edx, 0x10
+1961b  sar eax, 0x10
+1961e  sub eax, edx
+19620  cdq 
+19621  xor eax, edx
+19623  sub eax, edx
+19625  mov ebx, eax
+19627  mov eax, dword ptr [0x71544] ; 0x71544 
+1962c  mov edx, dword ptr [0x6ccf4] ; 0x6ccf4 
+19632  mov eax, dword ptr [eax*8 + 0x71098] ; 0x71098 
+19639  sar edx, 0x10
+1963c  sar eax, 0x10
+1963f  sub edx, eax
+19641  mov eax, edx
+19643  cdq 
+19644  xor eax, edx
+19646  sub eax, edx
+19648  add eax, ebx
+1964a  cmp eax, 0x78
+1964d  jge 0x1966c
+1964f  cmp dword ptr [0x560bc], 0 ; 0x560bc 
+19656  jne 0x1966c
+19658  mov eax, dword ptr [0x71548] ; 0x71548 
+1965d  dec eax
+1965e  cmp eax, dword ptr [0x71544] ; 0x71544 
+19664  jle 0x1966c
+19666  inc dword ptr [0x71544] ; 0x71544 
+
+; ==== 0x19667 f_19667 (264 bytes, new, nearest Dutch function rrr:0x196cb:? 0.53)
+19667  add eax, 0x71544 ; 0x71544 
+1966c  cmp dword ptr [0x560d0], 0 ; 0x560d0 
+19673  jne 0x19690
+19675  cmp dword ptr [0x560d4], 0 ; 0x560d4 
+1967c  jne 0x19690
+1967e  cmp dword ptr [0x560dc], 0 ; 0x560dc 
+19685  jne 0x19690
+19687  cmp dword ptr [0x560d8], 0 ; 0x560d8 
+1968e  je 0x1969a
+19690  mov dword ptr [0x560e0], 1 ; 0x560e0 
+1969a  cmp dword ptr [esp], 0
+1969e  je 0x1971b
+196a4  cmp dword ptr [esp + 4], 0
+196a9  jbe 0x196b7
+196ab  cmp dword ptr [esp + 4], 3
+196b0  je 0x196e1
+196b2  jmp 0x199a4
+196b7  movsx eax, si
+196ba  mov ebx, eax
+196bc  shl ebx, 2
+196bf  add ebx, eax
+196c1  mov eax, dword ptr [ebx*8 + 0x6cd10] ; 0x6cd10 
+196c8  mov ebx, eax
+196ca  shl ebx, 2
+196cd  sub ebx, eax
+196cf  shl ebx, 4
+196d2  mov dword ptr [ebx + 0x6fce4], 0 ; 0x6fce4 
+196dc  jmp 0x199a4
+196e1  movsx eax, si
+196e4  mov ebx, eax
+196e6  shl ebx, 2
+196e9  add ebx, eax
+196eb  mov eax, dword ptr [ebx*8 + 0x6cd10] ; 0x6cd10 
+196f2  mov ecx, eax
+196f4  shl ecx, 2
+196f7  sub ecx, eax
+196f9  shl ecx, 4
+196fc  shl edi, 4
+196ff  mov dword ptr [ecx + 0x6fce4], 3 ; 0x6fce4 
+19709  add dword ptr [ebx*8 + 0x6cd08], edi ; 0x6cd08 
+19710  dec dword ptr [ecx + 0x6fccc] ; 0x6fccc 
+19716  jmp 0x199a4
+1971b  cmp dword ptr [0x560bc], 0 ; 0x560bc 
+19722  jne 0x1997f
+19728  movsx eax, si
+1972b  mov ecx, eax
+1972d  shl ecx, 2
+19730  add ecx, eax
+19732  shl ecx, 3
+19735  mov edx, dword ptr [ecx + 0x6cd10] ; 0x6cd10 
+1973b  mov ebx, edx
+1973d  shl ebx, 2
+19740  sub ebx, edx
+19742  shl ebx, 4
+19745  mov edx, dword ptr [ebx + 0x6fce4] ; 0x6fce4 
+1974b  test edx, edx
+1974d  ja 0x199a4
+19753  cmp dword ptr [0x560e4], 0 ; 0x560e4 
+1975a  je 0x197a1
+1975c  cmp dword ptr [0x560c8], 0 ; 0x560c8 
+19763  jne 0x197ab
+19765  mov dword ptr [0x560c8], 1 ; 0x560c8 
+
+; ==== 0x19769 f_19769 (250 bytes, near, nearest Dutch function rrr:0x19789:? 0.78)
+19769  add eax, 0x100
+1976e  add byte ptr [ebx + 0x6fcdcbb], al ; 0x6fcdc 
+19774  add byte ptr [eax], al
+19776  je 0x197ab
+19778  call 0x185fc ; fire_rocket
+1977d  mov eax, dword ptr [ecx + 0x6cd10] ; 0x6cd10 
+19783  mov ebx, eax
+19785  shl ebx, 2
+19788  sub ebx, eax
+1978a  xor edx, edx
+1978c  shl ebx, 4
+1978f  mov eax, 0x14
+19794  dec dword ptr [ebx + 0x6fcdc] ; 0x6fcdc 
+1979a  call 0x103d1 ; play_fx
+1979f  jmp 0x197ab
+197a1  mov dword ptr [0x560c8], 0 ; 0x560c8 
+197ab  cmp dword ptr [0x560e8], 0 ; 0x560e8 
+197b2  je 0x197f8
+197b4  cmp dword ptr [0x560cc], 0 ; 0x560cc 
+197bb  jne 0x19802
+197bd  movsx eax, si
+197c0  mov ecx, eax
+197c2  shl ecx, 2
+197c5  add ecx, eax
+197c7  shl ecx, 3
+197ca  cmp dword ptr [ecx + 0x6ccf8], 0x280000 ; 0x6ccf8 
+197d4  jge 0x19802
+197d6  mov eax, edi
+197d8  shl eax, 3
+197db  add dword ptr [ecx + 0x6cd08], eax ; 0x6cd08 
+197e1  mov eax, edi
+197e3  shl eax, 4
+197e6  mov dword ptr [0x560cc], 1 ; 0x560cc 
+197f0  add dword ptr [ecx + 0x6cd04], eax ; 0x6cd04 
+197f6  jmp 0x19802
+197f8  mov dword ptr [0x560cc], 0 ; 0x560cc 
+19802  cmp dword ptr [0x560e0], 0 ; 0x560e0 
+19809  je 0x1986f
+1980b  movsx eax, si
+1980e  mov ecx, eax
+19810  shl ecx, 2
+19813  add ecx, eax
+19815  shl ecx, 3
+19818  mov eax, dword ptr [ecx + 0x6cd10] ; 0x6cd10 
+1981e  mov ebx, eax
+19820  shl ebx, 2
+19823  sub ebx, eax
+19825  shl ebx, 4
+19828  mov eax, dword ptr [ecx + 0x6cd08] ; 0x6cd08 
+1982e  cmp eax, dword ptr [ebx + 0x6fcec] ; 0x6fcec 
+19834  jg 0x1986f
+19836  mov eax, dword ptr [ecx + 0x6cd10] ; 0x6cd10 
+1983c  mov ebx, eax
+1983e  shl ebx, 2
+19841  sub ebx, eax
+19843  inc dword ptr [0x75274] ; 0x75274 
+19849  shl ebx, 4
+1984c  add dword ptr [ecx + 0x6cd08], edi ; 0x6cd08 
+19852  sub dword ptr [ebx + 0x6fcc8], 0x666 ; 0x6fcc8 
+1985c  cmp dword ptr [0x75274], 3 ; 0x75274 
+
+; ==== 0x1985e f_1985e (531 bytes, near, nearest Dutch function rrr:0x19835:? 0.63)
+1985e  je 0x198b2 ; 0x75274 
+19860  pop es
+19861  add byte ptr [ebx], al
+19863  jle 0x1986f
+19865  mov dword ptr [0x75274], 0 ; 0x75274 
+1986f  cmp dword ptr [0x560dc], 0 ; 0x560dc 
+19876  je 0x1987a
+19878  xor ebp, ebp
+1987a  cmp dword ptr [0x560d8], 0 ; 0x560d8 
+19881  je 0x19888
+19883  mov ebp, 2
+19888  cmp dword ptr [0x560d0], 0 ; 0x560d0 
+1988f  je 0x19899
+19891  mov dword ptr [esp + 0xc], 0
+19899  cmp dword ptr [0x560d4], 0 ; 0x560d4 
+198a0  je 0x198aa
+198a2  mov dword ptr [esp + 0xc], 2
+198aa  imul edx, dword ptr [esp + 0xc], 0xc
+198af  mov eax, ebp
+198b1  mov edx, dword ptr [edx + eax*4 + 0x56130] ; 0x56130 
+198b8  cmp edx, -1
+198bb  je 0x19909
+198bd  movsx eax, si
+198c0  mov ebx, eax
+198c2  shl ebx, 2
+198c5  add ebx, eax
+198c7  mov eax, dword ptr [ebx*8 + 0x6cd10] ; 0x6cd10 
+198ce  mov ecx, eax
+198d0  shl ecx, 2
+198d3  sub ecx, eax
+198d5  mov eax, dword ptr [esp + 8]
+198d9  shl ecx, 4
+198dc  and eax, edx
+198de  mov ebx, dword ptr [ecx + 0x6fcc4] ; 0x6fcc4 
+198e4  shl eax, 7
+198e7  mov edx, dword ptr [eax + ebx*4 + 0x71ee0] ; 0x71ee0 
+198ee  and edx, dword ptr [esp + 8]
+198f2  mov eax, dword ptr [eax + edx*4 + 0x71ee0] ; 0x71ee0 
+198f9  mov dword ptr [ecx + 0x6fcc4], edx ; 0x6fcc4 
+198ff  and eax, dword ptr [esp + 8]
+19903  mov dword ptr [ecx + 0x6fcc4], eax ; 0x6fcc4 
+19909  cmp dword ptr [0x560e0], 0 ; 0x560e0 
+19910  je 0x1993d
+19912  movsx eax, si
+19915  mov ecx, eax
+19917  shl ecx, 2
+1991a  add ecx, eax
+1991c  shl ecx, 3
+1991f  mov eax, dword ptr [ecx + 0x6cd10] ; 0x6cd10 
+19925  mov ebx, eax
+19927  shl ebx, 2
+1992a  sub ebx, eax
+1992c  shl ebx, 4
+1992f  mov eax, dword ptr [ecx + 0x6cd08] ; 0x6cd08 
+19935  cmp eax, dword ptr [ebx + 0x6fcec] ; 0x6fcec 
+1993b  jle 0x199a4
+1993d  movsx edi, si
+19940  mov ecx, edi
+19942  shl ecx, 2
+19945  add ecx, edi
+19947  shl ecx, 3
+1994a  mov ebx, 0xe666
+1994f  mov eax, dword ptr [ecx + 0x6cd08] ; 0x6cd08 
+19955  imul ebx
+19957  shrd eax, edx, 0x10
+1995b  mov dword ptr [ecx + 0x6cd08], eax ; 0x6cd08 
+19961  cmp eax, 0x20000
+19966  jge 0x199a4
+19968  mov eax, edi
+1996a  mov edx, dword ptr [0x805b8] ; 0x805b8 
+19970  shl eax, 4
+19973  mov dword ptr [ecx + 0x6cd08], 0 ; 0x6cd08 
+1997d  jmp 0x1999d
+1997f  movsx eax, si
+19982  mov ebx, eax
+19984  shl ebx, 2
+19987  mov edx, dword ptr [0x805b8] ; 0x805b8 
+1998d  add ebx, eax
+1998f  shl eax, 4
+19992  mov dword ptr [ebx*8 + 0x6cd08], 0 ; 0x6cd08 
+1999d  mov word ptr [edx + eax + 0xa], 2
+199a4  movsx edi, si
+199a7  mov ecx, edi
+199a9  shl ecx, 2
+199ac  add ecx, edi
+199ae  shl ecx, 3
+199b1  mov eax, dword ptr [ecx + 0x6cd10] ; 0x6cd10 
+199b7  mov ebx, eax
+199b9  shl ebx, 2
+199bc  sub ebx, eax
+199be  shl ebx, 4
+199c1  mov eax, dword ptr [ebx + 0x6fcc4] ; 0x6fcc4 
+199c7  mov ebx, dword ptr [eax*4 + 0x73ee0] ; 0x73ee0 
+199ce  mov eax, dword ptr [ecx + 0x6cd08] ; 0x6cd08 
+199d4  imul ebx
+199d6  shrd eax, edx, 0x10
+199da  mov dword ptr [ecx + 0x6ccfc], eax ; 0x6ccfc 
+199e0  mov eax, dword ptr [ecx + 0x6cd10] ; 0x6cd10 
+199e6  mov ebx, eax
+199e8  shl ebx, 2
+199eb  sub ebx, eax
+199ed  shl ebx, 4
+199f0  mov ebx, dword ptr [ebx + 0x6fcc4] ; 0x6fcc4 
+199f6  mov eax, dword ptr [ecx + 0x6cd08] ; 0x6cd08 
+199fc  mov ebx, dword ptr [ebx*4 + 0x73f60] ; 0x73f60 
+19a03  imul ebx
+19a05  shrd eax, edx, 0x10
+19a09  mov dword ptr [ecx + 0x6cd00], eax ; 0x6cd00 
+19a0f  mov eax, edi
+19a11  call 0x188c5 ; ground_check
+19a16  mov edi, eax
+19a18  mov eax, dword ptr [ecx + 0x6cd04] ; 0x6cd04 
+19a1e  add dword ptr [ecx + 0x6ccf8], eax ; 0x6ccf8 
+19a24  cmp dword ptr [ecx + 0x6cd04], 0xffec0000 ; 0x6cd04 
+19a2e  jle 0x19a53
+19a30  mov eax, dword ptr [ecx + 0x6cd04] ; 0x6cd04 
+19a36  cdq 
+19a37  xor eax, edx
+19a39  sub eax, edx
+19a3b  mov ebx, eax
+19a3d  mov eax, 0x4000
+19a42  imul ebx
+19a44  shrd eax, edx, 0x10
+19a48  add eax, 0x4000
+19a4d  sub dword ptr [ecx + 0x6cd04], eax ; 0x6cd04 
+19a53  movsx eax, si
+19a56  mov ecx, eax
+19a58  shl ecx, 2
+19a5b  add ecx, eax
+19a5d  imul eax, edi, 0x3e8
+19a63  shl ecx, 3
+19a66  shl eax, 0x10
+19a69  cmp eax, dword ptr [ecx + 0x6ccf8] ; 0x6ccf8 
+19a6f  jle 0x19ae0
+
+; ==== 0x19a70 f_19a70 (580 bytes, near, nearest Dutch function rrr:0x19835:? 0.68)
+19a70  outsd dx, dword ptr [esi]
+19a71  mov ebx, 0x2666
+19a76  mov eax, dword ptr [ecx + 0x6ccfc] ; 0x6ccfc 
+19a7c  imul ebx
+19a7e  shrd eax, edx, 0x10
+19a82  sub dword ptr [ecx + 0x6ccfc], eax ; 0x6ccfc 
+19a88  mov ebx, 0x2666
+19a8d  mov eax, dword ptr [ecx + 0x6cd00] ; 0x6cd00 
+19a93  imul ebx
+19a95  shrd eax, edx, 0x10
+19a99  sub dword ptr [ecx + 0x6cd00], eax ; 0x6cd00 
+19a9f  mov eax, dword ptr [ecx + 0x6cd04] ; 0x6cd04 
+19aa5  mov dword ptr [ecx + 0x6ccf8], 0 ; 0x6ccf8 
+19aaf  cdq 
+19ab0  xor eax, edx
+19ab2  sub eax, edx
+19ab4  cmp eax, 0x10000
+19ab9  jle 0x19ad6
+19abb  mov eax, 0x4ccc
+19ac0  mov ebx, dword ptr [ecx + 0x6cd04] ; 0x6cd04 
+19ac6  imul ebx
+19ac8  shrd eax, edx, 0x10
+19acc  neg eax
+19ace  mov dword ptr [ecx + 0x6cd04], eax ; 0x6cd04 
+19ad4  jmp 0x19ae0
+19ad6  mov dword ptr [ecx + 0x6cd04], 0 ; 0x6cd04 
+19ae0  movsx ebx, si
+19ae3  mov ecx, ebx
+19ae5  shl ecx, 2
+19ae8  add ecx, ebx
+19aea  mov eax, dword ptr [ecx*8 + 0x6ccfc] ; 0x6ccfc 
+19af1  add dword ptr [ecx*8 + 0x6ccf0], eax ; 0x6ccf0 
+19af8  mov eax, dword ptr [ecx*8 + 0x6cd00] ; 0x6cd00 
+19aff  mov edx, 4
+19b04  add dword ptr [ecx*8 + 0x6ccf4], eax ; 0x6ccf4 
+19b0b  mov eax, ebx
+19b0d  call 0x14072 ; racer_contact
+19b12  test eax, eax
+19b14  je 0x19b37
+19b16  cmp dword ptr [0x560c4], 0 ; 0x560c4 
+19b1d  jne 0x19b5c
+19b1f  mov edx, 4
+19b24  mov eax, ebx
+19b26  call 0x1455c ; racer_bounce
+19b2b  mov dword ptr [0x560c4], 1 ; 0x560c4 
+19b35  jmp 0x19b5c
+19b37  mov edx, 2
+19b3c  mov eax, ebx
+19b3e  call 0x14072 ; racer_contact
+19b43  test eax, eax
+19b45  je 0x19b57
+19b47  cmp dword ptr [0x560c4], 0 ; 0x560c4 
+19b4e  jne 0x19b5c
+19b50  mov edx, 2
+19b55  jmp 0x19b24
+19b57  mov dword ptr [0x560c4], eax ; 0x560c4 
+19b5c  movsx ebx, si
+19b5f  mov ecx, ebx
+19b61  shl ecx, 2
+19b64  add ecx, ebx
+19b66  mov eax, ebx
+19b68  shl ecx, 3
+19b6b  call 0x18b0d ; cell_checks
+19b70  cmp dword ptr [ecx + 0x6ccf0], 0x18e00000 ; 0x6ccf0 
+19b7a  jle 0x19b88
+19b7c  mov dword ptr [ecx + 0x6ccf0], 0x18e00000 ; 0x6ccf0 
+19b86  jmp 0x19b9b
+19b88  cmp dword ptr [ecx + 0x6ccf0], 0 ; 0x6ccf0 
+19b8f  jge 0x19b9b
+19b91  mov dword ptr [ecx + 0x6ccf0], 0 ; 0x6ccf0 
+19b9b  movsx eax, si
+19b9e  mov ecx, eax
+19ba0  shl ecx, 2
+19ba3  add ecx, eax
+19ba5  shl ecx, 3
+19ba8  cmp dword ptr [ecx + 0x6ccf4], 0x1f180000 ; 0x6ccf4 
+19bb2  jle 0x19bc0
+19bb4  mov dword ptr [ecx + 0x6ccf4], 0x1f180000 ; 0x6ccf4 
+19bbe  jmp 0x19bd3
+19bc0  cmp dword ptr [ecx + 0x6ccf4], 0 ; 0x6ccf4 
+19bc7  jge 0x19bd3
+19bc9  mov dword ptr [ecx + 0x6ccf4], 0 ; 0x6ccf4 
+19bd3  movsx eax, si
+19bd6  mov ebx, eax
+19bd8  shl ebx, 2
+19bdb  add ebx, eax
+19bdd  cmp dword ptr [ebx*8 + 0x6ccf8], 0x80000 ; 0x6ccf8 
+19be8  jle 0x19bfb
+19bea  mov edx, eax
+19bec  mov eax, dword ptr [0x805b8] ; 0x805b8 
+19bf1  shl edx, 4
+19bf4  mov word ptr [edx + eax + 0xa], 0
+19bfb  movsx edi, si
+19bfe  mov ecx, edi
+19c00  shl ecx, 2
+19c03  add ecx, edi
+19c05  mov edx, dword ptr [ecx*8 + 0x6cd10] ; 0x6cd10 
+19c0c  mov eax, edx
+19c0e  shl eax, 2
+19c11  sub eax, edx
+19c13  shl eax, 4
+19c16  mov dx, word ptr [eax + 0x6fcc4] ; 0x6fcc4 
+19c1d  mov eax, dword ptr [0x805b8] ; 0x805b8 
+19c22  shl edi, 4
+19c25  add edx, 0x16
+19c28  mov word ptr [edi + eax + 8], dx
+19c2d  mov ebx, dword ptr [0x805b8] ; 0x805b8 
+19c33  movsx edx, word ptr [edi + ebx + 8]
+19c38  mov eax, dword ptr [0x805bc] ; 0x805bc 
+19c3d  shl edx, 3
+19c40  add eax, edx
+19c42  movsx edx, word ptr [edi + ebx + 0xa]
+19c47  mov eax, dword ptr [eax + 4]
+19c4a  mov dx, word ptr [eax + edx*4 + 2]
+19c4f  movsx ebp, dx
+19c52  imul ebp, ebp, 0xc
+19c55  mov eax, dword ptr [ecx*8 + 0x6ccf0] ; 0x6ccf0 
+19c5c  sar eax, 0x10
+19c5f  movsx esi, ax
+19c62  mov eax, dword ptr [0x601d0] ; 0x601d0 
+19c67  movsx eax, word ptr [eax + ebp + 8]
+19c6c  sub esi, eax
+19c6e  lea eax, [esi - 0x10]
+19c71  mov word ptr [edi + ebx + 4], ax
+19c76  mov eax, dword ptr [ecx*8 + 0x6ccf4] ; 0x6ccf4 
+19c7d  mov edx, dword ptr [ecx*8 + 0x6ccf8] ; 0x6ccf8 
+19c84  sar eax, 0x10
+19c87  sar edx, 0x10
+19c8a  sub eax, edx
+19c8c  movsx edx, ax
+19c8f  mov eax, dword ptr [0x601d0] ; 0x601d0 
+19c94  movsx eax, word ptr [eax + ebp + 0xa]
+19c99  sub edx, eax
+19c9b  mov eax, edx
+19c9d  mov edx, dword ptr [0x805b8] ; 0x805b8 
+19ca3  mov word ptr [edx + edi + 6], ax
+19ca8  xor eax, eax
+19caa  add esp, 0x10
+19cad  pop ebp
+19cae  pop edi
+19caf  pop esi
+19cb0  pop edx
+19cb1  pop ecx
+19cb2  pop ebx
+19cb3  ret 
+
+; ==== 0x19d12 rrr_19ce9 (1856 bytes, near, nearest Dutch function rrr:0x19ce9:? 1.00)
+19d12  xor eax, eax
+19d14  jmp 0x1a448
+19d19  mov edx, dword ptr [eax + 0x6cd10] ; 0x6cd10 
+19d1f  mov eax, edx
+19d21  shl eax, 2
+19d24  sub eax, edx
+19d26  shl eax, 4
+19d29  mov ebx, dword ptr [eax + 0x6fcc0] ; 0x6fcc0 
+19d2f  mov eax, 0x1e0000
+19d34  cdq 
+19d35  shld edx, eax, 0x10
+19d39  shl eax, 0x10
+19d3c  idiv ebx
+19d3e  mov dword ptr [esp + 8], eax
+19d42  cmp dword ptr [0x5608b], 0 ; 0x5608b 
+19d49  je 0x19e6d
+19d4f  cmp dword ptr [0x560f0], 0 ; 0x560f0 
+19d56  jne 0x19e6d
+19d5c  mov eax, dword ptr [0x71a20] ; 0x71a20 
+19d61  mov edx, dword ptr [0x6cd40] ; 0x6cd40 
+19d67  mov eax, dword ptr [eax*8 + 0x71568] ; 0x71568 
+19d6e  sar edx, 0x10
+19d71  sar eax, 0x10
+19d74  sub edx, eax
+19d76  mov eax, edx
+19d78  cdq 
+19d79  xor eax, edx
+19d7b  sub eax, edx
+19d7d  mov ebx, eax
+19d7f  mov eax, dword ptr [0x71a20] ; 0x71a20 
+19d84  mov eax, dword ptr [eax*8 + 0x7156c] ; 0x7156c 
+19d8b  sar eax, 0x10
+19d8e  mov dword ptr [esp], eax
+19d91  mov eax, dword ptr [0x6cd44] ; 0x6cd44 
+19d96  sar eax, 0x10
+19d99  sub eax, dword ptr [esp]
+19d9c  cdq 
+19d9d  xor eax, edx
+19d9f  sub eax, edx
+19da1  add eax, ebx
+19da3  cmp eax, 0x28
+19da6  jge 0x19dd2
+19da8  mov edx, dword ptr [0x71a20] ; 0x71a20 
+19dae  mov eax, ecx
+19db0  call 0x1afab ; ai_waypoint_action
+19db5  cmp dword ptr [0x560f0], 0 ; 0x560f0 
+19dbc  jne 0x19dd2
+19dbe  mov eax, dword ptr [0x71a1c] ; 0x71a1c 
+19dc3  dec eax
+19dc4  cmp eax, dword ptr [0x71a20] ; 0x71a20 
+19dca  jle 0x19dd2
+19dcc  inc dword ptr [0x71a20] ; 0x71a20 
+19dd2  movsx ecx, si
+19dd5  mov eax, ecx
+19dd7  call 0x146a4 ; ai_unstick
+19ddc  test eax, eax
+19dde  jne 0x19e3c
+19de0  mov eax, dword ptr [0x71a20] ; 0x71a20 
+19de5  mov ebx, dword ptr [eax*8 + 0x7156c] ; 0x7156c 
+19dec  mov edx, dword ptr [eax*8 + 0x71568] ; 0x71568 
+19df3  mov eax, 2
+19df8  call 0x13d88 ; get_obj_2_pos_direction
+19dfd  mov ebx, eax
+19dff  mov eax, ecx
+19e01  shl eax, 2
+19e04  add eax, ecx
+19e06  mov edx, dword ptr [eax*8 + 0x6cd10] ; 0x6cd10 
+19e0d  mov eax, edx
+19e0f  shl eax, 2
+19e12  sub eax, edx
+19e14  shl eax, 4
+19e17  mov edx, ebx
+19e19  sub edx, dword ptr [eax + 0x6fcc4] ; 0x6fcc4 
+19e1f  je 0x19e3c
+19e21  cmp ebx, -1
+19e24  je 0x19e3c
+19e26  shl ebx, 7
+19e29  mov edx, dword ptr [eax + 0x6fcc4] ; 0x6fcc4 
+19e2f  mov edx, dword ptr [ebx + edx*4 + 0x71ee0] ; 0x71ee0 
+19e36  mov dword ptr [eax + 0x6fcc4], edx ; 0x6fcc4 
+19e3c  cmp dword ptr [0x560f0], 0 ; 0x560f0 
+19e43  jne 0x19e51
+19e45  mov dword ptr [0x560f8], 1 ; 0x560f8 
+19e4f  jmp 0x19e6d
+19e51  movsx edx, si
+19e54  mov eax, dword ptr [0x805b8] ; 0x805b8 
+19e59  shl edx, 4
+19e5c  mov dword ptr [0x560f8], 0 ; 0x560f8 
+19e66  mov word ptr [edx + eax + 0xa], 2
+19e6d  cmp dword ptr [0x560f8], 0 ; 0x560f8 
+19e74  jne 0x19e7f
+19e76  cmp dword ptr [0x560fc], 0 ; 0x560fc 
+19e7d  je 0x19e89
+19e7f  mov dword ptr [0x56108], 1 ; 0x56108 
+19e89  cmp dword ptr [0x560f0], 0 ; 0x560f0 
+19e90  jne 0x1a09d
+19e96  cmp dword ptr [0x560ec], 0 ; 0x560ec 
+19e9d  jne 0x1a09d
+19ea3  movsx edx, si
+19ea6  mov eax, edx
+19ea8  shl eax, 2
+19eab  add eax, edx
+19ead  shl eax, 3
+19eb0  mov edx, dword ptr [eax + 0x6cd10] ; 0x6cd10 
+19eb6  mov ecx, edx
+19eb8  shl ecx, 2
+19ebb  sub ecx, edx
+19ebd  shl ecx, 4
+19ec0  mov ebx, dword ptr [ecx + 0x6fce4] ; 0x6fce4 
+19ec6  test ebx, ebx
+19ec8  jbe 0x19ed1
+19eca  cmp ebx, 3
+19ecd  je 0x19efb
+19ecf  jmp 0x19f17
+19ed1  cmp dword ptr [0x5610c], 0 ; 0x5610c 
+19ed8  je 0x19f17
+19eda  cmp dword ptr [ecx + 0x6fccc], 0 ; 0x6fccc 
+19ee1  je 0x19f17
+19ee3  cmp dword ptr [eax + 0x6cd08], 0x190000 ; 0x6cd08 
+19eed  jge 0x19f17
+19eef  mov ebp, 1
+19ef4  mov edi, 3
+19ef9  jmp 0x19f17
+19efb  cmp dword ptr [0x5610c], 0 ; 0x5610c 
+19f02  je 0x19f10
+19f04  cmp dword ptr [eax + 0x6cd08], 0x190000 ; 0x6cd08 
+19f0e  jge 0x19f17
+19f10  mov ebp, 1
+19f15  xor edi, edi
+19f17  test ebp, ebp
+19f19  je 0x19f8d
+19f1b  test edi, edi
+19f1d  jbe 0x19f29
+19f1f  cmp edi, 3
+19f22  je 0x19f53
+19f24  jmp 0x1a0b5
+19f29  movsx ebx, si
+19f2c  mov eax, ebx
+19f2e  shl eax, 2
+19f31  add eax, ebx
+19f33  mov ebx, dword ptr [eax*8 + 0x6cd10] ; 0x6cd10 
+19f3a  mov eax, ebx
+19f3c  shl eax, 2
+19f3f  sub eax, ebx
+19f41  shl eax, 4
+19f44  mov dword ptr [eax + 0x6fce4], 0 ; 0x6fce4 
+19f4e  jmp 0x1a0b5
+19f53  movsx eax, si
+19f56  mov ecx, eax
+19f58  shl ecx, 2
+19f5b  add ecx, eax
+19f5d  mov eax, dword ptr [esp + 8]
+19f61  shl eax, 4
+19f64  mov ebx, dword ptr [ecx*8 + 0x6cd10] ; 0x6cd10 
+19f6b  add dword ptr [ecx*8 + 0x6cd08], eax ; 0x6cd08 
+19f72  mov eax, ebx
+19f74  shl eax, 2
+19f77  sub eax, ebx
+19f79  shl eax, 4
+19f7c  mov dword ptr [eax + 0x6fce4], edi ; 0x6fce4 
+19f82  dec dword ptr [eax + 0x6fccc] ; 0x6fccc 
+19f88  jmp 0x1a0b5
+19f8d  movsx eax, si
+19f90  mov ecx, eax
+19f92  shl ecx, 2
+19f95  add ecx, eax
+19f97  shl ecx, 3
+19f9a  mov edx, dword ptr [ecx + 0x6cd10] ; 0x6cd10 
+19fa0  mov eax, edx
+19fa2  shl eax, 2
+19fa5  sub eax, edx
+19fa7  shl eax, 4
+19faa  mov edx, dword ptr [eax + 0x6fce4] ; 0x6fce4 
+19fb0  test edx, edx
+19fb2  ja 0x1a0b5
+19fb8  cmp dword ptr [0x560f8], 0 ; 0x560f8 
+19fbf  je 0x1a02e
+19fc1  mov edx, dword ptr [ecx + 0x6cd08] ; 0x6cd08 
+19fc7  cmp edx, dword ptr [eax + 0x6fcec] ; 0x6fcec 
+19fcd  jge 0x1a002
+19fcf  mov eax, dword ptr [esp + 8]
+19fd3  inc dword ptr [0x71a18] ; 0x71a18 
+19fd9  add dword ptr [ecx + 0x6cd08], eax ; 0x6cd08 
+19fdf  cmp dword ptr [0x71a18], 3 ; 0x71a18 
+19fe6  jle 0x1a002
+19fe8  mov ebx, 0x64
+19fed  mov edx, 2
+19ff2  mov eax, 1
+19ff7  call 0x17eaf ; spawn_puffs
+19ffc  mov dword ptr [0x71a18], ebp ; 0x71a18 
+1a002  cmp dword ptr [0x560fc], 0 ; 0x560fc 
+1a009  je 0x1a02e
+1a00b  movsx ebx, si
+1a00e  mov eax, ebx
+1a010  shl eax, 2
+1a013  add eax, ebx
+1a015  shl eax, 3
+1a018  cmp dword ptr [eax + 0x6cd08], 0xfffc0000 ; 0x6cd08 
+1a022  jle 0x1a02e
+1a024  mov edx, dword ptr [esp + 8]
+1a028  sub dword ptr [eax + 0x6cd08], edx ; 0x6cd08 
+1a02e  cmp dword ptr [0x56104], 0 ; 0x56104 
+1a035  je 0x1a063
+1a037  movsx edx, si
+1a03a  mov eax, edx
+1a03c  shl eax, 2
+1a03f  add eax, edx
+1a041  mov edx, dword ptr [eax*8 + 0x6cd10] ; 0x6cd10 
+1a048  mov eax, edx
+1a04a  shl eax, 2
+1a04d  sub eax, edx
+1a04f  shl eax, 4
+1a052  mov edx, dword ptr [eax + 0x6fcc4] ; 0x6fcc4 
+1a058  inc edx
+1a059  and edx, dword ptr [esp + 4]
+1a05d  mov dword ptr [eax + 0x6fcc4], edx ; 0x6fcc4 
+1a063  cmp dword ptr [0x56100], 0 ; 0x56100 
+1a06a  je 0x1a0b5
+1a06c  movsx edx, si
+1a06f  mov eax, edx
+1a071  shl eax, 2
+1a074  add eax, edx
+1a076  mov ebx, dword ptr [eax*8 + 0x6cd10] ; 0x6cd10 
+1a07d  mov eax, ebx
+1a07f  shl eax, 2
+1a082  sub eax, ebx
+1a084  shl eax, 4
+1a087  mov edx, dword ptr [eax + 0x6fcc4] ; 0x6fcc4 
+1a08d  add edx, dword ptr [esp + 4]
+1a091  and edx, dword ptr [esp + 4]
+1a095  mov dword ptr [eax + 0x6fcc4], edx ; 0x6fcc4 
+1a09b  jmp 0x1a0b5
+1a09d  cmp dword ptr [0x560ec], 0 ; 0x560ec 
+1a0a4  je 0x1a0b5
+1a0a6  mov edx, dword ptr [0x71a20] ; 0x71a20 
+1a0ac  movsx eax, si
+1a0af  dec edx
+1a0b0  call 0x1afab ; ai_waypoint_action
+1a0b5  cmp dword ptr [0x56108], 0 ; 0x56108 
+1a0bc  je 0x1a0e9
+1a0be  movsx edx, si
+1a0c1  mov ebx, edx
+1a0c3  shl ebx, 2
+1a0c6  add ebx, edx
+1a0c8  shl ebx, 3
+1a0cb  mov edx, dword ptr [ebx + 0x6cd10] ; 0x6cd10 
+1a0d1  mov eax, edx
+1a0d3  shl eax, 2
+1a0d6  sub eax, edx
+1a0d8  shl eax, 4
+1a0db  mov edx, dword ptr [ebx + 0x6cd08] ; 0x6cd08 
+1a0e1  cmp edx, dword ptr [eax + 0x6fcec] ; 0x6fcec 
+1a0e7  jle 0x1a11e
+1a0e9  movsx eax, si
+1a0ec  mov ecx, eax
+1a0ee  shl ecx, 2
+1a0f1  add ecx, eax
+1a0f3  shl ecx, 3
+1a0f6  mov ebx, 0xf851
+1a0fb  mov eax, dword ptr [ecx + 0x6cd08] ; 0x6cd08 
+1a101  imul ebx
+1a103  shrd eax, edx, 0x10
+1a107  mov dword ptr [ecx + 0x6cd08], eax ; 0x6cd08 
+1a10d  cmp eax, 0x3333
+1a112  jge 0x1a11e
+1a114  mov dword ptr [ecx + 0x6cd08], 0 ; 0x6cd08 
+1a11e  cmp dword ptr [0x560f0], 0 ; 0x560f0 
+1a125  jne 0x1a197
+1a127  movsx eax, si
+1a12a  mov ecx, eax
+1a12c  shl ecx, 2
+1a12f  add ecx, eax
+1a131  mov edx, dword ptr [ecx*8 + 0x6cd10] ; 0x6cd10 
+1a138  mov eax, edx
+1a13a  shl eax, 2
+1a13d  sub eax, edx
+1a13f  shl eax, 4
+1a142  mov eax, dword ptr [eax + 0x6fcc4] ; 0x6fcc4 
+1a148  mov ebx, dword ptr [eax*4 + 0x73ee0] ; 0x73ee0 
+1a14f  mov eax, dword ptr [ecx*8 + 0x6cd08] ; 0x6cd08 
+1a156  imul ebx
+1a158  shrd eax, edx, 0x10
+1a15c  mov edx, dword ptr [ecx*8 + 0x6cd10] ; 0x6cd10 
+1a163  mov dword ptr [ecx*8 + 0x6ccfc], eax ; 0x6ccfc 
+1a16a  mov eax, edx
+1a16c  shl eax, 2
+1a16f  sub eax, edx
+1a171  shl eax, 4
+1a174  mov eax, dword ptr [eax + 0x6fcc4] ; 0x6fcc4 
+1a17a  mov ebx, dword ptr [eax*4 + 0x73f60] ; 0x73f60 
+1a181  mov eax, dword ptr [ecx*8 + 0x6cd08] ; 0x6cd08 
+1a188  imul ebx
+1a18a  shrd eax, edx, 0x10
+1a18e  mov dword ptr [ecx*8 + 0x6cd00], eax ; 0x6cd00 
+1a195  jmp 0x1a1d4
+1a197  movsx edx, si
+1a19a  mov eax, edx
+1a19c  shl eax, 2
+1a19f  add eax, edx
+1a1a1  mov dword ptr [eax*8 + 0x6ccfc], 0 ; 0x6ccfc 
+1a1ac  mov dword ptr [eax*8 + 0x6cd00], 0 ; 0x6cd00 
+1a1b7  mov dword ptr [eax*8 + 0x6cd08], 0 ; 0x6cd08 
+1a1c2  mov eax, edx
+1a1c4  mov edx, dword ptr [0x805b8] ; 0x805b8 
+1a1ca  shl eax, 4
+1a1cd  mov word ptr [edx + eax + 0xa], 2
+1a1d4  movsx eax, si
+1a1d7  mov ecx, eax
+1a1d9  shl ecx, 2
+1a1dc  add ecx, eax
+1a1de  shl ecx, 3
+1a1e1  mov eax, dword ptr [ecx + 0x6cd04] ; 0x6cd04 
+1a1e7  add dword ptr [ecx + 0x6ccf8], eax ; 0x6ccf8 
+1a1ed  cmp dword ptr [ecx + 0x6cd04], 0xffec0000 ; 0x6cd04 
+1a1f7  jle 0x1a21c
+1a1f9  mov eax, dword ptr [ecx + 0x6cd04] ; 0x6cd04 
+1a1ff  cdq 
+1a200  xor eax, edx
+1a202  sub eax, edx
+1a204  mov ebx, eax
+1a206  mov eax, 0x4000
+1a20b  imul ebx
+1a20d  shrd eax, edx, 0x10
+1a211  add eax, 0x4000
+1a216  sub dword ptr [ecx + 0x6cd04], eax ; 0x6cd04 
+1a21c  movsx eax, si
+1a21f  mov ecx, eax
+1a221  shl ecx, 2
+1a224  add ecx, eax
+1a226  shl ecx, 3
+1a229  cmp dword ptr [ecx + 0x6ccf8], 0 ; 0x6ccf8 
+1a230  jge 0x1a2a1
+1a232  mov ebx, 0x2666
+1a237  mov eax, dword ptr [ecx + 0x6ccfc] ; 0x6ccfc 
+1a23d  imul ebx
+1a23f  shrd eax, edx, 0x10
+1a243  sub dword ptr [ecx + 0x6ccfc], eax ; 0x6ccfc 
+1a249  mov ebx, 0x2666
+1a24e  mov eax, dword ptr [ecx + 0x6cd00] ; 0x6cd00 
+1a254  imul ebx
+1a256  shrd eax, edx, 0x10
+1a25a  sub dword ptr [ecx + 0x6cd00], eax ; 0x6cd00 
+1a260  mov eax, dword ptr [ecx + 0x6cd04] ; 0x6cd04 
+1a266  mov dword ptr [ecx + 0x6ccf8], 0 ; 0x6ccf8 
+1a270  cdq 
+1a271  xor eax, edx
+1a273  sub eax, edx
+1a275  cmp eax, 0x10000
+1a27a  jle 0x1a297
+1a27c  mov eax, 0x4ccc
+1a281  mov ebx, dword ptr [ecx + 0x6cd04] ; 0x6cd04 
+1a287  imul ebx
+1a289  shrd eax, edx, 0x10
+1a28d  neg eax
+1a28f  mov dword ptr [ecx + 0x6cd04], eax ; 0x6cd04 
+1a295  jmp 0x1a2a1
+1a297  mov dword ptr [ecx + 0x6cd04], 0 ; 0x6cd04 
+1a2a1  cmp dword ptr [0x5608b], 0 ; 0x5608b 
+1a2a8  je 0x1a2bb
+1a2aa  cmp dword ptr [0x560f0], 0 ; 0x560f0 
+1a2b1  jne 0x1a2bb
+1a2b3  movsx eax, si
+1a2b6  call 0x146a4 ; ai_unstick
+1a2bb  movsx ebx, si
+1a2be  mov ecx, ebx
+1a2c0  shl ecx, 2
+1a2c3  mov eax, ebx
+1a2c5  add ecx, ebx
+1a2c7  call 0x188c5 ; ground_check
+1a2cc  mov eax, dword ptr [ecx*8 + 0x6ccfc] ; 0x6ccfc 
+1a2d3  add dword ptr [ecx*8 + 0x6ccf0], eax ; 0x6ccf0 
+1a2da  mov eax, dword ptr [ecx*8 + 0x6cd00] ; 0x6cd00 
+1a2e1  mov edx, 4
+1a2e6  add dword ptr [ecx*8 + 0x6ccf4], eax ; 0x6ccf4 
+1a2ed  mov eax, ebx
+1a2ef  call 0x14072 ; racer_contact
+1a2f4  test eax, eax
+1a2f6  je 0x1a319
+1a2f8  cmp dword ptr [0x560f4], 0 ; 0x560f4 
+1a2ff  jne 0x1a31e
+1a301  mov edx, 4
+1a306  mov eax, ebx
+1a308  call 0x1455c ; racer_bounce
+1a30d  mov dword ptr [0x560f4], 1 ; 0x560f4 
+1a317  jmp 0x1a31e
+1a319  mov dword ptr [0x560f4], eax ; 0x560f4 
+1a31e  movsx ebx, si
+1a321  mov ecx, ebx
+1a323  shl ecx, 2
+1a326  add ecx, ebx
+1a328  mov eax, ebx
+1a32a  shl ecx, 3
+1a32d  call 0x18b0d ; cell_checks
+1a332  cmp dword ptr [ecx + 0x6ccf0], 0x18e00000 ; 0x6ccf0 
+1a33c  jle 0x1a34a
+1a33e  mov dword ptr [ecx + 0x6ccf0], 0x18e00000 ; 0x6ccf0 
+1a348  jmp 0x1a35d
+1a34a  cmp dword ptr [ecx + 0x6ccf0], 0 ; 0x6ccf0 
+1a351  jge 0x1a35d
+1a353  mov dword ptr [ecx + 0x6ccf0], 0 ; 0x6ccf0 
+1a35d  movsx eax, si
+1a360  mov ecx, eax
+1a362  shl ecx, 2
+1a365  add ecx, eax
+1a367  shl ecx, 3
+1a36a  cmp dword ptr [ecx + 0x6ccf4], 0x1f180000 ; 0x6ccf4 
+1a374  jle 0x1a382
+1a376  mov dword ptr [ecx + 0x6ccf4], 0x1f180000 ; 0x6ccf4 
+1a380  jmp 0x1a395
+1a382  cmp dword ptr [ecx + 0x6ccf4], 0 ; 0x6ccf4 
+1a389  jge 0x1a395
+1a38b  mov dword ptr [ecx + 0x6ccf4], 0 ; 0x6ccf4 
+1a395  movsx ebx, si
+1a398  mov ecx, ebx
+1a39a  shl ecx, 2
+1a39d  add ecx, ebx
+1a39f  mov edx, dword ptr [ecx*8 + 0x6cd10] ; 0x6cd10 
+1a3a6  mov eax, edx
+1a3a8  shl eax, 2
+1a3ab  sub eax, edx
+1a3ad  shl eax, 4
+1a3b0  mov eax, dword ptr [eax + 0x6fcc4] ; 0x6fcc4 
+1a3b6  sar eax, 1
+1a3b8  add eax, 0x36
+1a3bb  shl ebx, 4
+1a3be  mov edx, eax
+1a3c0  mov eax, dword ptr [0x805b8] ; 0x805b8 
+1a3c5  mov word ptr [ebx + eax + 8], dx
+1a3ca  mov eax, dword ptr [0x805b8] ; 0x805b8 
+1a3cf  movsx edx, word ptr [ebx + eax + 8]
+1a3d4  mov edi, dword ptr [0x805bc] ; 0x805bc 
+1a3da  shl edx, 3
+1a3dd  add edi, edx
+1a3df  movsx edx, word ptr [ebx + eax + 0xa]
+1a3e4  mov edi, dword ptr [edi + 4]
+1a3e7  mov si, word ptr [edi + edx*4 + 2]
+1a3ec  mov edx, dword ptr [ecx*8 + 0x6ccf0] ; 0x6ccf0 
+1a3f3  sar edx, 0x10
+1a3f6  movsx ebp, dx
+1a3f9  movsx edx, si
+1a3fc  imul edx, edx, 0xc
+1a3ff  mov edi, dword ptr [0x601d0] ; 0x601d0 
+1a405  movsx edi, word ptr [edx + edi + 8]
+1a40a  sub ebp, edi
+1a40c  lea edi, [ebp - 0x10]
+1a40f  mov word ptr [ebx + eax + 4], di
+1a414  mov edi, dword ptr [ecx*8 + 0x6ccf4] ; 0x6ccf4 
+1a41b  mov eax, dword ptr [ecx*8 + 0x6ccf8] ; 0x6ccf8 
+1a422  sar edi, 0x10
+1a425  sar eax, 0x10
+1a428  sub edi, eax
+1a42a  mov eax, dword ptr [0x601d0] ; 0x601d0 
+1a42f  movsx ecx, di
+1a432  movsx eax, word ptr [edx + eax + 0xa]
+1a437  sub ecx, eax
+1a439  mov edx, dword ptr [0x805b8] ; 0x805b8 
+1a43f  mov eax, ecx
+1a441  mov word ptr [edx + ebx + 6], cx
+1a446  xor eax, ecx
+1a448  add esp, 0xc
+1a44b  pop ebp
+1a44c  pop edi
+1a44d  pop esi
+1a44e  pop edx
+1a44f  pop ecx
+1a450  pop ebx
+1a451  ret 
+
+; ==== 0x1af7b f_1af7b (29 bytes, new, nearest Dutch function rrrmenu:0x21725:? 0.33)
+1af7b  lea esi, [ecx + eax + 0x1b48d00] ; 0x1b48d  ; 0x1b48d 
+1af82  add byte ptr [esi + 0x7f0001b1], bh ; 0x1b1be  ; 0x1b17f 
+1af88  mov cl, 1
+1af8a  add byte ptr [esi - 0x10fffe4e], al ; 0x1b286  ; 0x1b2ef 
+1af90  mov dl, 1
+1af92  add byte ptr [ebp - 0x72fffe4c], cl ; 0x1b48d  ; 0x1b48d 
+
+; ==== 0x1af93 f_1af93 (26 bytes, new, nearest Dutch function rrr:0x1af6b:? 0.38)
+1af93  lea esi, [ecx + eax + 0x1b48d00] ; 0x1b48d  ; 0x1b48d 
+1af9a  add byte ptr [ecx + 0x720001b3], dh ; 0x1b3b1  ; 0x1b372 
+1afa0  mov bl, 1
+1afa2  add byte ptr [esi + 0x2f0001b2], al ; 0x1b286  ; 0x1b42f 
+1afa8  mov ah, 1
+1afaa  add byte ptr [ebx + 0x51], dl
+
+; ==== 0x1b72e high_score_DE (294 bytes, near, nearest Dutch function rrrmenu:0x1357e:high_score 0.87)
+1b72e  add byte ptr [ebp + 0x754b0], bh ; 0x754b0 
+1b734  call 0x1f083 ; debugmsg
+1b739  mov eax, 0x754b0 ; 0x754b0 
+1b73e  add esp, 8
+1b741  add eax, 0x156
+1b746  add ebp, 0x130
+1b74c  mov dword ptr [esp + 8], eax
+1b750  jmp 0x1b7ab
+1b752  push ecx
+1b753  lea ebx, [ecx - 1]
+1b756  imul edx, ecx, 0x26
+1b759  push ebx
+1b75a  imul ebx, ebx, 0x26
+1b75d  push 0x51b7b ; 0x51b7b  '%d to %d\n'
+1b762  call 0x1f083 ; debugmsg
+1b767  add esp, 0xc
+1b76a  mov esi, ebp
+1b76c  mov edi, dword ptr [esp + 8]
+1b770  push edi
+1b771  mov al, byte ptr [esi]
+1b773  mov byte ptr [edi], al
+1b775  cmp al, 0
+1b777  je 0x1b789
+1b779  mov al, byte ptr [esi + 1]
+1b77c  add esi, 2
+1b77f  mov byte ptr [edi + 1], al
+1b782  add edi, 2
+1b785  cmp al, 0
+1b787  jne 0x1b771
+1b789  pop edi
+1b78a  mov eax, dword ptr [ebx + 0x754ce] ; 0x754ce 
+1b790  sub ebp, 0x26
+1b793  mov dword ptr [edx + 0x754ce], eax ; 0x754ce 
+1b799  sub dword ptr [esp + 8], 0x26
+1b79e  mov ebx, dword ptr [ebx + 0x754d2] ; 0x754d2 
+1b7a4  dec ecx
+1b7a5  mov dword ptr [edx + 0x754d2], ebx ; 0x754d2 
+1b7ab  cmp ecx, dword ptr [esp + 0xc]
+1b7af  jg 0x1b752
+1b7b1  imul edx, dword ptr [esp + 0xc], 0x26
+1b7b6  mov edi, 0x754b0 ; 0x754b0 
+1b7bb  mov esi, dword ptr [esp + 4]
+1b7bf  add edi, edx
+1b7c1  push edi
+1b7c2  mov al, byte ptr [esi]
+1b7c4  mov byte ptr [edi], al
+1b7c6  cmp al, 0
+1b7c8  je 0x1b7da
+1b7ca  mov al, byte ptr [esi + 1]
+1b7cd  add esi, 2
+1b7d0  mov byte ptr [edi + 1], al
+1b7d3  add edi, 2
+1b7d6  cmp al, 0
+1b7d8  jne 0x1b7c2
+1b7da  pop edi
+1b7db  mov eax, dword ptr [esp]
+1b7de  mov dword ptr [edx + 0x754ce], eax ; 0x754ce 
+1b7e4  mov eax, dword ptr [0x752a4] ; 0x752a4 
+1b7e9  mov dword ptr [edx + 0x754d2], eax ; 0x754d2 
+1b7ef  mov edx, 0x51b85 ; 0x51b85  'r+b'
+1b7f4  mov eax, 0x51b89 ; 0x51b89  'RRRHIGH.DAT'
+1b7f9  call 0x1bb4f ; fopen
+1b7fe  mov ebp, eax
+1b800  test eax, eax
+1b802  jne 0x1b819
+1b804  mov edx, 0x51b95 ; 0x51b95  'wb'
+1b809  mov eax, 0x51b89 ; 0x51b89  'RRRHIGH.DAT'
+1b80e  call 0x1bb4f ; fopen
+1b813  mov ebp, eax
+1b815  test eax, eax
+1b817  je 0x1b84b
+1b819  mov ebx, 0x17c
+1b81e  mov edx, 1
+1b823  mov eax, 0x754b0 ; 0x754b0 
+1b828  mov ecx, ebp
+1b82a  call 0x1c417 ; fwrite
+1b82f  mov eax, ebp
+1b831  call 0x1c2d4 ; fclose
+1b836  jmp 0x1b84b
+1b838  add edx, 0x26
+1b83b  inc dword ptr [esp + 0xc]
+1b83f  cmp edx, 0x17c
+1b845  jl 0x1b712
+1b84b  add esp, 0x10
+1b84e  pop ebp
+1b84f  pop edi
+1b850  pop esi
+1b851  pop ecx
+1b852  pop ebx
+1b853  ret 
+
+; ==== 0x1b854 high_load_DE (176 bytes, near, nearest Dutch function rrrmenu:0x136eb:high_load 0.81)
+1b854  push ebx
+1b855  push ecx
+1b856  push edx
+1b857  push esi
+1b858  push edi
+1b859  push ebp
+1b85a  sub esp, 4
+1b85d  mov edx, 0x51b98 ; 0x51b98  'rb'
+1b862  mov eax, 0x51b89 ; 0x51b89  'RRRHIGH.DAT'
+1b867  call 0x1bb4f ; fopen
+1b86c  mov esi, eax
+1b86e  test eax, eax
+1b870  jne 0x1b910
+1b876  mov dword ptr [esp], 0xa
+1b87d  mov ebp, 0x754b0 ; 0x754b0 
+1b882  xor ecx, ecx
+1b884  call 0x2327c ; rand
+1b889  mov edx, eax
+1b88b  mov ebx, 3
+1b890  sar edx, 0x1f
+1b893  idiv ebx
+1b895  imul ebx, ecx, 0x26
+1b898  mov edi, ebp
+1b89a  mov esi, dword ptr [edx*4 + 0x5fef4] ; 0x5fef4 
+1b8a1  mov edx, dword ptr [esp]
+1b8a4  push edi
+1b8a5  mov al, byte ptr [esi]
+1b8a7  mov byte ptr [edi], al
+1b8a9  cmp al, 0
+1b8ab  je 0x1b8bd
+1b8ad  mov al, byte ptr [esi + 1]
+1b8b0  add esi, 2
+1b8b3  mov byte ptr [edi + 1], al
+1b8b6  add edi, 2
+1b8b9  cmp al, 0
+1b8bb  jne 0x1b8a5
+1b8bd  pop edi
+1b8be  mov dword ptr [ebx + 0x754ce], edx ; 0x754ce 
+1b8c4  call 0x2327c ; rand
+1b8c9  mov edx, eax
+1b8cb  mov esi, 6
+1b8d0  sar edx, 0x1f
+1b8d3  idiv esi
+1b8d5  add ebp, 0x26
+1b8d8  dec dword ptr [esp]
+1b8db  inc ecx
+1b8dc  mov dword ptr [ebx + 0x754d2], edx ; 0x754d2 
+1b8e2  cmp ecx, 0xa
+1b8e5  jl 0x1b884
+1b8e7  mov edi, 0x754b0 ; 0x754b0 
+1b8ec  mov esi, dword ptr [0x5fef4] ; 0x5fef4 
+1b8f2  push edi
+1b8f3  mov al, byte ptr [esi]
+1b8f5  mov byte ptr [edi], al
+1b8f7  cmp al, 0
+1b8f9  je 0x1b90b
+1b8fb  mov al, byte ptr [esi + 1]
+1b8fe  add esi, 2
+1b901  mov byte ptr [edi + 1], al
+
+; ==== 0x1b902 f_1b902 (60 bytes, new, nearest Dutch function rrr:0x1b880:? 0.54)
+1b902  inc edi
+1b903  add dword ptr [ebx + 0x3c02c7], eax
+1b909  jne 0x1b8f3
+1b90b  pop edi
+1b90c  xor edx, edx
+1b90e  jmp 0x1b932
+1b910  mov ebx, 0x17c
+1b915  mov edx, 1
+1b91a  mov ecx, eax
+1b91c  mov eax, 0x754b0 ; 0x754b0 
+1b921  call 0x1c0f9 ; fread
+1b926  mov eax, esi
+1b928  mov edx, 1
+1b92d  call 0x1c2d4 ; fclose
+1b932  mov eax, edx
+1b934  add esp, 4
+1b937  pop ebp
+1b938  pop edi
+1b939  pop esi
+1b93a  pop edx
+1b93b  pop ecx
+1b93c  pop ebx
+1b93d  ret 
+
+; ==== 0x1ba52 f_1ba52 (78 bytes, near, nearest Dutch function rrr:0x1ba2a:__doopen 0.67)
+1ba52  push esi
+1ba53  mov esi, eax
+1ba55  mov al, dl
+1ba57  mov edx, ecx
+1ba59  mov ecx, dword ptr [esp + 8]
+1ba5d  and byte ptr [ecx + 0xc], 0xfc
+1ba61  or dword ptr [ecx + 0xc], ebx
+1ba64  and eax, 0xff
+1ba69  call 0x284f8 ; tolower
+1ba6e  and eax, 0xff
+1ba73  cmp eax, 0x72
+1ba76  jne 0x1ba95
+1ba78  xor eax, eax
+1ba7a  test bl, 2
+1ba7d  je 0x1ba84
+1ba7f  mov eax, 2
+1ba84  test bl, 0x40
+1ba87  je 0x1ba8e
+1ba89  or ah, 2
+1ba8c  jmp 0x1ba91
+1ba8e  or ah, 1
+1ba91  push 0
+1ba93  jmp 0x1bac0
+1ba95  test bl, 1
+1ba98  setne al
+1ba9b  and eax, 0xff
+
+; ==== 0x1ba9c f_1ba9c (122 bytes, near, nearest Dutch function reken:0x1a2ef:? 0.74)
+1ba9c  inc dword ptr [eax]
+1ba9e  add byte ptr [eax], al
+1baa0  add eax, 0x21
+1baa3  test bl, 0x80
+1baa6  je 0x1baac
+1baa8  or al, 0x10
+1baaa  jmp 0x1baae
+1baac  or al, 0x40
+1baae  test bl, 0x40
+1bab1  je 0x1bab8
+1bab3  or ah, 2
+1bab6  jmp 0x1babb
+1bab8  or ah, 1
+1babb  push 0x180
+1bac0  push edx
+1bac1  push eax
+1bac2  push esi
+1bac3  call 0x2855e ; sopen
+1bac8  add esp, 0x10
+1bacb  mov dword ptr [ecx + 0x10], eax
+1bace  cmp dword ptr [ecx + 0x10], -1
+1bad2  jne 0x1bae1
+1bad4  mov eax, ecx
+1bad6  call 0x28852 ; reken_25cbc
+1badb  xor eax, eax
+1badd  pop esi
+1bade  ret 4
+1bae1  mov dword ptr [ecx + 4], 0
+1bae8  mov dword ptr [ecx + 8], 0
+1baef  mov dword ptr [ecx + 0x14], 0
+1baf6  test bl, 0x80
+1baf9  je 0x1bb09
+1bafb  mov ebx, 2
+1bb00  mov eax, ecx
+1bb02  xor edx, edx
+1bb04  call 0x288eb ; fseek
+1bb09  mov eax, ecx
+1bb0b  call 0x289e7 ; __chktty
+1bb10  mov eax, ecx
+1bb12  pop esi
+1bb13  ret 4
+
+; ==== 0x1eac9 f_1eac9 (244 bytes, near, nearest Dutch function rrr:0x1eaa9:? 0.77)
+1eac9  mov eax, dword ptr [0x7f9bc] ; 0x7f9bc 
+1eace  mov dword ptr [esi + eax + 0xc], 0
+1ead6  mov eax, dword ptr [0x7f9bc] ; 0x7f9bc 
+1eadb  mov dword ptr [esi + eax + 8], edx
+1eadf  mov edx, 0x7f9c4 ; 0x7f9c4 
+1eae4  mov ebx, dword ptr [0x7f9bc] ; 0x7f9bc 
+1eaea  mov eax, dword ptr [0x7f9b4] ; 0x7f9b4 
+1eaef  add ebx, esi
+1eaf1  add eax, ecx
+1eaf3  add ebx, 4
+1eaf6  call 0x1d8db ; load_wave_file
+1eafb  mov edx, eax
+1eafd  mov eax, dword ptr [0x7f9bc] ; 0x7f9bc 
+1eb02  mov dword ptr [esi + eax], edx
+1eb05  mov eax, edx
+1eb07  test eax, eax
+1eb09  jne 0x1eb38
+1eb0b  mov eax, dword ptr [0x7f9b4] ; 0x7f9b4 
+1eb10  dec dword ptr [ecx + eax + 0x14]
+1eb14  mov eax, dword ptr [0x7f9bc] ; 0x7f9bc 
+1eb19  mov dword ptr [esi + eax + 0xc], 1
+1eb21  mov eax, dword ptr [0x7f9bc] ; 0x7f9bc 
+1eb26  mov dword ptr [esi + eax + 8], 0xffffffff
+1eb2e  mov eax, 0x7d0
+1eb33  jmp 0x1ebb6
+1eb38  cmp byte ptr [esp + 4], 0
+1eb3d  je 0x1eb88
+1eb3f  mov eax, dword ptr [0x7f9bc] ; 0x7f9bc 
+1eb44  mov edx, dword ptr [esi + eax + 4]
+1eb48  mov eax, dword ptr [esi + eax]
+1eb4b  call 0x1cf49 ; busy_fx
+1eb50  test ax, ax
+1eb53  je 0x1eb88
+1eb55  mov eax, dword ptr [0x7f9bc] ; 0x7f9bc 
+1eb5a  mov eax, dword ptr [esi + eax]
+1eb5d  movzx dx, byte ptr [esp + 8]
+1eb63  call 0x1cf0f ; get_vol_fx2
+1eb68  cmp dx, ax
+1eb6b  jle 0x1ebb4
+1eb71  mov eax, dword ptr [0x7f9bc] ; 0x7f9bc 
+1eb76  movzx edx, byte ptr [esp + 8]
+1eb7b  mov eax, dword ptr [esi + eax]
+1eb7e  call 0x1ced3 ; set_vol_fx2
+1eb83  jmp 0x1ebb4
+1eb88  movzx eax, byte ptr [esp + 0x14]
+1eb8d  push eax
+1eb8e  movzx eax, byte ptr [esp + 4]
+1eb93  push eax
+1eb94  mov eax, dword ptr [0x7f9b4] ; 0x7f9b4 
+1eb99  movzx ecx, byte ptr [ecx + eax + 0x20]
+1eb9e  mov eax, dword ptr [0x7f9bc] ; 0x7f9bc 
+1eba3  movzx ebx, byte ptr [esp + 0x10]
+1eba8  mov edx, dword ptr [esi + eax + 4]
+1ebac  mov eax, dword ptr [esi + eax]
+1ebaf  call 0x1ccc2 ; add_stereo_fx
+1ebb4  xor eax, eax
+1ebb6  add esp, 0xc
+1ebb9  pop esi
+1ebba  ret 4
+
+; ==== 0x1fc6c load_xvga_map (319 bytes, near, nearest Dutch function rrr:0x1fc4c:load_xvga_map 0.95)
+1fc6c  push ebx
+1fc6d  push ecx
+1fc6e  push edx
+1fc6f  push esi
+1fc70  push edi
+1fc71  mov edi, eax
+1fc73  cmp word ptr [0x5ffba], 0 ; 0x5ffba 
+1fc7b  je 0x1fcae
+1fc7d  call 0x22c91 ; xvga_src_fopen
+1fc82  mov esi, eax
+1fc84  test eax, eax
+1fc86  jne 0x1fcca
+1fc88  push 0x52735 ; 0x52735  'Kaart bestand kon niet geopend worden.'
+1fc8d  push 0x32c
+1fc92  push 0x52297 ; 0x52297  'rctools.c'
+1fc97  push 0x5275c ; 0x5275c  '%s(%d) : %s'
+1fc9c  call 0x20671 ; message
+1fca1  mov eax, 0x3e8
+1fca6  add esp, 0x10
+1fca9  jmp 0x208cb
+1fcae  mov edx, 0x52768 ; 0x52768  'rb'
+1fcb3  call 0x1bb4f ; fopen
+1fcb8  mov esi, eax
+1fcba  test eax, eax
+1fcbc  jne 0x1fcca
+1fcbe  push 0x5276b ; 0x5276b  'Kaart bestand kon niet geopend worden.'
+1fcc3  push 0x331
+1fcc8  jmp 0x1fc92
+1fcca  cmp byte ptr [0x5ffbd], 0 ; 0x5ffbd 
+1fcd1  je 0x1fcd8
+1fcd3  call 0x1f716 ; DEALLOC_XVGA_MAP
+1fcd8  mov ebx, 1
+1fcdd  mov edx, 2
+1fce2  mov eax, 0x7fa44 ; 0x7fa44 
+1fce7  mov ecx, esi
+1fce9  call 0x1c0f9 ; fread
+1fcee  mov ebx, 1
+1fcf3  mov edx, 2
+1fcf8  mov eax, 0x7fa48 ; 0x7fa48 
+1fcfd  mov ecx, esi
+1fcff  call 0x1c0f9 ; fread
+1fd04  movsx edx, word ptr [0x7fa48] ; 0x7fa48 
+1fd0b  movsx eax, word ptr [0x7fa44] ; 0x7fa44 
+1fd12  call 0x1f6a0 ; alloc_xvga_map
+1fd17  test ax, ax
+1fd1a  je 0x1fd3f
+1fd1c  push 0x52792 ; 0x52792  'Niet genoeg geheugen voor kaart'
+1fd21  push 0x33d
+1fd26  push 0x52297 ; 0x52297  'rctools.c'
+1fd2b  push 0x5275c ; 0x5275c  '%s(%d) : %s'
+1fd30  call 0x20671 ; message
+1fd35  mov eax, 0x7d0
+1fd3a  jmp 0x1fca6
+1fd3f  mov ebx, dword ptr [0x7fa44] ; 0x7fa44 
+1fd45  imul ebx, dword ptr [0x7fa48] ; 0x7fa48 
+1fd4c  mov edx, 6
+1fd51  mov eax, dword ptr [0x5ffc4] ; 0x5ffc4 
+1fd56  mov ecx, esi
+1fd58  call 0x1c0f9 ; fread
+1fd5d  test byte ptr [esi + 0xc], 0x20
+1fd61  je 0x1fd82
+1fd63  push edi
+1fd64  push 0x344
+1fd69  push 0x52297 ; 0x52297  'rctools.c'
+1fd6e  push 0x527b2 ; 0x527b2  '%s(%d) : load xvga_map_images : read/write error <%s>'
+1fd73  call 0x1bea0 ; fatal_exit
+1fd78  mov eax, 0x3e9
+1fd7d  jmp 0x1fca6
+1fd82  cmp word ptr [0x5ffba], 0 ; 0x5ffba 
+1fd8a  jne 0x1fd93
+1fd8c  mov eax, esi
+1fd8e  call 0x1c2d4 ; fclose
+1fd93  xor eax, eax
+1fd95  jmp 0x208cb
+1fd9a  push ebx
+1fd9b  push ecx
+1fd9c  push edx
+1fd9d  push esi
+1fd9e  push edi
+1fd9f  mov edi, eax
+1fda1  cmp word ptr [0x5ffba], 0 ; 0x5ffba 
+1fda9  je 0x1fddc
+
+; ==== 0x20d10 f_20d10 (1 bytes, new, nearest Dutch function :0x0: 0.00)
+20d10  ret 
+
+; ==== 0x21600 f_21600 (125 bytes, near, nearest Dutch function rrr:0x215e0:? 0.62)
+21600  add byte ptr [eax], al
+21602  add byte ptr [eax], al
+21604  add byte ptr [eax], al
+21606  add byte ptr [eax], al
+21608  add byte ptr [eax], al
+2160a  add byte ptr [eax], al
+2160c  add byte ptr [eax], al
+2160e  add byte ptr [eax], al
+21610  dec ebx ; 0x2124b rrr_2122b
+21611  adc al, byte ptr [edx]
+21613  add byte ptr [ebx + 0x12], cl ; 0x2124b rrr_2122b
+21616  add al, byte ptr [eax]
+21618  aad 0x12 ; 0x212d5 rrr_212b5
+2161a  add al, byte ptr [eax]
+2161c  add byte ptr [eax], al
+2161e  add byte ptr [eax], al
+21620  je 0x21637 ; 0x21574 rrr_21554
+21622  add al, byte ptr [eax]
+21624  inc ebp ; 0x21345 rrr_21325
+21625  adc eax, dword ptr [edx]
+21627  add byte ptr [eax], al
+21629  add byte ptr [eax], al
+2162b  add al, al ; 0x213c0 rrr_213a0
+2162d  adc eax, dword ptr [edx]
+2162f  add byte ptr [eax], al
+21631  add byte ptr [eax], al
+21633  add byte ptr [esp + edx], bl ; 0x2141c rrr_213fc
+21636  add al, byte ptr [eax]
+21638  sbb al, 0x14 ; 0x2141c rrr_213fc
+2163a  add al, byte ptr [eax]
+2163c  sbb al, 0x14 ; 0x2141c rrr_213fc
+2163e  add al, byte ptr [eax]
+21640  sbb al, 0x14 ; 0x2141c rrr_213fc
+21642  add al, byte ptr [eax]
+21644  dec eax ; 0x21448 rrr_21428
+21645  adc al, 2
+21647  add byte ptr [eax + 0x14], cl ; 0x21448 rrr_21428
+2164a  add al, byte ptr [eax]
+2164c  add dl, byte ptr [0x15210002] ; 0x21502 rrr_214e2 ; 0x21521 rrr_21501
+21652  add al, byte ptr [eax]
+21654  and dword ptr [0x15210002], edx ; 0x21521 rrr_21501 ; 0x21521 rrr_21501
+2165a  add al, byte ptr [eax]
+2165c  and dword ptr [0x15420002], edx ; 0x21521 rrr_21501 ; 0x21542 rrr_21522
+21662  add al, byte ptr [eax]
+21664  inc edx ; 0x21542 rrr_21522
+21665  adc eax, 0x15420002 ; 0x21542 rrr_21522
+2166a  add al, byte ptr [eax]
+2166c  inc edx ; 0x21542 rrr_21522
+2166d  adc eax, 0x146f0002 ; 0x2146f rrr_2144f
+21672  add al, byte ptr [eax]
+21674  outsd dx, dword ptr [esi] ; 0x2146f rrr_2144f
+21675  adc al, 2
+21677  add byte ptr [ecx + 0x64b923d], al ; 0x64b92 
+
+; ==== 0x236bf load_pcx_file (492 bytes, near, nearest Dutch function rrr:0x2369f:load_pcx_file 0.97)
+236bf  push ebx
+236c0  push ecx
+236c1  push esi
+236c2  push edi
+236c3  push ebp
+236c4  sub esp, 0x304
+236ca  mov ebp, eax
+236cc  mov dword ptr [esp + 0x300], edx
+236d3  call 0x22c91 ; xvga_src_fopen
+236d8  mov edi, eax
+236da  mov esi, eax
+236dc  test eax, eax
+236de  jne 0x23702
+236e0  push ebp
+236e1  push 0x126
+236e6  push 0x533e4 ; 0x533e4  'rcpcx.c'
+236eb  push 0x53411 ; 0x53411  '%s(%d) : file <%s> could not open'
+236f0  call 0x1bea0 ; fatal_exit
+236f5  mov eax, 0x3e8
+236fa  add esp, 0x10
+236fd  jmp 0x23898
+23702  mov ebx, 1
+23707  mov edx, 0x80
+2370c  mov ecx, eax
+2370e  mov eax, 0x7fdb8 ; 0x7fdb8 
+23713  call 0x1c0f9 ; fread
+23718  test byte ptr [edi + 0xc], 0x20
+2371c  je 0x23755
+2371e  call 0x2a1b1 ; __get_errno_ptr__2a1b1
+23723  mov eax, dword ptr [eax]
+23725  push dword ptr [eax*4 + 0x6505c] ; 0x6505c 
+2372c  push ebp
+2372d  push 0x12f
+23732  push 0x533e4 ; 0x533e4  'rcpcx.c'
+23737  push 0x53433 ; 0x53433  '%s(%d) : file <%s> read/write error <%s>\n'
+2373c  call 0x1bea0 ; fatal_exit
+23741  add esp, 0x14
+23744  mov eax, edi
+23746  call 0x22e52 ; xvga_src_fclose
+2374b  mov eax, 0x3e9
+23750  jmp 0x23898
+23755  test byte ptr [esp + 0x300], 1
+2375d  je 0x237fe
+23763  cmp byte ptr [0x7fdb8], 0xa ; 0x7fdb8 
+2376a  jne 0x237fe
+23770  cmp byte ptr [0x7fdb9], 5 ; 0x7fdb9 
+23777  jne 0x237fe
+2377d  movsx eax, word ptr [0x7fdc0] ; 0x7fdc0 
+23784  movsx edx, word ptr [0x7fdbc] ; 0x7fdbc 
+2378b  sub eax, edx
+2378d  movsx edx, word ptr [0x7fdbe] ; 0x7fdbe 
+23794  mov dword ptr [0x8013c], eax ; 0x8013c 
+23799  movsx eax, word ptr [0x7fdc2] ; 0x7fdc2 
+237a0  sub eax, edx
+237a2  inc eax
+237a3  mov dword ptr [0x80138], eax ; 0x80138 
+237a8  movsx eax, word ptr [0x7fa62] ; 0x7fa62 
+237af  cmp eax, dword ptr [0x80138] ; 0x80138 
+237b5  jge 0x237bc
+237b7  mov dword ptr [0x80138], eax ; 0x80138 
+237bc  movsx eax, word ptr [0x7fa5e] ; 0x7fa5e 
+237c3  cmp eax, dword ptr [0x8013c] ; 0x8013c 
+237c9  jge 0x237d0
+237cb  mov dword ptr [0x8013c], eax ; 0x8013c 
+237d0  movsx eax, word ptr [0x7fdfa] ; 0x7fdfa 
+237d7  mov dword ptr [0x80140], eax ; 0x80140 
+237dc  cmp dword ptr [0x80df8], 0 ; 0x80df8 
+237e3  je 0x237ea
+237e5  call 0x297b0 ; set_bk_mouse
+237ea  push esi
+237eb  call 0x23522 ; UNPACK_PCX_FILE_SCREEN
+237f0  cmp dword ptr [0x80df8], 0 ; 0x80df8 
+237f7  je 0x237fe
+237f9  call 0x297e1 ; get_bk_mouse
+237fe  test byte ptr [esp + 0x300], 2
+23806  je 0x23860
+23808  mov ebx, 2
+2380d  mov edx, 0xfffffd00
+23812  mov eax, esi
+23814  call 0x22b78 ; xvga_src_fseek
+23819  mov ecx, esi
+2381b  mov ebx, 1
+23820  mov edx, 0x300
+23825  mov eax, esp
+23827  call 0x1c0f9 ; fread
+2382c  test byte ptr [esi + 0xc], 0x20
+23830  je 0x23849
+23832  push 0x14c
+23837  push 0x533e4 ; 0x533e4  'rcpcx.c'
+2383c  push 0x5345d ; 0x5345d  ' %s(%d) : error reading\n'
+23841  call 0x1bea0 ; fatal_exit
+23846  add esp, 0xc
+23849  xor eax, eax
+2384b  movzx edx, byte ptr [esp + eax]
+2384f  inc eax
+23850  sar edx, 2
+23853  mov byte ptr [eax + 0x7fe37], dl ; 0x7fe37 
+23859  cmp eax, 0x300
+2385e  jl 0x2384b
+23860  mov eax, dword ptr [esp + 0x300]
+23867  and eax, 6
+2386a  cmp eax, 6
+2386d  jne 0x23880
+2386f  mov edx, 0x100
+23874  mov eax, 0x7fe38 ; 0x7fe38 
+23879  xor ebx, ebx
+2387b  call 0x232b0 ; intro_1a1e5
+23880  test byte ptr [esp + 0x300], 8
+23888  je 0x2388f
+2388a  call 0x1f624 ; xvga_do_screen_update
+2388f  mov eax, esi
+23891  call 0x22e52 ; xvga_src_fclose
+23896  xor eax, eax
+23898  add esp, 0x304
+2389e  jmp 0x2345f
+238a3  push ecx
+238a4  push esi
+238a5  push edi
+238a6  push ebp
+238a7  sub esp, 8
+238aa  mov ecx, eax
+
+; ==== 0x26c3c f_26c3c (2 bytes, near, nearest Dutch function rrr:0x3c63f:IF@LOG2 0.67)
+26c3c  jmp 0x26cb4
+
+; ==== 0x27060 f_27060 (92 bytes, near, nearest Dutch function reken:0x2ab3b:? 0.70)
+27060  mov dword ptr [ebp - 0x1e], eax
+27063  push ds
+27064  mov ds, word ptr [0x61210] ; 0x61210 
+2706b  mov ecx, dword ptr [ebp - 0x18]
+2706e  mov edx, dword ptr [ebp - 0x10]
+27071  push edi
+27072  xor ah, ah
+27074  lodsb al, byte ptr [esi]
+27075  and al, 1
+27077  dec al
+27079  not al
+2707b  and al, dl
+2707d  or ah, al
+2707f  ror dl, 1
+27081  jb 0x27092
+27083  loop 0x27074
+27085  mov al, byte ptr es:[edi]
+27088  or dh, byte ptr [ebp - 0x1a]
+2708b  and al, dh
+2708d  or al, ah
+2708f  stosb byte ptr es:[edi], al
+27090  jmp 0x270a0
+27092  mov al, byte ptr es:[edi]
+27095  and al, dh
+27097  or al, ah
+27099  xor ah, ah
+2709b  mov dh, ah
+2709d  stosb byte ptr es:[edi], al
+2709e  loop 0x27074
+270a0  add esi, dword ptr [ebp - 0x14]
+270a3  pop edi
+270a4  cmp edi, dword ptr [ebp - 4]
+270a7  jae 0x270b9
+270a9  add di, 0x2000
+270ae  dec dword ptr [ebp - 0xa]
+270b1  jne 0x2706b
+270b3  pop ds
+270b4  jmp 0x275d6
+270b9  sub edi, dword ptr [ebp - 4]
+
+; ==== 0x270bb f_270bb (15 bytes, near, nearest Dutch function rrr:0x2709a:? 0.83)
+270bb  cld 
+270bc  add edi, dword ptr [ebp - 0x1e]
+270bf  dec dword ptr [ebp - 0xa]
+270c2  jne 0x2706b
+270c4  pop ds
+270c5  jmp 0x275d6
+
+; ==== 0x28a2b f_28a2b (1 bytes, new, nearest Dutch function :0x0: 0.00)
+28a2b  ret 
+
+; ==== 0x29192 f_29192 (122 bytes, new, nearest Dutch function intro:0x28eb3:? 0.36)
+29192  adc byte ptr [ebp - 0x72effffe], cl ; 0x28d10  ; 0x28d10 
+29198  add al, byte ptr [eax]
+2919a  adc byte ptr [ebp - 0x72effffe], cl ; 0x28d10  ; 0x28d10 
+291a0  add al, byte ptr [eax]
+291a2  xor eax, 0x3500028b ; 0x28b35 rrr_28b15 ; 0x28b35 rrr_28b15
+291a7  mov eax, dword ptr [edx]
+291a9  add byte ptr [0x1000028b], dh ; 0x28b35 rrr_28b15 ; 0x28d10 
+291af  lea eax, [edx]
+291b1  add byte ptr [edx + 0x35000291], cl ; 0x2918a  ; 0x28b35 rrr_28b15
+291b7  mov eax, dword ptr [edx]
+291b9  add byte ptr [edx + 0x3f000291], cl ; 0x2918a  ; 0x28b3f rrr_28b1f
+291bf  mov eax, dword ptr [edx]
+291c1  add byte ptr [edi], bh ; 0x28b3f rrr_28b1f
+291c3  mov eax, dword ptr [edx]
+291c5  add byte ptr [eax], dl ; 0x28d10 
+291c7  lea eax, [edx]
+291c9  add byte ptr [eax], dl ; 0x28d10 
+291cb  lea eax, [edx]
+291cd  add byte ptr [eax], dl ; 0x28d10 
+291cf  lea eax, [edx]
+291d1  add byte ptr [eax], dl ; 0x28d10 
+291d3  lea eax, [edx]
+291d5  add byte ptr [eax], dl ; 0x28d10 
+291d7  lea eax, [edx]
+291d9  add byte ptr [eax], dl ; 0x28d10 
+291db  lea eax, [edx]
+291dd  add byte ptr [eax], dl ; 0x28d10 
+291df  lea eax, [edx]
+291e1  add ch, ch ; 0x28bed rrr_28bcd
+291e3  mov eax, dword ptr [edx]
+291e5  add ch, ch ; 0x28bed rrr_28bcd
+291e7  mov eax, dword ptr [edx]
+291e9  add ch, ch ; 0x28bed rrr_28bcd
+291eb  mov eax, dword ptr [edx]
+291ed  add ch, ch ; 0x28bed rrr_28bcd
+291ef  mov eax, dword ptr [edx]
+291f1  add byte ptr [ebx - 0x6cfffd74], dl ; 0x28c93 rrr_28c73 ; 0x28c93 rrr_28c73
+291f7  mov word ptr [edx], es
+291f9  add byte ptr [ebx - 0x6cfffd74], dl ; 0x28c93 rrr_28c73 ; 0x28c93 rrr_28c73
+291ff  mov word ptr [edx], es
+29201  add byte ptr [ebx - 0x6cfffd74], dl ; 0x28c93 rrr_28c73 ; 0x28c93 rrr_28c73
+29207  mov word ptr [edx], es
+29209  add byte ptr [ebp - 0x73], dl
+
+; ==== 0x29ba4 f_29ba4 (1 bytes, new, nearest Dutch function :0x0: 0.00)
+29ba4  ret 
+
+; ==== 0x2ba1e f_2ba1e (3 bytes, new, nearest Dutch function rrr:0x10754:sound_ok 0.50)
+2ba1e  xor eax, eax
+2ba20  ret 
+
+; ==== 0x2ba8a f_2ba8a (1 bytes, new, nearest Dutch function :0x0: 0.00)
+2ba8a  ret 
+
+; ==== 0x2ba8b f_2ba8b (1 bytes, new, nearest Dutch function :0x0: 0.00)
+2ba8b  ret 
+
+; ==== 0x2bb7b f_2bb7b (1 bytes, new, nearest Dutch function :0x0: 0.00)
+2bb7b  ret 
+
+; ==== 0x2c816 f_2c816 (1 bytes, new, nearest Dutch function :0x0: 0.00)
+2c816  ret 
+
+; ==== 0x2dabf f_2dabf (50 bytes, new, nearest Dutch function rrrmenu:0x29e70:? 0.50)
+2dabf  fidivr dword ptr [ebx - 0x3890fffe] ; 0x2bbda  '¿%' ; 0x2c76f 
+2dac5  add al, byte ptr [eax]
+2dac7  push es ; 0x2bc06 
+2dac8  mov esp, 0xbc3f0002 ; 0x2bc3f 
+2dacd  add al, byte ptr [eax]
+2dacf  sub al, 0xbd ; 0x2bd2c 
+2dad1  add al, byte ptr [eax]
+2dad3  js 0x2da92 ; 0x2bd78 
+2dad5  add al, byte ptr [eax]
+2dad7  lds edi, ptr [ebp - 0x4103fffe] ; 0x2bdc5  ; 0x2befc 
+2dadd  add al, byte ptr [eax]
+2dadf  sub edi, dword ptr [edi - 0x40a3fffe] ; 0x2bf2b  ; 0x2bf5c  'èÒ\r'
+2dae5  add al, byte ptr [eax]
+2dae7  mov bh, 0xbf ; 0x2bfb7 
+2dae9  add al, byte ptr [eax]
+2daeb  xchg edx, eax ; 0x2c492  'èQ\t'
+2daec  les eax, ptr [edx]
+2daee  add byte ptr [edi], dl ; 0x2c317 
+2daf0  ret 
+
+; ==== 0x2dc76 f_2dc76 (120 bytes, near, nearest Dutch function rrrmenu:0x24796:? 0.74)
+2dc76  arpl bx, bx ; 0x2db63 rrr_2db43
+2dc78  add al, byte ptr [eax]
+2dc7a  arpl bx, bx ; 0x2db63 rrr_2db43
+2dc7c  add al, byte ptr [eax]
+2dc7e  arpl bx, bx ; 0x2db63 rrr_2db43
+2dc80  add al, byte ptr [eax]
+2dc82  arpl bx, bx ; 0x2db63 rrr_2db43
+2dc84  add al, byte ptr [eax]
+2dc86  jno 0x2dc63 ; 0x2db71 rrr_2db51
+2dc88  add al, byte ptr [eax]
+2dc8a  jno 0x2dc67 ; 0x2db71 rrr_2db51
+2dc8c  add al, byte ptr [eax]
+2dc8e  jno 0x2dc6b ; 0x2db71 rrr_2db51
+2dc90  add al, byte ptr [eax]
+2dc92  arpl bx, bx ; 0x2db63 rrr_2db43
+2dc94  add al, byte ptr [eax]
+2dc96  inc esi ; 0x2dc46 rrr_2dc26
+2dc97  fadd qword ptr [edx]
+2dc99  add byte ptr [ecx - 0x25], dh ; 0x2db71 rrr_2db51
+2dc9c  add al, byte ptr [eax]
+2dc9e  jo 0x2dc7c ; 0x2dc70 
+2dca0  add al, byte ptr [eax]
+2dca2  jno 0x2dc7f ; 0x2db71 rrr_2db51
+2dca4  add al, byte ptr [eax]
+2dca6  jno 0x2dc83 ; 0x2db71 rrr_2db51
+2dca8  add al, byte ptr [eax]
+2dcaa  mov ebx, ebx ; 0x2db8b rrr_2db6b
+2dcac  add al, byte ptr [eax]
+2dcae  mov ebx, ebx ; 0x2db8b rrr_2db6b
+2dcb0  add al, byte ptr [eax]
+2dcb2  mov ebx, ebx ; 0x2db8b rrr_2db6b
+2dcb4  add al, byte ptr [eax]
+2dcb6  mov ebx, ebx ; 0x2db8b rrr_2db6b
+2dcb8  add al, byte ptr [eax]
+2dcba  mov ebx, ebx ; 0x2db8b rrr_2db6b
+2dcbc  add al, byte ptr [eax]
+2dcbe  mov ebx, ebx ; 0x2db8b rrr_2db6b
+2dcc0  add al, byte ptr [eax]
+2dcc2  jno 0x2dc9f ; 0x2db71 rrr_2db51
+2dcc4  add al, byte ptr [eax]
+2dcc6  rcr bl, cl ; 0x2dbd2 rrr_2dbb2
+2dcc8  add al, byte ptr [eax]
+2dcca  rcr bl, cl ; 0x2dbd2 rrr_2dbb2
+2dccc  add al, byte ptr [eax]
+2dcce  rcr bl, cl ; 0x2dbd2 rrr_2dbb2
+2dcd0  add al, byte ptr [eax]
+2dcd2  rcr bl, cl ; 0x2dbd2 rrr_2dbb2
+2dcd4  add al, byte ptr [eax]
+2dcd6  in eax, 0xdb ; 0x2dbe5 rrr_2dbc5
+2dcd8  add al, byte ptr [eax]
+2dcda  in eax, 0xdb ; 0x2dbe5 rrr_2dbc5
+2dcdc  add al, byte ptr [eax]
+2dcde  in eax, 0xdb ; 0x2dbe5 rrr_2dbc5
+2dce0  add al, byte ptr [eax]
+2dce2  in eax, 0xdb ; 0x2dbe5 rrr_2dbc5
+2dce4  add al, byte ptr [eax]
+2dce6  or ah, bl ; 0x2dc08 rrr_2dbe8
+2dce8  add al, byte ptr [eax]
+2dcea  or ah, bl ; 0x2dc08 rrr_2dbe8
+2dcec  add al, byte ptr [eax]
+
+; ==== 0x2ef90 SMACKTOBUFFERRECT (649 bytes, near, nearest Dutch function rrr:0x2ef70:SMACKTOBUFFERRECT 0.99)
+2ef90  push esi
+2ef91  push edi
+2ef92  push ebp
+2ef93  sub esp, 0x18
+2ef96  mov ebp, dword ptr [esp + 0x28]
+2ef9a  mov esi, dword ptr [esp + 0x2c]
+2ef9e  test esi, esi
+2efa0  jne 0x2efa9
+2efa2  xor eax, eax
+2efa4  jmp 0x2f206
+2efa9  cmp dword ptr [0x65038], 0 ; 0x65038 
+2efb0  je 0x2efb8
+2efb2  call dword ptr [0x84ee4] ; 0x84ee4 
+2efb8  cmp dword ptr [esi + 0x3e4], 0
+2efbf  je 0x2efc6
+2efc1  cmp ebp, 2
+2efc4  jne 0x2efd1
+2efc6  xor eax, eax
+2efc8  add esp, 0x18
+2efcb  pop ebp
+2efcc  pop edi
+2efcd  pop esi
+2efce  ret 8
+2efd1  cmp dword ptr [esi + 0x468], 0
+2efd8  jne 0x2f00a
+2efda  call dword ptr [0x6bc00] ; 0x6bc00 
+2efe0  mov edi, dword ptr [esi + 0x464]
+2efe6  mov dword ptr [esi + 0x468], eax
+2efec  test edi, edi
+2efee  je 0x2f00a
+2eff0  mov ebx, dword ptr [esi + 0x484]
+2eff6  sub eax, edi
+2eff8  mov dword ptr [esi + 0x464], 0
+2f002  add ebx, eax
+2f004  mov dword ptr [esi + 0x484], ebx
+2f00a  cmp dword ptr [esi + 0x3e4], 1
+2f011  jne 0x2f082
+2f013  lea eax, [esi + 0x3e8]
+2f019  push eax
+2f01a  mov edi, dword ptr [esi + 0x3a0]
+2f020  push edi
+2f021  call 0x41340 ; SmackGetRect
+2f026  add esp, 8
+2f029  test al, al
+2f02b  jne 0x2f078
+2f02d  mov eax, dword ptr [esi + 0x68]
+2f030  mov dword ptr [esi + 0x3e4], 0
+2f03a  test eax, eax
+2f03c  je 0x2f206
+2f042  mov dword ptr [esi + 0x374], 0
+2f04c  mov dword ptr [esi + 0x378], 0
+2f056  mov dword ptr [esi + 0x37c], 0
+2f060  mov eax, 1
+2f065  mov dword ptr [esi + 0x380], 0
+2f06f  add esp, 0x18
+2f072  pop ebp
+2f073  pop edi
+2f074  pop esi
+2f075  ret 8
+2f078  mov dword ptr [esi + 0x3e4], 2
+2f082  lea ecx, [esi + 0x3e8]
+2f088  mov ebx, dword ptr [esi + 0x3e8]
+2f08e  mov eax, dword ptr [esi + 0x3ec]
+2f094  mov edi, dword ptr [esi + 0x3f0]
+2f09a  mov edx, dword ptr [esi + 0x3f4]
+2f0a0  mov dword ptr [esp + 0x10], eax
+2f0a4  add eax, edx
+2f0a6  add edi, ebx
+2f0a8  mov dword ptr [esp + 0x14], eax
+2f0ac  cmp ebp, 1
+2f0af  jne 0x2f0fd
+2f0b1  mov ebp, ecx
+2f0b3  push ebp
+2f0b4  mov ecx, dword ptr [esi + 0x3a0]
+2f0ba  push ecx
+2f0bb  call 0x41340 ; SmackGetRect
+2f0c0  add esp, 8
+2f0c3  test al, al
+2f0c5  je 0x2f1a1
+2f0cb  mov eax, dword ptr [esi + 0x3e8]
+2f0d1  cmp ebx, eax
+2f0d3  jbe 0x2f0d7
+2f0d5  mov ebx, eax
+2f0d7  mov eax, dword ptr [esi + 0x3e8]
+2f0dd  add eax, dword ptr [esi + 0x3f0]
+2f0e3  cmp eax, edi
+2f0e5  jbe 0x2f0e9
+2f0e7  mov edi, eax
+2f0e9  mov eax, dword ptr [esi + 0x3ec]
+2f0ef  mov ecx, dword ptr [esi + 0x3f4]
+2f0f5  add eax, ecx
+2f0f7  mov dword ptr [esp + 0x14], eax
+2f0fb  jmp 0x2f0b3
+2f0fd  mov edx, dword ptr [esi + 0x3f0]
+2f103  imul edx, dword ptr [esi + 0x3f4]
+2f10a  lea ebp, [edx*4]
+2f111  add ebp, edx
+2f113  mov dword ptr [esp + 0xc], ecx
+2f117  shr ebp, 2
+2f11a  mov edx, dword ptr [esp + 0xc]
+2f11e  push edx
+2f11f  mov ecx, dword ptr [esi + 0x3a0]
+2f125  push ecx
+2f126  call 0x41340 ; SmackGetRect
+2f12b  add esp, 8
+2f12e  test al, al
+2f130  je 0x2f1a1
+2f132  mov eax, dword ptr [esi + 0x3f0]
+2f138  imul eax, dword ptr [esi + 0x3f4]
+2f13f  lea eax, [eax + eax*4]
+2f142  shr eax, 2
+2f145  mov ecx, dword ptr [esi + 0x3e8]
+2f14b  add ebp, eax
+2f14d  cmp ebx, ecx
+2f14f  ja 0x2f153
+2f151  mov ecx, ebx
+2f153  mov eax, dword ptr [esi + 0x3e8]
+2f159  add eax, dword ptr [esi + 0x3f0]
+2f15f  cmp edi, eax
+2f161  jbe 0x2f165
+2f163  mov eax, edi
+2f165  mov edx, dword ptr [esi + 0x3ec]
+2f16b  add edx, dword ptr [esi + 0x3f4]
+2f171  mov dword ptr [esp], edx
+2f174  sub edx, dword ptr [esp + 0x10]
+2f178  mov dword ptr [esp + 4], edx
+2f17c  mov edx, eax
+2f17e  sub edx, ecx
+2f180  mov dword ptr [esp + 8], edx
+2f184  mov edx, dword ptr [esp + 4]
+2f188  imul edx, dword ptr [esp + 8]
+2f18d  cmp ebp, edx
+2f18f  jb 0x2f1ab
+2f191  mov edi, eax
+2f193  mov eax, dword ptr [esp]
+2f196  mov ebx, ecx
+2f198  mov dword ptr [esp + 0x14], eax
+2f19c  jmp 0x2f11a
+2f1a1  mov dword ptr [esi + 0x3e4], 0
+2f1ab  test byte ptr [esi + 0x386], 0x30
+2f1b2  je 0x2f1c8
+2f1b4  mov ebp, dword ptr [esp + 0x10]
+2f1b8  mov eax, dword ptr [esp + 0x14]
+2f1bc  add ebp, ebp
+2f1be  add eax, eax
+2f1c0  mov dword ptr [esp + 0x10], ebp
+2f1c4  mov dword ptr [esp + 0x14], eax
+2f1c8  mov eax, dword ptr [esi + 0x388]
+2f1ce  lea edx, [ebx + eax]
+2f1d1  mov eax, dword ptr [esi + 0x38c]
+2f1d7  mov dword ptr [esi + 0x374], edx
+2f1dd  mov edx, dword ptr [esp + 0x10]
+2f1e1  sub edi, ebx
+2f1e3  add edx, eax
+2f1e5  mov eax, dword ptr [esp + 0x14]
+2f1e9  mov dword ptr [esi + 0x378], edx
+2f1ef  mov edx, dword ptr [esp + 0x10]
+2f1f3  mov dword ptr [esi + 0x37c], edi
+2f1f9  sub eax, edx
+2f1fb  mov dword ptr [esi + 0x380], eax
+2f201  mov eax, 1
+2f206  add esp, 0x18
+2f209  pop ebp
+2f20a  pop edi
+2f20b  pop esi
+2f20c  ret 8
+2f20f  add byte ptr [ebx - 0x74fbdbbc], cl
+2f215  push esp
+2f216  and al, 8
+2f218  test edx, edx
+
+; ==== 0x2f360 f_2f360 (30 bytes, near, nearest Dutch function rrrmenu:0x21a51:? 0.70)
+2f360  mov esp, esi ; 0x2f489 rrr_2f469
+2f362  add al, byte ptr [eax]
+2f364  jecxz 0x2f35b ; 0x2f5e3 
+2f366  add al, byte ptr [eax]
+2f368  sal ah, 1 ; 0x2f4d0 rrr_2f4b0
+2f36a  add al, byte ptr [eax]
+2f36c  jecxz 0x2f363 ; 0x2f5e3 
+2f36e  add al, byte ptr [eax]
+2f370  xor dh, ch ; 0x2f532 rrr_2f512
+2f372  add al, byte ptr [eax]
+2f374  jecxz 0x2f36b ; 0x2f5e3 
+2f376  add al, byte ptr [eax]
+2f378  xor ch, 2 ; 0x2f582 rrr_2f562
+2f37b  add byte ptr [esi + 0x57], dl
+
+; ==== 0x33719 f_33719 (3 bytes, near, nearest Dutch function rrr:0x28a0c:_dosret0 0.67)
+33719  xor eax, eax
+3371b  ret 
+
+; ==== 0x33750 _sys_init_387_emulator_DE (75 bytes, near, nearest Dutch function rrr:0x3374c:_sys_init_387_emulator 0.85)
+33750  push ebx
+33751  push edx
+33752  mov edx, 0x36e20 ; 0x36e20 _EFG_Format
+33757  mov ebx, 0x36f69 ; 0x36f69 rrr_36f49
+3375c  mov dword ptr [0x6a0fc], edx ; 0x6a0fc 
+33762  mov dword ptr [0x6a100], ebx ; 0x6a100 
+33768  pop edx
+33769  pop ebx
+3376a  ret 
+3376b  add byte ptr [esi], al
+3376d  push ecx
+3376e  push ebx
+3376f  push edx
+33770  fninit 
+33772  push eax
+33773  fnstcw word ptr [esp]
+33776  pop eax
+33777  cmp ah, 3
+3377a  je 0x3377d
+3377c  inc ebp
+3377d  or ebp, ebp
+3377f  je 0x33786
+33781  call 0x3379c ; rrr_3377c
+33786  wait 
+33787  fninit 
+33789  fldcw word ptr [0x6c468] ; 0x6c468 
+3378f  fldz 
+33791  fldz 
+33793  fldz 
+33795  fldz 
+33797  pop edx
+33798  pop ebx
+33799  pop ecx
+3379a  pop es
+
+; ==== 0x34f12 f_34f12 (1 bytes, new, nearest Dutch function :0x0: 0.00)
+34f12  ret 
+
+; ==== 0x35162 set_extended_DE (396 bytes, near, nearest Dutch function rrr:0x35182:set_extended 0.84)
+35162  in al, dx ; 0x352ec 
+35163  push edx
+35164  add eax, dword ptr [eax]
+35166  rcl dword ptr [ecx + 3], 0 ; 0x351c1  '\x8b\x93µ'
+3516a  stc  ; 0x351f9  '\x8b\x93µ'
+3516b  push ecx
+3516c  add eax, dword ptr [eax]
+3516e  in al, dx ; 0x352ec 
+3516f  push edx
+35170  add eax, dword ptr [eax]
+35172  in al, dx ; 0x352ec 
+35173  push edx
+35174  add eax, dword ptr [eax]
+35176  pop es ; 0x35207  '\x8b\x93µ'
+35177  push edx
+35178  add eax, dword ptr [eax]
+3517a  adc eax, 0xec000352 ; 0x35215  'ö\x83µ' ; 0x352ec 
+3517f  push edx
+35180  add eax, dword ptr [eax]
+35182  in al, dx ; 0x352ec 
+35183  push edx
+35184  add eax, dword ptr [eax]
+35186  imul edx, dword ptr [edx + 3], 0x3528100 ; 0x35269  '\x8b\x9bµ' ; 0x35281  '\x8b\x93µ'
+3518d  add byte ptr [edi - 0x62fffcae], cl ; 0x3528f  '\x8b\x93µ' ; 0x3529d  '\x8b\x93µ'
+35193  push edx
+35194  add eax, dword ptr [eax]
+35196  mov dl, 0x52 ; 0x352b2 
+35198  add eax, dword ptr [eax]
+3519a  into  ; 0x352ce  '\x8b\x83µ'
+3519b  push edx
+3519c  add eax, dword ptr [eax]
+3519e  in al, dx ; 0x352ec 
+3519f  push edx
+351a0  add eax, dword ptr [eax]
+351a2  push ebx
+351a3  mov ebx, eax
+351a5  mov eax, edx
+351a7  mov edx, dword ptr [ebx + 0xb5]
+351ad  sar edx, 4
+351b0  cmp edx, 0xf
+351b3  ja 0x352ec
+351b9  jmp dword ptr cs:[edx*4 + 0x35162] ; 0x35162 set_extended_DE
+351c1  mov edx, dword ptr [ebx + 0xb5]
+351c7  and edx, 0xf
+351ca  add dword ptr [eax + 0x18], edx
+351cd  cmp dword ptr [eax + 0x18], 0xd60
+351d4  jge 0x351eb
+351d6  mov edx, dword ptr [eax + 0x18]
+351d9  mov dword ptr [eax + 0x18], edx
+351dc  cmp edx, 0x1c
+351df  jle 0x351f2
+351e1  mov dword ptr [eax + 0x18], edx
+351e4  call 0x2a61b ; set_current_pitch
+351e9  pop ebx
+351ea  ret 
+351eb  mov edx, 0xd60
+351f0  jmp 0x351d9
+351f2  mov edx, 0x1c
+351f7  jmp 0x351e1
+351f9  mov edx, dword ptr [ebx + 0xb5]
+351ff  and edx, 0xf
+35202  sub dword ptr [eax + 0x18], edx
+35205  jmp 0x351cd
+35207  mov edx, dword ptr [ebx + 0xb5]
+3520d  and edx, 0xf
+35210  mov dword ptr [eax + 0x10], edx
+35213  pop ebx
+35214  ret 
+35215  test byte ptr [ebx + 0xb5], 0xf
+3521c  jne 0x35233
+3521e  movsx eax, word ptr [ebx]
+35221  mov dword ptr [ebx + 0xb9], eax
+35227  movsx eax, word ptr [ebx + 2]
+3522b  mov dword ptr [ebx + 0xbd], eax
+35231  pop ebx
+35232  ret 
+35233  cmp dword ptr [ebx + 0xc1], 0
+3523a  jne 0x3524d
+3523c  mov eax, dword ptr [ebx + 0xb5]
+35242  and eax, 0xf
+35245  mov dword ptr [ebx + 0xc1], eax
+3524b  jmp 0x35253
+3524d  dec dword ptr [ebx + 0xc1]
+35253  cmp dword ptr [ebx + 0xc1], 0
+3525a  jle 0x352ec
+35260  or byte ptr [ebx + 0x99], 8
+35267  pop ebx
+35268  ret 
+35269  mov ebx, dword ptr [ebx + 0xb5]
+3526f  and ebx, 0xf
+35272  mov dword ptr [eax + 0x58], 0x35104 ; 0x35104 do_retrig 'SQR\x89ÁÿHT\x83xT'
+35279  mov dword ptr [eax + 0x50], ebx
+3527c  mov dword ptr [eax + 0x54], ebx
+3527f  pop ebx
+35280  ret 
+35281  mov edx, dword ptr [ebx + 0xb5]
+35287  and edx, 0xf
+3528a  add dword ptr [eax + 0x14], edx
+3528d  pop ebx
+3528e  ret 
+3528f  mov edx, dword ptr [ebx + 0xb5]
+35295  and edx, 0xf
+35298  sub dword ptr [eax + 0x14], edx
+3529b  pop ebx
+3529c  ret 
+3529d  mov edx, dword ptr [ebx + 0xb5]
+352a3  and edx, 0xf
+352a6  mov dword ptr [eax + 0x58], 0x3514b ; 0x3514b do_cut 'R\x83xP'
+352ad  mov dword ptr [eax + 0x50], edx
+352b0  pop ebx
+352b1  ret 
+352b2  mov dword ptr [eax + 4], 0
+352b9  mov ebx, dword ptr [ebx + 0xb5]
+352bf  and ebx, 0xf
+352c2  mov dword ptr [eax + 0x58], 0x35127 ; 0x35127 do_latestart 'SQR\x89ÁÿHT\x83xT'
+352c9  mov dword ptr [eax + 0x54], ebx
+352cc  pop ebx
+352cd  ret 
+352ce  mov eax, dword ptr [ebx + 0xb5]
+352d4  and eax, 0xf
+352d7  inc eax
+352d8  imul eax, dword ptr [ebx + 0x91]
+352df  or byte ptr [ebx + 0x99], 0x10
+352e6  sub dword ptr [ebx + 0x8d], eax
+352ec  pop ebx
+352ed  ret 
+
+; ==== 0x35ee0 f_35ee0 (1 bytes, new, nearest Dutch function :0x0: 0.00)
+35ee0  ret 
+
+; ==== 0x364a9 f_364a9 (54 bytes, near, nearest Dutch function rrr:0x36489:_gmtime 0.77)
+364a9  push ebx
+364aa  push ecx
+364ab  mov dword ptr [edx + 0x20], 0
+364b2  mov ecx, edx
+364b4  mov eax, dword ptr [eax]
+364b6  xor ebx, ebx
+364b8  mov edx, eax
+364ba  mov eax, 0x63df
+364bf  call 0x36394 ; __brktime
+364c4  pop ecx
+364c5  pop ebx
+364c6  ret 
+364c7  push edx
+364c8  mov edx, 0x84f10 ; 0x84f10 
+364cd  call 0x364a9 ; f_364a9
+364d2  pop edx
+364d3  ret 
+364d4  push ebx
+364d5  push ecx
+364d6  push edx
+364d7  mov edx, eax
+364d9  mov eax, dword ptr [0x6c3da] ; 0x6c3da 
+364de  mov cl, byte ptr [0x6c3da] ; 0x6c3da 
+
+; ==== 0x36bc8 f_36bc8 (50 bytes, new, nearest Dutch function rrr:0x36ba8:verify_pentium_fdiv_bug 0.55)
+36bc8  sub esp, 0x10
+36bcb  mov dword ptr [esp + 8], 0xc0000000
+36bd3  mov dword ptr [esp + 0xc], 0x4150017e
+36bdb  mov dword ptr [esp], 0x80000000
+36be2  mov dword ptr [esp + 4], 0x4147ffff
+36bea  xor eax, eax
+36bec  mov al, byte ptr [0x60215] ; 0x60215 
+36bf1  cmp eax, 3
+36bf4  jl 0x36c19
+36bf6  fld qword ptr [esp + 8]
+
+; ==== 0x36bfa f_36bfa (35 bytes, near, nearest Dutch function rrr:0x36ba8:verify_pentium_fdiv_bug 0.72)
+36bfa  fld st(0)
+36bfc  fld qword ptr [esp]
+36bff  fxch st(1)
+36c01  fdiv st(1)
+36c03  fmulp st(1)
+36c05  fsubp st(1)
+36c07  fcomp qword ptr [0x54f9c] ; 0x54f9c  ':\x8c0â\x8eyE>RATIONAL DOS/4G'
+36c0d  fnstsw ax
+36c0f  sahf 
+36c10  jbe 0x36c19
+36c12  or byte ptr [0x6a0ac], 1 ; 0x6a0ac 
+36c19  add esp, 0x10
+36c1c  ret 
+
+; ==== 0x36fd2 f_36fd2 (3 bytes, new, nearest Dutch function :0x0: 0.00)
+36fd2  cld 
+36fd3  inc dword ptr [ecx]
+
+; ==== 0x371f0 f_371f0 (257 bytes, new, nearest Dutch function rrrmenu:0x288e9:? 0.24)
+371f0  ljmp 0x37f:0x8c00037e ; 0x37eea  ; 0x37f8c 
+371f7  add byte ptr [eax - 0x47fffc82], bh ; 0x37eb8  ; 0x37eb8 
+371fd  jle 0x37202
+371ff  add byte ptr [ebp + 0x1b000385], bl ; 0x3859d  ; 0x3861b 
+37205  xchg byte ptr [ebx], al
+37207  add byte ptr [esi + 0x1b000386], dh ; 0x386b6  ; 0x3861b 
+3720d  xchg byte ptr [ebx], al
+3720f  add bh, bh ; 0x37eff 
+37211  jle 0x37216
+37213  add ah, dl ; 0x37fd4 
+37215  jg 0x3721a
+37217  add byte ptr [eax - 0x47fffc82], bh ; 0x37eb8  ; 0x37eb8 
+3721d  jle 0x37222
+3721f  add byte ptr [edx - 0x2bfffc7b], dh ; 0x385b2  ; 0x37fd4 
+37225  jg 0x3722a
+37227  add byte ptr [ecx], al ; 0x38701 
+37229  xchg dword ptr [ebx], eax
+3722b  add ah, dl ; 0x37fd4 
+3722d  jg 0x37232
+3722f  add byte ptr [edi + edi*2], dl ; 0x37f14 
+37232  add eax, dword ptr [eax]
+37234  mov ebp, 0xb800037e ; 0x37ebd  ; 0x37eb8 
+37239  jle 0x3723e
+3723b  add byte ptr [eax + 0x1400037e], bh ; 0x37eb8  ; 0x37f14 
+37241  jg 0x37246
+37243  add byte ptr [edx], bh ; 0x3863a 
+37245  xchg byte ptr [ebx], al
+37247  add byte ptr [eax + 0x3a00037e], bh ; 0x37eb8  ; 0x3863a 
+3724d  xchg byte ptr [ebx], al
+3724f  add byte ptr [esi], ah ; 0x37f26 
+37251  jg 0x37256
+37253  add byte ptr [edx - 0x47fffc7a], cl ; 0x3868a  ; 0x37eb8 
+37259  jle 0x3725e
+3725b  add byte ptr [eax + 0x2600037e], bh ; 0x37eb8  ; 0x37f26 
+37261  jg 0x37266
+37263  add byte ptr [edx + 0x4c000386], cl ; 0x3868a  ; 0x3874c 
+37269  xchg dword ptr [ebx], eax
+3726b  add byte ptr [edx + 0x38000386], cl ; 0x3868a  ; 0x37f38 
+37271  jg 0x37276
+37273  add ah, bh ; 0x37ffc 
+37275  jg 0x3727a
+37277  add byte ptr [eax + 0x4300037e], bh ; 0x37eb8  ; 0x38543 
+3727d  test dword ptr [ebx], eax
+3727f  add bh, al ; 0x385c7 
+37281  test dword ptr [ebx], eax
+37283  add byte ptr [esi - 0x7a], ah ; 0x38666 
+37286  add eax, dword ptr [eax]
+37288  aad 0x87 ; 0x387d5 
+3728a  add eax, dword ptr [eax]
+3728c  add dword ptr [ecx + 0x7f4d0003], ecx ; 0x38901  ; 0x37f4d 
+37292  add eax, dword ptr [eax]
+37294  jge 0x37216 ; 0x3807d 
+37296  add eax, dword ptr [eax]
+37298  mov edx, 0xb8000384 ; 0x384ba  ; 0x37eb8 
+3729d  jle 0x372a2
+3729f  add ah, bl ; 0x385dc 
+372a1  test dword ptr [ebx], eax
+372a3  add byte ptr [eax - 0x7a], bh ; 0x38678 
+372a6  add eax, dword ptr [eax]
+372a8  and byte ptr [eax + 0x7eb80003], cl ; 0x38820  ; 0x37eb8 
+372ae  add eax, dword ptr [eax]
+372b0  bound edi, qword ptr [edi + 3] ; 0x37f62 
+372b3  add byte ptr [eax - 0x47fffc7e], bl ; 0x38298  ; 0x37eb8 
+372b9  jle 0x372be
+372bb  add byte ptr [eax - 0xefffc82], bh ; 0x37eb8  ; 0x385f1 
+372c1  test dword ptr [ebx], eax
+372c3  add byte ptr [eax + 0x6b00037e], bh ; 0x37eb8  ; 0x3886b 
+372c9  mov byte ptr [ebx], al
+372cb  add byte ptr [eax + 0x7700037e], bh ; 0x37eb8  ; 0x37f77 
+372d1  jg 0x372d6
+372d3  add byte ptr [edx - 0x47fffc7d], ah ; 0x383a2  ; 0x37eb8 
+372d9  jle 0x372de
+372db  add byte ptr [eax + 0x600037e], bh ; 0x37eb8  ; 0x38606 
+372e1  xchg byte ptr [ebx], al
+372e3  add byte ptr [eax - 0x49fffc82], bh ; 0x37eb8  ; 0x388b6 
+372e9  mov byte ptr [ebx], al
+372eb  add byte ptr [eax - 0x4fffc82], bh ; 0x37eb8 
+
+; ==== 0x37ec5 rrr_37ea5 (416 bytes, near, nearest Dutch function rrr:0x37ea5:? 0.98)
+37ec5  in eax, 0x7e ; 0x37ee5 
+37ec7  add eax, dword ptr [eax]
+37ec9  mov eax, 0xb800037e ; 0x37eb8  ; 0x37eb8 
+37ece  jle 0x37ed3
+37ed0  add byte ptr [eax - 0x47fffc82], bh ; 0x37eb8  ; 0x37eb8 
+37ed6  jle 0x37edb
+37ed8  add byte ptr [eax - 0x47fffc82], bh ; 0x37eb8  ; 0x37eb8 
+37ede  jle 0x37ee3
+37ee0  add byte ptr [eax - 0x16fffc82], bh ; 0x37eb8 
+37ee6  lcall 0x2f44, 0x8dfffff4
+37eed  sbb al, 0x8d
+37eef  push esp
+37ef0  sbb al, 0x8d
+37ef3  pop esp
+37ef4  das 
+37ef5  sbb al, 0xe8
+37ef7  lodsd eax, dword ptr [esi]
+37ef8  or eax, dword ptr [eax]
+37efa  add byte ptr [esi], bh
+37efc  jmp dword ptr [ebp + 0x76]
+37eff  lea eax, [edi + ebp + 0x1c]
+37f03  lea edx, [esi + ebp + 0x1c]
+37f07  lea ebx, [edi + ebp + 0x1c]
+37f0b  call 0x38edc ; rrr_38a88__38edc
+37f10  notrack jmp dword ptr ds:[ebp + 0x76]
+37f14  lea eax, [edi + ebp + 0x1c]
+37f18  lea edx, [esi + ebp + 0x1c]
+37f1c  call 0x38c6e ; rrr_38c4e
+37f21  jmp 0x37578
+37f26  lea eax, [edi + ebp + 0x1c]
+37f2a  lea edx, [esi + ebp + 0x1c]
+37f2e  call 0x38c6e ; rrr_38c4e
+37f33  jmp 0x37526
+37f38  lea eax, [edi + ebp + 0x1c]
+37f3c  lea edx, [esi + ebp + 0x1c]
+37f40  lea ebx, [edi + ebp + 0x1c]
+37f44  call 0x38a9a ; rrr_38a7a
+37f49  notrack jmp dword ptr ds:[ebp + 0x76]
+37f4d  lea eax, [esi + ebp + 0x1c]
+37f51  lea edx, [edi + ebp + 0x1c]
+37f55  lea ebx, [edi + ebp + 0x1c]
+37f59  call 0x38a9a ; rrr_38a7a
+37f5e  notrack jmp dword ptr ds:[ebp + 0x76]
+37f62  lea eax, [edi + ebp + 0x1c]
+37f66  lea edx, [esi + ebp + 0x1c]
+37f6a  lea ebx, [edi + ebp + 0x1c]
+37f6e  call 0x38d07 ; rrr_38a88__38d07
+37f73  notrack jmp dword ptr ds:[ebp + 0x76]
+37f77  lea eax, [esi + ebp + 0x1c]
+37f7b  lea edx, [edi + ebp + 0x1c]
+37f7f  lea ebx, [edi + ebp + 0x1c]
+37f83  call 0x38d07 ; rrr_38a88__38d07
+37f88  notrack jmp dword ptr ds:[ebp + 0x76]
+37f8c  movzx edi, word ptr cs:[edi + 0x36f84] ; 0x36f84 
+37f94  mov bx, word ptr cs:[edi + 0x36f86] ; 0x36f86 rrr_36f66
+37f9c  and word ptr ds:[ebp + 4], 0xc7ff
+37fa3  or word ptr ds:[ebp + 4], bx
+37fa8  mov bx, word ptr cs:[edi + 0x36fd2] ; 0x36fd2 f_36fd2
+37fb0  and word ptr ds:[ebp + 8], bx
+37fb5  mov eax, dword ptr [esi + ebp + 0x1c]
+37fb9  mov dword ptr [edi + ebp + 0x1c], eax
+37fbd  mov eax, dword ptr [esi + ebp + 0x20]
+37fc1  mov dword ptr [edi + ebp + 0x20], eax
+37fc5  mov ax, word ptr [esi + ebp + 0x24]
+37fca  mov word ptr [edi + ebp + 0x24], ax
+37fcf  jmp 0x37384
+37fd4  lea ebx, [edi + ebp + 0x1c]
+37fd8  lea esi, [esi + ebp + 0x1c]
+37fdc  mov eax, dword ptr [esi]
+37fde  xchg dword ptr [ebx], eax
+37fe0  mov dword ptr [esi], eax
+37fe2  mov eax, dword ptr [esi + 4]
+37fe5  xchg dword ptr [ebx + 4], eax
+37fe8  mov dword ptr [esi + 4], eax
+37feb  mov ax, word ptr [esi + 8]
+37fef  xchg word ptr [ebx + 8], ax
+37ff3  mov word ptr [esi + 8], ax
+37ff7  jmp 0x37384
+37ffc  jmp dword ptr cs:[ebx*4 + 0x38004] ; 0x38004 
+38004  and al, 0x80 ; 0x38024 
+38006  add eax, dword ptr [eax]
+38008  xor dword ptr [eax + 0x7eb80003], eax ; 0x38031  ; 0x37eb8 
+3800e  add eax, dword ptr [eax]
+38010  mov eax, 0x3e00037e ; 0x37eb8  ; 0x3803e 
+38015  add byte ptr [ebx], 0
+38018  outsd dx, dword ptr [esi] ; 0x3806f 
+38019  add byte ptr [ebx], 0
+3801c  mov eax, 0xb800037e ; 0x37eb8  ; 0x37eb8 
+38021  jle 0x38026
+38023  add byte ptr [ebp - 0x7fe3d0bc], cl
+38029  jo 0x38034
+3802b  sub cl, 0x53
+3802e  db f3
+3802f  db ff
+38030  dec dword ptr [ebp - 0x7fe3d0bc]
+38036  pushal 
+38037  or dword ptr [edi - 0x17], edi
+3803a  inc esi
+3803b  db f3
+3803c  db ff
+3803d  jmp ptr [esi]
+3803f  mov eax, dword ptr [0x36f78] ; 0x36f78 #
+38044  mov dword ptr ds:[ebp + 0x6c], eax
+38048  mov eax, dword ptr cs:[0x36f7c] ; 0x36f7c 
+3804e  mov dword ptr ds:[ebp + 0x70], eax
+38052  mov ax, word ptr cs:[0x36f80] ; 0x36f80 
+38059  mov word ptr ds:[ebp + 0x74], ax
+3805e  lea eax, [edi + ebp + 0x1c]
+38062  lea edx, [ebp + 0x6c]
+
+; ==== 0x38085 rrr_38065 (539 bytes, near, nearest Dutch function rrr:0x38065:? 0.97)
+38085  movsd dword ptr es:[edi], dword ptr [esi] ; 0x380a5 
+38086  add byte ptr [ebx], 0
+38089  call 0x2d03840e ; ?
+3808e  add dword ptr [ebx], 0x3817200 ; 0x38172 
+38094  add byte ptr [edi - 0x3fffc7f], dh ; 0x381b7  ; 0x381fc 
+3809a  add dword ptr [ebx], 0x3824100 ; 0x38241 
+380a0  add byte ptr [eax + 0x2e00037e], bh ; 0x37eb8 
+380a6  movzx edi, word ptr [edi + 0x36f84] ; 0x36f84 
+380ad  mov bx, word ptr cs:[edi + 0x36f86] ; 0x36f86 rrr_36f66
+380b5  and word ptr ds:[ebp + 4], 0xc7ff
+380bc  or word ptr ds:[ebp + 4], bx
+380c1  mov bx, word ptr cs:[edi + 0x36fd2] ; 0x36fd2 f_36fd2
+380c9  and word ptr ds:[ebp + 8], bx
+380ce  lea esi, [edi + ebp + 0x1c]
+380d2  sub eax, eax
+380d4  mov dword ptr [esi], eax
+380d6  mov dword ptr [esi + 4], 0x80000000
+380dd  mov word ptr [esi + 8], 0x3fff
+380e3  jmp 0x37384
+380e8  movzx edi, word ptr cs:[edi + 0x36f84] ; 0x36f84 
+380f0  mov bx, word ptr cs:[edi + 0x36f86] ; 0x36f86 rrr_36f66
+380f8  and word ptr ds:[ebp + 4], 0xc7ff
+380ff  or word ptr ds:[ebp + 4], bx
+38104  mov bx, word ptr cs:[edi + 0x36fd2] ; 0x36fd2 f_36fd2
+3810c  and word ptr ds:[ebp + 8], bx
+38111  lea esi, [edi + ebp + 0x1c]
+38115  mov dword ptr [esi], 0xcd1b8afe
+3811b  mov dword ptr [esi + 4], 0xd49a784b
+38122  mov word ptr [esi + 8], 0x4000
+38128  jmp 0x37384
+3812d  movzx edi, word ptr cs:[edi + 0x36f84] ; 0x36f84 
+38135  mov bx, word ptr cs:[edi + 0x36f86] ; 0x36f86 rrr_36f66
+3813d  and word ptr ds:[ebp + 4], 0xc7ff
+38144  or word ptr ds:[ebp + 4], bx
+38149  mov bx, word ptr cs:[edi + 0x36fd2] ; 0x36fd2 f_36fd2
+38151  and word ptr ds:[ebp + 8], bx
+38156  lea esi, [edi + ebp + 0x1c]
+3815a  mov dword ptr [esi], 0x5c17f0bc
+38160  mov dword ptr [esi + 4], 0xb8aa3b29
+38167  mov word ptr [esi + 8], 0x3fff
+3816d  jmp 0x37384
+38172  movzx edi, word ptr cs:[edi + 0x36f84] ; 0x36f84 
+3817a  mov bx, word ptr cs:[edi + 0x36f86] ; 0x36f86 rrr_36f66
+38182  and word ptr ds:[ebp + 4], 0xc7ff
+38189  or word ptr ds:[ebp + 4], bx
+3818e  mov bx, word ptr cs:[edi + 0x36fd2] ; 0x36fd2 f_36fd2
+38196  and word ptr ds:[ebp + 8], bx
+3819b  lea esi, [edi + ebp + 0x1c]
+3819f  mov dword ptr [esi], 0x2168c235
+381a5  mov dword ptr [esi + 4], 0xc900daa2
+381ac  mov word ptr [esi + 8], 0x4000
+381b2  jmp 0x37384
+381b7  movzx edi, word ptr cs:[edi + 0x36f84] ; 0x36f84 
+381bf  mov bx, word ptr cs:[edi + 0x36f86] ; 0x36f86 rrr_36f66
+381c7  and word ptr ds:[ebp + 4], 0xc7ff
+381ce  or word ptr ds:[ebp + 4], bx
+381d3  mov bx, word ptr cs:[edi + 0x36fd2] ; 0x36fd2 f_36fd2
+381db  and word ptr ds:[ebp + 8], bx
+381e0  lea esi, [edi + ebp + 0x1c]
+381e4  mov dword ptr [esi], 0xfbcff799
+381ea  mov dword ptr [esi + 4], 0x9a209a84
+381f1  mov word ptr [esi + 8], 0x3ffd
+381f7  jmp 0x37384
+381fc  movzx edi, word ptr cs:[edi + 0x36f84] ; 0x36f84 
+38204  mov bx, word ptr cs:[edi + 0x36f86] ; 0x36f86 rrr_36f66
+3820c  and word ptr ds:[ebp + 4], 0xc7ff
+38213  or word ptr ds:[ebp + 4], bx
+38218  mov bx, word ptr cs:[edi + 0x36fd2] ; 0x36fd2 f_36fd2
+38220  and word ptr ds:[ebp + 8], bx
+38225  lea esi, [edi + ebp + 0x1c]
+38229  mov dword ptr [esi], 0xd1cf79ac
+3822f  mov dword ptr [esi + 4], 0xb17217f7
+38236  mov word ptr [esi + 8], 0x3ffe
+3823c  jmp 0x37384
+38241  movzx edi, word ptr cs:[edi + 0x36f84] ; 0x36f84 
+38249  mov bx, word ptr cs:[edi + 0x36f86] ; 0x36f86 rrr_36f66
+38251  and word ptr ds:[ebp + 4], 0xc7ff
+38258  or word ptr ds:[ebp + 4], bx
+3825d  mov bx, word ptr cs:[edi + 0x36fd2] ; 0x36fd2 f_36fd2
+38265  and word ptr ds:[ebp + 8], bx
+3826a  lea esi, [edi + ebp + 0x1c]
+3826e  sub eax, eax
+38270  mov dword ptr [esi], eax
+38272  mov dword ptr [esi + 4], eax
+38275  mov word ptr [esi + 8], ax
+38279  mov bx, word ptr cs:[edi + 0x36fd2] ; 0x36fd2 f_36fd2
+38281  and word ptr ds:[ebp + 8], bx
+38286  mov bx, word ptr cs:[edi + 0x36fd4] ; 0x36fd4 rrr_36fb4
+3828e  or word ptr ds:[ebp + 8], bx
+38293  jmp 0x37384
+38298  jmp dword ptr cs:[ebx*4 + 0x382a0] ; 0x382a0 f_382a0
+
+; ==== 0x382a0 f_382a0 (266 bytes, near, nearest Dutch function reken:0x325f8:? 0.84)
+382a0  rol byte ptr [edx - 0x7d32fffd], 3 ; 0x382c0  ; 0x382cd 
+382a7  add byte ptr [ebx + eax*4], dl ; 0x38314 
+382aa  add eax, dword ptr [eax]
+382ac  sub dword ptr [ecx - 0x768dfffd], ecx ; 0x38929  ; 0x38972 
+382b2  add eax, dword ptr [eax]
+382b4  xlatb  ; 0x389d7 
+382b5  mov dword ptr [ebx], eax
+382b7  add byte ptr [eax - 0x7d], ah ; 0x38360 
+382ba  add eax, dword ptr [eax]
+382bc  add dword ptr [ebx + 0x448d0003], 0x7be81c2f ; 0x38381 
+382c6  sbb eax, dword ptr [eax]
+382c8  add byte ptr [esi], bh
+382ca  jmp dword ptr [ebp + 0x76]
+382cd  lea eax, [edi + ebp + 0x1c]
+382d1  mov bx, word ptr cs:[edi + 0x36fd2] ; 0x36fd2 f_36fd2
+382d9  and word ptr ds:[ebp + 8], bx
+382de  mov bx, word ptr cs:[edi + 0x36fda] ; 0x36fda 
+382e6  or word ptr ds:[ebp + 8], bx
+382eb  movzx edi, word ptr cs:[edi + 0x36f82] ; 0x36f82 
+382f3  mov bx, word ptr cs:[edi + 0x36f86] ; 0x36f86 rrr_36f66
+382fb  and word ptr ds:[ebp + 4], 0xc7ff
+38302  or word ptr ds:[ebp + 4], bx
+38307  lea edx, [edi + ebp + 0x1c]
+3830b  call 0x39925 ; rrr_39905
+38310  notrack jmp dword ptr ds:[ebp + 0x76]
+38314  lea eax, [edi + ebp + 0x1c]
+38318  call 0x39e0e ; rrr_39dee
+3831d  movzx edi, word ptr cs:[edi + 0x36f84] ; 0x36f84 
+38325  mov bx, word ptr cs:[edi + 0x36f86] ; 0x36f86 rrr_36f66
+3832d  and word ptr ds:[ebp + 4], 0xc7ff
+38334  or word ptr ds:[ebp + 4], bx
+38339  mov bx, word ptr cs:[edi + 0x36fd2] ; 0x36fd2 f_36fd2
+38341  and word ptr ds:[ebp + 8], bx
+38346  lea esi, [edi + ebp + 0x1c]
+3834a  sub eax, eax
+3834c  mov dword ptr [esi], eax
+3834e  mov dword ptr [esi + 4], 0x80000000
+38355  mov word ptr [esi + 8], 0x3fff
+3835b  jmp 0x37384
+38360  movzx edi, word ptr cs:[edi + 0x36f84] ; 0x36f84 
+38368  mov bx, word ptr cs:[edi + 0x36f86] ; 0x36f86 rrr_36f66
+38370  and word ptr ds:[ebp + 4], 0xc7ff
+38377  or word ptr ds:[ebp + 4], bx
+3837c  jmp 0x37384
+38381  movzx edi, word ptr cs:[edi + 0x36f82] ; 0x36f82 
+38389  mov bx, word ptr cs:[edi + 0x36f86] ; 0x36f86 rrr_36f66
+38391  and word ptr ds:[ebp + 4], 0xc7ff
+38398  or word ptr ds:[ebp + 4], bx
+3839d  jmp 0x37384
+383a2  jmp dword ptr cs:[ebx*4 + 0x383aa] ; 0x383aa f_383aa
+
+; ==== 0x383aa f_383aa (251 bytes, near, nearest Dutch function rrr:0x3838a:? 0.81)
+383aa  retf 0x383 ; 0x383ca 
+383ad  add ah, dh ; 0x383f4 
+383af  add dword ptr [ebx], 0
+383b2  cmp eax, dword ptr [ebx + eax + 0x3844800] ; 0x3843b  ; 0x38448 
+383b9  add byte ptr [ecx], al ; 0x38a01 
+383bb  mov al, byte ptr [ebx]
+383bd  add byte ptr [ecx], bl ; 0x38a19 
+383bf  mov al, byte ptr [ebx]
+383c1  add byte ptr [eax - 0x52fffc7c], ah ; 0x384a0  ; 0x384ad 
+383c7  test byte ptr [ebx], al
+383c9  add byte ptr [ebp - 0x72e3d0bc], cl
+383cf  push esp
+383d0  sbb al, 0xe8
+383d3  adc ax, word ptr [eax]
+383d6  add byte ptr [ebx + 0x663e07e0], al
+383dc  mov edx, dword ptr [ebp + 4]
+383df  and dx, 0xb8ff
+383e4  or dh, byte ptr cs:[eax + 0x37026] ; 0x37026 
+383eb  mov word ptr ds:[ebp + 4], dx
+383f0  notrack jmp dword ptr ds:[ebp + 0x76]
+383f4  lea eax, [edi + ebp + 0x1c]
+383f8  mov bx, word ptr cs:[edi + 0x36fd2] ; 0x36fd2 f_36fd2
+38400  and word ptr ds:[ebp + 8], bx
+38405  mov bx, word ptr cs:[edi + 0x36fda] ; 0x36fda 
+3840d  or word ptr ds:[ebp + 8], bx
+38412  movzx edi, word ptr cs:[edi + 0x36f82] ; 0x36f82 
+3841a  mov bx, word ptr cs:[edi + 0x36f86] ; 0x36f86 rrr_36f66
+38422  and word ptr ds:[ebp + 4], 0xc7ff
+38429  or word ptr ds:[ebp + 4], bx
+3842e  lea edx, [edi + ebp + 0x1c]
+38432  call 0x3990c ; rrr_398ec
+38437  notrack jmp dword ptr ds:[ebp + 0x76]
+3843b  lea eax, [edi + ebp + 0x1c]
+3843f  call 0x3a018 ; rrr_39ff8
+38444  notrack jmp dword ptr ds:[ebp + 0x76]
+38448  lea ebx, [edi + ebp + 0x1c]
+3844c  push dword ptr [ebx]
+3844e  push dword ptr [ebx + 4]
+38451  push dword ptr [ebx + 6]
+38454  lea eax, [edi + ebp + 0x1c]
+38458  call 0x39df7 ; rrr_39dd7
+3845d  movzx edi, word ptr cs:[edi + 0x36f84] ; 0x36f84 
+38465  mov bx, word ptr cs:[edi + 0x36f86] ; 0x36f86 rrr_36f66
+3846d  and word ptr ds:[ebp + 4], 0xc7ff
+38474  or word ptr ds:[ebp + 4], bx
+38479  mov bx, word ptr cs:[edi + 0x36fd2] ; 0x36fd2 f_36fd2
+38481  and word ptr ds:[ebp + 8], bx
+38486  lea ebx, [edi + ebp + 0x1c]
+3848a  pop dword ptr [ebx + 6]
+3848d  pop dword ptr [ebx + 4]
+38490  pop dword ptr [ebx]
+38492  lea eax, [edi + ebp + 0x1c]
+38496  call 0x39e01 ; rrr_39de1
+3849b  jmp 0x37384
+384a0  lea eax, [edi + ebp + 0x1c]
+384a4  call 0x39df7 ; rrr_39dd7
+
+; ==== 0x384c2 f_384c2 (626 bytes, near, nearest Dutch function rrr:0x3852b:? 0.86)
+384c2  mov eax, 0xe200037e ; 0x37eb8  ; 0x384e2 
+384c7  test byte ptr [ebx], al
+384c9  add byte ptr [eax - 0x47fffc82], bh ; 0x37eb8  ; 0x37eb8 
+384cf  jle 0x384d4
+384d1  add byte ptr [eax - 0x47fffc82], bh ; 0x37eb8  ; 0x37eb8 
+384d7  jle 0x384dc
+384d9  add byte ptr [eax - 0x47fffc82], bh ; 0x37eb8  ; 0x37eb8 
+384df  jle 0x384e4
+384e1  add byte ptr [ebx + 0x3e1c2f44], cl
+384e7  mov dword ptr [ebp + 0x6c], eax
+384ea  mov eax, dword ptr [edi + ebp + 0x20]
+384ee  mov dword ptr ds:[ebp + 0x70], eax
+384f2  mov ax, word ptr [edi + ebp + 0x24]
+384f7  mov word ptr ds:[ebp + 0x74], ax
+384fc  mov bx, word ptr cs:[edi + 0x36fd2] ; 0x36fd2 f_36fd2
+38504  and word ptr ds:[ebp + 8], bx
+38509  mov bx, word ptr cs:[edi + 0x36fda] ; 0x36fda 
+38511  or word ptr ds:[ebp + 8], bx
+38516  movzx edi, word ptr cs:[edi + 0x36f82] ; 0x36f82 
+3851e  mov bx, word ptr cs:[edi + 0x36f86] ; 0x36f86 rrr_36f66
+38526  and word ptr ds:[ebp + 4], 0xc7ff
+3852d  or word ptr ds:[ebp + 4], bx
+38532  lea eax, [ebp + 0x6c]
+38535  lea edx, [edi + ebp + 0x1c]
+38539  call 0x38c6e ; rrr_38c4e
+3853e  jmp 0x37526
+38543  jmp dword ptr cs:[ebx*4 + 0x3854b] ; 0x3854b 
+3854b  mov eax, 0xb800037e ; 0x37eb8  ; 0x37eb8 
+38550  jle 0x38555
+38552  add byte ptr [ebx - 0x7b], ch ; 0x3856b 
+38555  add eax, dword ptr [eax]
+38557  ja 0x384de ; 0x38577  '>fÇE'
+38559  add eax, dword ptr [eax]
+3855b  mov eax, 0xb800037e ; 0x37eb8  ; 0x37eb8 
+38560  jle 0x38565
+38562  add byte ptr [eax - 0x47fffc82], bh ; 0x37eb8  ; 0x37eb8 
+38568  jle 0x3856d
+3856a  add byte ptr [esi], bh
+3856c  and word ptr [ebp + 4], 0x7f00
+38572  jmp 0x37384
+38577  mov word ptr ds:[ebp], 0x33f
+3857e  mov word ptr ds:[ebp + 4], 0
+38585  mov word ptr ds:[ebp + 8], 0xffff
+3858c  lea edx, [0x37384] ; 0x37384 rrr_37364
+38592  mov dword ptr ds:[ebp + 0x76], edx
+38596  sub edi, edi
+38598  jmp 0x37384
+3859d  lea eax, [esi + ebp + 0x1c]
+385a1  lea edx, [edi + ebp + 0x1c]
+385a5  lea ebx, [esi + ebp + 0x1c]
+385a9  call 0x38aa8 ; rrr_38a88
+385ae  notrack jmp dword ptr ds:[ebp + 0x76]
+385b2  lea eax, [esi + ebp + 0x1c]
+385b6  lea edx, [edi + ebp + 0x1c]
+385ba  lea ebx, [esi + ebp + 0x1c]
+385be  call 0x38edc ; rrr_38a88__38edc
+385c3  notrack jmp dword ptr ds:[ebp + 0x76]
+385c7  lea eax, [edi + ebp + 0x1c]
+385cb  lea edx, [esi + ebp + 0x1c]
+385cf  lea ebx, [esi + ebp + 0x1c]
+385d3  call 0x38a9a ; rrr_38a7a
+385d8  notrack jmp dword ptr ds:[ebp + 0x76]
+385dc  lea eax, [esi + ebp + 0x1c]
+385e0  lea edx, [edi + ebp + 0x1c]
+385e4  lea ebx, [esi + ebp + 0x1c]
+385e8  call 0x38a9a ; rrr_38a7a
+385ed  notrack jmp dword ptr ds:[ebp + 0x76]
+385f1  lea eax, [edi + ebp + 0x1c]
+385f5  lea edx, [esi + ebp + 0x1c]
+385f9  lea ebx, [esi + ebp + 0x1c]
+385fd  call 0x38d07 ; rrr_38a88__38d07
+38602  notrack jmp dword ptr ds:[ebp + 0x76]
+38606  lea eax, [esi + ebp + 0x1c]
+3860a  lea edx, [edi + ebp + 0x1c]
+3860e  lea ebx, [esi + ebp + 0x1c]
+38612  call 0x38d07 ; rrr_38a88__38d07
+38617  notrack jmp dword ptr ds:[ebp + 0x76]
+3861b  mov bx, word ptr cs:[esi + 0x36fd2] ; 0x36fd2 f_36fd2
+38623  and word ptr ds:[ebp + 8], bx
+38628  mov bx, word ptr cs:[esi + 0x36fda] ; 0x36fda 
+38630  or word ptr ds:[ebp + 8], bx
+38635  jmp 0x37384
+3863a  mov eax, dword ptr [edi + ebp + 0x1c]
+3863e  mov dword ptr [esi + ebp + 0x1c], eax
+38642  mov eax, dword ptr [edi + ebp + 0x20]
+38646  mov dword ptr [esi + ebp + 0x20], eax
+3864a  mov ax, word ptr [edi + ebp + 0x24]
+3864f  mov word ptr [esi + ebp + 0x24], ax
+38654  mov bx, word ptr cs:[esi + 0x36fd2] ; 0x36fd2 f_36fd2
+3865c  and word ptr ds:[ebp + 8], bx
+38661  jmp 0x37384
+38666  lea eax, [edi + ebp + 0x1c]
+3866a  lea edx, [esi + ebp + 0x1c]
+3866e  call 0x38c6e ; rrr_38c4e
+38673  jmp 0x37578
+38678  lea eax, [edi + ebp + 0x1c]
+3867c  lea edx, [esi + ebp + 0x1c]
+38680  call 0x38c6e ; rrr_38c4e
+38685  jmp 0x37526
+3868a  mov eax, dword ptr [edi + ebp + 0x1c]
+3868e  mov dword ptr [esi + ebp + 0x1c], eax
+38692  mov eax, dword ptr [edi + ebp + 0x20]
+38696  mov dword ptr [esi + ebp + 0x20], eax
+3869a  mov ax, word ptr [edi + ebp + 0x24]
+3869f  mov word ptr [esi + ebp + 0x24], ax
+386a4  mov bx, word ptr cs:[esi + 0x36fd2] ; 0x36fd2 f_36fd2
+386ac  and word ptr ds:[ebp + 8], bx
+386b1  jmp 0x3753d
+386b6  lea eax, [esi + ebp + 0x1c]
+386ba  lea edx, [edi + ebp + 0x1c]
+386be  lea ebx, [esi + ebp + 0x1c]
+386c2  call 0x38aa8 ; rrr_38a88
+386c7  mov bx, word ptr cs:[edi + 0x36fd2] ; 0x36fd2 f_36fd2
+386cf  and word ptr ds:[ebp + 8], bx
+386d4  mov bx, word ptr cs:[edi + 0x36fda] ; 0x36fda 
+386dc  or word ptr ds:[ebp + 8], bx
+386e1  movzx edi, word ptr cs:[edi + 0x36f82] ; 0x36f82 
+386e9  mov bx, word ptr cs:[edi + 0x36f86] ; 0x36f86 rrr_36f66
+386f1  and word ptr ds:[ebp + 4], 0xc7ff
+386f8  or word ptr ds:[ebp + 4], bx
+386fd  notrack jmp dword ptr ds:[ebp + 0x76]
+38701  lea eax, [esi + ebp + 0x1c]
+38705  lea edx, [edi + ebp + 0x1c]
+38709  lea ebx, [esi + ebp + 0x1c]
+3870d  call 0x38edc ; rrr_38a88__38edc
+38712  mov bx, word ptr cs:[edi + 0x36fd2] ; 0x36fd2 f_36fd2
+3871a  and word ptr ds:[ebp + 8], bx
+3871f  mov bx, word ptr cs:[edi + 0x36fda] ; 0x36fda 
+38727  or word ptr ds:[ebp + 8], bx
+3872c  movzx edi, word ptr cs:[edi + 0x36f82] ; 0x36f82 
+
+; ==== 0x38754 rrr_38734 (437 bytes, near, nearest Dutch function rrr:0x38734:? 0.97)
+38754  mov eax, 0x7400037e ; 0x37eb8  ; 0x38774 
+38759  xchg dword ptr [ebx], eax
+3875b  add byte ptr [eax - 0x47fffc82], bh ; 0x37eb8  ; 0x37eb8 
+38761  jle 0x38766
+38763  add byte ptr [eax - 0x47fffc82], bh ; 0x37eb8  ; 0x37eb8 
+38769  jle 0x3876e
+3876b  add byte ptr [eax - 0x47fffc82], bh ; 0x37eb8  ; 0x37eb8 
+38771  jle 0x38776
+38773  add byte ptr [ebx + 0x3e1c2f44], cl
+38779  mov dword ptr [ebp + 0x6c], eax
+3877c  mov eax, dword ptr [edi + ebp + 0x20]
+38780  mov dword ptr ds:[ebp + 0x70], eax
+38784  mov ax, word ptr [edi + ebp + 0x24]
+38789  mov word ptr ds:[ebp + 0x74], ax
+3878e  mov bx, word ptr cs:[edi + 0x36fd2] ; 0x36fd2 f_36fd2
+38796  and word ptr ds:[ebp + 8], bx
+3879b  mov bx, word ptr cs:[edi + 0x36fda] ; 0x36fda 
+387a3  or word ptr ds:[ebp + 8], bx
+387a8  movzx edi, word ptr cs:[edi + 0x36f82] ; 0x36f82 
+387b0  mov bx, word ptr cs:[edi + 0x36f86] ; 0x36f86 rrr_36f66
+387b8  and word ptr ds:[ebp + 4], 0xc7ff
+387bf  or word ptr ds:[ebp + 4], bx
+387c4  lea eax, [ebp + 0x6c]
+387c7  lea edx, [edi + ebp + 0x1c]
+387cb  call 0x38c6e ; rrr_38c4e
+387d0  jmp 0x37526
+387d5  lea eax, [edi + ebp + 0x1c]
+387d9  lea edx, [esi + ebp + 0x1c]
+387dd  lea ebx, [esi + ebp + 0x1c]
+387e1  call 0x38a9a ; rrr_38a7a
+387e6  mov bx, word ptr cs:[edi + 0x36fd2] ; 0x36fd2 f_36fd2
+387ee  and word ptr ds:[ebp + 8], bx
+387f3  mov bx, word ptr cs:[edi + 0x36fda] ; 0x36fda 
+387fb  or word ptr ds:[ebp + 8], bx
+38800  movzx edi, word ptr cs:[edi + 0x36f82] ; 0x36f82 
+38808  mov bx, word ptr cs:[edi + 0x36f86] ; 0x36f86 rrr_36f66
+38810  and word ptr ds:[ebp + 4], 0xc7ff
+38817  or word ptr ds:[ebp + 4], bx
+3881c  notrack jmp dword ptr ds:[ebp + 0x76]
+38820  lea eax, [esi + ebp + 0x1c]
+38824  lea edx, [edi + ebp + 0x1c]
+38828  lea ebx, [esi + ebp + 0x1c]
+3882c  call 0x38a9a ; rrr_38a7a
+38831  mov bx, word ptr cs:[edi + 0x36fd2] ; 0x36fd2 f_36fd2
+38839  and word ptr ds:[ebp + 8], bx
+3883e  mov bx, word ptr cs:[edi + 0x36fda] ; 0x36fda 
+38846  or word ptr ds:[ebp + 8], bx
+3884b  movzx edi, word ptr cs:[edi + 0x36f82] ; 0x36f82 
+38853  mov bx, word ptr cs:[edi + 0x36f86] ; 0x36f86 rrr_36f66
+3885b  and word ptr ds:[ebp + 4], 0xc7ff
+38862  or word ptr ds:[ebp + 4], bx
+38867  notrack jmp dword ptr ds:[ebp + 0x76]
+3886b  lea eax, [edi + ebp + 0x1c]
+3886f  lea edx, [esi + ebp + 0x1c]
+38873  lea ebx, [esi + ebp + 0x1c]
+38877  call 0x38d07 ; rrr_38a88__38d07
+3887c  mov bx, word ptr cs:[edi + 0x36fd2] ; 0x36fd2 f_36fd2
+38884  and word ptr ds:[ebp + 8], bx
+38889  mov bx, word ptr cs:[edi + 0x36fda] ; 0x36fda 
+38891  or word ptr ds:[ebp + 8], bx
+38896  movzx edi, word ptr cs:[edi + 0x36f82] ; 0x36f82 
+3889e  mov bx, word ptr cs:[edi + 0x36f86] ; 0x36f86 rrr_36f66
+388a6  and word ptr ds:[ebp + 4], 0xc7ff
+388ad  or word ptr ds:[ebp + 4], bx
+388b2  notrack jmp dword ptr ds:[ebp + 0x76]
+388b6  lea eax, [esi + ebp + 0x1c]
+388ba  lea edx, [edi + ebp + 0x1c]
+388be  lea ebx, [esi + ebp + 0x1c]
+388c2  call 0x38d07 ; rrr_38a88__38d07
+388c7  mov bx, word ptr cs:[edi + 0x36fd2] ; 0x36fd2 f_36fd2
+388cf  and word ptr ds:[ebp + 8], bx
+388d4  mov bx, word ptr cs:[edi + 0x36fda] ; 0x36fda 
+388dc  or word ptr ds:[ebp + 8], bx
+388e1  movzx edi, word ptr cs:[edi + 0x36f82] ; 0x36f82 
+388e9  mov bx, word ptr cs:[edi + 0x36f86] ; 0x36f86 rrr_36f66
+388f1  and word ptr ds:[ebp + 4], 0xc7ff
+388f8  or word ptr ds:[ebp + 4], bx
+388fd  notrack jmp dword ptr ds:[ebp + 0x76]
+38901  jmp dword ptr cs:[ebx*4 + 0x38909] ; 0x38909 rrr_388e9
+
+; ==== 0x38909 rrr_388e9 (401 bytes, near, nearest Dutch function rrr:0x388e9:? 0.97)
+38909  mov cl, byte ptr [edx + 0x7eb80003] ; 0x38a8a  ; 0x37eb8 
+3890f  add eax, dword ptr [eax]
+38911  mov eax, 0xb800037e ; 0x37eb8  ; 0x37eb8 
+38916  jle 0x3891b
+38918  add byte ptr [eax - 0x47fffc82], bh ; 0x37eb8  ; 0x37eb8 
+3891e  jle 0x38923
+38920  add byte ptr [eax - 0x47fffc82], bh ; 0x37eb8  ; 0x37eb8 
+38926  jle 0x3892b
+38928  add byte ptr [ebp + 0x2e1c2f54], cl
+3892e  mov bx, word ptr [edi + 0x36fd2] ; 0x36fd2 f_36fd2
+38935  and word ptr ds:[ebp + 8], bx
+3893a  mov bx, word ptr cs:[edi + 0x36fda] ; 0x36fda 
+38942  or word ptr ds:[ebp + 8], bx
+38947  movzx edi, word ptr cs:[edi + 0x36f82] ; 0x36f82 
+3894f  mov bx, word ptr cs:[edi + 0x36f86] ; 0x36f86 rrr_36f66
+38957  and word ptr ds:[ebp + 4], 0xc7ff
+3895e  or word ptr ds:[ebp + 4], bx
+38963  lea eax, [edi + ebp + 0x1c]
+38967  mov ebx, eax
+38969  call 0x39524 ; rrr_39504
+3896e  notrack jmp dword ptr ds:[ebp + 0x76]
+38972  lea esi, [edi + ebp + 0x1c]
+38976  movzx edi, word ptr cs:[edi + 0x36f84] ; 0x36f84 
+3897e  mov bx, word ptr cs:[edi + 0x36f86] ; 0x36f86 rrr_36f66
+38986  and word ptr ds:[ebp + 4], 0xc7ff
+3898d  or word ptr ds:[ebp + 4], bx
+38992  mov bx, word ptr cs:[edi + 0x36fd2] ; 0x36fd2 f_36fd2
+3899a  and word ptr ds:[ebp + 8], bx
+3899f  lea ebx, [edi + ebp + 0x1c]
+389a3  mov eax, dword ptr [esi]
+389a5  mov dword ptr [ebx], eax
+389a7  mov eax, dword ptr [esi + 4]
+389aa  mov dword ptr [ebx + 4], eax
+389ad  mov ax, word ptr [esi + 8]
+389b1  mov dx, ax
+389b4  and dx, 0x8000
+389b9  or dx, 0x3fff
+389be  mov word ptr [ebx + 8], dx
+389c2  and ax, 0x7fff
+389c6  sub ax, 0x3fff
+389ca  cwde 
+389cb  mov edx, esi
+389cd  call 0x39057 ; rrr_39037
+389d2  jmp 0x37384
+389d7  lea eax, [edi + ebp + 0x1c]
+389db  lea edx, [esi + ebp + 0x1c]
+389df  call 0x3973d ; rrr_3971d
+389e4  and eax, 7
+389e7  mov dx, word ptr ds:[ebp + 4]
+389ec  and dx, 0xb8ff
+389f1  or dh, byte ptr cs:[eax + 0x37026] ; 0x37026 
+389f8  mov word ptr ds:[ebp + 4], dx
+389fd  notrack jmp dword ptr ds:[ebp + 0x76]
+38a01  lea eax, [edi + ebp + 0x1c]
+38a05  mov dx, word ptr ds:[ebp]
+38a0a  and dx, 0xc00
+38a0f  call 0x39397 ; rrr_39377
+38a14  jmp 0x37384
+38a19  mov esi, edi
+38a1b  movzx edi, word ptr cs:[edi + 0x36f82] ; 0x36f82 
+38a23  lea eax, [edi + ebp + 0x1c]
+38a27  mov cx, word ptr [eax + 8]
+38a2b  call 0x39057 ; rrr_39037
+38a30  mov edi, esi
+38a32  lea ebx, [edi + ebp + 0x1c]
+38a36  mov edx, eax
+38a38  cwde 
+38a39  cmp eax, edx
+38a3b  je 0x38a58
+38a3d  or ch, ch
+38a3f  jns 0x38a49
+38a41  sub dx, dx
+38a44  sub cx, cx
+38a47  jmp 0x38a56
+38a49  mov dx, 0x7fff
+38a4d  mov cx, word ptr [ebx + 8]
+38a51  and cx, 0x8000
+38a56  jmp 0x38a7e
+38a58  mov dx, word ptr [ebx + 8]
+38a5c  mov cx, dx
+38a5f  and cx, 0x8000
+38a64  and dx, 0x7fff
+38a69  add dx, ax
+38a6c  jns 0x38a7e
+38a6e  or ah, ah
+38a70  jns 0x38a7a
+38a72  sub dx, dx
+38a75  sub cx, cx
+38a78  jmp 0x38a7e
+38a7a  mov dx, 0x7fff
+38a7e  or dx, cx
+38a81  mov word ptr [ebx + 8], dx
+38a85  jmp 0x37384
+38a8a  mov ax, word ptr ds:[ebp + 4]
+38a8f  mov ebp, esp
+38a91  mov word ptr [ebp + 0x28], ax
+38a95  jmp 0x37384
+
+; ==== 0x3a2cb f_3a2cb (1 bytes, new, nearest Dutch function :0x0: 0.00)
+3a2cb  ret 
+
+; ==== 0x3a58d f_3a58d (70 bytes, near, nearest Dutch function rrr:0x3a56d:init 0.70)
+3a58d  push ebx
+3a58e  push ecx
+3a58f  push edx
+3a590  xor eax, eax
+3a592  mov al, byte ptr [0x6045e] ; 0x6045e 
+3a597  cmp eax, 3
+3a59a  jne 0x3a5b5
+3a59c  cmp byte ptr [0x60460], 0 ; 0x60460 
+3a5a3  je 0x3a5b5
+3a5a5  mov ax, word ptr [0x601fe] ; 0x601fe 
+3a5ab  mov word ptr [0x84fcc], ax ; 0x84fcc 
+3a5b1  pop edx
+3a5b2  pop ecx
+3a5b3  pop ebx
+3a5b4  ret 
+3a5b5  xor eax, eax
+3a5b7  mov al, byte ptr [0x6045e] ; 0x6045e 
+3a5bc  cmp eax, 2
+3a5bf  jl 0x3a5c6
+3a5c1  cmp eax, 8
+3a5c4  jle 0x3a5d0
+3a5c6  mov dl, byte ptr [0x6045e] ; 0x6045e 
+3a5cc  test dl, dl
+3a5ce  jne 0x3a5db
+3a5d0  mov ax, ds
+
+; ==== 0x3a5d3 f_3a5d3 (50 bytes, new, nearest Dutch function rrr:0x3a56d:init 0.54)
+3a5d3  xor ah, ah
+3a5d5  and al, 3
+3a5d7  or al, 0x34
+3a5d9  jmp 0x3a5ab
+3a5db  xor eax, eax
+3a5dd  mov al, dl
+3a5df  cmp eax, 1
+3a5e2  jne 0x3a5ed
+3a5e4  cmp byte ptr [0x6045f], 0 ; 0x6045f 
+3a5eb  je 0x3a5f9
+3a5ed  xor eax, eax
+3a5ef  mov al, byte ptr [0x6045e] ; 0x6045e 
+3a5f4  cmp eax, 9
+3a5f7  jne 0x3a5fe
+3a5f9  mov ax, ds
+3a5fc  jmp 0x3a5ab
+3a5fe  cmp eax, 1
+3a601  jne 0x3a674
+3a603  xor eax, eax
+
+; ==== 0x3c0d4 f_3c0d4 (3 bytes, new, nearest Dutch function rrr:0x10754:sound_ok 0.50)
+3c0d4  int 0
+3c0d6  ret 
+
+; ==== 0x3c498 f_3c498 (50 bytes, new, nearest Dutch function rrr:0x3c478:? 0.53)
+3c498  pop es ; 0x3c507 
+3c499  lds eax, ptr [ebx]
+3c49b  add dl, dh ; 0x3c4f2  '¸\x8c'
+3c49d  les eax, ptr [ebx]
+3c49f  add byte ptr [esi - 0x3b], bl ; 0x3c55e 
+3c4a2  add eax, dword ptr [eax]
+3c4a4  adc al, ch ; 0x3c512 
+3c4a6  add eax, dword ptr [eax]
+3c4a8  pop esi ; 0x3c55e 
+3c4a9  lds eax, ptr [ebx]
+3c4ab  add byte ptr [esi - 0x3b], bl ; 0x3c55e 
+3c4ae  add eax, dword ptr [eax]
+3c4b0  cmp eax, ebp ; 0x3c53b 
+3c4b2  add eax, dword ptr [eax]
+3c4b4  pop esi ; 0x3c55e 
+3c4b5  lds eax, ptr [ebx]
+3c4b7  add byte ptr [esi - 0x3b], bl ; 0x3c55e 
+3c4ba  add eax, dword ptr [eax]
+3c4bc  pop esi ; 0x3c55e 
+3c4bd  lds eax, ptr [ebx]
+3c4bf  add byte ptr [esi - 0x3b], bl ; 0x3c55e 
+3c4c2  add eax, dword ptr [eax]
+3c4c4  pop esi ; 0x3c55e 
+3c4c5  lds eax, ptr [ebx]
+3c4c7  add byte ptr [ebx + 0x51], dl
+
+; ==== 0x3cd66 f_3cd66 (2 bytes, new, nearest Dutch function rrr:0x2aa79:GETHEARTBEAT 0.50)
+3cd66  pop edi
+3cd67  ret 
+
+; ==== 0x3d46c f_3d46c (1 bytes, new, nearest Dutch function :0x0: 0.00)
+3d46c  ret 
