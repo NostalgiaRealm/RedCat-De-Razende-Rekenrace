@@ -74,7 +74,7 @@ for s in "$@"; do case $s in
    case $s in click*) xdotool mousedown 1; sleep .15; xdotool mouseup 1; sleep .3;; esac;;
  shot:*) still 6 2; cp "$w/now.png" "$w/${s#*:}.png";;
  finish:*) distrobox-host-exec python3 -I "$here/finish-original.py" "$w/dosbox.conf" ${s#*:};;
- change) grab "$w/before.png"; for ((i=0;i<60;i++)); do sleep .25; grab "$w/now.png"; [ "$(compare -metric AE "$w/before.png" "$w/now.png" null: 2>&1 | cut -d' ' -f1)" -gt 150000 ] && break; done;;
+ change) grab "$w/before.png"; for ((i=0;i<60;i++)); do sleep .25; grab "$w/now.png"; [ "$(compare -extract 640x60+0+415 -metric AE "$w/before.png" "$w/now.png" null: 2>&1 | cut -d' ' -f1)" -gt 25000 ] && break; done;;
  now:*) grab "$w/${s#*:}.png";;
 esac; done
 kill $qp 2>/dev/null; distrobox-host-exec pkill -f -- "-conf $w/dosbox.conf"; sleep 1; kill $xp 2>/dev/null; rm -rf "$w/c"; true

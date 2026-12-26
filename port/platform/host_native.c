@@ -2,6 +2,8 @@
    same pictures every time.
      HOST_DATA  the game's files     HOST_SAVE  the saves     HOST_SCRIPT  commands, separated by spaces:
        wait:MS  key:SCANCODE  type:TEXT  down:SCANCODE  up:SCANCODE  click:X:Y  move:X:Y  shot:FILE.ppm  quit
+       sound:N:DISTANCE  (the race: one of its sounds, that far away)
+     HOST_AUDIO a file for what the card plays: unsigned 8 bits, at the rate and channels of its first line
      HOST_VIEW  the height of the race's view   HOST_FRAME  ms between two pictures (default 1000/60) */
 #include <dirent.h>
 #include <stdio.h>
@@ -17,6 +19,7 @@ void pc_char(int c);
 void pc_mouse(int x, int y);
 void pc_button(int n, int down);
 
+static int audio_bytes;
 static double clock_ms, script_due, release_at;
 static int held;
 static const char *script;
@@ -105,6 +108,8 @@ void host_file_remove(const char *name)
         unlink(path);
 }
 
+int play_fx(int sample, int dist) __attribute__((weak));
+
 static int by_name(const void *a, const void *b) { return strcmp(a, b); }
 
 int host_file_find(const char *extension, int nth, char *name, int room)
@@ -186,6 +191,8 @@ static void run_script(void)
             write_ppm(s, shown, shown_w, shown_h);
         else if (sscanf(script, "view:%511s%n", s, &n) == 1 && n)
             write_ppm(s, shown_view, view_w, view_h);
+        else if (sscanf(script, "sound:%d:%d%n", &a, &b, &n) == 2 && n && play_fx)
+            play_fx(a, b);
         else if (strncmp(script, "quit", 4) == 0)
             exit(0);
         else {
@@ -218,8 +225,42 @@ void host_present(const unsigned *screen, int w, int h, const unsigned *view, in
 }
 
 int host_view_height(void) { return atoi(env("HOST_VIEW", "400")); }
-int host_audio_queued(void) { return -1; }
-void host_audio_play(const void *samples, int n, int rate, int channels) { }
+/* With HOST_AUDIO the card has a buffer that empties with the clock, as in a browser. */
+static FILE *sound;
+static double played_until;
+
+int host_audio_queued(void)
+{
+    static int asked, wanted;
+
+    if (!asked) {
+        asked = 1;
+        wanted = getenv("HOST_AUDIO") != NULL;
+    }
+    if (!wanted)
+        return -1;
+    return played_until > clock_ms ? (int)(played_until - clock_ms) * audio_bytes / 1000 : 0;
+}
+
+void host_audio_play(const void *samples, int n, int rate, int channels)
+{
+    if (!sound) {
+        sound = fopen(getenv("HOST_AUDIO"), "wb");
+        audio_bytes = rate * channels;
+        fprintf(sound, "%d %d %.0f\n", rate, channels, clock_ms);
+    }
+    if (played_until < clock_ms) {                  /* silence until now, so that the place in the file is the time */
+        int gap = played_until ? (int)((clock_ms - played_until) * rate / 1000) * channels : 0;
+
+        while (gap-- > 0)
+            fputc(0x80, sound);
+        played_until = clock_ms;
+    }
+    fwrite(samples, 1, (size_t)n, sound);
+    fflush(sound);
+    played_until += n * 1000.0 / audio_bytes;
+}
+
 void host_audio_stop(void) { }
 
 void host_event(const char *what, int value)

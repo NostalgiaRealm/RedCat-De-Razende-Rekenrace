@@ -123,6 +123,9 @@ const parts = {
     await page.keyboard.press('F9');
     check(await page.locator('#gear').isVisible(), 'F9 shows them again');
     await openRace(page);
+    await page.evaluate(() => { redcat.skippedAt = performance.now(); redcat.engine.skip(); });
+    await page.waitForTimeout(600);
+    check(await page.evaluate(() => redcat.engine.program === 'rrr' && Boolean(redcat.engine.state & 8)), 'a skip that comes too late does not stop the race');
     const from = await race(page);
     await page.keyboard.down('ArrowRight');
     await page.waitForTimeout(1500);

@@ -461,8 +461,10 @@ int fg_svgainit(int method) { return 1; }
 int fg_vbinit(void) { return 0; }
 
 /* 0x13: 320x200, the intro's; every other mode the games set is 640x480 */
+static void end_view(void);
 int fg_setmode(int mode)
 {
+    end_view();                         /* the film of the winner comes straight after some races */
     video_mode = mode;
     screen_w = mode == 0x13 ? 320 : W;
     screen_h = mode == 0x13 ? 200 : H;
@@ -497,6 +499,8 @@ static struct { int x, y, w, h; } lights;       /* what the game put on the scre
 
 #define VIEW_X 20                       /* where new2io.c has the track on the screen */
 #define VIEW_H 401
+
+static void end_view(void) { view.pixels = NULL; }
 
 static void draw_lights(void)
 {
@@ -569,7 +573,7 @@ void fg_vbpaste(int minx, int maxx, int miny, int maxy, int x, int y)
         return;
     }
     if (view.pixels && maxx - minx == W - 1 && maxy - miny > 400)
-        view.pixels = NULL;             /* a whole new screen: the race is over */
+        end_view();                     /* a whole new screen: the race is over */
     else if (view.pixels && x >= VIEW_X && x + maxx - minx < VIEW_X + view.w && y + maxy - miny < VIEW_H) {
         lights.x = x;
         lights.y = y;

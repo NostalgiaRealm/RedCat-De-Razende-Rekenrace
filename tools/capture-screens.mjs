@@ -89,8 +89,8 @@ async function attempt(run, browser, base, seed) {
       const before = join(work, `before-${run.name}.png`);
       await page.screenshot({ path: before });
       for (const end = Date.now() + 15000; Date.now() < end;) {
-        const r = spawnSync('compare', ['-metric', 'AE', before, 'png:-', 'null:'], { input: await page.screenshot(), encoding: 'utf8' });
-        if (Number(r.stderr.split(/\s/)[0]) > 150000) break;
+        const r = spawnSync('compare', ['-extract', '640x60+0+415', '-metric', 'AE', before, 'png:-', 'null:'], { input: await page.screenshot(), encoding: 'utf8' });
+        if (Number(r.stderr.split(/\s/)[0]) > 25000) break;
       }
     } else if (op === 'finish') {
       await page.waitForFunction(() => { const { state } = redcat.engine; if (state & 4) redcat.skip(); return state & 8 && !(state & 20); }, null, { polling: 300, timeout: 60000 });

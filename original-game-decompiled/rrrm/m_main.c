@@ -83,7 +83,12 @@ static void open_main(void)
     int i, mouse = mouse_on;
 
 #ifdef PORT                             /* the original writes these at "Ende" and before a race only: a new player was
-                                           lost when the PC was switched off here, and now when the page is closed */
+                                           lost when the PC was switched off here, and now when the page is closed; so
+                                           were the keys and options that were just chosen */
+    if (s->used && s->control_file[0]) {
+        save_options(s->opties_file);
+        save_control(s->control_file);
+    }
     save_slots();
     save_scores();
 #endif

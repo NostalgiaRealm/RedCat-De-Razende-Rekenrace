@@ -236,7 +236,7 @@ index 639ccec..b06689d 100644
  
  /* ---- 0x19cfb -------------------------------------------------------------------------------- */
 diff --git a/rrrmenu/menu.c b/rrrmenu/menu.c
-index 6406004..baba9f8 100644
+index 6406004..e19f7f7 100644
 --- a/rrrmenu/menu.c
 +++ b/rrrmenu/menu.c
 @@ -290,8 +290,16 @@ void menu_init(int start)
@@ -256,6 +256,39 @@ index 6406004..baba9f8 100644
              SET_CURRENT_ASCII_SET(set2);
              font_bk_black();
              font_bk_black();
+@@ -620,6 +628,22 @@ void einde_film(void)
+ 
+ /* ---- 0x11bf7 -------------------------------------------------------------------------------- */
+ 
++#ifdef PORT
++/* The original writes the class, the sound and the keys only when the menu ends: they were lost when the PC was switched
++   off here, and now when the page is closed. The world waits for S, as a new one clears the points. */
++static void keep_choices(void)
++{
++    static struct overdracht kept;
++
++    overdracht.groep = menu_groep + 3;
++    overdracht.sound = menu_geluid;
++    overdracht.joystick = menu_joystick;
++    if (kept.version && memcmp(&kept, &overdracht, sizeof kept) != 0)
++        save_overdracht();
++    kept = overdracht;
++}
++#endif
++
+ /* the menu until S (1) or E (0) */
+ int menu_loop(void)
+ {
+@@ -632,6 +656,9 @@ int menu_loop(void)
+ 
+     ACTIVATE_BUTTONS(menu_buttons);
+     for (;;) {
++#ifdef PORT
++        keep_choices();
++#endif
+         xvga_get_mouse_pos(&mx, &my);
+         if (oldx == mx && oldy == my) {
+             if (++idle == timeout) {
 diff --git a/rrrmenu/naam.c b/rrrmenu/naam.c
 index a3e62c5..71088e3 100644
 --- a/rrrmenu/naam.c

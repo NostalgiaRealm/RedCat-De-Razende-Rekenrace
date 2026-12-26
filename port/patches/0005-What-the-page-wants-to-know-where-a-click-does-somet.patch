@@ -174,7 +174,7 @@ index 73c87ff..982124a 100644
 +}
 +#endif
 diff --git a/rrrmenu/menu.c b/rrrmenu/menu.c
-index baba9f8..161416f 100644
+index e19f7f7..f8ee067 100644
 --- a/rrrmenu/menu.c
 +++ b/rrrmenu/menu.c
 @@ -132,6 +132,9 @@ int key_wait(void)
