@@ -37,8 +37,9 @@ file(REMOVE_RECURSE ${SRC}.new)
 
 # ---- how 1996's C is compiled ----
 # char is unsigned in Watcom C, and the matched code leans on 1996's rules throughout
-set(OLD_C -include ${ORIG}/watcom.h -std=gnu89 -funsigned-char -fno-strict-aliasing -fwrapv -fno-builtin
-  -U_FORTIFY_SOURCE -w -Wno-int-conversion -Wno-incompatible-pointer-types -Wno-return-mismatch)
+set(OLD_C --include=${ORIG}/watcom.h --include=${CMAKE_CURRENT_SOURCE_DIR}/platform/original.h -std=gnu89 -funsigned-char -fno-strict-aliasing -fwrapv -fno-builtin
+  -U_FORTIFY_SOURCE -w -Wno-int-conversion -Wno-incompatible-pointer-types -Wno-return-mismatch
+ )
 if(NOT EMSCRIPTEN)
   list(APPEND OLD_C -g)
 endif()
@@ -98,7 +99,7 @@ function(program name edition returns fps)
   if(EMSCRIPTEN)
     target_link_options(${target} PRIVATE -sASYNCIFY -sASYNCIFY_STACK_SIZE=65536 -sALLOW_MEMORY_GROWTH=1
       -sINITIAL_MEMORY=33554432 -sMODULARIZE -sEXPORT_ES6 -sENVIRONMENT=web,worker -sEXIT_RUNTIME=1 -sINVOKE_RUN=0
-      -sFILESYSTEM=0 -sEXPORTED_RUNTIME_METHODS=callMain,UTF8ToString,HEAPU8 -sINCOMING_MODULE_JS_API=host,print,printErr,onExit,onAbort,instantiateWasm,locateFile
+      -sFILESYSTEM=0 -sEXPORTED_RUNTIME_METHODS=callMain,UTF8ToString,HEAPU8 -sINCOMING_MODULE_JS_API=print,printErr,onExit,onAbort,instantiateWasm,locateFile
       -sSTACK_SIZE=1048576 -Wl,--fatal-warnings)
   else()
     target_link_libraries(${target} PRIVATE m)

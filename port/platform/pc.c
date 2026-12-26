@@ -80,8 +80,12 @@ static void idle(double ms)
     poll();
 }
 
+/* What the player can do now, for the page: when each was seen last */
+static double typed_at = -1e9, film_at = -1e9, skip_at = -1e9;
+
 unsigned dospc_ms(void) { return (unsigned)now(); }
-void dospc_wait(int ms) { idle(ms); }
+void dospc_wait(int ms) { film_at = now(); idle(ms); }      /* only smack.c calls it */
+void pc_may_skip(void) { skip_at = now(); }
 void dospc_poll(void) { poll(); }
 
 /* Watcom's clock(): hundredths of a second from DOS, whose time moves with the BIOS tick, 18.2 a second */
@@ -163,6 +167,7 @@ int dos_kbhit(void)
 {
     static int calls;
 
+    typed_at = now();
     if (++calls % KBHIT_CALLS == 0)
         idle(1);
     return bios_keys > 0;
@@ -740,6 +745,30 @@ static void present(void)
 }
 
 EXPORT const unsigned char *pc_screen(void) { return screen; }
+
+/* 1: a text field is open, 2: a film plays, 4: Esc ends a sound or a wait, 8: the race's view is there, 16: the start
+   lights are still on */
+EXPORT int pc_state(void)
+{
+    double t = now();
+
+    return (t - typed_at < 300 ? 1 : 0) | (t - film_at < 500 ? 2 : 0) | (t - skip_at < 300 ? 4 : 0) | (view.pixels ? 8 : 0)
+        | (lights.w ? 16 : 0);
+}
+
+/* The places a click does something: n times left, top, right, bottom. n is at pc_areas(), the places after it. */
+int pc_button_areas(short (*area)[4], int room);
+int pc_more_areas(short (*area)[4], int room);
+__attribute__((weak)) int pc_more_areas(short (*area)[4], int room) { return 0; }
+
+EXPORT const short *pc_areas(void)
+{
+    static short found[1 + 120 * 4];
+
+    found[0] = (short)pc_button_areas((short (*)[4])(found + 1), 100);
+    found[0] += (short)pc_more_areas((short (*)[4])(found + 1 + found[0] * 4), 120 - found[0]);
+    return found;
+}
 
 static void poll(void)
 {

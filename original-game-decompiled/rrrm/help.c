@@ -25,7 +25,7 @@ void show_help(struct help *h, int sound)
             else
                 draw_anim(h->anim, h->step, h->x, h->y);
             while (!check_track(0) && !key_down())
-                ;
+                pc_may_skip();
             if (key_down()) {
                 while (key_down())
                     ;

@@ -36,8 +36,10 @@ void wait_speech(void)
 /* 0x11343: the same, but Space, Esc and Enter end it; says whether one did */
 int wait_speech_or_key(void)
 {
-    while (!check_track(0) && !KEYISPRESSED(0x39) && !KEYISPRESSED(1) && !KEYISPRESSED(0x1c))
+    while (!check_track(0) && !KEYISPRESSED(0x39) && !KEYISPRESSED(1) && !KEYISPRESSED(0x1c)) {
+        pc_may_skip();
         handle_mouse();
+    }
     if (!KEYISPRESSED(0x39) && !KEYISPRESSED(1) && !KEYISPRESSED(0x1c))
         return 0;
     stop_speech();
@@ -86,8 +88,10 @@ void outro(void)
         start = clock();
         EMPTY_KEY_BUFFER();
         while (!((unsigned)(clock() - start) > 99 && check_track(0)) && !KEYISPRESSED(0x1c) && !KEYISPRESSED(0x39)
-                && !KEYISPRESSED(1))
+                && !KEYISPRESSED(1)) {
+            pc_may_skip();
             poll();
+        }
         while (KEYISPRESSED(0x1c) || KEYISPRESSED(0x39) || KEYISPRESSED(1))
             poll();
     }

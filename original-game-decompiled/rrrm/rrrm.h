@@ -209,7 +209,7 @@ int  control_screen(void);
 int  options_screen(void);
 
 /* the libraries' */
-void fg_initpm(void);
+int fg_initpm(void);
 extern unsigned char xvga_lib_pal[768];
 void set_mouse_hotspot(int x, int y);
 int  fg_mouseini(void);
@@ -225,8 +225,8 @@ void FADE_AWAY(unsigned char *pal, short colours, short steps);
 void FADE_IN(unsigned char *pal, short colours, short steps);
 void xvga_set_palette(unsigned char *rgb, int n, int colour);
 int  save_pcx_file(char *name);
-void init_mem_button(struct button *b);
-void flush_snd_buffs(void);
+int init_mem_button(struct button *b);
+int flush_snd_buffs(void);
 int  get_frequency_file(char *name);
 void set_snd_interval(int n);
 int  get_buffer_play_smack(char *buf, char *name, int flags);

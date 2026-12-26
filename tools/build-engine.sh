@@ -19,4 +19,4 @@ if [ "$kind" = web ]; then
 fi
 "${configure[@]}" -S "$root/port" -B "$out" -G Ninja -DCMAKE_BUILD_TYPE="${BUILD_TYPE:-Release}" -DFAULTY="${FAULTY:-OFF}" \
     -DMEMORY_CHECK="${MEMORY_CHECK:-OFF}" >"$root/build/cmake-$kind.log" 2>&1 || { tail -30 "$root/build/cmake-$kind.log"; exit 1; }
-cmake --build "$out" -j "${JOBS:-6}" -- --quiet
+cmake --build "$out" -j "${JOBS:-6}" -- --quiet -k0 | cut -c1-300

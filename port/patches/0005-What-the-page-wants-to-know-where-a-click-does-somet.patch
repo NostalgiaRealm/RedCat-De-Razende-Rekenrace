@@ -1,0 +1,187 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: NostalgiaRealm <66335078+NostalgiaRealm@users.noreply.github.com>
+Date: Sat, 26 Dec 2026 14:08:52 +0100
+Subject: [PATCH] What the page wants to know: where a click does something,
+ and when a key ends a sound
+
+
+diff --git a/intro/main.c b/intro/main.c
+index db3b743..c081ffa 100644
+--- a/intro/main.c
++++ b/intro/main.c
+@@ -243,7 +243,11 @@ void __pascal PLAY_INTRO(int argc, char **argv)
+         return;
+     }
+     while (!check_track(0) && !KEYISPRESSED(0x01) && !KEYISPRESSED(0x39) && !KEYISPRESSED(0x1c))
++#ifdef PORT
++        pc_may_skip();
++#else
+         ;
++#endif
+     while (KEYISPRESSED(0x01) || KEYISPRESSED(0x39) || KEYISPRESSED(0x1c))
+         ;
+ }
+diff --git a/lib/form/fm2.c b/lib/form/fm2.c
+index 7e74da1..0c4e834 100644
+--- a/lib/form/fm2.c
++++ b/lib/form/fm2.c
+@@ -909,3 +909,23 @@ short handle_screen_fm(fm_s *fm)
+     init_fm_slots();
+     return n;
+ }
++
++#ifdef PORT
++/* the lines of a list on the screen, as handle_fm_slots takes a click on them */
++int pc_more_areas(short (*area)[4], int room)
++{
++    fm_s *form = active_fm ? active_fm : active_cl;
++    field_s *f;
++    int n = 0;
++
++    if (!form)
++        return 0;
++    for (f = form->fields; f->text && n < room; f++) {
++        area[n][0] = xvga_ascii_xsize * f->x;
++        area[n][1] = xvga_ascii_ysize * f->y;
++        area[n][2] = xvga_ascii_xsize * (f->x + f->w);
++        area[n++][3] = xvga_ascii_ysize * (f->y + f->h);
++    }
++    return n;
++}
++#endif
+diff --git a/lib/form/form.h b/lib/form/form.h
+index e644077..b84d305 100644
+--- a/lib/form/form.h
++++ b/lib/form/form.h
+@@ -71,7 +71,11 @@ void __pascal WN_SET(wn_t *w, short x, short y);
+ void __pascal WN_UNSET(wn_t *w);
+ short calc_nr_of_lines(short indent, short width, char *text);
+ short print_centered_wrapped(short left, short y, short right, char *text);
++#ifdef PORT
++int init_mem_button(button_s *b);
++#else
+ short init_mem_button(button_s *b);
++#endif
+ void __pascal ACTIVATE_BUTTONS(button_s *b);
+ int  show_active_buttons(void);
+ #ifdef STREDIT
+diff --git a/lib/rcbutton.c b/lib/rcbutton.c
+index 64a963e..1de6b7b 100644
+--- a/lib/rcbutton.c
++++ b/lib/rcbutton.c
+@@ -477,3 +477,19 @@ short handle_buttons(short y, short x)
+     }
+     return 0;
+ }
++
++#ifdef PORT
++/* where the buttons are that a click can reach: left, top, right, bottom. For the page's controller support */
++int pc_button_areas(short (*area)[4], int room)
++{
++    int i, n = 0;
++
++    for (i = 0; i < max_current_buttons && n < room; i++) {
++        area[n][0] = current_buttons[i].y1;
++        area[n][1] = current_buttons[i].x1;
++        area[n][2] = current_buttons[i].y2;
++        area[n++][3] = current_buttons[i].x2;
++    }
++    return n;
++}
++#endif
+diff --git a/main.c b/main.c
+index 76f254e..c272d96 100644
+--- a/main.c
++++ b/main.c
+@@ -491,6 +491,9 @@ void init_game(char **argv, int argc)
+         debugmsg("Starting music.\n");
+         play_track(0, 31, 64);
+         do {
++#ifdef PORT
++            pc_may_skip();
++#endif
+             if (KEYISPRESSED(0x1f)) {
+                 while (KEYISPRESSED(0x1f))
+                     ;
+@@ -651,6 +654,9 @@ int main(int argc, char **argv)
+                 play_track(0, 29, 64);
+             do {
+                 DO_OBJECT_ANIM_CYCLE();
++#ifdef PORT
++                pc_may_skip();
++#endif
+                 camera_follow(0);
+                 determine_object_order();
+                 MB_EXTRA_FAST_SCREEN_UPDATE(scroll_y % 40, scroll_x % 32);
+diff --git a/reken/logic.c b/reken/logic.c
+index 0933c72..3b0d14c 100644
+--- a/reken/logic.c
++++ b/reken/logic.c
+@@ -526,6 +526,9 @@ void playintrosamples(void)
+         for (i = 0; i < introsample[currentmodule - 1].count; i++) {
+             play_track(0, introsample[currentmodule - 1].tracks[i] + 0x12, 0x40);
+             while (!check_track(0)) {
++#ifdef PORT
++                pc_may_skip();
++#endif
+                 if (KEYISPRESSED(1) || KEYISPRESSED(0x1c) || KEYISPRESSED(KEY_STOP)) {
+                     stopped = 1;
+                     break;
+@@ -579,6 +582,7 @@ int playsample(int n, int times)
+             int einde = clock() + phrase_length(n);
+ 
+             while (clock() < einde) {
++                pc_may_skip();
+                 if (KEYISPRESSED(1) || KEYISPRESSED(0x1c) || KEYISPRESSED(KEY_STOP))
+                     return 1;
+                 showhelpmode(frame);
+@@ -593,6 +597,9 @@ int playsample(int n, int times)
+         for (i = 0; i < times; i++) {
+             play_track(0, n, 0x40);
+             while (!check_track(0)) {
++#ifdef PORT
++                pc_may_skip();
++#endif
+                 if (KEYISPRESSED(1) || KEYISPRESSED(0x1c) || KEYISPRESSED(KEY_STOP)) {
+                     stopped = 1;
+                     break;
+diff --git a/reken/module3.c b/reken/module3.c
+index 73c87ff..183f1e7 100644
+--- a/reken/module3.c
++++ b/reken/module3.c
+@@ -662,3 +662,21 @@ void initmodule3(void)
+     SET_MOUSE_ON();
+     ACTIVATE_BUTTONS(m3_buttons);
+ }
++
++#ifdef PORT
++/* the cards on the screen that are still in the game */
++int pc_more_areas(short (*area)[4], int room)
++{
++    int i, n = 0;
++
++    for (i = 0; currentmodule == 3 && i < nmbofm3sommen && n < room; i++)
++        if (memory[i].soort != -1) {
++            area[n][0] = KAARTX(i % kaartjesonrow);
++            area[n][1] = KAARTY(i / kaartjesonrow);
++            area[n][2] = area[n][0] + kaartbreedte;
++            area[n][3] = area[n][1] + kaarthoogte;
++            n++;
++        }
++    return n;
++}
++#endif
+diff --git a/rrrmenu/menu.c b/rrrmenu/menu.c
+index baba9f8..163dbfd 100644
+--- a/rrrmenu/menu.c
++++ b/rrrmenu/menu.c
+@@ -325,6 +325,9 @@ void menu_init(int start)
+         SET_MOUSE_OFF();
+         menu_sound(10, 0);
+         while (!check_track(menu_track)) {
++#ifdef PORT
++            pc_may_skip();
++#endif
+             if (KEYISPRESSED(1)) {
+                 while (KEYISPRESSED(1))
+                     ;

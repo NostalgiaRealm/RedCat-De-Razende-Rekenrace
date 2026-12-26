@@ -30,8 +30,8 @@ void init_control(void)
         control.keys[1] = 0x4d;
         control.keys[2] = 0x48;
         control.keys[3] = 0x50;
-        control.keys[4] = 0x1c;
-        control.keys[5] = 0x36;
+        control.keys[4] = 0x36;         /* PORT: see key_places in data.c */
+        control.keys[5] = 0x1c;
         error = save_control("CTRL.RRR");
         if (error)
             fatal_exit("%s(%d): %s while writing %s", "control.c", 77, error_text(error), "CTRL.RRR");

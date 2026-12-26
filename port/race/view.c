@@ -8,6 +8,8 @@
 #include "rrr.h"
 #include "../platform/pc.h"
 
+void draw_bk_image_ptr(char *buf, int n, int x, int y, int pitch);         /* rctools.c */
+
 #define OBJECTS 306
 #define ACROSS 601              /* the original's view: 601 x 401 pixels at 20, 0 */
 #define DOWN 401

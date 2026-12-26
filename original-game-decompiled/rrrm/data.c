@@ -535,14 +535,16 @@ struct key_name key_names[46] = {
     { 15, "Tab" },
 };
 
-/* 0x571da */
+/* 0x571da. PORT: in the original the last two stand the other way round (x 227 and 53; Enter and right Shift). The
+   picture has "schiessen" on the left and "springen" on the right, so whoever chose a key for the one got it for the
+   other. Now a key does what stands above it. */
 struct key_place key_places[6] = {
     { 42, 325, 105, 15, "LINKS", 0 },
     { 248, 325, 105, 15, "RECHTS", 0 },
     { 143, 270, 105, 15, "VORW\216RTS", 0 },
     { 143, 384, 105, 15, "ZUR\232CK", 0 },
-    { 227, 212, 105, 15, "SCHIE\341EN", 0 },
-    { 53, 212, 105, 15, "SPRINGEN", 0 },
+    { 53, 212, 105, 15, "SCHIE\341EN", 0 },
+    { 227, 212, 105, 15, "SPRINGEN", 0 },
 };
 
 /* 0x5726a */
