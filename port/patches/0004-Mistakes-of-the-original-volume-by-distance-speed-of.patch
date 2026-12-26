@@ -1,0 +1,268 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: NostalgiaRealm <66335078+NostalgiaRealm@users.noreply.github.com>
+Date: Sat, 26 Dec 2026 14:02:58 +0100
+Subject: [PATCH] Mistakes of the original: volume by distance, speed of a
+ sample, help without sound, names, mouse in the name question, month of a
+ record
+
+
+diff --git a/lib/dma6.c b/lib/dma6.c
+index f770a92..2a61e7d 100644
+--- a/lib/dma6.c
++++ b/lib/dma6.c
+@@ -913,6 +913,10 @@ int mixer_set_bass(unsigned char l, unsigned char r)
+     return 0;
+ }
+ 
++#ifdef PORT
++static int card_rate;           /* what the card plays: the rate of init_snd's file */
++#endif
++
+ /* 0x1d8b3. Reads a .WAV header into *wi and its samples into a new buffer, *len their count. */
+ unsigned char *load_wave_file(char *name, wave_info *wi, int *len)
+ {
+@@ -948,6 +952,28 @@ unsigned char *load_wave_file(char *name, wave_info *wi, int *len)
+     debugmsg("data size read\n");
+     snd_src_fclose(f);
+     debugmsg("wave doei\n");
++#ifdef PORT     /* the original plays every file at the card's rate, and so turbo.wav (8403 Hz) too fast */
++    if (card_rate > 0 && wi->rate > 0 && wi->rate != card_rate) {
++        int align = wi->channels >= 2 ? 2 : 1;
++        int frames = wi->data_len / align;
++        int out = (int)((double)frames * card_rate / wi->rate);
++        unsigned char *fit = malloc(out * align + 410);
++        int i, c;
++
++        if (fit == NULL)
++            return buf;
++        for (i = 0; i < out; i++) {
++            double at = (double)i * wi->rate / card_rate;
++            int a = (int)at, b = a + 1 < frames ? a + 1 : a;
++
++            for (c = 0; c < align; c++)
++                fit[i * align + c] = (unsigned char)(buf[a * align + c] * (1 - (at - a)) + buf[b * align + c] * (at - a) + 0.5);
++        }
++        free(buf);
++        buf = fit;
++        *len = out * align;
++    }
++#endif
+     return buf;
+ }
+ 
+@@ -1019,6 +1045,9 @@ int snd_irq_busyp(void)
+    nothing clobbered), emits no byte but is opaque to the optimiser, so the arms stay apart on one
+    temp w (LIKELY why; CONFIRMED that it matches). A stand-in that reproduces the bytes, not a claim
+    that the source had it. st is unsigned char, as in newirq7_stereo_rm. */
++#ifdef PORT
++#define FULL_VOLUME 64          /* what every caller of play_track gives for a sound close by */
++#endif
+ unsigned mono_pass(unsigned);
+ #pragma aux mono_pass = "" parm [ecx] value [ecx] modify exact [] nomemory;
+ 
+@@ -1060,8 +1089,13 @@ void __interrupt __far newirq7_mono_rm(void)
+                 continue;
+             }
+             if (!snd_buffer[t].stereo) {
++#ifdef PORT     /* the original's two arms are the same: it works out a volume and does not use it */
++                if (snd_buffer[t].vol < FULL_VOLUME)
++                    v = 0x80 + (snd_buffer[t].data[snd_buffer[t].pos++] - 0x80) * snd_buffer[t].vol / FULL_VOLUME;
++#else
+                 if (snd_buffer[t].vol < volumes[max_tracks])
+                     v = snd_buffer[t].data[snd_buffer[t].pos++];
++#endif
+                 else
+                     v = snd_buffer[t].data[snd_buffer[t].pos++];
+             } else if (snd_buffer[t].vol < volumes[max_tracks]) {
+@@ -1295,6 +1329,9 @@ int init_snd(wave_info *wi)
+         dma_buffer_size++;
+     debugmsg("init dma %d\n", wi->rate);
+     init_dma(&dma, wi->rate);
++#ifdef PORT
++    card_rate = wi->rate;
++#endif
+     debugmsg("dsp go\n");
+     dsp_start();
+     debugmsg("exit function\n");
+diff --git a/main.c b/main.c
+index 999c7f0..76f254e 100644
+--- a/main.c
++++ b/main.c
+@@ -208,7 +208,11 @@ int play_fx(int sample, int dist)
+         return 0;
+     if (dist < 1)
+         dist = 1;
++#ifdef PORT     /* 1500 / dist is a whole number: a sound would be either full or gone */
++    vol = 1500 * 64 / dist;
++#else
+     vol = 1500 / dist * 64;
++#endif
+     if (vol > 64)
+         vol = 64;
+     else if (vol < 0)
+diff --git a/reken/invoer.c b/reken/invoer.c
+index f7548c1..ab629ec 100644
+--- a/reken/invoer.c
++++ b/reken/invoer.c
+@@ -7,6 +7,13 @@
+ #define STOP_SOUND(track)       if (geluid) stop_track_fx(track)
+ #define PLAY_SOUND(track, n)    if (geluid) play_track(track, n, 64)
+ 
++/* The German button says OK with a line under the O, and the original listens to N, module 4's "Neu" */
++#if defined PORT && defined EDITION_DE
++#define OK_PRESSED (KEYISPRESSED(KEY_OK) || KEYISPRESSED(0x18))
++#else
++#define OK_PRESSED KEYISPRESSED(KEY_OK)
++#endif
++
+ /* ---- _DATA 0x45c3c-0x45d61 ------------------------------------------------------------------- */
+ 
+ /* the ten number buttons, 1..9 and 0: animation and place */
+@@ -215,7 +222,7 @@ void handleform(void)
+             handlebuttondown(17, 564, 3);
+             break;
+         }
+-        if (KEYISPRESSED(0x1c) || KEYISPRESSED(KEY_OK)) {
++        if (KEYISPRESSED(0x1c) || OK_PRESSED) {
+             if (strlen(form[field].text)) {
+                 STOP_SOUND(0);
+                 PLAY_SOUND(0, 7);
+@@ -226,7 +233,7 @@ void handleform(void)
+             }
+             STOP_SOUND(0);
+             PLAY_SOUND(0, 2);
+-            while (KEYISPRESSED(0x1c) || KEYISPRESSED(KEY_OK))
++            while (KEYISPRESSED(0x1c) || OK_PRESSED)
+                 ;
+         }
+         for (i = 2; i < 12; i++) {
+diff --git a/reken/logic.c b/reken/logic.c
+index 0984468..0933c72 100644
+--- a/reken/logic.c
++++ b/reken/logic.c
+@@ -573,6 +573,22 @@ int playsample(int n, int times)
+     int i;
+ 
+     n += 0x12;
++#ifdef PORT     /* without sound the original shows the whole help at once: now each phrase takes its time */
++    if (!geluid) {
++        for (i = 0; i < times; i++) {
++            int einde = clock() + phrase_length(n);
++
++            while (clock() < einde) {
++                if (KEYISPRESSED(1) || KEYISPRESSED(0x1c) || KEYISPRESSED(KEY_STOP))
++                    return 1;
++                showhelpmode(frame);
++                if (++frame == 0x64)
++                    frame = 0;
++            }
++        }
++        return 0;
++    }
++#endif
+     if (geluid) {
+         for (i = 0; i < times; i++) {
+             play_track(0, n, 0x40);
+diff --git a/reken/main.c b/reken/main.c
+index 834e797..3ac9c41 100644
+--- a/reken/main.c
++++ b/reken/main.c
+@@ -106,6 +106,19 @@ int search_sound_string(char *name)
+     return -1;
+ }
+ 
++#ifdef PORT
++/* how long a sample plays, in clock()'s units */
++int phrase_length(int sample)
++{
++    extern short get_wave_info_file(char *name, void *wi);
++    int wi[11];                 /* the WAV header: [7] bytes a second, [10] bytes of sound */
++
++    if (get_wave_info_file(snd_filenames[sample], wi) || wi[7] <= 0)
++        return 0;
++    return (int)((double)wi[10] * 100 / wi[7]);
++}
++#endif
++
+ /* ---- 0x100ae -------------------------------------------------------------------------------- */
+ 
+ int get_env_port(void)
+diff --git a/reken/reken.h b/reken/reken.h
+index 674e909..081dbd1 100644
+--- a/reken/reken.h
++++ b/reken/reken.h
+@@ -103,6 +103,9 @@ struct ascii_set {
+ int  check_track(int track);
+ int  play_track(int track, int sample, int vol);
+ int  sound_ok(void);
++#ifdef PORT
++int  phrase_length(int sample);
++#endif
+ 
+ extern char set1[], set2[], set3[];     /* 0x43dac, 0x442c9, 0x447e6: ascii sets */
+ 
+diff --git a/reken/somdata.c b/reken/somdata.c
+index 639ccec..b06689d 100644
+--- a/reken/somdata.c
++++ b/reken/somdata.c
+@@ -37,7 +37,8 @@ void get_date(void)
+ {
+     time(&tijd);
+     _localtime(&tijd, &datum);
+-    sprintf(datumstr, "%2.2d/%2.2d/%4d", datum.tm_mday, datum.tm_mon, datum.tm_year + 1900);
++    /* the original leaves out the + 1 */
++    sprintf(datumstr, "%2.2d/%2.2d/%4d", datum.tm_mday, datum.tm_mon + 1, datum.tm_year + 1900);
+ }
+ 
+ /* ---- 0x19cfb -------------------------------------------------------------------------------- */
+diff --git a/rrrmenu/menu.c b/rrrmenu/menu.c
+index 6406004..baba9f8 100644
+--- a/rrrmenu/menu.c
++++ b/rrrmenu/menu.c
+@@ -290,8 +290,16 @@ void menu_init(int start)
+     draw_race_panel(1, 0);
+     if (start) {
+         if (first_run) {
++#ifdef PORT     /* the original gives the mouse its picture only after the question, and until then it does nothing */
++            SET_MOUSE_ANIM(8);
++            SET_MOUSE_ON();
++#endif
+             if (new_overdracht || !name_list())
+                 name_type();
++#ifdef PORT
++            SET_MOUSE_OFF();
++            save_overdracht();          /* the original waits until the menu ends */
++#endif
+             SET_CURRENT_ASCII_SET(set2);
+             font_bk_black();
+             font_bk_black();
+diff --git a/rrrmenu/naam.c b/rrrmenu/naam.c
+index a3e62c5..71088e3 100644
+--- a/rrrmenu/naam.c
++++ b/rrrmenu/naam.c
+@@ -20,7 +20,11 @@ void name_take(char *name)
+             return;
+         }
+     }
++#ifdef PORT     /* the original also moves the fourth name on, over race_done and what follows */
++    for (i = 2; i >= 0; i--)
++#else
+     for (i = 3; i >= 0; i--)
++#endif
+         strcpy(overdracht.names[i + 1], overdracht.names[i]);
+     strcpy(overdracht.names[0], name);
+ }
+diff --git a/rrrmenu/somdata.c b/rrrmenu/somdata.c
+index dbb3680..52e9369 100644
+--- a/rrrmenu/somdata.c
++++ b/rrrmenu/somdata.c
+@@ -36,7 +36,8 @@ void get_date(void)
+ {
+     time(&tijd);
+     _localtime(&tijd, &datum);
+-    sprintf(datumstr, "%2.2d/%2.2d/%4d", datum.tm_mday, datum.tm_mon, datum.tm_year + 1900);
++    /* the original leaves out the + 1 */
++    sprintf(datumstr, "%2.2d/%2.2d/%4d", datum.tm_mday, datum.tm_mon + 1, datum.tm_year + 1900);
+ }
+ 
+ /* ---- 0x12afd -------------------------------------------------------------------------------- */
