@@ -1,5 +1,5 @@
 // Runs the programs of the game one after another, as MOTOR.EXE did, and is the PC they run on (port/platform/host.h).
-import { fetchOk } from '../fetch-retry.js';
+import { fetchWasm } from '../fetch-retry.js';
 import { Audio } from './audio.js';
 
 /** What the player can do now: the bits of pc_state in port/platform/pc.c. */
@@ -111,11 +111,7 @@ export class Engine {
 
   compile(name) {
     if (!this.compiled.has(name)) {
-      const loading = (async () => {
-        const response = await fetchOk(this.programs[name].wasm);
-        if (WebAssembly.compileStreaming && response.headers.get('Content-Type') === 'application/wasm') return WebAssembly.compileStreaming(response);
-        return WebAssembly.compile(await response.arrayBuffer());
-      })();
+      const loading = fetchWasm(this.programs[name].wasm);
       loading.catch(() => this.compiled.delete(name));
       this.compiled.set(name, loading);
     }

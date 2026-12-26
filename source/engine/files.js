@@ -1,6 +1,6 @@
 // The files of the original programs. tools/build-assets.mjs put them in packs, shared by the editions. A program asks
 // for a piece of a file (port/platform/host_web.c); what isn't here yet is fetched while the program waits.
-import { fetchOk } from '../fetch-retry.js';
+import { fetchJson, fetchWith, SHORT } from '../fetch-retry.js';
 
 async function unpack(response, onBytes) {
   const reader = response.body.getReader();
@@ -36,7 +36,7 @@ export class GameFiles {
   }
 
   static async open(base, name) {
-    return new GameFiles(base, await (await fetchOk(base + name)).json());
+    return new GameFiles(base, await fetchJson(base + name));
   }
 
   load(index, quiet = false) {
@@ -46,18 +46,14 @@ export class GameFiles {
     if (!pack.loading) {
       pack.error = null;
       pack.loading = (async () => {
-        for (let attempt = 0; ; attempt++) {
+        // Unpacking a pack that ends early fails with a TypeError, which asks again.
+        pack.data = await fetchWith(this.base + file, quiet ? { priority: 'low' } : {}, async (r) => {
           pack.received = 0;
-          try {
-            const data = await unpack(await fetchOk(this.base + file, quiet ? { priority: 'low' } : {}, { quiet }), (n) => { pack.received += n; });
-            if (data.length !== bytes) throw new Error(`${file}: ${data.length} bytes instead of ${bytes}`);
-            pack.data = data;
-            return data;
-          } catch (error) {
-            if (attempt >= 2) throw error;
-            await new Promise((resolve) => { setTimeout(resolve, 1000 * 2 ** attempt); });
-          }
-        }
+          const data = await unpack(r, (n) => { pack.received += n; });
+          if (data.length > bytes) throw new Error(`${file}: ${data.length} bytes instead of ${bytes}`);
+          return data.length < bytes ? SHORT : data;
+        }, { quiet });
+        return pack.data;
       })();
       pack.loading.catch((error) => { pack.error = error; }).finally(() => { pack.loading = null; });
     }
