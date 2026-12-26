@@ -80,7 +80,7 @@ static void draw_player(void)
 static void open_main(void)
 {
     struct slot *s = &slots[check_slot(current_slot, "m_main.c", 520)];
-    int i;
+    int i, mouse = mouse_on;
 
 #ifdef PORT                             /* the original writes these at "Ende" and before a race only: a new player was
                                            lost when the PC was switched off here, and now when the page is closed */
@@ -90,12 +90,16 @@ static void open_main(void)
     error = use_anims(anims_main);
     if (error)
         fatal_exit("%s(%d) : main_cfg error detected : %s\n", "m_main.c", 512, error_text(error));
+    if (mouse)
+        SET_MOUSE_OFF();
     show_picture("HOOFD.PCX");
     init_mem_button(main_buttons);
     for (i = 0; i < 8; i++)
         draw_button(main_buttons[i], 0);
     draw_world(s->world, s->stage);
     draw_player();
+    if (mouse)
+        SET_MOUSE_ON();
     open_menu(main_buttons);
 }
 

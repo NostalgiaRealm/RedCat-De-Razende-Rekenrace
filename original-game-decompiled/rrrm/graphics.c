@@ -223,8 +223,13 @@ void buffer_draw_anim(int anim, int step, int x, int y)
 void restore_anim(int anim, int step, int x, int y)
 {
     struct frame *f = frame_of(anim, step);
+    int mouse = mouse_on;
 
+    if (mouse)
+        SET_MOUSE_OFF();
     restore_area(x, y, f->w, f->h);
+    if (mouse)
+        SET_MOUSE_ON();
 }
 
 /* 0x10b22 */

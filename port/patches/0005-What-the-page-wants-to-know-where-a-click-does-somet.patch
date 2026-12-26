@@ -174,10 +174,26 @@ index 73c87ff..982124a 100644
 +}
 +#endif
 diff --git a/rrrmenu/menu.c b/rrrmenu/menu.c
-index baba9f8..163dbfd 100644
+index baba9f8..337de5a 100644
 --- a/rrrmenu/menu.c
 +++ b/rrrmenu/menu.c
-@@ -325,6 +325,9 @@ void menu_init(int start)
+@@ -294,8 +294,15 @@ void menu_init(int start)
+             SET_MOUSE_ANIM(8);
+             SET_MOUSE_ON();
+ #endif
++#ifdef PORT     /* the field turns the mouse on itself; a second time would leave its picture behind */
++            if (new_overdracht || !name_list()) {
++                SET_MOUSE_OFF();
++                name_type();
++            }
++#else
+             if (new_overdracht || !name_list())
+                 name_type();
++#endif
+ #ifdef PORT
+             SET_MOUSE_OFF();
+             save_overdracht();          /* the original waits until the menu ends */
+@@ -325,6 +332,9 @@ void menu_init(int start)
          SET_MOUSE_OFF();
          menu_sound(10, 0);
          while (!check_track(menu_track)) {

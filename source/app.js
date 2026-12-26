@@ -372,6 +372,12 @@ export class App {
 
   get skippable() { return this.running && (this.engine.state & (STATE.FILM | STATE.SKIP)) !== 0; }
 
+  /**
+   * True for a moment longer: who wants to skip just as the speech ends must not press what comes after it. In the
+   * Dutch menu E ends the game.
+   */
+  get skipping() { return this.skippable || performance.now() - (this.skippedAt || -1e9) < 400; }
+
   /** Esc ends what is said or shown now, and nothing more: the programs wait until the key is up. */
   skip() {
     if (this.skippable) this.engine.press(SCAN.Escape);
@@ -413,7 +419,7 @@ export class App {
         return;
       }
       if (!this.running || !e.isPrimary) return;
-      if (this.skippable) {
+      if (this.skipping) {
         skipped = true;
         this.skip();
         return;
@@ -471,7 +477,7 @@ export class App {
     if (this.asked) return false;
     if (!this.running) return true;
     const { state } = this.engine;
-    if (e.key?.toUpperCase() === 'E' && !(state & STATE.TYPING) && this.skippable) {
+    if (e.key?.toUpperCase() === 'E' && !(state & STATE.TYPING) && this.skipping) {
       if (!e.repeat) this.skip();
       return true;
     }
@@ -527,7 +533,7 @@ export class App {
       return;
     }
     if (this.steer.pad) this.hold('pad', {});
-    if (this.skippable && [PAD.X, PAD.A, PAD.B, PAD.START].some((n) => pad.pressed(n))) {
+    if (this.skipping && [PAD.X, PAD.A, PAD.B, PAD.START].some((n) => pad.pressed(n))) {
       this.skip();
       this.settlePad();
       return;
@@ -630,6 +636,7 @@ export class App {
     try {
       this.readPad(now);
       const { state } = this.engine;
+      if (this.skippable) this.skippedAt = now;
       const shown = `${state} ${this.screen.hasView} ${this.input}`;
       if (shown !== this.shown) {
         this.shown = shown;

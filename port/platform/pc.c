@@ -97,6 +97,14 @@ void dospc_wait(int ms)
 }
 
 void pc_may_skip(void) { skip_at = now(); }
+
+/* Films that follow their sound never look at the clock, so each new picture counts too. */
+void film_next_frame(void *film);           /* smack.c's own, renamed in CMakeLists.txt */
+void SMACKNEXTFRAME(void *film)
+{
+    film_at = now();
+    film_next_frame(film);
+}
 void dospc_poll(void) { poll(); }
 
 /* Watcom's clock(): hundredths of a second from DOS, whose time moves with the BIOS tick, 18.2 a second */
@@ -655,7 +663,7 @@ void fg_setdacs(int colour, int n, unsigned char *rgb)
 {
     int i;
 
-#define SIX(v) ((unsigned)(((v) & 63) << 2 | ((v) & 63) >> 4))
+#define SIX(v) ((unsigned)(((v) & 63) * 255 + 31) / 63)     /* 0 to 63 on the DAC, as DOSBox shows it */
     for (i = 0; i < n && colour + i < 256; i++)
         dac[colour + i] = 0xff000000u | SIX(rgb[i * 3 + 2]) << 16 | SIX(rgb[i * 3 + 1]) << 8 | SIX(rgb[i * 3]);
     dirty = 1;

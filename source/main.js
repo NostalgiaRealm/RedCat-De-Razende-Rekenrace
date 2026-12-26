@@ -40,6 +40,7 @@ async function run(edition) {
     quit: () => (isDesktop ? window.close() : location.assign(location.pathname)),
   });
   window.redcat = app; // for the checks
+  if (query.has('seed')) app.engine.seed = Number(query.get('seed'));
   onServerBusy((ms) => { showBusy(ms); app.notice(t('busy'), ms + 1500); });
   await app.start({ intro: !query.has('nointro'), start: query.get('start')?.split(',') });
 }

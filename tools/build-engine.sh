@@ -11,7 +11,9 @@ out="$root/build/$kind"
 if [ "$kind" = web ]; then
     if ! command -v emcmake >/dev/null; then
         # EMSDK: a folder with Emscripten 7.0.5; see README.md
-        source "${EMSDK:-$root/toolchain/emsdk}/emsdk_env.sh" >/dev/null 2>&1
+        emsdk="${EMSDK:-$root/toolchain/emsdk}/emsdk_env.sh"
+        [ -f "$emsdk" ] || { echo "no Emscripten: set EMSDK to a folder with emsdk 7.0.5 (README.md)" >&2; exit 1; }
+        source "$emsdk" >/dev/null 2>&1
     fi
     export EM_CACHE="${EM_CACHE:-$root/build/em-cache}"
     configure=(emcmake cmake)
@@ -19,4 +21,4 @@ if [ "$kind" = web ]; then
 fi
 "${configure[@]}" -S "$root/port" -B "$out" -G Ninja -DCMAKE_BUILD_TYPE="${BUILD_TYPE:-Release}" -DFAULTY="${FAULTY:-OFF}" \
     -DMEMORY_CHECK="${MEMORY_CHECK:-OFF}" >"$root/build/cmake-$kind.log" 2>&1 || { tail -30 "$root/build/cmake-$kind.log"; exit 1; }
-cmake --build "$out" -j "${JOBS:-6}" -- --quiet -k0 | cut -c1-300
+cmake --build "$out" -j "${JOBS:-6}" -- --quiet -k0 2>&1 | cut -c1-300

@@ -109,6 +109,8 @@ endfunction()
 set_source_files_properties(${SRC}/lib/dma6.c ${SRC}/lib/int9v2.c PROPERTIES COMPILE_DEFINITIONS RC_HARDWARE)
 # smacker.c's palette is rcpcx.c's under another name; in the race it is the other way round and both hold
 set_source_files_properties(${SRC}/lib/smacker.c PROPERTIES COMPILE_DEFINITIONS palette=xvga_lib_pal)
+# pc.c has SMACKNEXTFRAME, to know that a film runs
+set_source_files_properties(${ORIG}/smack.c PROPERTIES COMPILE_DEFINITIONS SMACKNEXTFRAME=film_next_frame)
 # rctools.c has these two as well
 set_source_files_properties(${SRC}/lib/form/fm2.c PROPERTIES COMPILE_DEFINITIONS
   "calc_word_length=fm_word_length;calc_space_length=fm_space_length")
@@ -116,7 +118,7 @@ set_source_files_properties(${SRC}/lib/form/fm2.c PROPERTIES COMPILE_DEFINITIONS
 foreach(edition nl de)
   program(intro ${edition} int 0 SOURCES ${INTRO} ${LIBRARY} ${FILMS} ${ORIG}/intro_data.c
     DEFINES REKEN INTRO FOLDERS ${SRC}/intro)
-  program(reken ${edition} void 0 SOURCES ${REKEN} ${LIBRARY} DEFINES REKEN FOLDERS ${SRC}/reken)
+  program(reken ${edition} void 0 SOURCES ${REKEN} ${LIBRARY} reken/state.c DEFINES REKEN FOLDERS ${SRC}/reken)
   program(rrr ${edition} int 30 SOURCES ${RACE} ${LIBRARY} ${FILMS} ${ORIG}/rrr_data.c race/view.c
     DEFINES xvga_lib_pal=palette RACE FOLDERS ${SRC})
 endforeach()
