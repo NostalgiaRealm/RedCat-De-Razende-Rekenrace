@@ -1,0 +1,23 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: NostalgiaRealm <66335078+NostalgiaRealm@users.noreply.github.com>
+Date: Sat, 26 Dec 2026 13:57:02 +0100
+Subject: [PATCH] Menu: a button's first field as wide as in rcbutton.c
+
+
+diff --git a/rrrmenu/rrrmenu.h b/rrrmenu/rrrmenu.h
+index 10eefd3..a8072c3 100644
+--- a/rrrmenu/rrrmenu.h
++++ b/rrrmenu/rrrmenu.h
+@@ -53,8 +53,11 @@ struct frame {
+ };
+ 
+ /* a button of a screen (button_s of src/lib/rcbutton.c), 22 bytes; a list ends at used = 0 */
++#ifndef button_id
++#define button_id int
++#endif
+ struct button {
+-    int   used;
++    button_id used;             /* as wide as in rcbutton.c, also in a 64-bit test build */
+     short type;                 /* +4: 5 = an area only */
+     short key;                  /* +6: scancode of the key that does the same */
+     short anim;                 /* +8 */
