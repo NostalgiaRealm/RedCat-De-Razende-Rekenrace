@@ -83,20 +83,41 @@ static void idle(double ms)
 /* What the player can do now, for the page: when each was seen last */
 static double typed_at = -1e9, film_at = -1e9, skip_at = -1e9, asked_at[3] = { -1e9, -1e9, -1e9 };
 
+/* The page's skip becomes the original's Esc only where the program listens for it at that moment. A tap just after the end
+   of the speech would otherwise be the Esc that stops the race. */
+static double skip_wanted = -1e9;
+EXPORT void pc_key(int scan, int down);
+EXPORT void pc_skip(void) { skip_wanted = now(); }
+
+static void take_skip(void)
+{
+    if (now() - skip_wanted > 250)
+        return;
+    skip_wanted = -1e9;
+    pc_key(1, 1);
+    pc_key(1, 0);
+}
+
 /* only smack.c calls these two */
 unsigned dospc_ms(void)
 {
     film_at = now();
+    take_skip();
     return (unsigned)film_at;
 }
 
 void dospc_wait(int ms)
 {
     film_at = now();
+    take_skip();
     idle(ms);
 }
 
-void pc_may_skip(void) { skip_at = now(); }
+void pc_may_skip(void)
+{
+    skip_at = now();
+    take_skip();
+}
 void pc_asks(int what) { asked_at[what] = now(); }
 
 /* Films that follow their sound never look at the clock, so each new picture counts too. */
@@ -104,6 +125,7 @@ void film_next_frame(void *film);           /* smack.c's own, renamed in CMakeLi
 void SMACKNEXTFRAME(void *film)
 {
     film_at = now();
+    take_skip();
     film_next_frame(film);
 }
 void dospc_poll(void) { poll(); }

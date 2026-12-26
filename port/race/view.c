@@ -209,6 +209,12 @@ __attribute__((used)) int *pc_check_view(double alpha, int height)
     return out;
 }
 
+/* For tools/capture-screens.mjs, like tools/finish-original.py for the original: a racer is at the finish line. */
+__attribute__((used)) void pc_check_finish(int racer)
+{
+    *(racer == 0 ? &finished0 : racer == 1 ? &finished2 : &finished4) = 1;
+}
+
 __attribute__((used)) void pc_check_fault(int on) { faulty = on; }
 
 /* For the checks: per racer x, y, z, speed, heading, fuel, damage, boosts, rockets, waypoint, finished; then the route of the

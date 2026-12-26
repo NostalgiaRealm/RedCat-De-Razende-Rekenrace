@@ -34,7 +34,7 @@ async function run(job) {
     const { engine } = redcat;
     const wait = (ms) => new Promise((r) => { setTimeout(r, ms); });
     for (let i = 0; !(engine.program === 'rrr' && engine.state & 8) || engine.state & 20; i++) {
-      if (i > 400) throw new Error('no race');
+      if (i > 400) throw new Error(`no race: ${engine.program} ${engine.state} paused ${engine.paused}`);
       if (engine.state & 4) redcat.skip();
       await wait(100);
     }

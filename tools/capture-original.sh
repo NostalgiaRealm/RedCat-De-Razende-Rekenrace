@@ -4,6 +4,7 @@
 #   capture-original.sh UNPACKED_DISC nl|de NEW_WORK_DIR DISPLAY_NUMBER SAVE_DIR "PROGRAM /ARGS" STEP...
 # From docs/evidence/run-original.sh; new are the saves, starting one program, and waiting until a picture stands still.
 set -uo pipefail
+here=${HERE:-$(dirname "$(readlink -f "$0")")}
 Q=/home/rick/Documents/Work/Ports/references/quiet-audio/quiet-audio
 disc=$(readlink -f "$1"); ed=$2; w=$(readlink -m "$3"); n=$4; save=$5; cmd=$6; shift 6
 [ -e "$w" ] && { echo "$w exists" >&2; exit 2; }
@@ -72,6 +73,8 @@ for s in "$@"; do case $s in
  move:*|click:*) find_window; IFS=: read -r _ x y <<<"$s"; xdotool mousemove $((X+x)) $((Y+y)); sleep .4
    case $s in click*) xdotool mousedown 1; sleep .15; xdotool mouseup 1; sleep .3;; esac;;
  shot:*) still 6 2; cp "$w/now.png" "$w/${s#*:}.png";;
+ finish:*) distrobox-host-exec python3 -I "$here/finish-original.py" "$w/dosbox.conf" ${s#*:};;
+ change) grab "$w/before.png"; for ((i=0;i<60;i++)); do sleep .25; grab "$w/now.png"; [ "$(compare -metric AE "$w/before.png" "$w/now.png" null: 2>&1 | cut -d' ' -f1)" -gt 150000 ] && break; done;;
  now:*) grab "$w/${s#*:}.png";;
 esac; done
 kill $qp 2>/dev/null; distrobox-host-exec pkill -f -- "-conf $w/dosbox.conf"; sleep 1; kill $xp 2>/dev/null; rm -rf "$w/c"; true

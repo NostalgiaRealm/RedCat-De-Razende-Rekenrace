@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Player files for the checks and for photographing the original: finished games, full lists, the longest names.
 
-usage: make-save.py nl|de CASE FOLDER    (CASE: new, played, points (German: high enough for the list), full, last, race:WORLD:STAGE:GROEP)
+usage: make-save.py nl|de CASE FOLDER    (CASE: new, played, points (German: high enough for the list), full, last, race:WORLD:STAGE:GROEP[:POINTS:OF:EACH])
 The formats: struct overdracht (RRRIO.INF) and struct high (RRRHIGH.DAT) in src/rrrmenu/rrrmenu.h, struct som (*.SMD) in
 src/rrrmenu/somdata.c, and for the German menu struct slot, control, options and score in original-game-decompiled/rrrm/rrrm.h.
 """
@@ -44,8 +44,9 @@ def main(edition, case, folder):
     out.mkdir(parents=True, exist_ok=True)
     kind, _, rest = case.partition(':')
     if kind == 'race':
-        world, stage, groep = (int(x) for x in rest.split(':'))
-        (out / 'RRRIO.INF').write_bytes(overdracht(['Pip'], world=world, stage=stage, groep=groep, points=(9, 5, 4)))
+        world, stage, groep = (int(x) for x in rest.split(':')[:3])
+        points = tuple(int(x) for x in rest.split(':')[3:]) or (9, 5, 4)
+        (out / 'RRRIO.INF').write_bytes(overdracht(['Pip'], world=world, stage=stage, groep=groep, points=points))
         return
     if edition == 'nl':
         names = {'new': [], 'played': ['Pip'], 'full': [LONG[:25], 'Jan-Willem van Oosterhout', 'Pip', 'Noor'],

@@ -34,9 +34,9 @@ async function original(run, display) {
   copyFileSync(join(root, 'tools/capture-original.sh'), script);        // bash reads a script while it runs
   const [program, ...args] = run.program;
   const code = await new Promise((done) => {
-    spawn('bash', [script, disc, run.edition, to, String(display), save(run), `${program.toUpperCase()} /DAVILEX ${args.join(' ')}`, ...run.steps], { stdio: 'inherit' }).on('exit', done);
+    spawn('bash', [script, disc, run.edition, to, String(display), save(run), `${program.toUpperCase()} /DAVILEX ${args.join(' ')}`, ...run.steps], { stdio: 'inherit', env: { ...process.env, HERE: join(root, 'tools'), ...(run.joystick ? { JOY: '2axis' } : {}) } }).on('exit', done);
   });
-  const shots = readdirSync(to).filter((f) => f.endsWith('.png') && f !== 'now.png');
+  const shots = readdirSync(to).filter((f) => f.endsWith('.png') && !/^(now|before)\.png$/.test(f));
   for (const f of shots) copyFileSync(join(to, f), join(out, f));
   console.log(`${run.name}: ${shots.length} pictures${code ? `, code ${code}` : ''}`);
 }
@@ -54,6 +54,14 @@ async function attempt(run, browser, base, seed) {
   await context.addInitScript(({ edition, saved }) => {
     localStorage.setItem(`redcatrekenrace:save:${edition}`, JSON.stringify(saved));
   }, { edition: run.edition, saved: files });
+  if (run.joystick) {
+    await context.addInitScript(() => {
+      const pad = { index: 0, id: 'Joystick', connected: true, mapping: 'standard', axes: [0, 0, 0, 0], buttons: Array.from({ length: 17 }, () => ({ pressed: false, value: 0 })) };
+      navigator.getGamepads = () => [pad];
+      pad.buttons[16].value = 1;        // it is found once it does something
+      setTimeout(() => { pad.buttons[16].value = 0; }, 1500);
+    });
+  }
   const page = await openGame(browser, base, `?edition=${run.edition}&seed=${seed}&start=${run.program.join(',')}`, { context });
   await page.evaluate(() => { redcat.settings.set('picture', 'sharp'); redcat.toggleOverlays(); });
   const digest = async () => createHash('md5').update(await page.screenshot()).digest('hex');
@@ -77,6 +85,18 @@ async function attempt(run, browser, base, seed) {
     else if (op === 'load') await still(8000, 8);
     else if (op === 'key') await page.keyboard.press(a, { delay: 120 });
     else if (op === 'type') for (const c of a) await page.keyboard.press(c, { delay: 40 });
+    else if (op === 'change') {
+      const before = join(work, `before-${run.name}.png`);
+      await page.screenshot({ path: before });
+      for (const end = Date.now() + 15000; Date.now() < end;) {
+        const r = spawnSync('compare', ['-metric', 'AE', before, 'png:-', 'null:'], { input: await page.screenshot(), encoding: 'utf8' });
+        if (Number(r.stderr.split(/\s/)[0]) > 150000) break;
+      }
+    } else if (op === 'finish') {
+      await page.waitForFunction(() => { const { state } = redcat.engine; if (state & 4) redcat.skip(); return state & 8 && !(state & 20); }, null, { polling: 300, timeout: 60000 });
+      await page.waitForTimeout(1000);
+      for (const racer of a.split(' ')) { await page.evaluate((n) => redcat.engine.module._pc_check_finish(n), Number(racer)); await page.waitForTimeout(300); }
+    }
     else if (op === 'move') await page.mouse.move(Number(a) + 0.5, Number(b) + 0.5);
     else if (op === 'click') await page.mouse.click(Number(a) + 0.5, Number(b) + 0.5, { delay: 120 });
     else {

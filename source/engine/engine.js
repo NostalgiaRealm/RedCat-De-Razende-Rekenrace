@@ -219,6 +219,9 @@ export class Engine {
     this.key(scan, false);
   }
 
+  /** Ends what is said or shown, if the program listens for that at this very moment. */
+  skip() { this.module?._pc_skip(); }
+
   letter(code) { this.module?._pc_char(code); }
 
   pointer(x, y) { this.module?._pc_mouse(x, y); }

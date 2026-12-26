@@ -431,9 +431,10 @@ export class App {
    */
   get skipping() { return this.skippable || performance.now() - (this.skippedAt || -1e9) < 400; }
 
-  /** Esc ends what is said or shown now, and nothing more: the programs wait until the key is up. */
+  /** Ends what is said or shown now; where the game asks for keys or the joystick, gives that up. */
   skip() {
-    if (this.skippable || (this.running && this.engine.state & (STATE.ASKS_KEY | STATE.ASKS_JOYSTICK))) this.engine.press(SCAN.Escape);
+    if (this.skippable) this.engine.skip();
+    else if (this.running && this.engine.state & (STATE.ASKS_KEY | STATE.ASKS_JOYSTICK)) this.engine.press(SCAN.Escape);
   }
 
   bind() {

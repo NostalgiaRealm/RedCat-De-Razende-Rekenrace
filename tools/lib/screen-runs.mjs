@@ -4,6 +4,8 @@
 //   move:X:Y  click:X:Y  in the game's 640 x 480                         wait:MS  wait:ORIGINAL:PORT
 //   skip           ends the speech (Esc)                                 shot:ID    a picture that stands still
 // seeds: what the port tries as the random seed, until its pictures are the original's
+//   finish:0 2     racers cross the finish line, in this order
+//   change         waits until most of the picture is another
 //   now:ID         a picture at once, of something that moves: the port then looks for the same moment in the next seconds
 const enter = 'key:Enter';
 const ESC = 'key:Escape';
@@ -33,4 +35,22 @@ export const RUNS = [
     'key:n', 'load', 'shot:de-question-new-game', 'key:j', 'load', 'shot:de-highscores-new'] },
   { name: 'de-full', edition: 'de', program: ['rrrm'], save: 'full', seeds: [3], steps: ['load', 'shot:de-players-full', 'key:End', 'shot:de-players-full-end', 'key:l', 'load', 'shot:de-question-delete', 'key:n', 'load', 'key:Home', enter, 'load', 'shot:de-menu-last-world', 'key:p', 'load', 'shot:de-highscores-full'] },
   { name: 'de-played', edition: 'de', program: ['rrrm'], save: 'played', steps: ['load', 'shot:de-players', enter, 'load', 'shot:de-menu', 'key:u', 'load', 'shot:de-question-change-player', 'key:j', 'load', 'shot:de-change-player'] },
+  // A joystick there: the menu wants to calibrate it. DOSBox has none to move, so it ends with Esc.
+  { name: 'nl-joystick', edition: 'nl', program: ['rrrmenu', '/1'], save: 'played', joystick: true, steps: ['load', enter, 'load', ESC, 'load', 'key:b', 'wait:2500', 'load', 'shot:nl-joystick', ESC, 'load', 'shot:nl-joystick-cancelled'] },
+  { name: 'nl-keys', edition: 'nl', program: ['rrrmenu'], save: 'played', steps: ['load', 'key:b', 'load', 'key:a', 'key:d', 'key:w', 'key:x', 'key:q', 'key:z', 'load', 'shot:nl-controls-set', enter, 'load', 'key:b', 'load', 'key:a', ESC, 'load', 'shot:nl-controls-cancelled'] },
+  { name: 'de-keys', edition: 'de', program: ['rrrm'], save: 'played', steps: ['load', enter, 'load', 'key:b', 'load', 'key:e', 'load', 'key:a', 'load', 'key:a', 'load', 'shot:de-controls-key-used'] },
+  { name: 'nl-intro', edition: 'nl', program: ['intro'], save: 'new', steps: ['wait:12000:200', 'now:nl-intro-1', 'wait:6000:200', 'now:nl-intro-2'] },
+  { name: 'de-intro', edition: 'de', program: ['intro'], save: 'new', steps: ['wait:12000:200', 'now:de-intro-1', 'wait:6000:200', 'now:de-intro-2'] },
+  { name: 'nl-closing', edition: 'nl', program: ['rrrmenu'], save: 'last', steps: ['load', 'key:e', 'load', enter, 'wait:900:50', 'now:nl-closing-1', 'wait:900:50', 'now:nl-closing-2'] },
+  { name: 'de-closing', edition: 'de', program: ['rrrm'], save: 'last', steps: ['load', enter, 'load', 'key:e', 'wait:3000:100', 'now:de-closing-1', 'wait:3000:100', 'now:de-closing-2'] },
+  ...['nl', 'de'].flatMap((edition) => [
+    ...[['rbs', '0 1'], ['rsb', '0 2'], ['brs', '1 0'], ['bsr', '1 2 0'], ['srb', '2 0'], ['sbr', '2 1 0']].slice(0, edition === 'nl' ? 6 : 2).map(([id, order]) => (
+      { name: `${edition}-podium-${id}`, edition, program: ['rrr'], save: 'race:0:0:6', steps: ['load', `finish:${order}`, 'change', `shot:${edition}-podium-${id}`] })),
+    ...[['redcat', '0:0:0'], ['brutus', '1:9:0'], ['max', '2:0:9']].map(([id, points]) => (
+      { name: `${edition}-winner-${id}`, edition, program: ['rrr'], save: `race:5:4:6:${points}`, steps: ['load', 'finish:0 1', 'change', 'wait:3000:100', `now:${edition}-winner-${id}`] })),
+    ...[1, 2, 3, 4].flatMap((m) => [
+      { name: `${edition}-help-${m}`, edition, program: ['reken', `M${m}`, 'G6'], save: 'played', seeds: [30, 31, 32, 33], steps: ['load', ESC, 'load', 'key:h', 'wait:5000:300', `now:${edition}-help-${m}`] },
+      { name: `${edition}-stop-${m}`, edition, program: ['reken', `M${m}`, 'G6'], save: 'played', seeds: [30, 31, 32, 33], steps: ['load', ESC, 'load', ...(m === 1 || m === 4 ? ['key:1', enter, 'wait:1500', `now:${edition}-wrong-${m}`, 'load'] : []), edition === 'nl' ? 'key:s' : 'key:h', 'wait:400', `now:${edition}-stop-${m}`] },
+    ]),
+  ]),
 ];
