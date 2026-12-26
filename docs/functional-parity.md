@@ -9,7 +9,7 @@ The originals ran in DOSBox Staging, not on a PC of the time.
 | what | result | how |
 |---|---|---|
 | Races | all 23 the same as RRR.EXE's machine code in an emulator: objects, sprites, sounds, colours, drawing order, step by step. The last races of worlds 1 to 3 then show the winner film, which the original forgot | `tools/check-race.sh` |
-| Screens of both editions | 111 of 111 pictures compared, 0 open problems. 22 differ on purpose or by the moment of the picture | `npm run screens`, [screens.json](screens.json) |
+| Screens of both editions | 111 of 111 pictures compared, 0 open problems. 20 differ on purpose or by the moment of the picture | `npm run screens`, [screens.json](screens.json) |
 | Saves of a new player, prizes, sounds of the programs | 11 comparisons: 8 the same, 3 with a deliberate difference | `behavior` in screens.json |
 | Fixed tables | none is too small for a number a player can choose, after the corrections below | [table-limits.md](table-limits.md) |
 | Unused files | the same list | [hidden-content.md](hidden-content.md) |
@@ -20,7 +20,7 @@ The originals ran in DOSBox Staging, not on a PC of the time.
 
 ## Time
 
-A race takes 30 steps a second and is drawn as often as the screen shows. With the same start and the same timed keys all racers were in the same place after 240 steps at about 60 pictures a second, unlocked (843 to 1,049 at 1920 x 1080 on the development computer) and on an eight times slowed imitated phone (55 to 64), also after a pause. The exercises and menus wait with the original's 18.2 Hz clock.
+A race takes 30 steps a second and is drawn as often as the screen shows. With the same start and the same timed keys all racers were in the same place after 240 steps at about 60 pictures a second, unlocked (843 to 1,260 at 1920 x 1080 on the development computer) and on an eight times slowed imitated phone (55 to 116; with the computer fully busy it was 30 and the race slowed to 26 steps), also after a pause. The exercises and menus wait with the original's 18.2 Hz clock.
 
 ## Mistakes of the original that were corrected
 
@@ -68,7 +68,7 @@ A race takes 30 steps a second and is drawn as often as the screen shows. With t
 | Sound, recorded | film, menu and race play in the three browsers without gaps |
 | A server that refuses requests (429 with and without Retry-After, 503) | three browsers: waits, says so, goes on. 61 requests up to the menu, 3 more for a race |
 | Website update from a simulated 0.9.0 with a real browser cache | player and settings kept, an old tab goes on, 0.3 MB instead of 17.1 MB fetched again |
-| Chrome 124 on an Android 15 emulator, real taps | both editions, portrait 44 and landscape 56 pictures a second with a software GPU. The engine takes 32 MB |
+| Chrome 159 on an Android 15 emulator, real taps | both editions, portrait and landscape, about 40 to 57 pictures a second with a software GPU. The engine takes 32 MB |
 | Linux package | both editions, 60 pictures a second, player kept |
 | Windows installer and zip, each in a fresh Wine 11.23 prefix | the language screen within 5 seconds without any input, film, name, menu, a race; closes with Alt+F4; three starts, player kept; the window shows the last picture of a menu that stands still (`tools/check-wine-picture.sh`; an earlier build kept an older one) |
 | A build from a fresh clone | the same website byte for byte; plays from another folder on another address |

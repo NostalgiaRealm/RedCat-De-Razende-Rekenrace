@@ -40,7 +40,7 @@ Start everything through `/home/rick/Documents/Work/Ports/references/quiet-audio
 | `$Q python3 tools/check-fixes.py` | the corrected mistakes; needs `native` and `sanitize` | 4 min |
 | `$Q python3 tools/check-tables.py [races\|exercises\|menus]` | every race, exercise and menu with full lists, stops at an access outside a table | 2 min |
 | `tools/check-race.sh` | the race against RRR.EXE's machine code | 0.5 min |
-| `$Q node tools/check-flicker.mjs` | nothing is in the halfway picture only; `FAULTY=1` must fail | 1 min and up |
+| `$Q node tools/check-flicker.mjs [browser] [steps] [world:stage\|all]` | nothing is in the halfway picture only; `FAULTY=1` must fail | 1 min and up |
 | `$Q node tools/check-speed.mjs` | 30 steps a second at any number of pictures | 1 min |
 | `$Q node tools/capture-screens.mjs port [run]`, `npm run screens` | the port's side of the 111 original screens, and the comparison | 5 min |
 | `$Q node tools/check-rate-limit.mjs [browser]` | a host that refuses requests | 1.5 min |
