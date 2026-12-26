@@ -1,4 +1,5 @@
 // The game on the page: the size of the picture, every way to play it, and the buttons.
+import { build as buildDeveloper } from './ui/developer.js';
 import { Engine, STATE } from './engine/engine.js';
 import { HUD_BOTTOM, HUD_TOP, Screen, VIEW } from './engine/screen.js';
 import { Gamepads, PAD } from './input/gamepad.js';
@@ -271,12 +272,47 @@ export class App {
         this.updateRunning();
       },
       editions: this.editions, edition: this.edition.id, choose: this.choose,
-      developer: { open: (what) => this.develop(what) },
+      developer: { build: (box) => buildDeveloper(box, this) },
     });
     this.repeat = new Repeat();
     this.pads = new Gamepads(() => this.settings.get('deadzone') / 100);
     this.pointer = [320, 240];
   }
+
+  /** Starts a program from the developer tools, with a copy of what the player has; nothing is kept from now on. */
+  develop(start, prepare) {
+    const { engine } = this;
+    this.sandbox = true;
+    engine.saves = new Map([...engine.saves].map(([name, bytes]) => [name, bytes.slice()]));
+    prepare(engine.saves);
+    this.panel.close();
+    engine.stop();
+    this.play({ start }).catch((error) => this.fail(error));
+  }
+
+  developKey(scan) {
+    this.panel.close();
+    this.engine.key(scan, true);
+    setTimeout(() => this.engine.key(scan, false), 150);
+  }
+
+  /** A sound of SNDRCS.IMG by its name. */
+  async unusedSound(name) {
+    const { files, audio } = this.engine;
+    const get = async (file, at, n) => {
+      await Promise.all(files.needed(file, at, n).map((i) => files.load(i)));
+      return files.read(file, at, n);
+    };
+    const list = await get('SNDRCS.IND', 0, files.size('SNDRCS.IND'));
+    const v = new DataView(list.buffer, list.byteOffset, list.length);
+    const rows = Array.from({ length: v.getUint16(0, true) }, (_, i) => ({ name: String.fromCharCode(...list.subarray(2 + i * 24, 22 + i * 24)).split('\0')[0], at: v.getUint32(22 + i * 24, true) }));
+    const i = rows.findIndex((r) => r.name === name);
+    const end = rows[i + 1]?.at ?? files.size('SNDRCS.IMG');
+    const wav = await get('SNDRCS.IMG', rows[i].at, end - rows[i].at);
+    await audio.sample(wav.slice().buffer);
+  }
+
+  leaveDeveloper() { this.choose(this.edition.id); }
 
   openPanel() {
     if (this.panel.isOpen) return;
@@ -341,7 +377,7 @@ export class App {
       for (const scan of this.keyboard.held.values()) this.engine.key(scan, false);
       this.keyboard.clear();
     }
-    for (let scan = 1; scan < 0x60; scan++) this.engine.key(scan, false);
+    this.engine.releaseKeys();
     this.engine.button(1, false);
     this.engine.button(2, false);
   }

@@ -85,7 +85,7 @@ index f770a92..2a61e7d 100644
      dsp_start();
      debugmsg("exit function\n");
 diff --git a/main.c b/main.c
-index 999c7f0..76f254e 100644
+index 999c7f0..a02a600 100644
 --- a/main.c
 +++ b/main.c
 @@ -208,7 +208,11 @@ int play_fx(int sample, int dist)
@@ -100,6 +100,26 @@ index 999c7f0..76f254e 100644
      if (vol > 64)
          vol = 64;
      else if (vol < 0)
+@@ -700,6 +704,19 @@ int main(int argc, char **argv)
+             winner_film(best * 2);
+     } else {
+         podium(quit);
++#if defined PORT && !defined RACE_TRACE
++        /* last_track is true in the fifth column of the table only: the worlds that end in the fourth (the first
++           three) never showed the film of who won them */
++        if (rrrio.stage < 4 && !stage_table[rrrio.world][4] && (rrrio.stage == 3 || !stage_table[rrrio.world][3])) {
++            for (i = 0; i < 3; i++)
++                if (best_points < rrrio.points[i]) {
++                    best = i;
++                    best_points = rrrio.points[i];
++                }
++            if (best >= 0)
++                winner_film(best * 2);
++        }
++#endif
+     }
+     DO_USER_EXIT(43);
+     debugmsg("do user_exit succeeded\n");
 diff --git a/reken/invoer.c b/reken/invoer.c
 index f7548c1..ab629ec 100644
 --- a/reken/invoer.c

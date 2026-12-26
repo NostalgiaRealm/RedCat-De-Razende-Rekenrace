@@ -28,6 +28,7 @@ export class Engine {
     this.compiled = new Map();
     this.log = [];
     this.generation = 0;
+    this.down = new Set();
   }
 
   // ---- the order of the programs --------------------------------------------------------------------
@@ -88,8 +89,10 @@ export class Engine {
         return {};
       },
     });
+    if (mine !== this.generation) return null;          // stopped while it was being made
     module.host = this.host(mine, done);
     this.module = module;
+    this.down.clear();
     this.program = name;
     handlers.program(name);
     this.prefetch(name);
@@ -202,7 +205,14 @@ export class Engine {
 
   get state() { return this.module && this.program ? this.module._pc_state() : 0; }
 
-  key(scan, down) { this.module?._pc_key(scan, down ? 1 : 0); }
+  key(scan, down) {
+    if (down) this.down.add(scan);
+    else this.down.delete(scan);
+    this.module?._pc_key(scan, down ? 1 : 0);
+  }
+
+  /** Every key that is down goes up. */
+  releaseKeys() { for (const scan of [...this.down]) this.key(scan, false); }
 
   press(scan) {
     this.key(scan, true);

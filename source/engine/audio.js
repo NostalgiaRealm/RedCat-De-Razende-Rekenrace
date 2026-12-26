@@ -37,6 +37,20 @@ export class Audio {
 
   get runs() { return this.context?.state === 'running'; }
 
+  /** A whole .wav file beside the game's own sound, also while the game waits. */
+  async sample(wav) {
+    if (!this.context) return null;
+    const buffer = await this.context.decodeAudioData(wav);
+    const waits = this.paused;
+    if (waits || !this.runs) await this.context.resume();
+    const source = this.context.createBufferSource();
+    source.buffer = buffer;
+    source.connect(this.output);
+    source.start();
+    source.addEventListener('ended', () => { if (this.paused) this.context.suspend().catch(() => {}); });
+    return buffer.duration;
+  }
+
   /** Bytes of the card that have not been heard yet; -1 when nothing plays them. */
   queued() {
     if (!this.runs) return -1;

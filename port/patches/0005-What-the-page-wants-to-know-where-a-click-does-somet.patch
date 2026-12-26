@@ -92,7 +92,7 @@ index 64a963e..8e1877d 100644
 +}
 +#endif
 diff --git a/main.c b/main.c
-index 76f254e..c272d96 100644
+index a02a600..56d95c6 100644
 --- a/main.c
 +++ b/main.c
 @@ -491,6 +491,9 @@ void init_game(char **argv, int argc)

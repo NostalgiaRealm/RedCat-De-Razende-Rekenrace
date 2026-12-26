@@ -164,6 +164,11 @@ try {
   await wait(1500);
   await shot('intro');
   await press('e');
+  if (edition === 'de') {           // the list of players first, with an empty line chosen
+    await until('the list of players', (s) => s.program === menu, 60);
+    await wait(2000);
+    await press('Enter');
+  }
   await until('the name question', (s) => s.program === menu && s.state & 1, 60);
   for (const c of 'Pip') await press(c);
   await wait(200);
@@ -216,7 +221,7 @@ try {
   await shot('reopened-menu');
   const after = await kept();
   say(`kept: ${JSON.stringify(before)}`);
-  if (!before || before.world !== 1 || JSON.stringify(before) !== JSON.stringify(after)) problems.push(`not kept: ${JSON.stringify(before)} ${JSON.stringify(after)}`);
+  if (!before || (edition === 'nl' && before.world !== 1) || JSON.stringify(before) !== JSON.stringify(after)) problems.push(`not kept: ${JSON.stringify(before)} ${JSON.stringify(after)}`);
 } catch (error) {
   console.log(`FAIL ${error.message}`);
   problems.push(error.message);

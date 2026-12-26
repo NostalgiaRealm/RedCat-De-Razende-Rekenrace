@@ -22,7 +22,7 @@ const KEYS = () => [
 ];
 
 export class SettingsPanel {
-  /** actions: closed(), editions, edition: the id of this one, choose(id), developer: { open(what) }. */
+  /** actions: closed(), editions, edition: the id of this one, choose(id), developer: { build(box) }. */
   constructor(root, settings, actions) {
     this.root = root;
     this.settings = settings;
@@ -91,7 +91,7 @@ export class SettingsPanel {
       return;
     }
     if (box.children.length) return;
-    box.innerHTML = `<p class="note">${t('developerNote')}</p>`;
+    this.actions.developer.build(box);
   }
 
   read(input) {

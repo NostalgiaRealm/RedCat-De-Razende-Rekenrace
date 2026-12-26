@@ -117,12 +117,13 @@ int dos_clock(void)
 /* ---- the keyboard: scan codes at port 0x60, interrupt 9 -------------------------------------- */
 
 static int scan_code;
-static unsigned char key_queue[64];
+#define KEYS_MAX 512
+static unsigned char key_queue[KEYS_MAX];
 static int keys_queued;
 
 EXPORT void pc_key(int scan, int down)
 {
-    if (scan > 0 && scan < 0x80 && keys_queued < 64)
+    if (scan > 0 && scan < 0x80 && keys_queued < KEYS_MAX)
         key_queue[keys_queued++] = (unsigned char)(down ? scan : scan | 0x80);
 }
 
