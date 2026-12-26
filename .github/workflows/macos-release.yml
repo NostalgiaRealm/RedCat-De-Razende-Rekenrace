@@ -57,7 +57,7 @@ jobs:
         run: npm ci
       - name: Put the game together
         run: npm run build
-      - name: Create the DMG with ad-hoc signing
+      - name: Create the package with ad-hoc signing
         run: |
           npx --no-install electron-builder --mac "--$GAME_BUILD_ARCH" --publish never \
             "-c.directories.output=release/macos-$GAME_BUILD_ARCH"
@@ -66,7 +66,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           gh release upload "$GAME_RELEASE_TAG" \
-            "release/macos-$GAME_BUILD_ARCH/"*.dmg \
+            "release/macos-$GAME_BUILD_ARCH/"*-mac-*.zip \
             --repo "$GITHUB_REPOSITORY"
       - name: Upload payload integrity report
         env:

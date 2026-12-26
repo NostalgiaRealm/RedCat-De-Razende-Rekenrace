@@ -6,7 +6,7 @@
 #   tools/publish-release.sh VERSION --check-gitlab   only compare the files on GitLab
 #
 # Needs the tag pushed to both hosts, a draft GitHub release for it, and the macOS workflow
-# finished (its .dmg files are fetched from that draft). Writes SHA256SUMS.txt, uploads every
+# finished (its .zip files for Mac are fetched from that draft). Writes SHA256SUMS.txt, uploads every
 # file to the GitHub release and publishes it with docs/releases/VERSION.md as notes, links made
 # absolute. Then GitLab straight away, without waiting for the owner's mirror: the files go to the
 # generic package registry under redcat-razende-rekenrace/<tag> and a release links them (an existing GitLab release
@@ -37,8 +37,8 @@ trap 'rm -rf "$work"' EXIT
 cd "$dir"
 if [ -z "$check_only" ]; then
 if [ -z "$gitlab_only" ]; then
-# SKIP_MAC=1 publishes without waiting for the macOS workflow; its upload adds the .dmg files later.
-[ -n "${SKIP_MAC:-}" ] || gh release download "v$version" --repo "$repo" --clobber --pattern '*.dmg' --pattern 'integrity-darwin*'
+# SKIP_MAC=1 publishes without waiting for the macOS workflow; its upload adds the .zip files for Mac later.
+[ -n "${SKIP_MAC:-}" ] || gh release download "v$version" --repo "$repo" --clobber --pattern '*-mac-*.zip' --pattern 'integrity-darwin*'
 ls -1 | grep -v -e '^SHA256SUMS.txt$' -e '\.blockmap$' -e '\.yml$' | LC_ALL=C sort | xargs -d '\n' sha256sum > SHA256SUMS.txt
 echo "$version: $(wc -l < SHA256SUMS.txt) files, $(grep -h Tree integrity-*.json | sort -u | wc -l) distinct game tree hash"
 fi

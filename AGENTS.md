@@ -1,17 +1,70 @@
 # RedCat: De Razende Rekenrace (1996, PC) port
 
-Guide for any AI or developer working in this folder. It was seeded on 26 December 2026 when the specification was written. No implementation exists yet. Keep it current as the project grows.
+Guide for any AI or developer working in this folder. [README.md](README.md) is for players.
 
-- [docs/request.txt](docs/request.txt) is the full specification. Read it first.
-- [docs/evidence/](docs/evidence/) holds the file hashes of both discs, the comparison of the editions, pictures of the originals in DOSBox and the script that made them.
-- Dutch disc: `/mnt/Storage/Cloud/YouTube/Games/RedCat - De Razende Rekenrace (1996, PC)/`. German disc: `/mnt/Storage/Cloud/YouTube/Games/RedCat - Das Rasende Rechenrennen (1997, PC)/`. Both are read-only. Reusable tools go in the Dutch folder’s `Tools/` subfolder.
-- The Dutch game code comes from the MIT-licensed decompilation https://github.com/NL-Retro-Decomps/redcat-rrr, revision `3cc76798f22f168dd9f83384f2e5ca70ee2591ff`. Keep its license and credit, and put the license text in the website and every download. Do not open issues or pull requests there unless Rick asks.
-- The German edition has its own menu program, RRRM.EXE, that nobody has decompiled yet.
-- Page, engine host, settings, touch, packaging and checks: start from `/home/rick/Documents/Rebuilds/Grachten Racer (2000, PC)/`. Copy from it and leave that checkout unchanged.
-- Planned targets: https://games.nostalgiarealm.com/redcatrekenrace/, GitHub `NostalgiaRealm/RedCat-De-Razende-Rekenrace` (a fork of the decompilation) and GitLab `Nostalgia_Realm/RedCat-De-Razende-Rekenrace`.
-- This is a 2D game: no render-scale slider or MSAA. The race step is fixed and drawing is unlocked.
+## What is where
 
-Replace this list with the architecture, entry points, directories, files to edit or regenerate, build, run, check and release commands, controller mapping, what was tested and reused code with revisions.
+| folder | what |
+|---|---|
+| `original-game-decompiled/` | the original programs ([README](original-game-decompiled/README.md), [guide](original-game-decompiled/LLM_GUIDE.md)). `redcat-rrr/` is an unmodified copy of https://github.com/NL-Retro-Decomps/redcat-rrr, revision `3cc76798f22f168dd9f83384f2e5ca70ee2591ff`, MIT: **never edit it**. This repository is a fork of it. `rrrm/` is the German menu as C, compiled from there |
+| `port/patches/` | every change to the Dutch source, as patches with their reason. `tools/patches.sh open` and `save` |
+| `port/platform/` | the DOS PC: clock, keyboard, mouse, sound card, screen, files. `host_web.c` talks with the page, `host_native.c` with a terminal |
+| `port/race/view.c` | pictures between two steps of the race. Follows object slots, never the drawing order |
+| `source/` | the page: `main.js` starts, `app.js` runs, `engine/engine.js` plays MOTOR.EXE's loop of programs, `input/`, `ui/`, `saves.js`, `settings.js`, `strings.js` (Dutch, German) |
+| `game-data/` | made, never edit: packed files and compiled programs, with `SHA256SUMS` |
+| `electron/`, `desktop/`, `electron-builder.json` | the packages |
+| `tools/` | builds and checks; `tools/decomp/` for the original programs, `tools/site/` the website's route and card |
+| `docs/` | [the specification](docs/request.txt), [parity](docs/functional-parity.md), [differences](docs/intentional-differences.md), [hidden content](docs/hidden-content.md), [tables](docs/table-limits.md), [hosting](docs/hosting.md), [releasing](docs/releasing.md), `screens.json`, `evidence/` |
+| `work/`, `build/`, `dist/`, `release/`, `toolchain/` | not in git |
+
+Discs, read-only: `/mnt/Storage/Cloud/YouTube/Games/RedCat - De Razende Rekenrace (1996, PC)/` and `/mnt/Storage/Cloud/YouTube/Games/RedCat - Das Rasende Rechenrennen (1997, PC)/`. Copies for the tools: `work/discs/nl` and `work/discs/de`.
+
+Credit for the decompilation belongs in README.md, `source/strings.js` (aboutText), `assets/licenses.txt`, the license file next to each desktop program, the web zip, the changelog, release notes and the card. Do not open issues or pull requests there unless Rick asks. `gh` picks the parent of a fork: always give `--repo NostalgiaRealm/RedCat-De-Razende-Rekenrace`.
+
+## Build
+
+- `npm run engine web`, then `npm run data`: C and packs into `game-data/`. Commit that folder. Emscripten 7.0.5 is `toolchain/emsdk`.
+- `npm run build`: `dist/web/`, only from what git has. `npm start` serves it.
+- `npm run desktop:linux`, `desktop:win`, `desktop:mac`: packages in `release/`.
+- `bash tools/build-engine.sh native` and `sanitize`: the programs for a terminal, the second with memory checks.
+
+## Checks
+
+Start everything through `/home/rick/Documents/Work/Ports/references/quiet-audio/quiet-audio` (`$Q` below), so that Rick hears nothing. Electron and Wine must not see `WAYLAND_DISPLAY`: the window would open on Rick's desktop. `DIST=folder` checks another build than `dist/web`, `GAME_URL` a website.
+
+| command | what | time |
+|---|---|---|
+| `$Q node tools/check-page.mjs [chromium\|firefox\|webkit] [keys\|settings\|touch\|places\|controller\|controllerRace]` | the page | 4 min a browser |
+| `$Q node tools/check-play.mjs [browser] [nl\|de]` | the first world played for real, closed, opened again | 8 min |
+| `$Q node tools/check-developer.mjs [browser]` | the developer section, and that it saves nothing | 1 min |
+| `$Q python3 tools/check-fixes.py` | the corrected mistakes; needs `native` and `sanitize` | 4 min |
+| `$Q python3 tools/check-tables.py [races\|exercises\|menus]` | every race, exercise and menu with full lists, stops at an access outside a table | 2 min |
+| `tools/check-race.sh` | the race against RRR.EXE's machine code | 10 min |
+| `$Q node tools/check-flicker.mjs` | nothing is in the halfway picture only; `FAULTY=1` must fail | 1 min and up |
+| `$Q node tools/check-speed.mjs` | 30 steps a second at any number of pictures | 1 min |
+| `$Q node tools/capture-screens.mjs port [run]`, `npm run screens` | the port's side of the 111 original screens, and the comparison | 5 min |
+| `$Q node tools/check-rate-limit.mjs [browser]` | a host that refuses requests | 1.5 min |
+| `$Q node tools/check-upgrade.mjs OLD NEW` | a website update with real browser profiles | 1.5 min |
+| `ANDROID_SERIAL=... $Q node tools/check-android.mjs FOLDER` | Chrome on Android with real taps; `EDITION=de` | 2 min |
+| `$Q xvfb-run -a -s "-screen 0 1280x800x24" node tools/check-desktop.mjs [program] [nl\|de]` | Linux package | 1 min |
+| `$Q bash tools/check-wine.sh PACKAGE NEW_FOLDER` | a Windows package in a fresh prefix. **Look at its pictures** | 2 min |
+| `tools/site/check-route.sh` | the website's Nginx route serves every file of `dist/web` | 0.1 min |
+| `tools/site/verify-live.sh` | the published game and card, signed out | 5 min |
+
+## Things to know
+
+- **Programs:** each DOS program is its own WebAssembly module, per edition. They hand over through RRRIO.INF and exit codes 40 (race), 42 (menu), 43 (exercise), 255 (end).
+- **`pc_state()`** tells the page what the game is doing: 1 typing, 2 film, 4 can be skipped, 8 race, 16 start lights, 32 asks for a key, 64 asks for the joystick, 128 asks for Enter.
+- **Time:** a race step is 1/30 s, drawing has no limit. Exercises and menus use the original's 18.2 Hz clock.
+- **WebKit:** `AudioContext.resume()` after `suspend()` froze the page, so WebKit is never suspended (`source/engine/audio.js`).
+- **Names:** the third racer is Snitch in Dutch and Max in German.
+- **Wine:** without a GPU Chromium shows an empty first window; `electron/main.mjs` has the remedy, on the Wine path only.
+
+Controller, in a race: left stick or D-pad drives in eight directions, A or RT boost, B or LT rocket, Y horn, Start pause, Back asks to go back to the menu. Menus and exercises: right stick moves the pointer, A clicks, B goes back, D-pad or left stick jumps between buttons, Start settings. X skips, L3 settings, R3 hides the overlays. When the player chose the joystick in the game's own menu, the race reads the stick, A and B as calibrated there. Letters are chosen on the screen. No vibration: neither edition has code for it. Tested with simulated input only.
+
+Taken from other ports: the page's shell, request-limit downloader, settings panel, Electron wrapper, packaging and website kit from Grachten Racer (2000, PC) 1.0.1; `bindHold` from RedCat SuperKarts and A2 Racer 4. The DOS stand-ins in `port/platform` and the film decoder started as the decompilation's own `port/`.
+
+What was tested: [docs/functional-parity.md](docs/functional-parity.md#what-was-tested). Never claim full parity.
 
 ## Working rules
 

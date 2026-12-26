@@ -12,5 +12,5 @@ $podman run -d --name rekenrace-route --security-opt label=disable -p 127.0.0.1:
   -v "$W/security-headers.conf:/etc/nginx/snippets/security-headers.conf:ro" docker.io/library/nginx:1.26 >/dev/null || exit 1
 sleep 2; bad=0; n=0; A=http://127.0.0.1:8791/redcatrekenrace/
 while IFS= read -r f; do n=$((n+1)); curl -fsS "$A${f#index.html}" | cmp -s - "dist/web/$f" || { echo "FAIL $f"; bad=1; }; done < <(cd dist/web && find . -type f -printf '%P\n')
-type=$(curl -sI "$A$(cd dist/web && ls music/*.mp3 | head -1)" | tr -d '\r' | sed -n 's/^Content-Type: //p'); [ "$type" = audio/mpeg ] || { echo "FAIL music type $type"; bad=1; }
+type=$(curl -sI "$A$(cd dist/web && find assets -name '*.wav' | head -1)" | tr -d '' | sed -n 's/^Content-Type: //p'); [ "$type" = audio/wav ] || { echo "FAIL sound type $type"; bad=1; }
 [ $n -gt 0 ] && [ $bad = 0 ] && echo "route ok, $n files" || { echo "ROUTE FAILED"; exit 1; }

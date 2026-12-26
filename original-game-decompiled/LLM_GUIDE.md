@@ -17,6 +17,6 @@ Speed: the race has no timer. Each picture is one step (`main.c`), as fast as th
 
 Tools for more of this work are in `/tools/decomp`. They read copies of the discs in `work/discs/nl` and `work/discs/de`. Example, a German function with names and strings:
 
-    re-python tools/decomp/disassemble.py work/discs/de/RRRM.EXE original-game-decompiled/german/RRRM.EXE.names 0x12a41
+    re-python tools/decomp/disassemble.py work/discs/de/RRRM.EXE original-game-decompiled/german/RRRM.EXE.names 0x103de
 
 `disassemble16.py` does the same for MOTOR.EXE, `write_german_listings.py` made the listings, `match_programs.py` the comparison.
