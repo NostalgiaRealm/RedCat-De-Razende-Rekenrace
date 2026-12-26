@@ -107,6 +107,17 @@ const parts = {
     await until(page, () => redcat.engine.state & 2);
     await page.waitForTimeout(400);
     check(await page.locator('#skip').isVisible(), 'the film has a skip button');
+    // The sound has played for a while; a pause and going on must not freeze the page.
+    await page.keyboard.press('Shift');
+    await page.waitForTimeout(3000);
+    const frozen = await page.evaluate(async () => {
+      const wait = (ms) => new Promise((r) => { setTimeout(r, ms); });
+      redcat.openPanel(); await wait(400);
+      const from = performance.now(); redcat.panel.close(); await wait(20);
+      const took = performance.now() - from; await wait(300);
+      return [Math.round(took), redcat.engine.audio.context?.state];
+    });
+    check(frozen[0] < 500 && frozen[1] === 'running', `going on after a pause takes ${frozen[0]} ms, the sound is ${frozen[1]}`);
     check(await page.evaluate(() => { const free = (o) => dispatchEvent(new KeyboardEvent('keydown', { bubbles: true, cancelable: true, ...o })); return free({ code: 'F4', key: 'F4', altKey: true }) && !free({ code: 'F4', key: 'F4' }); }), 'Alt+F4 stays with the system');
     await page.evaluate(() => redcat.settings.set('skipButton', false));
     await page.waitForTimeout(200);

@@ -1,5 +1,9 @@
 // The sound card's loudspeaker. The original mixer makes 8-bit samples at the card's rate, a few hundredths of a second at
 // a time (port/platform/pc.c: run_card). Here they become one stream at the rate of the device.
+// WebKit can freeze the page in resume() for as long as the sound had been playing before suspend() (seen in WebKit for
+// Linux; its test build calls itself Safari on a Mac). There the sound just runs dry in a pause, after a tenth of a second.
+const NEVER_SUSPEND = /AppleWebKit/.test(navigator.userAgent) && !/Chrome|Chromium|Android/.test(navigator.userAgent);
+
 export class Audio {
   constructor() {
     const Context = globalThis.AudioContext || globalThis.webkitAudioContext;
@@ -32,7 +36,13 @@ export class Audio {
 
   pause(on) {
     this.paused = on;
-    if (this.context) (on ? this.context.suspend() : this.context.resume()).catch(() => {});
+    if (!this.context) return;
+    if (on) this.suspend();
+    else if (!NEVER_SUSPEND || this.context.state !== 'running') this.context.resume().catch(() => {});
+  }
+
+  suspend() {
+    if (!NEVER_SUSPEND) this.context.suspend().catch(() => {});
   }
 
   get runs() { return this.context?.state === 'running'; }
@@ -47,7 +57,7 @@ export class Audio {
     source.buffer = buffer;
     source.connect(this.output);
     source.start();
-    source.addEventListener('ended', () => { if (this.paused) this.context.suspend().catch(() => {}); });
+    source.addEventListener('ended', () => { if (this.paused) this.suspend(); });
     return buffer.duration;
   }
 
