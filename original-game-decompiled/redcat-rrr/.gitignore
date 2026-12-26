@@ -1,0 +1,14 @@
+# The game itself (copyrighted) and everything derived from it
+/*.iso
+/.work/
+# Build output and caches
+/port/build/
+/port/web/out/
+__pycache__/
+*.pyc
+.pi/
+
+# old local run logs of the overnight loop (removed 2026-12-26)
+overnight/runs/
+overnight/STOP
+overnight/.lock

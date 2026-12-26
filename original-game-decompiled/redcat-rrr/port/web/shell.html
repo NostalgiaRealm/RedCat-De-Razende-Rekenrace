@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RedCat's Razende Rekenrace · play in your browser</title>
+<meta name="description" content="RedCat's Razende Rekenrace (Davilex, 1996) in your browser: the original program, rebuilt from its source in C. Bring your own CD or installed game.">
+<link rel="preload" href="fonts/bungee.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/barlow.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="stylesheet" href="port.css">
+<link rel="stylesheet" href="touch.css">
+<style>
+  /* the 640x480 picture, 4:3, as large as fits, with sharp pixels */
+  #canvas { image-rendering: pixelated; width: min(100vw, 133.33vh); aspect-ratio: 4 / 3; }
+</style>
+</head>
+<body>
+<a class="skip" href="#setup">Skip to the game</a>
+
+<header class="band">
+  <div class="band-row">
+    <img class="cover" src="cover-240.jpg" srcset="cover-240.jpg 240w, cover-480.jpg 480w" sizes="(max-width: 34rem) 64px, 96px"
+         width="240" height="340" alt="Box cover of RedCat's Razende Rekenrace">
+    <div>
+      <h1 class="title">RedCat's Razende Rekenrace</h1>
+      <p class="sub"><span class="part">Davilex, 1996 ·</span> <span class="part">DOS ·</span> <span class="part">plays in your browser</span></p>
+    </div>
+  </div>
+  <!-- Numbered like a CD menu; the number keys follow the links -->
+  <nav class="tabs" aria-label="Main">
+    <a href="#setup" data-key="1" aria-current="page"><span class="key" aria-hidden="true">1</span>Play</a>
+    <a href="https://github.com/NL-Retro-Decomps/redcat-rrr" data-key="2"><span class="key" aria-hidden="true">2</span>Source on GitHub</a>
+    <a href="https://retrodecomps.nl/" data-key="3"><span class="key" aria-hidden="true">3</span>NL Retro Decomps</a>
+    <a href="https://status.retrodecomps.nl/" data-key="4"><span class="key" aria-hidden="true">4</span>Site status</a>
+  </nav>
+  <svg class="scene" viewBox="0 0 6400 96" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false">
+    <!-- 6400 wide, the drawing in the middle: wide screens show more of the land
+         instead of scaling the scene up and cutting off its top -->
+    <defs>
+      <pattern id="check" width="16" height="16" patternUnits="userSpaceOnUse">
+        <rect class="check-a" width="16" height="16"/>
+        <rect class="check-b" width="8" height="8"/>
+        <rect class="check-b" x="8" y="8" width="8" height="8"/>
+      </pattern>
+    </defs>
+    <path class="far" d="M0,80 Q220,58 440,80 T880,80 T1320,80 T1760,80 T2200,80 T2640,80 T3080,80 T3520,80 T3960,80 T4400,80 T4840,80 T5280,80 T5720,80 T6160,80 T6600,80 V96 H0 Z"/>
+    <path class="trees" d="M600,82 q9,-50 18,0 Z M634,82 q9,-54 18,0 Z M1500,82 q9,-50 18,0 Z M1534,82 q9,-54 18,0 Z M1568,82 q9,-58 18,0 Z M2100,82 q9,-56 18,0 Z M4500,82 q9,-44 18,0 Z M4534,82 q9,-48 18,0 Z M5200,82 q9,-48 18,0 Z M5234,82 q9,-52 18,0 Z M5268,82 q9,-56 18,0 Z M5900,82 q9,-52 18,0 Z"/>
+    <g transform="translate(2400 0)">
+    <path class="trees" d="M90,82 q10,-40 20,0 Z M124,82 q9,-32 18,0 Z M1450,76 q10,-42 20,0 Z M1486,77 q9,-30 18,0 Z"/>
+    <!-- the board with a sum, for the sums between the races -->
+    <path class="metal" d="M592,96 V40 h5 V96 Z M738,96 V40 h5 V96 Z"/>
+    <rect class="board" x="570" y="12" width="196" height="44"/>
+    <text class="sum" x="668" y="43" text-anchor="middle">7 × 8 = ?</text>
+    <!-- the start banner over the track -->
+    <path class="metal" d="M900,96 V12 h7 V96 Z M1160,96 V12 h7 V96 Z"/>
+    <rect class="banner" x="907" y="14" width="253" height="24" fill="url(#check)"/>
+    </g>
+  </svg>
+  <div class="ground" aria-hidden="true"></div>
+</header>
+
+<main>
+  <div class="columns">
+    <section class="setup" id="setup" aria-labelledby="h-setup" tabindex="-1">
+      <h2 id="h-setup">Play in this browser</h2>
+      <p id="status" role="status">Loading the game engine…</p>
+      <p id="get" class="get hidden">
+        No copy at hand? The CD is on the Internet Archive:
+        <a href="https://archive.org/download/RedcatRazendeRekenrace/Redcat%20Razende%20Rekenrace.iso">Redcat&nbsp;Razende&nbsp;Rekenrace.iso</a>.
+        Extract the ISO (7-Zip can) and choose the extracted folder.
+      </p>
+      <progress id="progress" class="hidden" max="100" value="0" aria-label="Copying the game files"></progress>
+      <div id="pick" class="row hidden">
+        <button id="choose" class="big" type="button">Choose the game folder</button>
+        <input id="folder" type="file" webkitdirectory multiple tabindex="-1" aria-hidden="true">
+      </div>
+      <div id="ready" class="row hidden">
+        <button id="play" class="big" type="button">Play</button>
+        <button id="fullscreen" type="button">Play full screen</button>
+        <button id="forget" class="ghost" type="button">Forget the game files</button>
+      </div>
+      <pre id="log" aria-label="Log"></pre>
+    </section>
+
+    <section class="about" aria-labelledby="h-about">
+      <h2 id="h-about">About this port</h2>
+      <p>Race RedCat against Brutus and Snitch, with sums to solve between the races. This is the original program: its source in C, rebuilt until it compiled to the same bytes as the files on the CD, now running on Linux and in your browser. You race with the keyboard, or with buttons beside the picture on a touch screen.</p>
+      <p class="muted">This page holds no game files. It reads them from your CD or installed game once and keeps them in this browser. Your saved games are kept here too.</p>
+    </section>
+  </div>
+</main>
+
+<footer>
+  <p>Not affiliated with Davilex. No game files are hosted here: the game runs on your own copy. The box cover is Davilex's artwork, shown to identify the game.</p>
+  <p><a href="https://github.com/NL-Retro-Decomps/redcat-rrr">Source code</a> · <a href="https://retrodecomps.nl/">More Dutch games at NL Retro Decomps</a> · Type: Bungee and Barlow, <a href="fonts/Bungee-OFL.txt">SIL Open Font License</a></p>
+</footer>
+
+<div id="stage">
+  <div class="pad pad-left">
+    <div class="keys top"><button type="button" tabindex="-1" data-key="esc">Esc</button><button id="type" type="button" tabindex="-1">Type</button></div>
+    <div class="keys list menu"><button type="button" tabindex="-1" data-key="up" aria-label="Up"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17h18L12 4z"/></svg></button><button type="button" tabindex="-1" data-key="down" aria-label="Down"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h18l-9 13z"/></svg></button></div>
+    <div class="keys drive"><button type="button" tabindex="-1" data-key="left" aria-label="Steer left"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 3v18L4 12z"/></svg></button><button type="button" tabindex="-1" data-key="right" aria-label="Steer right"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3v18l13-9z"/></svg></button></div>
+  </div>
+  <canvas id="canvas" tabindex="-1" oncontextmenu="event.preventDefault()"></canvas>
+  <div class="pad pad-right">
+    <div class="keys drive"><button type="button" tabindex="-1" data-key="boost">Boost</button><button type="button" tabindex="-1" data-key="rocket">Raket</button></div>
+    <div class="keys drive"><button type="button" tabindex="-1" data-key="back" aria-label="Brake"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h18l-9 13z"/></svg></button><button type="button" tabindex="-1" data-key="forward" aria-label="Drive"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17h18L12 4z"/></svg></button></div>
+    <div class="keys menu"><span></span><button type="button" tabindex="-1" data-key="enter">OK</button></div>
+  </div>
+  <input id="typed" type="text" tabindex="-1" aria-label="Your name" autocomplete="off" autocapitalize="words" autocorrect="off" spellcheck="false" enterkeyhint="done">
+</div>
+<script src="programs.js"></script>
+<script src="touch.js"></script>
+<script>
+  // which program this page is for (build.sh); game.html runs them all, one after the other
+  const PROGRAM = '@PROGRAM@';
+  const $ = (id) => document.getElementById(id);
+  const DATA = '/data';
+  // what the port reads (the archives as .IND + .IMG); the rest of the CD
+  // or the installed game stays out of the browser
+  const ARCHIVES = ['RCS', 'RC', 'REKEN', 'MENU', 'RRRMENU', 'RRRANIM', 'SNDRCS',
+                    'RRRMSND', 'REKENSND', 'INTRO', 'INTROSND'];
+  const WANT = new Set(ARCHIVES.flatMap((a) => [a + '.IND', a + '.IMG'])
+                       .concat(['TRANS.DAT', 'RRRFONT.IMG']));
+  const status = (t) => { $('status').textContent = t; };
+  const log = (t) => { const l = $('log'); l.textContent += t + '\n'; l.scrollTop = l.scrollHeight; };
+  const playing = () => document.body.classList.contains('playing');
+
+  function haveData() {
+    try {
+      return Module.FS.readdir(DATA).some((n) => n.toUpperCase() === 'RCS.IND');
+    } catch (e) {
+      return false;
+    }
+  }
+
+  async function importFolder(files) {
+    const all = Array.from(files);
+    const dir = (f) => (f.webkitRelativePath || f.name).split('/').slice(0, -1).join('/');
+    // the game's folder is where RCS.IND is, at whatever depth was chosen
+    // (the CD, or the installed C:\DAVILEX\RCREKEN)
+    const rcs = all.filter((f) => /^RCS\.IND$/i.test(f.name))
+                   .sort((a, b) => dir(a).length - dir(b).length)[0];
+    log(all.length + ' files offered');
+    if (!rcs) {
+      status('That folder has no RCS.IND. Choose the CD, or the folder the game was installed in (RCREKEN).');
+      return;
+    }
+    const list = all.filter((f) => dir(f) === dir(rcs) && WANT.has(f.name.toUpperCase()));
+    if (list.length < WANT.size) {
+      const have = new Set(list.map((f) => f.name.toUpperCase()));
+      status('Some game files are missing: ' + [...WANT].filter((n) => !have.has(n)).join(', '));
+      return;
+    }
+    $('pick').classList.add('hidden');
+    $('get').classList.add('hidden');
+    $('progress').classList.remove('hidden');
+    let done = 0;
+    for (const f of list) {
+      status('Copying ' + f.name + '…');
+      Module.FS.writeFile(DATA + '/' + f.name.toUpperCase(), new Uint8Array(await f.arrayBuffer()));
+      $('progress').value = (++done / list.length) * 100;
+    }
+    status('Saving the game files in this browser…');
+    await Module.save();
+    $('progress').classList.add('hidden');
+    log(list.length + ' files copied');
+    showReady();
+  }
+
+  function showReady() {
+    status('The game files are in this browser. Your saved games are kept here too.');
+    $('ready').classList.remove('hidden');
+  }
+
+  // ?arg=...&arg=... gives the program options, for testing
+  const given = new URLSearchParams(location.search).getAll('arg');
+  const chain = PROGRAM === 'game' ? Programs.motor(given)
+              : { begin: [PROGRAM, given], next: () => null };
+  let args;
+
+  function run() {
+    Touch.program(chain.now);
+    $('canvas').focus();
+    console.log('start ' + chain.now + ' ' + args.join(' '));
+    Module.callMain([...args]);                // callMain adds to the list
+  }
+
+  const hooks = {
+    status: (t) => { if (t && !playing()) status(t); },
+    abort: (what) => {
+      document.body.classList.remove('playing');
+      $('pick').classList.add('hidden');
+      $('ready').classList.add('hidden');
+      status('The game engine stopped (' + what + '). Reload the page to try again.');
+    },
+    ended: async (code) => {
+      console.log(chain.now + ' ended with ' + code);
+      const old = Module.FS;
+      await Module.save();       // the results are kept before the next program reads them
+      const next = chain.next(code);
+      if (!next) {                            // the game is over: back to the page
+        if (document.fullscreenElement) await document.exitFullscreen().catch(() => {});
+        location.reload();
+        return;
+      }
+      [chain.now, args] = next;
+      await Programs.make(chain.now, hooks, Programs.files(old));
+      run();
+    },
+  };
+
+  function start(full) {
+    document.body.classList.add('playing');
+    // the stage, not the canvas: the next program gets a new canvas
+    if (full && $('stage').requestFullscreen)
+      $('stage').requestFullscreen()
+        .then(() => document.body.classList.contains('touch') && screen.orientation.lock('landscape'))
+        .catch(() => {});
+    run();
+  }
+
+  async function open() {
+    [chain.now, args] = chain.begin;
+    await Programs.make(chain.now, hooks);
+    if (haveData()) {
+      showReady();
+      return;
+    }
+    status('This port needs the files of the original game, which it does not include. ' +
+           'Choose your RedCat\'s Razende Rekenrace CD or installed game folder once; ' +
+           'the files are copied into this browser.');
+    $('pick').classList.remove('hidden');
+    $('get').classList.remove('hidden');
+  }
+  open().catch((e) => hooks.abort(e.message || e));
+
+  $('choose').addEventListener('click', () => $('folder').click());
+  $('folder').addEventListener('change', (e) => importFolder(e.target.files));
+  $('play').addEventListener('click', () => start(false));
+  $('fullscreen').addEventListener('click', () => start(true));
+  $('forget').addEventListener('click', async () => {
+    // only the game files: the saved games are in /save and stay
+    if (!confirm('Remove the game files from this browser? Your saved games stay.')) return;
+    for (const n of Module.FS.readdir(DATA))
+      if (n !== '.' && n !== '..') Module.FS.unlink(DATA + '/' + n);
+    await Module.save();
+    location.reload();
+  });
+  window.addEventListener('keydown', (e) => {
+    if (playing()) {
+      // the arrows and space drive the car, they should not scroll the page
+      if ([32, 37, 38, 39, 40].includes(e.keyCode)) e.preventDefault();
+      return;
+    }
+    // the number keys follow the numbered menu, like the shortcuts on a CD menu
+    if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey || e.defaultPrevented) return;
+    const link = document.querySelector(`.tabs a[data-key="${CSS.escape(e.key)}"]`);
+    if (!link) return;
+    e.preventDefault();
+    if (link.getAttribute('aria-current') === 'page') $('setup').focus();
+    else link.click();
+  }, { passive: false });
+</script>
+</body>
+</html>
