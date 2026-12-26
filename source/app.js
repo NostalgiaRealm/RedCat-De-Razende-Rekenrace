@@ -27,6 +27,10 @@ const ICONS = {
 const BACK_KEYS = { nl: [SCAN.T, SCAN.A], de: [SCAN.Z, SCAN.A] };
 const STOP_KEYS = { nl: SCAN.S, de: SCAN.H };
 
+// So many times a picture is drawn again when nothing follows it: under Wine the window can stay a few pictures behind,
+// and a menu then seemed to hang halfway (tools/check-wine-picture.sh).
+const AGAIN = 12;
+
 export class App {
   /** options: { edition, editions, files, programs, load, saves, settings, choose(id), quit }. */
   constructor(options) {
@@ -130,6 +134,7 @@ export class App {
 
   draw() {
     this.drawn = true;
+    this.again = AGAIN;
     this.screen.draw();
     this.countFrames(performance.now());
   }
@@ -722,7 +727,10 @@ export class App {
       }
       if (this.dirty) this.layout();
       if (!this.drawn) this.draw();
-      else if (!this.screen.hasView) this.countFrames(now);     // a menu that stands still is not slow
+      else {
+        if (this.again-- > 0) this.screen.draw();
+        if (!this.screen.hasView) this.countFrames(now);        // a menu that stands still is not slow
+      }
     } catch (error) {
       this.fail(error);
     }

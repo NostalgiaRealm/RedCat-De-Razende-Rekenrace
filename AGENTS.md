@@ -48,6 +48,7 @@ Start everything through `/home/rick/Documents/Work/Ports/references/quiet-audio
 | `ANDROID_SERIAL=... $Q node tools/check-android.mjs FOLDER` | Chrome on Android with real taps; `EDITION=de` | 2 min |
 | `$Q xvfb-run -a -s "-screen 0 1280x800x24" node tools/check-desktop.mjs [program] [nl\|de]` | Linux package | 1 min |
 | `$Q bash tools/check-wine.sh PACKAGE NEW_FOLDER` | a Windows package in a fresh prefix. **Look at its pictures** | 2 min |
+| `$Q bash tools/check-wine-picture.sh FOLDER DISPLAY PORT` | after `check-wine.sh`: the window shows the last picture of a menu that stands still | 1.5 min |
 | `tools/site/check-route.sh` | the website's Nginx route serves every file of `dist/web` | 0.1 min |
 | `tools/site/verify-live.sh` | the published game and card, signed out | 5 min |
 
@@ -58,7 +59,7 @@ Start everything through `/home/rick/Documents/Work/Ports/references/quiet-audio
 - **Time:** a race step is 1/30 s, drawing has no limit. Exercises and menus use the original's 18.2 Hz clock.
 - **WebKit:** `AudioContext.resume()` after `suspend()` froze the page, so WebKit is never suspended (`source/engine/audio.js`).
 - **Names:** the third racer is Snitch in Dutch and Max in German.
-- **Wine:** without a GPU Chromium shows an empty first window; `electron/main.mjs` has the remedy, on the Wine path only.
+- **Wine:** without a GPU Chromium shows an empty first window; `electron/main.mjs` has the remedy, on the Wine path only. Its window can also stay a few pictures behind, so `source/app.js` draws a last picture 12 times (`AGAIN`).
 
 Controller, in a race: left stick or D-pad drives in eight directions, A or RT boost, B or LT rocket, Y horn, Start pause, Back asks to go back to the menu. Menus and exercises: right stick moves the pointer, A clicks, B goes back, D-pad or left stick jumps between buttons, Start settings. X skips, L3 settings, R3 hides the overlays. When the player chose the joystick in the game's own menu, the race reads the stick, A and B as calibrated there. Letters are chosen on the screen. No vibration: neither edition has code for it. Tested with simulated input only.
 

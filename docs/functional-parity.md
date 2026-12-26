@@ -70,7 +70,7 @@ A race takes 30 steps a second and is drawn as often as the screen shows. With t
 | Website update from a simulated 0.9.0 with a real browser cache | player and settings kept, an old tab goes on, 0.3 MB instead of 17.1 MB fetched again |
 | Chrome 124 on an Android 15 emulator, real taps | both editions, portrait 44 and landscape 56 pictures a second with a software GPU. The engine takes 32 MB |
 | Linux package | both editions, 60 pictures a second, player kept |
-| Windows installer and zip, each in a fresh Wine 11.23 prefix | the language screen within 5 seconds without any input, film, name, menu, a race; closes with Alt+F4; three starts, player kept |
+| Windows installer and zip, each in a fresh Wine 11.23 prefix | the language screen within 5 seconds without any input, film, name, menu, a race; closes with Alt+F4; three starts, player kept; the window shows the last picture of a menu that stands still (`tools/check-wine-picture.sh`; an earlier build kept an older one) |
 | A build from a fresh clone | the same website byte for byte; plays from another folder on another address |
 
 **Controller:** simulated input only, no physical one. **Vibration:** none in either edition.
