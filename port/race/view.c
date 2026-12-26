@@ -72,16 +72,31 @@ static void step(void)
 static unsigned char *pixels;
 static int across = ACROSS, down;
 
+/* A tile of the map. The game makes a small program of every tile (rctools.c's compile_sprite) that writes it into a
+   buffer as wide as the screen, so each one is unpacked once. */
+static const unsigned char *tile_bits(int n)
+{
+    static unsigned char wide[40 * 640], *known[256];
+    int row;
+
+    if (!known[n]) {
+        known[n] = malloc(32 * 40);
+        draw_bk_image_ptr((char *)wide, n, 0, 0, 640);
+        for (row = 0; row < 40; row++)
+            memcpy(known[n] + row * 32, wide + row * 640, 32);
+    }
+    return known[n];
+}
+
 static void tile(int n, int x, int y)
 {
-    static unsigned char one[32 * 40];
+    const unsigned char *bits = tile_bits(n);
     int x0 = x < 0 ? -x : 0, x1 = x + 32 > across ? across - x : 32, row;
 
     if (x1 <= x0)
         return;
-    draw_bk_image_ptr((char *)one, n, 0, 0, 32);
     for (row = y < 0 ? -y : 0; row < 40 && y + row < down; row++)
-        memcpy(pixels + (y + row) * across + x + x0, one + row * 32 + x0, (size_t)(x1 - x0));
+        memcpy(pixels + (y + row) * across + x + x0, bits + row * 32 + x0, (size_t)(x1 - x0));
 }
 
 static void sprite(struct sprite *s, int x, int y)

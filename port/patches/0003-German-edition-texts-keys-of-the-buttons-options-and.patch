@@ -1,0 +1,608 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: NostalgiaRealm <66335078+NostalgiaRealm@users.noreply.github.com>
+Date: Sat, 26 Dec 2026 14:01:12 +0100
+Subject: [PATCH] German edition: texts, keys of the buttons, options and the
+ help of Memory
+
+
+diff --git a/init.c b/init.c
+index 395fe6e..fb84393 100644
+--- a/init.c
++++ b/init.c
+@@ -589,10 +589,19 @@ void podium(int quit)
+         SET_ASCII_BK_COLOR(0xff);
+         SET_ASCII_FG_COLOR(0xd0);
+         debugmsg(" Naam:%s\n", rrrio.names[0]);
++#ifdef EDITION_DE
++        pixel_printf(150, 20, "Punkten Total f\x81r %s", world_names[rrrio.world]);
++#else
+         pixel_printf(150, 20, "Punten Totaal voor %s", world_names[rrrio.world]);
++#endif
+         pixel_printf(200, 50, "%-15s    :    %3d", rrrio.names[0], rrrio.points[0]);
++#ifdef EDITION_DE
++        pixel_printf(200, 70, "Brutus der Bulldog :    %3d", rrrio.points[1]);
++        pixel_printf(200, 90, "Max die Maus       :    %3d", rrrio.points[2]);
++#else
+         pixel_printf(200, 70, "Brutus de Bulldog  :    %3d", rrrio.points[1]);
+         pixel_printf(200, 90, "Max de Muis        :    %3d", rrrio.points[2]);
++#endif
+         WAITMILLISEC(4000);
+     }
+ }
+diff --git a/intro/main.c b/intro/main.c
+index a4f8b7a..db3b743 100644
+--- a/intro/main.c
++++ b/intro/main.c
+@@ -223,6 +223,10 @@ int install_sound_manager(int argc, char **argv)
+ /* the film with its sound; without sound it then waits for Esc, space or Enter to be pressed and released */
+ void __pascal PLAY_INTRO(int argc, char **argv)
+ {
++#ifdef EDITION_DE
++    if (check_arg_strs("/NOINTRO", argc, argv))
++        exit(0);
++#endif
+     locate_cd_rom(0, "intro.img");
+     set_fg_video_mode(0x13);
+     INIT_XVGA_LIB(320, 200);
+diff --git a/lib/filepath.c b/lib/filepath.c
+index 63f3c19..95e9270 100644
+--- a/lib/filepath.c
++++ b/lib/filepath.c
+@@ -99,7 +99,9 @@ void locate_cd_rom(char *dir, char *name)
+             debugmsg("cdromcheckname=%s\n", path);
+             if (!access(path, 0))
+                 return;
+-#ifdef REKEN
++#ifdef EDITION_DE
++            printf("Falsche CD-ROM gefunden!\n");
++#elif defined REKEN
+             printf("Incorrecte CD-ROM gevonden!\n");
+ #else
+             printf("%s\n", cd_wrong_msg);
+@@ -108,7 +110,9 @@ void locate_cd_rom(char *dir, char *name)
+             return;
+         }
+     }
+-#ifdef REKEN
++#ifdef EDITION_DE
++    printf("CD-ROM nicht gefunden!\n");
++#elif defined REKEN
+     printf("CD-ROM drive niet gevonden!\n");
+ #else
+     printf("%s\n", cd_not_found_msg);
+diff --git a/main.c b/main.c
+index 4c6dd54..999c7f0 100644
+--- a/main.c
++++ b/main.c
+@@ -330,7 +330,11 @@ void make_screenshot(void)
+ void banner(void)
+ {
+     printf("\xda\xc4\xc4\xc4\xc4\xc4\xc4\xc4\xc4\xc4\xc4\xc4\xc4\xc4\xc4\xc4\xc4\xc4\xc4\xc4\xc4\xc4\xc4\xc4\xc4\xc4\xc4\xc4\xc4\xc4\xc4\xc4\xc4\xc4\xc4\xc4\xc4\xc4\xc4\xc4\xc4\xc4\xc4\xc4\xc4\xc4\xc4\xc4\xc4\xc4\xc4\xc4\xc4\xc4\xc4\xc4\xc4\xc4\xc4\xc4\xc4\xc4\xc4\xc4\xc4\xc4\xc4\xc4\xc4\xc4\xc4\xc4\xc4\xc4\xc4\xc4\xc4\xc4\xb7\n");
++#ifdef EDITION_DE
++    printf("\xb3                              Redcats Rasendes Rechenrennen V1.2             \xba\n");
++#else
+     printf("\xb3                                Redcats Razende Rekenrace V1.2               \xba\n");
++#endif
+     printf("\xb3                                 (c) 1997 Davilex Software BV                \xba\n");
+     printf("\xd4\xcd\xcd\xcd\xcd\xcd\xcd\xcd\xcd\xcd\xcd\xcd\xcd\xcd\xcd\xcd\xcd\xcd\xcd\xcd\xcd\xcd\xcd\xcd\xcd\xcd\xcd\xcd\xcd\xcd\xcd\xcd\xcd\xcd\xcd\xcd\xcd\xcd\xcd\xcd\xcd\xcd\xcd\xcd\xcd\xcd\xcd\xcd\xcd\xcd\xcd\xcd\xcd\xcd\xcd\xcd\xcd\xcd\xcd\xcd\xcd\xcd\xcd\xcd\xcd\xcd\xcd\xcd\xcd\xcd\xcd\xcd\xcd\xcd\xcd\xcd\xcd\xcd\xbc\n");
+ }
+@@ -339,8 +343,13 @@ void banner(void)
+ 
+ void goodbye(void)
+ {
++#ifdef EDITION_DE
++    printf("\n \n Sie k\x94nnen das Spiel starten, indem Sie RCRECHEN eintypen und auf [Enter] dr\x81" "cken.\n");
++    printf("\n \n Viel Spass !\n");
++#else
+     printf("\n \n U kunt het spel opstarten door RCRACE in te typen en op [Enter] te drukken.\n");
+     printf("\n \n Veel plezier !\n");
++#endif
+     exit(0);
+ }
+ 
+diff --git a/reken/infio.c b/reken/infio.c
+index 1496fa0..f2ba71b 100644
+--- a/reken/infio.c
++++ b/reken/infio.c
+@@ -13,7 +13,11 @@ static int tracks[6][5] = {
+ 
+ /* 0x44fd4 */
+ char *somnaam[5] = {
++#ifdef EDITION_DE
++    "Praktisch Rechnen ", "Wat is waar?      ", "Memory            ", "Gro\xe1" "e Nummernspiel",
++#else
+     "Handig rekenen    ", "Wat is waar?      ", "Memory            ", "Grote getallenspel",
++#endif
+     "                  "
+ };
+ 
+diff --git a/reken/invoer.c b/reken/invoer.c
+index 5fd3cb8..f7548c1 100644
+--- a/reken/invoer.c
++++ b/reken/invoer.c
+@@ -204,18 +204,18 @@ void handleform(void)
+     pos = setactivefield(0, 0);
+     for (;;) {
+         handle_mouse();
+-        if (KEYISPRESSED(0x1f)) {
++        if (KEYISPRESSED(KEY_STOP)) {
+             *form[field].result = -1;
+             break;
+         }
+         KEYISPRESSED(0x44);
+-        if (KEYISPRESSED(0x23)) {
++        if (KEYISPRESSED(KEY_HELP)) {
+             *form[field].result = -2;
+             STOP_SOUND(0);
+             handlebuttondown(17, 564, 3);
+             break;
+         }
+-        if (KEYISPRESSED(0x1c) || KEYISPRESSED(0x18)) {
++        if (KEYISPRESSED(0x1c) || KEYISPRESSED(KEY_OK)) {
+             if (strlen(form[field].text)) {
+                 STOP_SOUND(0);
+                 PLAY_SOUND(0, 7);
+@@ -226,7 +226,7 @@ void handleform(void)
+             }
+             STOP_SOUND(0);
+             PLAY_SOUND(0, 2);
+-            while (KEYISPRESSED(0x1c) || KEYISPRESSED(0x18))
++            while (KEYISPRESSED(0x1c) || KEYISPRESSED(KEY_OK))
+                 ;
+         }
+         for (i = 2; i < 12; i++) {
+@@ -276,7 +276,7 @@ void handleform(void)
+             while (KEYISPRESSED(0x0f))
+                 ;
+         }
+-        if (KEYISPRESSED(0x0e) || KEYISPRESSED(0x14)) {
++        if (KEYISPRESSED(0x0e) || KEYISPRESSED(KEY_TERUG)) {
+             if (pos > 0) {
+                 STOP_SOUND(0);
+                 STOP_SOUND(1);
+@@ -292,7 +292,7 @@ void handleform(void)
+                 STOP_SOUND(0);
+                 PLAY_SOUND(0, 2);
+             }
+-            while (KEYISPRESSED(0x0e) || KEYISPRESSED(0x14))
++            while (KEYISPRESSED(0x0e) || KEYISPRESSED(KEY_TERUG))
+                 ;
+         }
+     }
+diff --git a/reken/logic.c b/reken/logic.c
+index 046e1f4..0984468 100644
+--- a/reken/logic.c
++++ b/reken/logic.c
+@@ -416,15 +416,15 @@ void drawmainbuttons(void)
+         teken_frame(18, 0, 502, 424);
+         teken_frame(19, 0, 502, 368);
+         teken_frame(43, 0, 183, 10);
+-        buffer_printf(xvga_screen, scr_x_size, scr_y_size, 520, 105, "%d", groep);
+-        buffer_printf(xvga_screen, scr_x_size, scr_y_size, 520, 76, "%s", spelernaam);
++        buffer_printf(xvga_screen, scr_x_size, scr_y_size, STATUS_X, 105, "%d", groep);
++        buffer_printf(xvga_screen, scr_x_size, scr_y_size, STATUS_X, 76, "%s", spelernaam);
+         break;
+     case 2:
+         teken_frame(43, 1, 183, 10);
+         if (currentgroep == 3 || currentgroep == 4 || currentgroep == 5)
+             teken_frame(22, 0, 452, 226);
+-        buffer_printf(xvga_screen, scr_x_size, scr_y_size, 520, 105, "%d", groep);
+-        buffer_printf(xvga_screen, scr_x_size, scr_y_size, 520, 76, "%s", spelernaam);
++        buffer_printf(xvga_screen, scr_x_size, scr_y_size, STATUS_X, 105, "%d", groep);
++        buffer_printf(xvga_screen, scr_x_size, scr_y_size, STATUS_X, 76, "%s", spelernaam);
+         break;
+     case 3:
+         teken_frame(43, 2, 183, 10);
+@@ -435,8 +435,8 @@ void drawmainbuttons(void)
+         teken_frame(19, 0, 503, 368);
+         teken_frame(20, 0, 503, 424);
+         teken_frame(43, 3, 183, 10);
+-        buffer_printf(xvga_screen, scr_x_size, scr_y_size, 520, 105, "%d", groep);
+-        buffer_printf(xvga_screen, scr_x_size, scr_y_size, 520, 76, "%s", spelernaam);
++        buffer_printf(xvga_screen, scr_x_size, scr_y_size, STATUS_X, 105, "%d", groep);
++        buffer_printf(xvga_screen, scr_x_size, scr_y_size, STATUS_X, 76, "%s", spelernaam);
+         break;
+     }
+     SET_CURRENT_ASCII_SET(set3);
+@@ -526,7 +526,7 @@ void playintrosamples(void)
+         for (i = 0; i < introsample[currentmodule - 1].count; i++) {
+             play_track(0, introsample[currentmodule - 1].tracks[i] + 0x12, 0x40);
+             while (!check_track(0)) {
+-                if (KEYISPRESSED(1) || KEYISPRESSED(0x1c) || KEYISPRESSED(0x1f)) {
++                if (KEYISPRESSED(1) || KEYISPRESSED(0x1c) || KEYISPRESSED(KEY_STOP)) {
+                     stopped = 1;
+                     break;
+                 }
+@@ -577,7 +577,7 @@ int playsample(int n, int times)
+         for (i = 0; i < times; i++) {
+             play_track(0, n, 0x40);
+             while (!check_track(0)) {
+-                if (KEYISPRESSED(1) || KEYISPRESSED(0x1c) || KEYISPRESSED(0x1f)) {
++                if (KEYISPRESSED(1) || KEYISPRESSED(0x1c) || KEYISPRESSED(KEY_STOP)) {
+                     stopped = 1;
+                     break;
+                 }
+diff --git a/reken/main.c b/reken/main.c
+index 1206743..834e797 100644
+--- a/reken/main.c
++++ b/reken/main.c
+@@ -27,6 +27,12 @@ char          *snd_filenames[100] = {                   /* 0x44d21 */
+     "69.wav", "70.wav", "71.wav", "72.wav", "73.wav", "74.wav", "75.wav", "76.wav",
+     "77.wav", "78.wav", "79.wav", "80.wav"
+ };
++#ifdef EDITION_DE
++unsigned char  snd_volume = 0xaa;
++#define TITLE "                          Redcat's Rasendes Rechenrennen                     "
++#else
++#define TITLE "                                  Redcats Razende Reken Race                 "
++#endif
+ int            sound_install_ok = 0;                    /* 0x44eb1 */
+ short          sb_addresses[8] = { 0x210, 0x220, 0x230, 0x240, 0x250, 0x260, 0x270, 0x280 };
+ char          *env_add_strs[8] = { "A210", "A220", "A230", "A240", "A250", "A260", "A270", "A280" };
+@@ -220,6 +226,10 @@ int install_sound_manager(int argc, char **argv)
+         last_choice_track[i] = -1;
+     if (check_arg_strs("/NOSOUND", argc, argv))
+         return 0;
++#ifdef EDITION_DE
++    if (check_arg_strs("/NS", argc, argv))
++        return 0;
++#endif
+     load_sb_data("sb.ins");
+     if (rwm_sbp == -1) {
+         rwm_sbp = get_env_port();
+@@ -260,7 +270,19 @@ int install_sound_manager(int argc, char **argv)
+     if (fast_snd_init(2, 100, snd_fx2, snd_filenames, 0))
+         fatal_exit("Soundblaster initialisatie fout. Probeer andere instellingen!");
+     debugmsg("init done\n");
++#ifdef EDITION_DE
++    if (check_arg_strs("/VMIN", argc, argv))
++        snd_volume = 0x33;
++    if (check_arg_strs("/VLOW", argc, argv))
++        snd_volume = 0x77;
++    if (check_arg_strs("/VNORM", argc, argv))
++        snd_volume = 0xaa;
++    if (check_arg_strs("/VMAX", argc, argv))
++        snd_volume = 0xff;
++    mixer_master_volume(snd_volume);
++#else
+     mixer_master_volume(0xcc);
++#endif
+     mixer_midi_volume(0);
+     mixer_cd_volume(0);
+     mixer_voice_volume(0xff);
+@@ -355,17 +377,24 @@ void main(int argc, char **argv)
+ {
+     if (!check_arg_strs("/DAVILEX", argc, argv)) {
+         printf("\xda\xc4\xc4\xc4\xc4\xc4\xc4\xc4\xc4\xc4\xc4\xc4\xc4\xc4\xc4\xc4\xc4\xc4\xc4\xc4\xc4\xc4\xc4\xc4\xc4\xc4\xc4\xc4\xc4\xc4\xc4\xc4\xc4\xc4\xc4\xc4\xc4\xc4\xc4\xc4\xc4\xc4\xc4\xc4\xc4\xc4\xc4\xc4\xc4\xc4\xc4\xc4\xc4\xc4\xc4\xc4\xc4\xc4\xc4\xc4\xc4\xc4\xc4\xc4\xc4\xc4\xc4\xc4\xc4\xc4\xc4\xc4\xc4\xc4\xc4\xc4\xc4\xc4\xb7\n");
+-        printf("\xb3                                  Redcats Razende Reken Race                 \xba\n");
++        printf("\xb3" TITLE "\xba\n");
+         printf("\xb3                                 (c) 1996 Davilex Software BV                \xba\n");
+         printf("\xd4\xcd\xcd\xcd\xcd\xcd\xcd\xcd\xcd\xcd\xcd\xcd\xcd\xcd\xcd\xcd\xcd\xcd\xcd\xcd\xcd\xcd\xcd\xcd\xcd\xcd\xcd\xcd\xcd\xcd\xcd\xcd\xcd\xcd\xcd\xcd\xcd\xcd\xcd\xcd\xcd\xcd\xcd\xcd\xcd\xcd\xcd\xcd\xcd\xcd\xcd\xcd\xcd\xcd\xcd\xcd\xcd\xcd\xcd\xcd\xcd\xcd\xcd\xcd\xcd\xcd\xcd\xcd\xcd\xcd\xcd\xcd\xcd\xcd\xcd\xcd\xcd\xcd\xbc\n");
++#ifdef EDITION_DE
++        printf("\n \n Sie k\x94nne das Spiel starten, indem Sie RACE eintypen und auf (Enter)\n");
++        printf("dr\x81" "cken.\n");
++#else
+         printf("\n \n U kunt het spel opstarten door RACE in te typen en op [Enter] te drukken.\n");
+         printf("\n \n Veel plezier !\n");
++#endif
+         exit(0);
+     }
+     INIT_TEST(argc, argv);
+     xvga_clear_screen(0);
++#ifndef EDITION_DE
+     if (check_arg_strs("/M", argc, argv))
+         set_fg_mouse(0);
++#endif
+     setsrand();
+     loadstatus();
+     currentmodule = get_next_module();
+diff --git a/reken/module1.c b/reken/module1.c
+index c6e3169..d91ec86 100644
+--- a/reken/module1.c
++++ b/reken/module1.c
+@@ -16,10 +16,10 @@ static struct button m1_buttons[] = {          /* 0x45060 */
+     { 1, 5, 0x08, 1, 149, 416, 205, 472 },
+     { 1, 5, 0x09, 1, 237, 416, 293, 472 },
+     { 1, 5, 0x0a, 1, 325, 416, 381, 472 },   /* 9 */
+-    { 1, 5, 0x23, 1, 564,   3, 632,  33 },   /* H: help */
++    { 1, 5, KEY_HELP, 1, 564,   3, 632,  33 },   /* H: help */
+     { 1, 5, 0x0e, 1, 502, 368, 634, 416 },   /* Backspace */
+     { 1, 5, 0x1c, 1, 502, 424, 634, 472 },   /* Enter */
+-    { 1, 5, 0x1f, 1,  10,   6,  78,  35 },   /* S: stop */
++    { 1, 5, KEY_STOP, 1,  10,   6,  78,  35 },   /* S: stop */
+     { 0 }
+ };
+ 
+diff --git a/reken/module2.c b/reken/module2.c
+index 26d96c3..0650699 100644
+--- a/reken/module2.c
++++ b/reken/module2.c
+@@ -9,8 +9,8 @@ static struct button m2_buttons[] = {          /* 0x453fc: initmodule2 sets x1 a
+     { 1, 5, 0x02, 1,  61, 207, 403, 248 },   /* 1, 2, 3: the boxes */
+     { 1, 5, 0x03, 1,  61, 296, 403, 337 },
+     { 1, 5, 0x04, 1,  61, 384, 403, 425 },
+-    { 1, 5, 0x23, 1, 564,   3, 632,  33 },   /* H: help */
+-    { 1, 5, 0x1f, 1,  10,   4,  78,  33 },   /* S: stop */
++    { 1, 5, KEY_HELP, 1, 564,   3, 632,  33 },   /* H: help */
++    { 1, 5, KEY_STOP, 1,  10,   4,  78,  33 },   /* S: stop */
+     { 0 }
+ };
+ 
+@@ -533,17 +533,17 @@ void handlemodule2(int n)
+                 ;
+             break;
+         }
+-        if (KEYISPRESSED(0x1f)) {
++        if (KEYISPRESSED(KEY_STOP)) {
+             keus = -1;
+-            while (KEYISPRESSED(0x1f))
++            while (KEYISPRESSED(KEY_STOP))
+                 ;
+             break;
+         }
+-        if (KEYISPRESSED(0x23)) {
++        if (KEYISPRESSED(KEY_HELP)) {
+             if (geluid)
+                 stop_track_fx(0);
+             handlebuttondown(17, 564, 3);
+-            while (KEYISPRESSED(0x23))
++            while (KEYISPRESSED(KEY_HELP))
+                 ;
+             eraseallmultiboxen();
+             x1 = m2button1xpos;
+diff --git a/reken/module3.c b/reken/module3.c
+index 9fc0f33..73c87ff 100644
+--- a/reken/module3.c
++++ b/reken/module3.c
+@@ -7,8 +7,8 @@
+ 
+ static struct button m3_buttons[] = {          /* 0x4550c */
+     { 1, 5, 0x39, 1 },                       /* the cards (space); initmodule3 sets the area */
+-    { 1, 5, 0x23, 1, 564, 3, 632, 33 },      /* H: help */
+-    { 1, 5, 0x1f, 1,  10, 6,  78, 35 },      /* S: stop */
++    { 1, 5, KEY_HELP, 1, 564, 3, 632, 33 },      /* H: help */
++    { 1, 5, KEY_STOP, 1,  10, 6,  78, 35 },      /* S: stop */
+     { 0 }
+ };
+ 
+@@ -360,6 +360,13 @@ void randomoverkaartjes(int n)
+     }
+ }
+ 
++/* where the help has its card "8" */
++#ifdef EDITION_DE
++#define ACHT 1
++#else
++#define ACHT 3
++#endif
++
+ /* 0x14492: put the game aside and deal the cards of the help. The last loop copies three of the two
+    selected cards. */
+ void backupmemory(void)
+@@ -393,10 +400,10 @@ void backupmemory(void)
+     somantwoord3[0] = 5;
+     strcpy(memory[0].text, sommen3[0]);
+     memory[0].antwoord = somantwoord3[0];
+-    strcpy(sommen3[3], "8");
+-    somantwoord3[3] = 8;
+-    strcpy(memory[3].text, sommen3[3]);
+-    memory[3].antwoord = somantwoord3[3];
++    strcpy(sommen3[ACHT], "8");
++    somantwoord3[ACHT] = 8;
++    strcpy(memory[ACHT].text, sommen3[ACHT]);
++    memory[ACHT].antwoord = somantwoord3[ACHT];
+     strcpy(sommen3[2], "4 + 4");
+     somantwoord3[2] = 8;
+     strcpy(memory[2].text, sommen3[2]);
+@@ -430,7 +437,7 @@ void restorememory(void)
+     helpmode = 0;
+ }
+ 
+-/* 0x147a9: a wrong pair (cards 0 and 3), then a good one (2 and 3) */
++/* 0x147a9: a wrong pair (cards 0 and ACHT), then a good one (2 and ACHT) */
+ void playmodule3help(void)
+ {
+     if (playsample(51, 1)) return;
+@@ -441,13 +448,13 @@ void playmodule3help(void)
+     if (playsample(56, 1)) return;
+     selectedxposkaartjes[0] = 0;
+     selectedyposkaartjes[0] = 0;
+-    selectedxposkaartjes[1] = 3;
++    selectedxposkaartjes[1] = ACHT;
+     selectedyposkaartjes[1] = 0;
+     selectedkaartjes[0] = 0;
+-    selectedkaartjes[1] = 3;
++    selectedkaartjes[1] = ACHT;
+     turnkaartje(0, 0, memory[0].soort);
+     if (playsample(57, 1)) return;
+-    turnkaartje(3, 0, memory[3].soort);
++    turnkaartje(ACHT, 0, memory[ACHT].soort);
+     if (playsample(58, 1)) return;
+     wiskaartjes(1);
+     if (playsample(59, 1)) return;
+@@ -458,7 +465,7 @@ void playmodule3help(void)
+     turnkaartje(2, 0, memory[2 * kaartjesonrow].soort);
+     if (playsample(61, 1)) return;
+     if (playsample(62, 1)) return;
+-    turnkaartje(3, 0, memory[3].soort);
++    turnkaartje(ACHT, 0, memory[ACHT].soort);
+     if (playsample(63, 1)) return;
+     wiskaartjes(0);
+ }
+@@ -483,10 +490,10 @@ void handlemodule3(void)
+     while (over) {
+         handle_mouse();
+         KEYISPRESSED(0x44);
+-        if (KEYISPRESSED(0x23)) {
++        if (KEYISPRESSED(KEY_HELP)) {
+             if (geluid)
+                 stop_track_fx(0);
+-            while (KEYISPRESSED(0x23))
++            while (KEYISPRESSED(KEY_HELP))
+                 ;
+             handlebuttondown(17, 564, 3);
+             SET_MOUSE_OFF();
+@@ -574,7 +581,7 @@ void handlemodule3(void)
+         }
+         if (KEYISPRESSED(0x1c))
+             break;
+-        if (KEYISPRESSED(0x1f)) {
++        if (KEYISPRESSED(KEY_STOP)) {
+             klaar = 2;
+             break;
+         }
+diff --git a/reken/module4.c b/reken/module4.c
+index 2581842..c71803f 100644
+--- a/reken/module4.c
++++ b/reken/module4.c
+@@ -16,10 +16,10 @@ struct button m4_buttons[] = {          /* 0x457d4 */
+     { 1, 5, 0x05, 1,   8, 312, 190, 353 },
+     { 1, 5, 0x4e, 1,   8, 368,  70, 416 },   /* + */
+     { 1, 5, 0x4a, 1,   8, 425,  70, 473 },   /* - */
+-    { 1, 5, 0x23, 1, 564,   3, 632,  33 },   /* H: help */
++    { 1, 5, KEY_HELP, 1, 564,   3, 632,  33 },   /* H: help */
+     { 1, 5, 0x0e, 1, 503, 368, 635, 416 },   /* Backspace: one step back */
+-    { 1, 5, 0x1f, 1,  10,   6,  78,  35 },   /* S: stop */
+-    { 1, 5, 0x18, 1, 503, 424, 635, 472 },   /* O: start again */
++    { 1, 5, KEY_STOP, 1,  10,   6,  78,  35 },   /* S: stop */
++    { 1, 5, KEY_OK, 1, 503, 424, 635, 472 },   /* O: start again */
+     { 1, 5, 0x1c, 1,   0,   0,  62, 106 },   /* Enter: ok; initmodule4 sets the place */
+     { 1, 5, 0x49, 1,  78, 368, 140, 416 },   /* x */
+     { 1, 5, 0x48, 1,  78, 425, 140, 473 },   /* : */
+@@ -400,7 +400,7 @@ int handleinvulspel(void)
+                     ;
+             }
+         }
+-        if (KEYISPRESSED(0x18)) {
++        if (KEYISPRESSED(KEY_OK)) {
+             if (geluid)
+                 play_track(0, 7, 64);
+             handlebuttondown(20, 503, 424);
+@@ -416,7 +416,7 @@ int handleinvulspel(void)
+             updatescherm();
+             handlebuttonup(20, 503, 424);
+         }
+-        if (KEYISPRESSED(0x0e) || KEYISPRESSED(0x14)) {
++        if (KEYISPRESSED(0x0e) || KEYISPRESSED(KEY_TERUG)) {
+             if (aantal == 0 && geluid)
+                 play_track(0, 2, 64);
+             else {
+@@ -526,7 +526,7 @@ int handleinvulspel(void)
+             } else if (geluid)
+                 play_track(0, 2, 64);
+         }
+-        if (KEYISPRESSED(0x1f))
++        if (KEYISPRESSED(KEY_STOP))
+             klaar = 2;
+     }
+     return klaar;
+@@ -632,10 +632,10 @@ int handle24spel(void)
+     while (klaar == 0) {
+         handle_mouse();
+         KEYISPRESSED(0x44);
+-        if (KEYISPRESSED(0x23)) {
++        if (KEYISPRESSED(KEY_HELP)) {
+             if (geluid)
+                 stop_track_fx(0);
+-            while (KEYISPRESSED(0x23))
++            while (KEYISPRESSED(KEY_HELP))
+                 ;
+             n = nmbgetallen;
+             nmbgetallen = 4;
+@@ -757,7 +757,7 @@ int handle24spel(void)
+             } else if (geluid)
+                 play_track(1, 2, 64);
+         }
+-        if (KEYISPRESSED(0x18)) {
++        if (KEYISPRESSED(KEY_OK)) {
+             if (geluid)
+                 stop_track_fx(0);
+             if (geluid)
+@@ -775,7 +775,7 @@ int handle24spel(void)
+             updatescherm();
+             handlebuttonup(20, 503, 424);
+         }
+-        if (KEYISPRESSED(0x0e) || KEYISPRESSED(0x14)) {
++        if (KEYISPRESSED(0x0e) || KEYISPRESSED(KEY_TERUG)) {
+             if (stap == 0 && geluid) {          /* sic: without sound there is no undo */
+                 if (undopos != 0) {
+                     if (geluid)
+@@ -931,7 +931,7 @@ int handle24spel(void)
+             } else if (geluid)
+                 play_track(0, 2, 64);
+         }
+-        if (KEYISPRESSED(0x1f))
++        if (KEYISPRESSED(KEY_STOP))
+             klaar = 2;
+     }
+     return klaar;
+diff --git a/reken/reken.h b/reken/reken.h
+index 39ba82f..674e909 100644
+--- a/reken/reken.h
++++ b/reken/reken.h
+@@ -84,6 +84,21 @@ struct ascii_set {
+     char  used[256];            /* +0x41d */
+ };
+ 
++/* The keys of the buttons (their letters) and where the pupil's name stands: the German edition's differ */
++#ifdef EDITION_DE
++#define KEY_HELP    0x17        /* Info */
++#define KEY_STOP    0x23        /* Halt */
++#define KEY_OK      0x31        /* Neu */
++#define KEY_TERUG   0x2c        /* Zuruck; 0x2c is Y on a German keyboard, see the port's keyboard.js */
++#define STATUS_X    530
++#else
++#define KEY_HELP    0x23        /* Help */
++#define KEY_STOP    0x1f        /* Stop */
++#define KEY_OK      0x18        /* OK, Opnieuw */
++#define KEY_TERUG   0x14        /* Terug */
++#define STATUS_X    520
++#endif
++
+ /* main.c */
+ int  check_track(int track);
+ int  play_track(int track, int sample, int vol);
+diff --git a/reken/somdata.c b/reken/somdata.c
+index b72d9c6..639ccec 100644
+--- a/reken/somdata.c
++++ b/reken/somdata.c
+@@ -67,7 +67,11 @@ int load_somdata(char *user)
+                     free(somdata);
+                 somdata = malloc(aantal * sizeof(struct som));
+                 if (somdata == NULL)
++#ifdef EDITION_DE
++                    fatal_exit("%s (%d): Unable to read somdata!", "somdata.c", 48);
++#else
+                     fatal_exit("%s (%d): Kan somdata niet inlezen!", "somdata.c", 48);
++#endif
+                 fread(somdata, aantal, sizeof(struct som), f);
+                 fclose(f);
+                 return aantal;
+diff --git a/rrrio.c b/rrrio.c
+index f56524a..6303aaf 100644
+--- a/rrrio.c
++++ b/rrrio.c
+@@ -9,14 +9,23 @@
+ 
+ /* 0x57c04: the four REKEN games' names, 18 chars padded, and a blank one; nothing in RRR reads it */
+ char *game_names[5] = {
++#ifdef EDITION_DE
++    "Praktisch Rechnen ", "Was ist wahr?     ", "Memory            ", "Gro\xe1" "e Nummernspiel",
++#else
+     "Handig rekenen    ", "Wat is waar?      ", "Memory            ", "Grote getallenspel",
++#endif
+     "                  "
+ };
+ 
+ /* 0x57c18 */
+ char *world_names[6] = {
++#ifdef EDITION_DE
++    "Das Willkommensrennen", "Die Felsenebene      ", "Die Autobahn         ",
++    "Die R\x84tselschlucht   ", "Das Kakteental       ", "Die Letzte Chance    "
++#else
+     "De Welkomstrace ", "De Rotsvlakte   ", "De Snelweg      ", "De Puzzelkloof  ",
+     "De Cactusvallei ", "De Laatste Kans "
++#endif
+ };
+ 
+ /* ---- 0x1ab7f -------------------------------------------------------------------------------- */
