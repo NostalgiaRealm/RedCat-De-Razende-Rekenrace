@@ -14,6 +14,8 @@ The originals ran in DOSBox Staging, not on a PC of the time.
 | Fixed tables | none is too small for a number a player can choose, after the corrections below | [table-limits.md](table-limits.md) |
 | Unused files | the same list | [hidden-content.md](hidden-content.md) |
 
+**Editions:** only the Dutch and German ones are known. A web search on 26 December 2026 (MobyGames, My Abandonware and others) found no English or French edition.
+
 **Not measured against the original:** the speed of a race on a PC of the time. The original has no timer in the race. The port's 30 steps a second is a choice, [explained here](intentional-differences.md). A comparison with a Pentium in 86Box was not made.
 
 ## Time

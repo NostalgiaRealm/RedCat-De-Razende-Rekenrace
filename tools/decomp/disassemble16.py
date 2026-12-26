@@ -1,3 +1,4 @@
+"""16-bit disassembly of MOTOR.EXE or OVERZICH.EXE. usage: disassemble16.py EXE FROM TO [DATA_SEGMENT], in hex; needs capstone"""
 import sys,struct,re
 from capstone import *
 d=open(sys.argv[1],'rb').read()
