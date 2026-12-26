@@ -1,0 +1,31 @@
+NL INSTALL 7 868493 ['ascii12.img', 'geluid.pcx', 'klaar.pcx', 'afgebrok.pcx', 'install.pcx', 'welkom.pcx', 'pif.pif']
+NL INSTMNU 110 558807 
+NL INTRO 1 5982340 ['rrrintro.smk']
+NL INTROSND 1 1671346 ['rrrintro.wav']
+NL MENU 479 2375356 
+NL RC 1056 3407447 
+NL RCS 34 10141325 ['track1a.map', 'track1b.map', 'rsb.pcx', 'track1c.map', 'track3a.map', 'ascii12.img', 'rbs.pcx', 'brs.pcx', 'bsr.pcx', 'srb.pcx', 'sbr.pcx', 'ascii20.img', 'track3c.map', 'track5a.map', 'track6b.map', 'track4b.map', 'racescr3.pcx', 'track4a.map', 'track4c.map', 'track4d.map', 'track6d.map', 'track6e.map', 'track1.img', 'track2.img', 'wbrutus.smk', 'wredcat.smk', 'wsnitch.smk', 'wacht.pcx', 'track2b.map', 'track2c.map', 'track3b.map', 'track3d.map', 'track6c.map', 'track2a.map']
+NL REKEN 6 489219 ['ascii20.img', 'ascii30.img', 'ascii12.img', 'mod_124.pcx', 'module3.pcx', 'wachten.pcx']
+NL REKENSND 100 7293178 ['whizz.wav', 'roll.wav', 'fouttun1.wav', 'fout1.wav', 'noise.wav', 'knoppr.wav', 'fuel.wav', 'doing.wav', 'click.wav', '64.wav', '15.wav', '16.wav', '14.wav', '03.wav', '04.wav', '05.wav', '06.wav', '07.wav', '08.wav', '09.wav', '10.wav', '01.wav', '11.wav', '12.wav', '13.wav', '02.wav', '17.wav', '18.wav', '19.wav', '20.wav', '21.wav', '22.wav', '23.wav', '24.wav', '25.wav', '26.wav', '27.wav', '28.wav', '29.wav', '30.wav', '31.wav', '32.wav', '33.wav', '34.wav', '35.wav', '36.wav', '37.wav', '38.wav', '39.wav', '40.wav', '41.wav', '42.wav', '43.wav', '44.wav', '45.wav', '46.wav', '47.wav', '48.wav', '49.wav', '50.wav']
+NL RRRANIM 72 741549 
+NL RRRMENU 6 534931 ['highscor.pcx', 'menubs01.pcx', 'menujoy.pcx', 'menukey.pcx', 'rapport.pcx', 'eindani2.smk']
+NL RRRMSND 12 1946019 ['bedien1.wav', 'chksnd.wav', 'geluid.wav', 'knoppr.wav', 'menu.wav', 'rapport.wav', 'rc4.wav', 'rcend.wav', 'redcat.wav', 'track1.wav', 'track2.wav', 'whizz.wav']
+NL SNDINST 1 52704 ['test.wav']
+NL SNDRCS 39 2907198 ['r_horn_m.wav', 'shot_m.wav', 'to.wav', 'explo_m.wav', 'ping.wav', 'boing.wav', 'shot.wav', 'explo.wav', 'ping_m.wav', 'to_m.wav', 'rengine.wav', 'bengine.wav', 'sengine.wav', 'putbom.wav', 'boost.wav', 'tune_m.wav', 'crash1.wav', 'crash2.wav', 'big_expl.wav', 'tune.wav', 'duhh.wav', 'kick.wav', 'slidcar.wav', 'turbo.wav', 'tropical.wav', 'bump2.wav', 'kook.wav', 'firerock.wav', 'rcow.wav', 'yippee.wav', 'cacsmash.wav', 'r_yiha06.wav', 'b_yiha14.wav', 's_yiha03.wav', 's_yiha01.wav', 'rcend.wav', 'ti.wav', 'tu.wav', 'start.wav']
+NL XVGALIB 3 6150 
+
+DE INSTALL 7 871285 identical to NL: 2 25807 [('geluid.pcx', 167332), ('klaar.pcx', 168109), ('afgebrok.pcx', 169569), ('install.pcx', 166935), ('welkom.pcx', 173533)]
+DE INSTMNU 110 558597 identical to NL: 63 216457 ['0', '1', '2', '3', '6', '8', '9', '10', '11', '12', '13', '14', '15', '16', '21', '22', '24', '26', '27', '29']
+DE INTRO 1 6014236 identical to NL: 0 0 [('rrrintro.smk', 6014236)]
+DE INTROSND 1 1649526 identical to NL: 0 0 [('rrrintro.wav', 1649526)]
+DE RC 1056 3407339 identical to NL: 1038 3362807 ['84', '420', '421', '422', '423', '424', '425', '426', '427', '552', '553', '554', '555', '556', '557', '558', '559', '560']
+DE RCS 34 8513684 identical to NL: 27 2577883 [('racescr3.pcx', 45043), ('track1.img', 328450), ('track2.img', 328450), ('wbrutus.smk', 1733860), ('wredcat.smk', 1636032), ('wsnitch.smk', 1765504), ('wacht.pcx', 98462)]
+DE REKEN 6 495640 identical to NL: 3 210200 [('mod_124.pcx', 91375), ('module3.pcx', 95770), ('wachten.pcx', 98295)]
+DE REKENSND 100 8744546 identical to NL: 10 193384 [('64.wav', 119926), ('15.wav', 43126), ('16.wav', 61046), ('14.wav', 43638), ('03.wav', 40054), ('04.wav', 62070), ('05.wav', 199798), ('06.wav', 192630), ('07.wav', 60022), ('08.wav', 133238), ('09.wav', 72310), ('10.wav', 116342), ('01.wav', 332918), ('11.wav', 202358), ('12.wav', 75894), ('13.wav', 51062), ('02.wav', 434806), ('17.wav', 101494), ('18.wav', 217718), ('19.wav', 112246), ('20.wav', 57974), ('21.wav', 71798), ('22.wav', 81526), ('23.wav', 173174), ('24.wav', 154742), ('25.wav', 143222), ('26.wav', 62582), ('27.wav', 65142), ('28.wav', 93302), ('29.wav', 79478), ('30.wav', 59510), ('31.wav', 77430), ('32.wav', 31350), ('33.wav', 45174), ('34.wav', 46198), ('35.wav', 96886), ('36.wav', 82038), ('37.wav', 31350), ('38.wav', 29302), ('39.wav', 42614), ('40.wav', 45686), ('41.wav', 87670), ('42.wav', 74870), ('43.wav', 104566), ('44.wav', 67188)]
+DE RRRM 106 1624599 identical to NL: 0 0 ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9', '10', '11', '12', '13', '14', '15', '16', '17', '18', '19']
+DE RRRRCS 17 4080940 identical to NL: 1 133896 [('xsmall.img', 9480), ('ascii42.img', 258312), ('sanscond.img', 54024), ('small.img', 28936), ('opties.pcx', 150187), ('hoofd.pcx', 142791), ('niewsplr.pcx', 90388), ('bedien.pcx', 133584), ('sbg5.pcx', 282799), ('sbg0.pcx', 279684), ('sbg1.pcx', 273930), ('sbg2.pcx', 285431), ('sbg3.pcx', 276917), ('sbg4.pcx', 283973), ('wacht_m.pcx', 98760), ('outtro.smk', 1297848)]
+DE RRRSND 70 4944454 identical to NL: 0 0 [('butch.wav', 4510), ('click1.wav', 8956), ('click2.wav', 3324), ('click3.wav', 1544), ('outtro.wav', 117468), ('rc0.wav', 12130), ('redcat.wav', 19266), ('redcat2.wav', 7062), ('rrr01.wav', 60534), ('rrr011.wav', 60534), ('rrr02.wav', 97398), ('rrr03.wav', 118902), ('rrr04.wav', 89206), ('rrr05.wav', 74358), ('rrr059.wav', 250968), ('rrr06.wav', 83062), ('rrr07.wav', 80120), ('rrr08.wav', 63094), ('rrr09.wav', 62582), ('rrr10.wav', 62070), ('rrr11.wav', 94838), ('rrr12.wav', 132726), ('rrr13.wav', 189046), ('rrr14.wav', 117366), ('rrr15.wav', 94326), ('rrr16.wav', 35446), ('rrr17.wav', 20052), ('rrr18.wav', 33592), ('rrr19.wav', 41080), ('rrr20.wav', 60150), ('rrr21.wav', 44600), ('rrr22.wav', 114294), ('rrr23.wav', 112246), ('rrr24.wav', 82422), ('rrr25.wav', 15384), ('rrr26.wav', 52342), ('rrr27.wav', 48758), ('rrr28.wav', 103030), ('rrr29.wav', 181110), ('rrr30.wav', 94326), ('rrr31.wav', 97910), ('rrr32.wav', 160374), ('rrr33.wav', 136054), ('rrr34.wav', 73334), ('rrr35.wav', 26742)]
+DE SNDINST 1 52704 identical to NL: 1 52704 []
+DE SNDRCS 39 2629872 identical to NL: 38 2581882 [('start.wav', 47990)]
+DE MENU 479 2375356 identical to NL: 257 1103076 ['35', '36', '37', '38', '39', '40', '41', '42', '43', '44', '45', '46', '47', '52', '53', '93', '139', '162', '195', '196']
+45962778 10458096
