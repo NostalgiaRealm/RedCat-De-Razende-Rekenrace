@@ -1,6 +1,6 @@
 {
   "name": "redcat-razende-rekenrace-port",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "private": true,
   "type": "module",
   "description": "Browser and desktop port of RedCat: De Razende Rekenrace, built from its decompiled source",

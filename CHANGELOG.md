@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.1
+
+- **Fixed:** when a download ended early or the connection broke, loading could stop or ask you to try again. In Firefox it could stay on the loading screen. The game now waits and asks again by itself.
+
 ## 1.0.0
 
 First release.
